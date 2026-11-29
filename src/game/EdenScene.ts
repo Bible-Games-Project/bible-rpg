@@ -67,6 +67,8 @@ const SIGHT_AHEAD = 70;
 const LOST_SECONDS = 1.5;
 const WANDER_SECONDS = 4;
 const GOD_WANDER_SPEED = 60;
+/** He catches them by coming this close (world px), in the open or behind cover. */
+const CATCH_DISTANCE = 40;
 /** How far he leans flying sideways while hiding (radians, as the spirit in Noah). */
 const GOD_LEAN = 0.3;
 
@@ -1072,9 +1074,10 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
    * both of them have got behind a tree or a bush an exclamation mark shows
    * over him for 1.5 s, then he searches slowly here and there for a while
    * and comes straight at them again (hiding in the same place gets you
-   * found), every time they hide. Being seen for a moment, or found behind
-   * the cover he reaches, only sends the player back, as many times as it
-   * takes. Every attempt starts with the two of them where they stood and
+   * found), every time they hide; seeing them in the open while he searches
+   * sets him after them at once. Only his reaching them is a catch (being
+   * seen was one too, which caught them every time: the maintainer); it
+   * sends the player back, as many times as it takes. Every attempt starts with the two of them where they stood and
    * him at the west, then "Run and hide!".
    */
   stealth(seconds: number): Promise<void> {
@@ -1097,7 +1100,6 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
       this.setGodFlying(true);
       this.followGap = 24;
       let grace = 2;
-      let exposedFor = 0;
       let found = false;
       let staging = true;
       const wanderTo = (): Pt => {
@@ -1116,7 +1118,6 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           wasOut = false;
           remaining = seconds;
           grace = 2;
-          exposedFor = 0;
           sight.setPosition(god.x, god.y);
         };
         if (first) {
@@ -1155,28 +1156,32 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           const fy = god.facing === 'up' ? -1 : god.facing === 'down' ? 1 : 0;
           const eye: Pt = [god.x + fx * SIGHT_AHEAD, god.y + fy * SIGHT_AHEAD * 0.8];
           sight.setPosition(sight.x + (eye[0] - sight.x) * 0.3, sight.y + (eye[1] - sight.y) * 0.3);
-          // both of them must stay hidden, not only the one being played; the
-          // one following is hidden too when it stays close to a hidden leader
-          let exposed = false;
-          let hidden = true;
-          let nearest: Actor | null = null;
-          let nearestOut: Actor | null = null;
-          found = false;
+          // He goes by the one being played: the one following counts as
+          // hidden with a hidden leader (it is on its way to join them).
           const lead = this.player();
-          const leadCovered = this.objects.isCovered(lead.x, lead.y);
-          for (const p of [lead, this.other()]) {
-            if (!p.visible) continue;
-            const d = Phaser.Math.Distance.Between(p.x, p.y, god.x, god.y);
-            const covered = p === lead ? leadCovered : this.objects.isCovered(p.x, p.y) || (leadCovered && Phaser.Math.Distance.Between(p.x, p.y, lead.x, lead.y) < 50);
-            const blocked = this.objects.sightBlocked(god.x, god.y - 20, p.x, p.y - 10);
-            // cover does not help when he has come right up to it
-            const caught = covered && d < 45;
-            const ahead = Phaser.Math.Distance.Between(p.x, p.y, eye[0], eye[1]);
-            if ((ahead < 190 && !covered && !blocked) || caught) exposed = true;
-            if (caught) found = true;
-            if (!covered) hidden = false;
-            if (!nearest || d < Phaser.Math.Distance.Between(nearest.x, nearest.y, god.x, god.y)) nearest = p;
-            if (!covered && (!nearestOut || d < Phaser.Math.Distance.Between(nearestOut.x, nearestOut.y, god.x, god.y))) nearestOut = p;
+          const other = this.other();
+          const hidden = this.objects.isCovered(lead.x, lead.y);
+          // he catches them by reaching them, in the open or in cover
+          let caught = false;
+          for (const p of [lead, other]) {
+            if (p.visible && Phaser.Math.Distance.Between(p.x, p.y, god.x, god.y) < CATCH_DISTANCE) caught = true;
+          }
+          if (caught && grace <= 0) {
+            found = hidden;
+            // caught: everyone back to where the attempt began
+            audio.play('detected');
+            void stage(false);
+            return;
+          }
+          // while he searches slowly, someone he sees in the open sets him
+          // after them straight away
+          let spotted = false;
+          if (mode === 'wander') {
+            for (const p of [lead, other]) {
+              if (!p.visible || (p === lead ? hidden : this.objects.isCovered(p.x, p.y) || hidden)) continue;
+              const ahead = Phaser.Math.Distance.Between(p.x, p.y, eye[0], eye[1]);
+              if (ahead < 190 && !this.objects.sightBlocked(god.x, god.y - 20, p.x, p.y - 10)) spotted = true;
+            }
           }
           modeFor -= 0.1;
           if (mode === 'chase') {
@@ -1189,8 +1194,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
               god.stop();
               god.emote('exclaim', LOST_SECONDS * 1000, 26);
             } else {
-              const who = nearestOut ?? nearest;
-              if (who) target = [who.x, who.y];
+              target = [lead.x, lead.y];
             }
           } else if (mode === 'lost') {
             god.stop();
@@ -1200,10 +1204,11 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
               legFor = 0;
               target = wanderTo();
             }
-          } else if (modeFor <= 0) {
+          } else if (modeFor <= 0 || spotted) {
             // and then straight at them again
             mode = 'chase';
             wasOut = !hidden;
+            target = [lead.x, lead.y];
           }
           if (mode !== 'lost') {
             const dx = target[0] - god.x;
@@ -1213,21 +1218,14 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             if (mode === 'wander' && (left < 12 || legFor > 3)) {
               legFor = 0;
               target = wanderTo();
-            } else if (left < 12) {
+            } else if (left < 6) {
               god.stop();
             } else {
               const speed = mode === 'chase' ? CHARACTERS.adam.speed * RUN : GOD_WANDER_SPEED;
               god.move((dx / left) * speed, (dy / left) * speed);
             }
           }
-          hud.setTimer(remaining, seconds, exposed ? t('stealth.exposed') : t('stealth.hidden'));
-          exposedFor = exposed ? exposedFor + 0.1 : 0;
-          if (exposedFor >= 0.6 && grace <= 0) {
-            // caught: everyone back to where the attempt began
-            audio.play('detected');
-            void stage(false);
-            return;
-          }
+          hud.setTimer(remaining, seconds, hidden ? t('stealth.hidden') : t('stealth.exposed'));
           if (remaining <= 0) finish();
         },
       });

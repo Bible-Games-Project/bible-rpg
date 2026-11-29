@@ -453,11 +453,12 @@ $1 play at `WALK_FPS` 15 at the player's
   speed; when both are in cover an exclamation mark shows over him for
   1.5 s, he searches slowly at random for 4 s (`LOST_SECONDS`,
   `WANDER_SECONDS`) and then comes straight at them again, so they must
-  change hiding place; every time they hide it starts over. Being in his
-  light in the open (`SIGHT_AHEAD`, not behind a tree) for 0.6 s, or him
-  reaching the cover they are in, is a catch. Either of them counts, not
-  only the one being played (the follower keeps closer while hiding, and
-  counts as hidden next to a hidden leader). His column of light shows only
+  change hiding place; every time they hide it starts over. He goes by the
+  one being played (the follower counts as hidden with a hidden leader).
+  Only his reaching either of them (`CATCH_DISTANCE`) is a catch: being
+  seen in his light for 0.6 s was one too and caught them every time (the
+  maintainer); now seeing them in the open (`SIGHT_AHEAD`, no trunk
+  between) only ends his slow search early. His column of light shows only
   at his first appearance (`godLight(true, true)`) and fades once he moves;
   the glow and the motes stay. He comes and leaves with a fade (`appear`,
   `vanish`). The hiding starts where Adam and
