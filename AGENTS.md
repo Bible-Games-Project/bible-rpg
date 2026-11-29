@@ -368,8 +368,11 @@ $1 play at `WALK_FPS` 15 at the player's
   eats). A skipped voice fades out over 0.3 s, and the box itself fades in
   and out over 0.3 s (`reveal`/`conceal`). The serpent hisses, then speaks
   (a pause after `sfx('hiss')`).
-- Dialogues (the maintainer, 2026-11-10): the lines go on by themselves
-  and cannot be skipped (no E, no click; `DialogueBox.tell`). The player
+- Dialogues (the maintainer, 2026-11-10): the lines go on by themselves.
+  Since 2026-11-29 every line (dialogue, narration, scripture card) can be
+  skipped: E/Enter/Space or a tap on the box goes to the next line, the
+  voice fading out over 0.3 s (`DialogueBox.skip`; a discreet "E Skip" in
+  the box's corner on computers only). The player
   walks in every dialogue and narration, cutscenes included, and may
   always run in them too (2026-11-26, "la norma"; `mayWalk`/`talking`);
   walking off, an arrow points to the one speaking, or for a cutscene's

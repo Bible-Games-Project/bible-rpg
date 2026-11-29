@@ -1202,6 +1202,11 @@ select:focus-visible {
   pointer-events: none;
 }
 
+/* ...but a tap on its box skips it, like any line */
+.dialogue.passive .box {
+  pointer-events: auto;
+}
+
 @media (max-aspect-ratio: 1/1) {
   :root:not(.rotated) .touch-ui .dialogue {
     bottom: calc(170px + var(--safe-b));
@@ -1313,6 +1318,26 @@ select:focus-visible {
   bottom: 8px;
   font-size: var(--fs-xs);
   color: var(--ivory-dim);
+}
+
+/* E to skip a line: discreet, on a computer only (a tap skips on touch screens) */
+.dialogue .skip-hint {
+  right: 12px;
+  bottom: 6px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.dialogue .skip-hint kbd {
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  padding: 0 4px;
+  border: 1px solid var(--ivory-dim);
+  border-radius: 2px;
+}
+
+.touch-ui .dialogue .skip-hint {
+  display: none;
 }
 
 /* ---------------------------------------------------------------- puzzle */

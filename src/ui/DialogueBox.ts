@@ -1,5 +1,5 @@
 import { audio } from '../core/audio';
-import { input, type InputLayer } from '../core/input';
+import { input, KEY_LABELS, type InputLayer } from '../core/input';
 import { graphemes, t } from '../core/i18n';
 import { settings, TEXT_SPEED_CPS } from '../core/settings';
 import { voices } from '../core/voices';
@@ -19,6 +19,8 @@ const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(r
 
 /** a line without a voice stays this long per character, plus READ_PAUSE */
 const READ_MS = 55;
+/** ms after a line begins in which a press does not skip it (the press that opened it) */
+const SKIP_GUARD = 250;
 const READ_PAUSE = 1200;
 /** the pause after a line, before the next */
 const LINE_GAP = 450;
@@ -36,7 +38,9 @@ export interface Line {
  * Dialogue with an animated portrait above a text box. The text is
  * revealed progressively and goes on by itself: once its recorded voice has
  * been said (instead of the reveal's blips), or after the time to read it.
- * It cannot be skipped (the maintainer, 2026-11-10). The player can walk
+ * Every line can be skipped (the maintainer, 2026-11-29; before, nothing
+ * skipped one): E (or Enter, Space) or a tap on the box goes on to the next,
+ * its voice fading out. The player can walk
  * meanwhile (the scene stops their running and holds them in cutscenes);
  * walking away never pauses it (the maintainer, 2026-11-12). A narrated line
  * can also be told without holding the player (`narrate`).
@@ -66,6 +70,12 @@ export class DialogueBox {
   private passiveLine = false;
   private voiceStart = 0;
   private voiceLength = 0;
+  /** when the line on screen began (a press that opened it does not skip it) */
+  private lineAt = 0;
+  /** wakes the pause after a narrated line when it is skipped */
+  private wake: (() => void) | null = null;
+  /** catches E while a line is narrated, the player still moving */
+  private skipLayer: InputLayer;
   /** a modal dialogue is showing */
   open = false;
   /** a line is being narrated while the player moves (nothing can be used) */
@@ -79,7 +89,8 @@ export class DialogueBox {
     this.refEl = h('span', { class: 'ref' });
     this.textEl = h('div', { class: 'text', 'aria-live': 'polite' });
     this.nextEl = h('div', { class: 'next', 'aria-hidden': 'true' });
-    this.hintEl = h('div', { class: 'controls-hint' });
+    // shown on a computer only (the maintainer: discreet); a tap skips too
+    this.hintEl = h('div', { class: 'controls-hint skip-hint', 'aria-hidden': 'true' }, h('kbd', {}, KEY_LABELS.interact), ' ', t('dialogue.skip'));
     const box = h('div', { class: 'box panel' }, h('div', { class: 'speaker' }, this.nameEl, this.refEl), this.textEl, this.nextEl, this.hintEl);
     this.root = h('div', { class: 'dialogue', hidden: true, role: 'dialog', 'aria-label': t('dialogue.next') }, this.frame, box);
     host.append(this.root);
@@ -88,11 +99,50 @@ export class DialogueBox {
       allowMovement: true,
       captureKeys: true,
       onAction: (a) => {
-        // nothing skips a line (the maintainer)
         if (a === 'pause') this.onPause();
+        if (a === 'interact') this.skip();
         return true;
       },
     };
+    this.skipLayer = {
+      allowMovement: true,
+      onAction: (a) => {
+        if (a !== 'interact' || !this.narrating || this.open) return false;
+        this.skip();
+        return true;
+      },
+    };
+    box.addEventListener('pointerdown', (e) => {
+      if (!this.open && !this.narrating) return;
+      e.preventDefault();
+      this.skip();
+    });
+  }
+
+  /** Goes on to the next line at once, the voice fading out (0.3 s). */
+  skip(): void {
+    if (performance.now() - this.lineAt < SKIP_GUARD) return;
+    if (this.open) {
+      this.nextLine();
+      return;
+    }
+    if (!this.narrating) return;
+    this.lineNo++;
+    this.endNarration();
+    this.wake?.();
+  }
+
+  /** Waits `ms`, or less when the line is skipped. */
+  private nap(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        if (this.wake === done) this.wake = null;
+        resolve();
+      };
+      const timer = setTimeout(done, ms);
+      this.wake = done;
+    });
   }
 
   show(lines: Line[]): Promise<void> {
@@ -127,14 +177,17 @@ export class DialogueBox {
       const no = ++this.lineNo;
       this.narrating = true;
       this.passiveLine = true;
+      input.remove(this.skipLayer);
+      input.push(this.skipLayer);
       this.reveal();
       const started = performance.now();
       const said = await this.present(line, no);
       if (no !== this.lineNo) return;
       // with no voice, the time to read it
-      if (!said) await sleep(Math.max(0, this.chars.length * 55 + 1200 - (performance.now() - started)));
+      if (!said) await this.nap(Math.max(0, this.chars.length * 55 + 1200 - (performance.now() - started)));
+      if (no !== this.lineNo) return;
       if (this.revealing) this.finishLine();
-      await sleep(900);
+      await this.nap(900);
       if (no !== this.lineNo) return;
       this.endNarration();
     });
@@ -186,6 +239,7 @@ export class DialogueBox {
     this.narrating = false;
     this.passiveLine = false;
     this.voiceLength = 0;
+    input.remove(this.skipLayer);
     if (!this.open) {
       this.speaker = null;
       this.conceal();
@@ -222,6 +276,7 @@ export class DialogueBox {
     const ch = CHARACTERS[line.speaker] ?? CHARACTERS.narrator;
     const narrator = !ch.portrait;
     this.speaker = line.speaker;
+    this.lineAt = performance.now();
     this.root.classList.toggle('narration', narrator && !line.scripture);
     this.root.classList.toggle('scripture', !!line.scripture);
     this.frame.hidden = narrator || !!line.scripture;

@@ -281,7 +281,8 @@
   "dialogue": {
     "next": "Next",
     "skipHint": "{key} to continue",
-    "tapHint": "Tap to continue"
+    "tapHint": "Tap to continue",
+    "skip": "Skip"
   },
   "puzzle": {
     "title": "Name the Animal",
