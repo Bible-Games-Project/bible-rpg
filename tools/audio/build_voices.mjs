@@ -42,9 +42,9 @@ const VOICES = {
   abel: ['Adam', 'QIhD5ivPGEoYZQDocuHI', SETTINGS],
   // Noah's chapter (2026-11-26: the maintainer asked for every one to be
   // voiced; American Voice Library voices picked to fit each portrait)
-  noah: ['Michael Moody', 'PerZoH0r6nxBZXCoIPpv', SETTINGS],
+  noah: ['The Pharaoh - Wisdom Bearer', 'y2Y5MeVPm6ZQXK64WUui', SETTINGS],
   'noah-wife': ['Carol', '5u41aNhyCU6hXOcjPPv0', SETTINGS],
-  shem: ['Lowy', '24EI9FmmGvJruwUi7TJM', SETTINGS],
+  shem: ['Ethan - Engaging Storyteller', 'doIqdTgCLMFq7wTmTuUN', SETTINGS],
   ham: ['Davis', 'Z2fsAwk7IblvPhYzfslC', SETTINGS],
   japheth: ['Ryan Kurk', 'rU18Fk3uSDhmg5Xh41o4', SETTINGS],
   'shem-wife': ['Lily Wolff', 'qBDvhofpxp92JgXJxDjB', SETTINGS],

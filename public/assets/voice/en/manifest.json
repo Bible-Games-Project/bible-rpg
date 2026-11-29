@@ -591,7 +591,7 @@
   },
   "noah.awoke.0": {
     "text": "I know what you did, Ham. Cursed be Canaan, your son: a servant of servants shall he be to his brothers.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -601,7 +601,7 @@
   },
   "noah.awoke.1": {
     "text": "Blessed be the LORD God of Shem. God shall enlarge Japheth.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -621,7 +621,7 @@
   },
   "noah.call-back.0": {
     "text": "Come back, little dove! There is no land yet.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -691,7 +691,7 @@
   },
   "noah.call-shem.0": {
     "text": "I'm coming, father. The LORD has spoken.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -761,7 +761,7 @@
   },
   "noah.gather-food.0": {
     "text": "Now the food, for us and for every beast. Help me carry it.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -771,7 +771,7 @@
   },
   "noah.gather-food.1": {
     "text": "We're with you, father.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -831,7 +831,7 @@
   },
   "noah.ham-tells.1": {
     "text": "We will not look at our father's shame.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -851,7 +851,7 @@
   },
   "noah.lion.0": {
     "text": "One pair of the unclean, the LORD said. Come, lion. Gently.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -881,7 +881,7 @@
   },
   "noah.make-ark.2": {
     "text": "I will do it, LORD.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -911,7 +911,7 @@
   },
   "noah.mock.2": {
     "text": "Turn from your ways. The LORD sees everything.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1281,7 +1281,7 @@
   },
   "noah.npc.noah.after.0": {
     "text": "The LORD kept us through the water. Never forget it, son.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1291,7 +1291,7 @@
   },
   "noah.npc.noah.after.1": {
     "text": "Every time it rains, look for the bow in the cloud.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1331,7 +1331,7 @@
   },
   "noah.npc.shem.after.0": {
     "text": "Blessed be the LORD, who kept us alive.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1341,7 +1341,7 @@
   },
   "noah.npc.shem.before.0": {
     "text": "Father says the LORD spoke to him. I believe him.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1351,7 +1351,7 @@
   },
   "noah.npc.shem.before.1": {
     "text": "Gopher wood is strong. Fell it near the forest paths.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1361,7 +1361,7 @@
   },
   "noah.npc.shem.days.0": {
     "text": "Seven pairs of the clean animals, father. I'll count them with you.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1921,7 +1921,7 @@
   },
   "noah.tell-ham.0": {
     "text": "Ham, no flood will ever destroy the earth again.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1941,7 +1941,7 @@
   },
   "noah.tell-japheth.0": {
     "text": "Japheth, the bow is God's sign. Be fruitful and fill the earth.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1961,7 +1961,7 @@
   },
   "noah.tell-shem.0": {
     "text": "Shem, see the bow? It is the LORD's promise.",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1971,7 +1971,7 @@
   },
   "noah.tell-shem.1": {
     "text": "Blessed be the LORD. I will remember it.",
-    "voice": "Lowy",
+    "voice": "Ethan - Engaging Storyteller",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1981,7 +1981,7 @@
   },
   "noah.to-ark.0": {
     "text": "That's all of it. Come, into the ark!",
-    "voice": "Michael Moody",
+    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
