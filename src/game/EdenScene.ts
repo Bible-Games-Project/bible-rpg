@@ -61,6 +61,12 @@ const TINTS: Record<TimeOfDay, { color: number; alpha: number }> = {
   dusk: { color: 0xd7866a, alpha: 0.36 },
 };
 
+/** Hiding (mission 8): how far ahead of the LORD God his sight reaches past his feet. */
+const SIGHT_AHEAD = 70;
+/** Seconds before his first hunch where they hide, then between hunches (plus up to 4). */
+const HUNCH_FIRST = 9;
+const HUNCH_EVERY = 7;
+
 /**
  * The Garden of Eden. Builds the world, owns the actors and systems, and
  * implements WorldApi for the missions.
@@ -1058,7 +1064,9 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
    * where they were going, then looks behind the trees and bushes around
    * that spot before returning to his round (the maintainer wanted him
    * smarter): hiding right where you were noticed, or next to him, gets you
-   * found. Being seen for a moment only sends the player back, as many times
+   * found. He also sees further ahead than behind, hears running from far
+   * and leaves rustling close by, has hunches where they hide (staying put is
+   * not enough) and walks faster in the last stretch. Being seen for a moment only sends the player back, as many times
    * as it takes (the maintainer did not want the mission to pass by itself
    * after a few failures). Every attempt starts with the two of them at the
    * far side of the grove and him at the start of his round, then "Run and
@@ -1104,6 +1112,9 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
       god.scripted = false;
       this.followGap = 24;
       let grace = 2;
+      // now and then he has a hunch where they are and goes to look there
+      // (the maintainer wanted a real challenge: staying put is not enough)
+      let hunchIn = HUNCH_FIRST;
       let exposedFor = 0;
       let found = false;
       let staging = true;
@@ -1124,6 +1135,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           last.clear();
           remaining = seconds;
           grace = 2;
+          hunchIn = HUNCH_FIRST;
           exposedFor = 0;
           sight.setPosition(god.x, god.y);
         };
@@ -1158,7 +1170,14 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           }
           remaining -= 0.1;
           grace -= 0.1;
-          sight.setPosition(god.x, god.y);
+          // he sees further ahead of him than behind: his light goes before him
+          const fx = god.facing === 'left' ? -1 : god.facing === 'right' ? 1 : 0;
+          const fy = god.facing === 'up' ? -1 : god.facing === 'down' ? 1 : 0;
+          const eye: Pt = [god.x + fx * SIGHT_AHEAD, god.y + fy * SIGHT_AHEAD * 0.8];
+          sight.setPosition(sight.x + (eye[0] - sight.x) * 0.3, sight.y + (eye[1] - sight.y) * 0.3);
+          // the last stretch: he walks faster
+          const late = remaining < seconds * 0.35;
+          const running = this.player().moving && input.isDown('run');
           // both of them must stay hidden, not only the one being played; the
           // one following is hidden too when it stays close to a hidden leader
           let exposed = false;
@@ -1175,8 +1194,10 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             // cover does not help right under his eyes, nor behind the bush
             // he has come to look behind
             const caught = covered && (d < 45 || (mode === 'look' && d < 85));
-            const seen = (d < 190 && !covered && !blocked) || caught;
-            const heard = d < 330 && p.moving && !covered;
+            const ahead = Phaser.Math.Distance.Between(p.x, p.y, eye[0], eye[1]);
+            const seen = (ahead < 190 && !covered && !blocked) || caught;
+            // running is heard from far; even in cover, moving close by rustles the leaves
+            const heard = p.moving && (covered ? d < 130 : d < (running ? 470 : 300));
             if (seen) exposed = true;
             if (caught) found = true;
             if ((seen || heard) && !noticed) {
@@ -1192,6 +1213,16 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             legFor = 0;
             target = [noticed.x + heading[0], noticed.y + heading[1]];
             checks = [];
+          }
+          if (mode === 'round' && grace <= 0) {
+            hunchIn -= 0.1;
+            if (hunchIn <= 0) {
+              hunchIn = HUNCH_EVERY + Math.random() * 4;
+              mode = 'search';
+              legFor = 0;
+              target = [lead.x + (Math.random() * 2 - 1) * 110, lead.y + (Math.random() * 2 - 1) * 80];
+              checks = [];
+            }
           }
           // walking: his round, or toward where he last noticed someone
           if (mode === 'look') {
@@ -1232,7 +1263,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
                 target = GOD_PATROL[round];
               }
             } else {
-              const speed = mode === 'round' ? 66 : 105;
+              const speed = (mode === 'round' ? 66 : 105) * (late ? 1.2 : 1);
               god.move((dx / left) * speed, (dy / left) * speed);
             }
           }

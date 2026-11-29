@@ -769,7 +769,7 @@ const m08: MissionDef = {
     w.objective(step('m08', 'hide'));
     w.sfx('holy');
     // the LORD God comes in at the start of his round (see stealth())
-    await w.stealth(20);
+    await w.stealth(40);
 
     // the LORD God calls, and they come out: the camera glides over to him
     // while he walks and comes back to them once he has called (they were

@@ -434,7 +434,8 @@ $1 play at `WALK_FPS` 15 at the player's
   stay where they graze (they no longer come to Adam), each still unnamed
   one has an arrow, and naming five ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding
-  challenge (mission 8, 20 seconds: the maintainer found a minute too long)
+  challenge (mission 8, 40 seconds: the maintainer found a minute too long,
+  then 20 s too easy)
   only sends the player back, as many times as it takes (it no longer
   passes by itself after a few failures), and the canonical conversation
   always happens.
@@ -447,7 +448,10 @@ $1 play at `WALK_FPS` 15 at the player's
   popped up before). The maintainer wanted him smarter while they hide: he
   heads for where someone he noticed was going, then looks behind the
   three nearest bushes and trees around that spot, and anyone hiding right
-  there, or right next to him, is found. The hiding starts where Adam and
+  there, or right next to him, is found. Later (a real challenge, the
+  maintainer): he sees further ahead than behind (`SIGHT_AHEAD`), hears
+  running from far and moving in cover close by, every 7–11 s has a hunch
+  near where they really are (`HUNCH_*`), and walks faster near the end. The hiding starts where Adam and
   Eve reach the grove's arrow (`groveEntry`), without moving them (the
   maintainer did not want them teleported), with the LORD God coming in a
   little west, on the near bank of the river (`godHideStart`); "Run and
