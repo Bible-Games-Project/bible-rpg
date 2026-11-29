@@ -1175,16 +1175,9 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             void stage(false);
             return;
           }
-          // while he searches slowly, someone he sees in the open sets him
-          // after them straight away
-          let spotted = false;
-          if (mode === 'wander') {
-            for (const p of [lead, other]) {
-              if (!p.visible || (p === lead ? hidden : this.objects.isCovered(p.x, p.y) || hidden)) continue;
-              const ahead = Phaser.Math.Distance.Between(p.x, p.y, eye[0], eye[1]);
-              if (ahead < 190 && !this.objects.sightBlocked(god.x, god.y - 20, p.x, p.y - 10)) spotted = true;
-            }
-          }
+          // while he searches slowly, the one being played coming out of
+          // hiding sets him flying fast after them at once (the maintainer)
+          const spotted = mode === 'wander' && !hidden;
           modeFor -= 0.1;
           if (mode !== 'lost' && spot !== null && spot !== lostAt && grace <= 0) {
             // hidden behind a new tree while he flies: he has lost them

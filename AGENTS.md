@@ -460,8 +460,8 @@ $1 play at `WALK_FPS` 15 at the player's
   one being played (the follower counts as hidden with a hidden leader).
   Only his reaching either of them (`CATCH_DISTANCE`) is a catch: being
   seen in his light for 0.6 s was one too and caught them every time (the
-  maintainer); now seeing them in the open (`SIGHT_AHEAD`, no trunk
-  between) only ends his slow search early. His column of light shows only
+  maintainer); the player coming out of cover ends his slow search at once
+  and he flies fast after them again (the maintainer). His column of light shows only
   at his first appearance (`godLight(true, true)`) and fades once he moves;
   the glow and the motes stay. He comes and leaves with a fade (`appear`,
   `vanish`). The hiding starts where Adam and
