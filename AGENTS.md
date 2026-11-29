@@ -441,8 +441,10 @@ $1 play at `WALK_FPS` 15 at the player's
   stay where they graze (they no longer come to Adam), each still unnamed
   one has an arrow, and naming three ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding
-  challenge (mission 8, 40 seconds: the maintainer found a minute too long,
-  then 20 s too easy)
+  challenge (mission 8, 25 seconds: the maintainer found a minute too long,
+  then 20 s too easy, then 40 s too easy at walking pace; since 2026-11-29
+  he flies over the grove like the spirit in Noah, `flyGod`, at their
+  running speed when he comes to look and their walking pace on his round)
   only sends the player back, as many times as it takes (it no longer
   passes by itself after a few failures), and the canonical conversation
   always happens.

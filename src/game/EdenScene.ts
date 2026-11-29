@@ -66,6 +66,8 @@ const SIGHT_AHEAD = 70;
 /** Seconds before his first hunch where they hide, then between hunches (plus up to 4). */
 const HUNCH_FIRST = 9;
 const HUNCH_EVERY = 7;
+/** How far he leans flying sideways while hiding (radians, as the spirit in Noah). */
+const GOD_LEAN = 0.3;
 
 /**
  * The Garden of Eden. Builds the world, owns the actors and systems, and
@@ -110,6 +112,9 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
   private followStuck = 0;
   /** How far beside the leader the other one walks (closer while hiding). */
   private followGap = 46;
+  /** hiding (m08): the LORD God flies over the grove, as the spirit in Noah (the maintainer) */
+  private godFlies = false;
+  private godTilt = 0;
 
   constructor() {
     super('eden');
@@ -138,6 +143,8 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     this.fireflies = [];
     this.followStuck = 0;
     this.followGap = 46;
+    this.godFlies = false;
+    this.godTilt = 0;
     setShadowLight(false, 1);
     this.physics.world.setBounds(0, 0, WORLD_W, WORLD_H);
     this.terrain = new Terrain(this);
@@ -1066,7 +1073,8 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
    * smarter): hiding right where you were noticed, or next to him, gets you
    * found. He also sees further ahead than behind, hears running from far
    * and leaves rustling close by, has hunches where they hide (staying put is
-   * not enough) and walks faster in the last stretch. Being seen for a moment only sends the player back, as many times
+   * not enough), goes faster in the last stretch and flies over the grove (as
+   * the spirit in Noah), as fast as they run when he comes to look. Being seen for a moment only sends the player back, as many times
    * as it takes (the maintainer did not want the mission to pass by itself
    * after a few failures). Every attempt starts with the two of them at the
    * far side of the grove and him at the start of his round, then "Run and
@@ -1110,6 +1118,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
         return best;
       };
       god.scripted = false;
+      this.setGodFlying(true);
       this.followGap = 24;
       let grace = 2;
       // now and then he has a hunch where they are and goes to look there
@@ -1263,7 +1272,9 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
                 target = GOD_PATROL[round];
               }
             } else {
-              const speed = (mode === 'round' ? 66 : 105) * (late ? 1.2 : 1);
+              // as fast as Adam and Eve running when he comes to look (the
+              // maintainer), at their walking pace on his round
+              const speed = mode === 'round' ? CHARACTERS.adam.speed * PLAYER_WALK * (late ? 1.25 : 1) : CHARACTERS.adam.speed * RUN;
               god.move((dx / left) * speed, (dy / left) * speed);
             }
           }
@@ -1285,6 +1296,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
         sight.destroy();
         hud.setTimer(null);
         god.stop();
+        this.setGodFlying(false);
         resolve();
       };
     });
@@ -1324,6 +1336,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     this.updateFollower(dt);
     this.talk.update(p, (id) => this.castOf(id));
     for (const a of [this.adam, this.eve, this.god, this.serpent]) if (!a.scripted) a.refresh();
+    if (this.godFlies) this.flyGod(time, dt);
     this.animals.update(time, dt);
     const cam = this.cameras.main;
     this.atmosphere.update(delta, cam);
@@ -1388,7 +1401,36 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
   private updateGod(time: number): void {
     const g = this.god;
     if (!this.godLit || !g.visible) return;
-    this.holy.update(time, g.x, g.y, g.sprite.displayHeight, g.moving);
+    this.holy.update(time, g.x, g.y - g.lift, g.sprite.displayHeight, g.moving);
+  }
+
+  /**
+   * Hiding: he flies a little over the ground, bobbing, without steps, and
+   * leans to the side he flies (as the spirit in Noah), drawn over the trees.
+   */
+  private flyGod(time: number, dt: number): void {
+    const g = this.god;
+    const sp = g.sprite;
+    g.lift = 16 + Math.sin(time / 420) * 4;
+    const tex = sp.texture.key;
+    if (this.anims.exists(`${tex}:idle`) && sp.anims.currentAnim?.key !== `${tex}:idle`) sp.play(`${tex}:idle`, true);
+    const v = g.body.velocity;
+    const speed = Math.hypot(v.x, v.y);
+    const lean = g.moving && speed > 1 ? (v.x / speed) * GOD_LEAN : 0;
+    this.godTilt += (lean - this.godTilt) * Math.min(1, dt * 6);
+    const a = this.godTilt;
+    const half = sp.displayHeight / 2;
+    sp.setRotation(a);
+    sp.setPosition(sp.x - half * Math.sin(a), sp.y - half + half * Math.cos(a));
+  }
+
+  private setGodFlying(on: boolean): void {
+    const g = this.god;
+    this.godFlies = on;
+    this.godTilt = 0;
+    g.lift = on ? 16 : 0;
+    g.depthBias = on ? 2000 : 0;
+    g.sprite.setRotation(0);
   }
 
   private updateInteractPrompt(): void {
