@@ -28,7 +28,7 @@ const FIG_TREES = ['fig3', 'fig4'];
 const FIG_OWNER: Record<string, 'adam' | 'eve'> = { fig3: 'adam', fig4: 'eve' };
 const FRUIT_GOAL = 8;
 /** Animals to name in mission 3 (of the eight that can be named). */
-const NAME_GOAL = 5;
+const NAME_GOAL = 3; // the maintainer: three are enough (it was five)
 const LEAVES_PER_TREE = 3;
 const LEAF_GOAL = FIG_TREES.length * LEAVES_PER_TREE;
 
@@ -430,7 +430,7 @@ const m03: MissionDef = {
     w.cutscene(false);
 
     // Gameplay: Adam goes to the animals (they stay where they graze, an
-    // arrow over each); naming five of them ends the mission
+    // arrow over each); naming three of them ends the mission
     const named = new Set<string>();
     const unnamed = () => NAMEABLE.filter((id) => !named.has(id));
     const update = () =>

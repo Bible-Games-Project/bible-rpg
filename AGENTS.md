@@ -432,7 +432,7 @@ $1 play at `WALK_FPS` 15 at the player's
   and Eve picks the fruit; each takes leaves from their own fig tree; the
   other one's task shows a short "switch" hint. In mission 3 the animals
   stay where they graze (they no longer come to Adam), each still unnamed
-  one has an arrow, and naming five ends the mission. One hint per animal.
+  one has an arrow, and naming three ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding
   challenge (mission 8, 40 seconds: the maintainer found a minute too long,
   then 20 s too easy)
