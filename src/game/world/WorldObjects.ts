@@ -50,6 +50,8 @@ export interface Cover {
   x: number;
   y: number;
   r: number;
+  /** the place it stands at (the same for a tree's canopy, see hidingSpot) */
+  key: string;
 }
 
 const FRUIT_OF: Record<string, string> = {
@@ -104,7 +106,7 @@ export class WorldObjects {
     if (k.tree) inst = this.addTree(p, k);
     else inst = this.addProp(p, k);
     if (inst && p.id) this.named.set(p.id, inst);
-    if (k.cover) this.covers.push({ x: p.x, y: p.y - (k.tree ? 10 : 4), r: k.cover });
+    if (k.cover) this.covers.push({ x: p.x, y: p.y - (k.tree ? 10 : 4), r: k.cover, key: `${p.x},${p.y}` });
     return inst;
   }
 
@@ -435,7 +437,17 @@ export class WorldObjects {
   }
 
   isCovered(x: number, y: number): boolean {
-    return this.covers.some((c) => Math.hypot(c.x - x, (c.y - y) * 1.3) < c.r);
+    return this.hidingSpot(x, y) !== null;
+  }
+
+  /**
+   * Where someone standing at x, y hides (mission 8): behind any tree or bush
+   * (where its canopy fades for them) or close by something with a cover
+   * radius; the place as a key ("x,y" of what hides them), or null.
+   */
+  hidingSpot(x: number, y: number): string | null {
+    for (const t of this.trees) if (y < t.y - 4 && Phaser.Geom.Rectangle.Contains(t.bounds, x, y - 40)) return `${t.x},${t.y}`;
+    return this.covers.find((c) => Math.hypot(c.x - x, (c.y - y) * 1.3) < c.r)?.key ?? null;
   }
 
   /** Trunks between two points block the line of sight (hiding behind a tree). */

@@ -453,7 +453,10 @@ $1 play at `WALK_FPS` 15 at the player's
   speed; when both are in cover an exclamation mark shows over him for
   1.5 s, he searches slowly at random for 4 s (`LOST_SECONDS`,
   `WANDER_SECONDS`) and then comes straight at them again, so they must
-  change hiding place; every time they hide it starts over. He goes by the
+  change hiding place. Any tree or bush hides (`hidingSpot`: where its
+  canopy fades for them, or a cover radius); whenever he is flying (chasing
+  or searching) and the one being played is behind a tree other than the
+  one where he last lost them, he stops with the "!" again (`lostAt`). He goes by the
   one being played (the follower counts as hidden with a hidden leader).
   Only his reaching either of them (`CATCH_DISTANCE`) is a catch: being
   seen in his light for 0.6 s was one too and caught them every time (the
