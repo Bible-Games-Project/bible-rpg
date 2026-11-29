@@ -380,11 +380,13 @@ export class WorldObjects {
    * cut); the trunk stays opaque. The see-through copy lies under the
    * canopy and the canopy fades in and out over it, so no part is ever
    * more transparent than where it ends up. */
-  updateCanopies(px: number, py: number, view: Phaser.Geom.Rectangle, delta: number): void {
+  /** `also`: someone else a tree should fade for (the LORD God flying while they hide). */
+  updateCanopies(px: number, py: number, view: Phaser.Geom.Rectangle, delta: number, also?: [number, number]): void {
     const step = delta / CANOPY_FADE_MS;
+    const under = (t: (typeof this.trees)[number], x: number, y: number) => y < t.y - 4 && Phaser.Geom.Rectangle.Contains(t.bounds, x, y - 40);
     for (const t of this.trees) {
       if (!Phaser.Geom.Rectangle.Overlaps(view, t.bounds)) continue;
-      const behind = py < t.y - 4 && Phaser.Geom.Rectangle.Contains(t.bounds, px, py - 40);
+      const behind = under(t, px, py) || (!!also && under(t, also[0], also[1]));
       const target = behind ? 1 : 0;
       if (t.fade === target) continue;
       t.fade = Phaser.Math.Clamp(t.fade + (target > t.fade ? step : -step), 0, 1);

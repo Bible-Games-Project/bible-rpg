@@ -6,7 +6,7 @@ import { settings } from '../core/settings';
 import { voices } from '../core/voices';
 import { CHARACTERS, type PlayableId } from '../data/characters';
 import { ANIMALS } from '../data/animals';
-import { GOD_PATROL, PLOT_PATCHES, POINTS, TILE, WORLD_H, WORLD_W, ZONES, type Pt } from '../data/eden/map';
+import { PLOT_PATCHES, POINTS, TILE, WORLD_H, WORLD_W, ZONES, type Pt } from '../data/eden/map';
 import type { Line } from '../ui/DialogueBox';
 import { hiddenBottom } from '../ui/HUD';
 import { CreationOverlay } from '../ui/CreationOverlay';
@@ -63,9 +63,10 @@ const TINTS: Record<TimeOfDay, { color: number; alpha: number }> = {
 
 /** Hiding (mission 8): how far ahead of the LORD God his sight reaches past his feet. */
 const SIGHT_AHEAD = 70;
-/** Seconds before his first hunch where they hide, then between hunches (plus up to 4). */
-const HUNCH_FIRST = 9;
-const HUNCH_EVERY = 7;
+/** Hiding: how long the exclamation mark shows once they have hidden, then how long he searches slowly, and how fast. */
+const LOST_SECONDS = 1.5;
+const WANDER_SECONDS = 4;
+const GOD_WANDER_SPEED = 60;
 /** How far he leans flying sideways while hiding (radians, as the spirit in Noah). */
 const GOD_LEAN = 0.3;
 
@@ -1066,19 +1067,15 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
   // -------------------------------------------------------------- stealth
 
   /**
-   * Hiding from the LORD God (Genesis 3:8). He walks his round of the grove,
-   * but comes toward anyone he sees or hears moving in the open, heading for
-   * where they were going, then looks behind the trees and bushes around
-   * that spot before returning to his round (the maintainer wanted him
-   * smarter): hiding right where you were noticed, or next to him, gets you
-   * found. He also sees further ahead than behind, hears running from far
-   * and leaves rustling close by, has hunches where they hide (staying put is
-   * not enough), goes faster in the last stretch and flies over the grove (as
-   * the spirit in Noah), as fast as they run when he comes to look. Being seen for a moment only sends the player back, as many times
-   * as it takes (the maintainer did not want the mission to pass by itself
-   * after a few failures). Every attempt starts with the two of them at the
-   * far side of the grove and him at the start of his round, then "Run and
-   * hide!".
+   * Hiding from the LORD God (Genesis 3:8), as the maintainer asked
+   * (2026-11-29): he flies straight after them, as fast as they run; when
+   * both of them have got behind a tree or a bush an exclamation mark shows
+   * over him for 1.5 s, then he searches slowly here and there for a while
+   * and comes straight at them again (hiding in the same place gets you
+   * found), every time they hide. Being seen for a moment, or found behind
+   * the cover he reaches, only sends the player back, as many times as it
+   * takes. Every attempt starts with the two of them where they stood and
+   * him at the west, then "Run and hide!".
    */
   stealth(seconds: number): Promise<void> {
     return new Promise((resolve) => {
@@ -1088,63 +1085,37 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
       let done = false;
       const sight = this.add.image(god.x, god.y, 'shadow-large').setTint(0xfff2c0).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35).setDepth(DEPTH_GROUND + 20).setScale(4, 3.2);
       // where the two of them were when the hiding began (every catch puts
-      // them back there, and him back at the start of his round)
+      // them back there, and him back at the west)
       let starts: Pt[] = [];
-      let mode: 'round' | 'search' | 'check' | 'look' = 'round';
-      let round = 0;
-      let target: Pt = GOD_PATROL[0];
-      let lookFor = 0;
+      let mode: 'chase' | 'lost' | 'wander' = 'chase';
+      let target: Pt = [god.x, god.y];
+      let modeFor = 0;
       let legFor = 0;
-      // the hiding places he still means to look behind
-      let checks: Pt[] = [];
-      const last = new Map<Actor, Pt>();
-      const coversAround = (at: Pt): Pt[] =>
-        this.objects.covers
-          .filter((c) => Math.hypot(c.x - at[0], c.y - at[1]) < 260)
-          .sort((a, b) => Math.hypot(a.x - at[0], a.y - at[1]) - Math.hypot(b.x - at[0], b.y - at[1]))
-          .slice(0, 3)
-          .map((c) => {
-            // stand beside it, on his side, and look behind
-            const dx = god.x - c.x;
-            const dy = god.y - c.y;
-            const d = Math.max(1, Math.hypot(dx, dy));
-            return [c.x + (dx / d) * (c.r * 0.6 + 14), c.y + (dy / d) * (c.r * 0.6 + 14)] as Pt;
-          });
-      const nearestStop = (): number => {
-        let best = 0;
-        GOD_PATROL.forEach((q, i) => {
-          if (Math.hypot(q[0] - god.x, q[1] - god.y) < Math.hypot(GOD_PATROL[best][0] - god.x, GOD_PATROL[best][1] - god.y)) best = i;
-        });
-        return best;
-      };
+      // whether someone was in the open since he last lost them
+      let wasOut = false;
       god.scripted = false;
       this.setGodFlying(true);
       this.followGap = 24;
       let grace = 2;
-      // now and then he has a hunch where they are and goes to look there
-      // (the maintainer wanted a real challenge: staying put is not enough)
-      let hunchIn = HUNCH_FIRST;
       let exposedFor = 0;
       let found = false;
       let staging = true;
-      // Every attempt starts the same way: the two of them where they
-      // stood when it began (the maintainer did not want them moved), the
-      // LORD God a little to the west, at the start of his round, then
-      // "Run and hide!". A catch fades out and puts everyone back.
+      const wanderTo = (): Pt => {
+        const a = Math.random() * Math.PI * 2;
+        const r = 60 + Math.random() * 160;
+        return [Phaser.Math.Clamp(god.x + Math.cos(a) * r, 40, WORLD_W - 40), Phaser.Math.Clamp(god.y + Math.sin(a) * r * 0.8, 60, WORLD_H - 40)];
+      };
       const stage = async (first: boolean) => {
         staging = true;
         god.stop();
         const reset = () => {
           god.setPosition(POINTS.godHideStart[0], POINTS.godHideStart[1]);
           god.face('right');
-          mode = 'round';
-          round = 0;
-          target = GOD_PATROL[0];
-          checks = [];
-          last.clear();
+          mode = 'chase';
+          modeFor = 0;
+          wasOut = false;
           remaining = seconds;
           grace = 2;
-          hunchIn = HUNCH_FIRST;
           exposedFor = 0;
           sight.setPosition(god.x, god.y);
         };
@@ -1184,14 +1155,12 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           const fy = god.facing === 'up' ? -1 : god.facing === 'down' ? 1 : 0;
           const eye: Pt = [god.x + fx * SIGHT_AHEAD, god.y + fy * SIGHT_AHEAD * 0.8];
           sight.setPosition(sight.x + (eye[0] - sight.x) * 0.3, sight.y + (eye[1] - sight.y) * 0.3);
-          // the last stretch: he walks faster
-          const late = remaining < seconds * 0.35;
-          const running = this.player().moving && input.isDown('run');
           // both of them must stay hidden, not only the one being played; the
           // one following is hidden too when it stays close to a hidden leader
           let exposed = false;
-          let noticed: Actor | null = null;
-          let heading: Pt = [0, 0];
+          let hidden = true;
+          let nearest: Actor | null = null;
+          let nearestOut: Actor | null = null;
           found = false;
           const lead = this.player();
           const leadCovered = this.objects.isCovered(lead.x, lead.y);
@@ -1200,81 +1169,54 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             const d = Phaser.Math.Distance.Between(p.x, p.y, god.x, god.y);
             const covered = p === lead ? leadCovered : this.objects.isCovered(p.x, p.y) || (leadCovered && Phaser.Math.Distance.Between(p.x, p.y, lead.x, lead.y) < 50);
             const blocked = this.objects.sightBlocked(god.x, god.y - 20, p.x, p.y - 10);
-            // cover does not help right under his eyes, nor behind the bush
-            // he has come to look behind
-            const caught = covered && (d < 45 || (mode === 'look' && d < 85));
+            // cover does not help when he has come right up to it
+            const caught = covered && d < 45;
             const ahead = Phaser.Math.Distance.Between(p.x, p.y, eye[0], eye[1]);
-            const seen = (ahead < 190 && !covered && !blocked) || caught;
-            // running is heard from far; even in cover, moving close by rustles the leaves
-            const heard = p.moving && (covered ? d < 130 : d < (running ? 470 : 300));
-            if (seen) exposed = true;
+            if ((ahead < 190 && !covered && !blocked) || caught) exposed = true;
             if (caught) found = true;
-            if ((seen || heard) && !noticed) {
-              noticed = p;
-              const was = last.get(p) ?? [p.x, p.y];
-              heading = [(p.x - was[0]) * 7, (p.y - was[1]) * 7];
+            if (!covered) hidden = false;
+            if (!nearest || d < Phaser.Math.Distance.Between(nearest.x, nearest.y, god.x, god.y)) nearest = p;
+            if (!covered && (!nearestOut || d < Phaser.Math.Distance.Between(nearestOut.x, nearestOut.y, god.x, god.y))) nearestOut = p;
+          }
+          modeFor -= 0.1;
+          if (mode === 'chase') {
+            if (!hidden) wasOut = true;
+            if (hidden && wasOut && grace <= 0) {
+              // they have hidden: he has lost them
+              mode = 'lost';
+              modeFor = LOST_SECONDS;
+              wasOut = false;
+              god.stop();
+              god.emote('exclaim', LOST_SECONDS * 1000, 26);
+            } else {
+              const who = nearestOut ?? nearest;
+              if (who) target = [who.x, who.y];
             }
-            last.set(p, [p.x, p.y]);
-          }
-          if (noticed && grace <= 0) {
-            // where they were going (0.7 s on), not only where they were
-            mode = 'search';
-            legFor = 0;
-            target = [noticed.x + heading[0], noticed.y + heading[1]];
-            checks = [];
-          }
-          if (mode === 'round' && grace <= 0) {
-            hunchIn -= 0.1;
-            if (hunchIn <= 0) {
-              hunchIn = HUNCH_EVERY + Math.random() * 4;
-              mode = 'search';
-              legFor = 0;
-              target = [lead.x + (Math.random() * 2 - 1) * 110, lead.y + (Math.random() * 2 - 1) * 80];
-              checks = [];
-            }
-          }
-          // walking: his round, or toward where he last noticed someone
-          if (mode === 'look') {
+          } else if (mode === 'lost') {
             god.stop();
-            lookFor -= 0.1;
-            if (Math.random() < 0.08) god.face((['left', 'right', 'up', 'down'] as const)[Math.floor(Math.random() * 4)]);
-            if (lookFor <= 0) {
-              const next = checks.shift();
-              if (next) {
-                mode = 'check';
-                legFor = 0;
-                target = next;
-              } else {
-                mode = 'round';
-                round = nearestStop();
-                target = GOD_PATROL[round];
-              }
+            if (modeFor <= 0) {
+              mode = 'wander';
+              modeFor = WANDER_SECONDS;
+              legFor = 0;
+              target = wanderTo();
             }
-          } else {
+          } else if (modeFor <= 0) {
+            // and then straight at them again
+            mode = 'chase';
+            wasOut = !hidden;
+          }
+          if (mode !== 'lost') {
             const dx = target[0] - god.x;
             const dy = target[1] - god.y;
             const left = Math.hypot(dx, dy);
             legFor += 0.1;
-            // a tree in the way can keep him from the very spot: near is enough
-            const there = left < 12 || (mode !== 'round' && legFor > 4);
-            if (there) {
-              if (mode === 'search') {
-                mode = 'look';
-                lookFor = 1.0;
-                checks = coversAround(target);
-              } else if (mode === 'check') {
-                mode = 'look';
-                lookFor = 0.8;
-                const c = target;
-                god.face(Math.abs(c[0] - god.x) > Math.abs(c[1] - god.y) ? (c[0] > god.x ? 'right' : 'left') : c[1] > god.y ? 'down' : 'up');
-              } else {
-                round = (round + 1) % GOD_PATROL.length;
-                target = GOD_PATROL[round];
-              }
+            if (mode === 'wander' && (left < 12 || legFor > 3)) {
+              legFor = 0;
+              target = wanderTo();
+            } else if (left < 12) {
+              god.stop();
             } else {
-              // as fast as Adam and Eve running when he comes to look (the
-              // maintainer), at their walking pace on his round
-              const speed = mode === 'round' ? CHARACTERS.adam.speed * PLAYER_WALK * (late ? 1.25 : 1) : CHARACTERS.adam.speed * RUN;
+              const speed = mode === 'chase' ? CHARACTERS.adam.speed * RUN : GOD_WANDER_SPEED;
               god.move((dx / left) * speed, (dy / left) * speed);
             }
           }
@@ -1341,7 +1283,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     const cam = this.cameras.main;
     this.atmosphere.update(delta, cam);
     this.ambience?.update(time, delta, cam.worldView);
-    this.objects.updateCanopies(p.x, p.y, cam.worldView, delta);
+    this.objects.updateCanopies(p.x, p.y, cam.worldView, delta, this.godFlies && this.god.visible ? [this.god.x, this.god.y] : undefined);
     if (!settings.get().reduceMotion) this.objects.updateWind(time, cam.worldView);
     this.updateGod(time);
     this.updateInteractPrompt();
@@ -1406,7 +1348,8 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
 
   /**
    * Hiding: he flies a little over the ground, bobbing, without steps, and
-   * leans to the side he flies (as the spirit in Noah), drawn over the trees.
+   * leans to the side he flies, luminous (as the spirit in Noah); a tree he flies
+   * behind fades as it does for Adam and Eve.
    */
   private flyGod(time: number, dt: number): void {
     const g = this.god;
@@ -1429,8 +1372,10 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     this.godFlies = on;
     this.godTilt = 0;
     g.lift = on ? 16 : 0;
-    g.depthBias = on ? 2000 : 0;
     g.sprite.setRotation(0);
+    // luminous, half seen, as the spirit in Noah
+    g.sprite.setBlendMode(on ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL).setAlpha(on ? 0.62 : 1);
+    g.shadow?.setAlpha(on ? 0.25 : 1);
   }
 
   private updateInteractPrompt(): void {

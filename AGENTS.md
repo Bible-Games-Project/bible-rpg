@@ -442,25 +442,25 @@ $1 play at `WALK_FPS` 15 at the player's
   one has an arrow, and naming three ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding
   challenge (mission 8, 25 seconds: the maintainer found a minute too long,
-  then 20 s too easy, then 40 s too easy at walking pace; since 2026-11-29
-  he flies over the grove like the spirit in Noah, `flyGod`, at their
-  running speed when he comes to look and their walking pace on his round)
+  then 20 s too easy, then 40 s too easy at walking pace)
   only sends the player back, as many times as it takes (it no longer
   passes by itself after a few failures), and the canonical conversation
   always happens.
-  During it God walks his round but goes toward anyone he sees or hears
-  moving in the open and looks around where he last noticed them. Either of
-  them being seen counts, not only the one being played (the follower keeps
-  closer while hiding, and counts as hidden next to a hidden leader). His column of light shows only at his first
-  appearance (`godLight(true, true)`) and fades once he walks; the glow and
-  the motes stay. He comes and leaves with a fade (`appear`, `vanish`; he
-  popped up before). The maintainer wanted him smarter while they hide: he
-  heads for where someone he noticed was going, then looks behind the
-  three nearest bushes and trees around that spot, and anyone hiding right
-  there, or right next to him, is found. Later (a real challenge, the
-  maintainer): he sees further ahead than behind (`SIGHT_AHEAD`), hears
-  running from far and moving in cover close by, every 7–11 s has a hunch
-  near where they really are (`HUNCH_*`), and walks faster near the end. The hiding starts where Adam and
+  Since 2026-11-29 (the maintainer's design, replacing his round, hunches
+  and hearing): he flies like the spirit in Noah (`flyGod`, `setGodFlying`:
+  bobbing, leaning, ADD blend at 0.62, his glow following; a tree he flies
+  behind fades as for Adam and Eve) straight after them at their running
+  speed; when both are in cover an exclamation mark shows over him for
+  1.5 s, he searches slowly at random for 4 s (`LOST_SECONDS`,
+  `WANDER_SECONDS`) and then comes straight at them again, so they must
+  change hiding place; every time they hide it starts over. Being in his
+  light in the open (`SIGHT_AHEAD`, not behind a tree) for 0.6 s, or him
+  reaching the cover they are in, is a catch. Either of them counts, not
+  only the one being played (the follower keeps closer while hiding, and
+  counts as hidden next to a hidden leader). His column of light shows only
+  at his first appearance (`godLight(true, true)`) and fades once he moves;
+  the glow and the motes stay. He comes and leaves with a fade (`appear`,
+  `vanish`). The hiding starts where Adam and
   Eve reach the grove's arrow (`groveEntry`), without moving them (the
   maintainer did not want them teleported), with the LORD God coming in a
   little west, on the near bank of the river (`godHideStart`); "Run and
