@@ -58,6 +58,9 @@ export interface InputLayer {
   captureKeys?: boolean;
 }
 
+/** How far out the touch stick is pushed to run (1: its rim). */
+const RUN_TILT = 0.9;
+
 class InputManager {
   private down = new Set<Action>();
   private layers: InputLayer[] = [];
@@ -136,7 +139,14 @@ class InputManager {
   }
 
   isDown(a: Action): boolean {
+    // on the touch pad, the stick pushed to its rim runs (the maintainer: one could not run)
+    if (a === 'run' && this.runningStick()) return true;
     return this.down.has(a);
+  }
+
+  /** The virtual stick pushed (nearly) all the way out. */
+  runningStick(): boolean {
+    return Math.hypot(this.virtual.x, this.virtual.y) >= RUN_TILT;
   }
 
   /** Normalised movement vector from keys or the virtual stick. */

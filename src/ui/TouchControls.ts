@@ -48,6 +48,7 @@ export class TouchControls {
       if (e.pointerId !== this.pointer) return;
       this.pointer = null;
       this.knob.style.transform = '';
+      this.stick.classList.remove('run');
       input.setVirtualMove(0, 0);
     };
     this.stick.addEventListener('pointerup', end);
@@ -72,6 +73,7 @@ export class TouchControls {
     const ny = dy / max;
     const dead = 0.18;
     input.setVirtualMove(Math.abs(nx) < dead ? 0 : nx, Math.abs(ny) < dead ? 0 : ny);
+    this.stick.classList.toggle('run', input.runningStick());
   }
 
   /** Visible only while a chapter is being played. */

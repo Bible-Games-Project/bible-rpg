@@ -8,6 +8,7 @@ import { CHARACTERS, type PlayableId } from '../data/characters';
 import { ANIMALS } from '../data/animals';
 import { GOD_PATROL, PLOT_PATCHES, POINTS, TILE, WORLD_H, WORLD_W, ZONES, type Pt } from '../data/eden/map';
 import type { Line } from '../ui/DialogueBox';
+import { hiddenBottom } from '../ui/HUD';
 import { CreationOverlay } from '../ui/CreationOverlay';
 import { openNamingPuzzle } from '../ui/NamingPuzzle';
 import { ui } from './bridge';
@@ -1436,7 +1437,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     const view = cam.worldView;
     const dpr = pixelRatio();
     const margin = (30 * dpr) / cam.zoom;
-    if (mark[0] > view.x + margin && mark[0] < view.right - margin && mark[1] > view.y + margin && mark[1] < view.bottom - margin) {
+    if (mark[0] > view.x + margin && mark[0] < view.right - margin && mark[1] > view.y + margin && mark[1] < view.bottom - (hiddenBottom() * dpr) / cam.zoom) {
       hud.setArrow(null);
       return;
     }
@@ -1448,14 +1449,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     const cy = sh / 2;
     const tx = ((mark[0] - view.x) * cam.zoom) / dpr;
     const ty = ((mark[1] - view.y) * cam.zoom) / dpr;
-    const ang = Math.atan2(ty - cy, tx - cx);
-    const padX = 38;
-    const padTop = 120;
-    const padBottom = 60;
-    const kx = Math.cos(ang) > 0 ? (sw - padX - cx) / Math.cos(ang) : (padX - cx) / Math.cos(ang);
-    const ky = Math.sin(ang) > 0 ? (sh - padBottom - cy) / Math.sin(ang) : (padTop - cy) / Math.sin(ang);
-    const k = Math.min(Math.abs(kx), Math.abs(ky));
-    hud.setArrow(cx + Math.cos(ang) * k, cy + Math.sin(ang) * k, ang);
+    hud.pointArrow(sw, sh, Math.atan2(ty - cy, tx - cx));
   }
 }
 

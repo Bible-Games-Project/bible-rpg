@@ -17,6 +17,16 @@ export function arrowPixel(dpr: number): number {
   return Math.max(2, Math.round(ARROW_CSS_PER_PIXEL * dpr));
 }
 
+/** The touch pad is on screen (see TouchControls). */
+export function touchPadOn(): boolean {
+  return document.documentElement.classList.contains('touch-ui');
+}
+
+/** CSS px at the screen's bottom where a target counts as hidden: under the touch pad and the thumbs. */
+export function hiddenBottom(): number {
+  return touchPadOn() ? 200 : 30;
+}
+
 export interface MissionInfo {
   number: number;
   title: string;
@@ -308,6 +318,24 @@ export class HUD {
     st.marginLeft = st.marginTop = `${(-ARROW_CELL * px) / 2}px`;
     st.backgroundSize = `${ARROW_CELL * ARROW_HEADINGS * px}px ${ARROW_CELL * px}px`;
     st.backgroundPosition = `${-heading * ARROW_CELL * px}px 0`;
+  }
+
+  /** The arrow at the screen's edge (a sw×sh screen, CSS px), pointing at
+   * `ang` from its centre. With the touch pad on it keeps above the stick,
+   * the buttons and the thumbs (the maintainer: below, they hid it). */
+  pointArrow(sw: number, sh: number, ang: number): void {
+    const touch = touchPadOn();
+    const cx = sw / 2;
+    const cy = sh / 2;
+    const padX = 38;
+    const right = sw - padX - cx;
+    const left = padX - cx;
+    const top = Math.min(-24, 120 - cy);
+    const bottom = Math.max(24, sh - (touch ? 195 : 60) - cy);
+    const c = Math.cos(ang);
+    const s = Math.sin(ang);
+    const k = Math.min(Math.abs((c > 0 ? right : left) / c), Math.abs((s > 0 ? bottom : top) / s));
+    this.setArrow(cx + c * k, cy + s * k, ang);
   }
 
   /** A big word in the middle of the screen for a moment ("Run and hide!"). */

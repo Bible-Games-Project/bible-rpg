@@ -9,6 +9,7 @@ import { CHARACTERS } from '../../data/characters';
 import { ARK, ARK_DOOR, BOUNDS, CITY_HOUSES, FAMILY, PAIRS, POINTS, SINS, WORLD_H, WORLD_W, ZONES } from '../../data/noah/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
+import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
 import { MANIFEST, textureScale } from '../manifest';
@@ -1649,7 +1650,7 @@ export class NoahScene extends Phaser.Scene {
     const view = cam.worldView;
     const dpr = pixelRatio();
     const margin = (30 * dpr) / cam.zoom;
-    if (mark[0] > view.x + margin && mark[0] < view.right - margin && mark[1] > view.y + margin && mark[1] < view.bottom - margin) {
+    if (mark[0] > view.x + margin && mark[0] < view.right - margin && mark[1] > view.y + margin && mark[1] < view.bottom - (hiddenBottom() * dpr) / cam.zoom) {
       hud.setArrow(null);
       return;
     }
@@ -1659,11 +1660,7 @@ export class NoahScene extends Phaser.Scene {
     const cy = sh / 2;
     const tx = ((mark[0] - view.x) * cam.zoom) / dpr;
     const ty = ((mark[1] - view.y) * cam.zoom) / dpr;
-    const ang = Math.atan2(ty - cy, tx - cx);
-    const kx = Math.cos(ang) > 0 ? (sw - 38 - cx) / Math.cos(ang) : (38 - cx) / Math.cos(ang);
-    const ky = Math.sin(ang) > 0 ? (sh - 60 - cy) / Math.sin(ang) : (120 - cy) / Math.sin(ang);
-    const k = Math.min(Math.abs(kx), Math.abs(ky));
-    hud.setArrow(cx + Math.cos(ang) * k, cy + Math.sin(ang) * k, ang);
+    hud.pointArrow(sw, sh, Math.atan2(ty - cy, tx - cx));
   }
 
   /** The navy of the reference picture, for the black between scenes. */
