@@ -25,7 +25,6 @@ const FRUIT_ITEM: Record<string, string> = { 'fruit-fig': 'fig', 'fruit-pomegran
 const ORCHARD = ['fig1', 'pom1', 'pom2', 'fig2', 'palm1', 'palm2', 'vine1', 'vine2'];
 const FIG_TREES = ['fig3', 'fig4'];
 /** Who gathers leaves from each fig tree in mission 7. */
-const FIG_OWNER: Record<string, 'adam' | 'eve'> = { fig3: 'adam', fig4: 'eve' };
 const FRUIT_GOAL = 8;
 /** Animals to name in mission 3 (of the eight that can be named). */
 const NAME_GOAL = 3; // the maintainer: three are enough (it was five)
@@ -43,6 +42,17 @@ const near = (a: Actor, b: Actor | Pt, r: number) => {
 };
 
 const other = (w: WorldApi): Actor => (w.activeId() === 'adam' ? w.eve : w.adam);
+const nameOf = (w: WorldApi, a: Actor): string => t(`characters.${a === w.adam ? 'adam' : 'eve'}`);
+
+/** The two work together: once one has done their part, a clear word (and
+ * the objective) says to switch to the other, until the player does (the
+ * maintainer: it should be clear from the start how it works). */
+async function teachSwitch(w: WorldApi, to: Actor, toast: string, objective: string): Promise<void> {
+  if (w.player() === to) return;
+  w.toast(toast, true);
+  w.objective(objective, to);
+  await w.until(() => w.player() === to);
+}
 
 /** Register an interaction that resolves the first time it is used. */
 function useOnce(w: WorldApi, spec: Omit<InteractSpec, 'onUse'> & { onUse?: () => void | Promise<void> }): Promise<void> {
@@ -534,8 +544,10 @@ const m05: MissionDef = {
   async run(w) {
     w.music('peaceful');
     await w.say('m05_intro');
-    // Gameplay: Adam carries the basket, Eve picks the fruit
+    // Gameplay: whichever of them takes the basket carries it, the other
+    // picks the fruit (the maintainer: not always Adam with the basket)
     w.objective(step('m05', 'basket'), POINTS.basket);
+    let carrier: Actor = w.adam;
     await new Promise<void>((resolve) => {
       const off = w.interact({
         id: 'basket',
@@ -543,23 +555,24 @@ const m05: MissionDef = {
         radius: 60,
         prompt: () => t('prompt.pickUp', { name: itemName('basket') }),
         onUse: async () => {
-          if (w.activeId() !== 'adam') {
-            w.toast(E('toasts.adamBasket', { key: KEY_LABELS.switch }));
-            return;
-          }
           off();
+          carrier = w.player();
           await bendFor(w, POINTS.basket);
           w.hideProp('basket');
           w.sfx('pickup');
           w.give('basket');
-          w.adam.hold('basket', 'arms');
+          // held out ahead, behind the near arm from the side (the maintainer: it did not sit in the hands)
+          carrier.hold('basket', 'carry');
           resolve();
         },
       });
     });
+    const picker = carrier === w.adam ? w.eve : w.adam;
+    const names = { name: nameOf(w, carrier), other: nameOf(w, picker), key: KEY_LABELS.switch };
+    await teachSwitch(w, picker, E('toasts.basketSwitch', names), step('m05', 'switch', names));
 
     const update = () =>
-      w.objective(step('m05', 'gather', { n: w.count('fruit'), total: FRUIT_GOAL }), () => {
+      w.objective(step('m05', 'gather', { n: w.count('fruit'), total: FRUIT_GOAL, name: names.other }), () => {
         const trees = new Set(w.fruitOf(ORCHARD).map((f) => f.tree));
         return [...trees].map((id) => w.treeAt(id));
       });
@@ -576,8 +589,8 @@ const m05: MissionDef = {
             prompt: () => t('prompt.pick'),
             enabled: () => w.count('fruit') < FRUIT_GOAL && w.fruitOf([id]).length > 0,
             onUse: () => {
-              if (w.activeId() !== 'eve') {
-                w.toast(E('toasts.evePicks', { key: KEY_LABELS.switch }));
+              if (w.player() !== picker) {
+                w.toast(E('toasts.carrierPicks', names));
                 return;
               }
               const fruit = w.fruitOf([id]);
@@ -588,8 +601,8 @@ const m05: MissionDef = {
               const f = fruit[0];
               w.pickFruit(f.tree, f.index);
               w.give('fruit');
-              // the basket in Adam's arms fills up
-              if (w.count('fruit') === Math.ceil(FRUIT_GOAL / 2)) w.adam.hold('basket-full', 'arms');
+              // the basket in the other's arms fills up
+              if (w.count('fruit') === Math.ceil(FRUIT_GOAL / 2)) carrier.hold('basket-full', 'carry');
               w.sfx('pickup');
               w.toast(E('toasts.fruit', { item: itemName(FRUIT_ITEM[f.type] ?? 'fruit'), n: w.count('fruit'), total: FRUIT_GOAL }));
               update();
@@ -613,12 +626,12 @@ const m05: MissionDef = {
     w.face(w.player(), o);
     await w.say('m05_share');
     w.take('fruit', FRUIT_GOAL);
-    // Adam sets the full basket down beside him; it stays there
+    // the one carrying it sets the full basket down; it stays there
     w.take('basket');
-    w.adam.hold(null);
-    w.dropProp('basketFull', [w.adam.x + (w.adam.facing === 'left' ? -26 : 26), w.adam.y + 8]);
+    carrier.hold(null);
+    w.dropProp('basketFull', [carrier.x + (carrier.facing === 'left' ? -26 : 26), carrier.y + 8]);
     w.sfx('drop');
-    w.adam.emote('heart');
+    carrier.emote('heart');
     await w.wait(600);
     w.cutscene(false);
   },
@@ -696,8 +709,12 @@ const m07: MissionDef = {
     w.adam.emote('drop');
     w.eve.emote('drop');
 
-    // Gameplay: Adam takes leaves from one fig tree, Eve from the other
+    // Gameplay: either of them begins, taking half the leaves (from either
+    // fig tree), then the other takes the rest (the maintainer: not each
+    // from their own tree)
     const taken: Record<string, number> = {};
+    const mine = new Map<Actor, number>();
+    const half = LEAF_GOAL / 2;
     const update = () =>
       w.objective(
         step('m07', 'leaves', { n: w.count('figLeaf'), total: LEAF_GOAL }),
@@ -717,18 +734,22 @@ const m07: MissionDef = {
             prompt: () => t('prompt.gather'),
             enabled: () => (taken[id] ?? 0) < LEAVES_PER_TREE,
             onUse: async () => {
-              const owner = FIG_OWNER[id];
-              if (w.activeId() !== owner) {
-                w.toast(E('toasts.figOf', { name: t(`characters.${owner}`), key: KEY_LABELS.switch }));
+              const me = w.player();
+              const you = other(w);
+              const names = { name: nameOf(w, me), other: nameOf(w, you), key: KEY_LABELS.switch };
+              if ((mine.get(me) ?? 0) >= half) {
+                w.toast(E('toasts.leavesOther', names));
                 return;
               }
               taken[id] = (taken[id] ?? 0) + 1;
+              mine.set(me, (mine.get(me) ?? 0) + 1);
               w.fx('leaves', at);
               w.sfx('leafPick');
               w.give('figLeaf');
               w.toast(E('toasts.leaf', { n: w.count('figLeaf'), total: LEAF_GOAL }));
               update();
               if (w.count('figLeaf') >= LEAF_GOAL) resolve();
+              else if (mine.get(me) === half) void teachSwitch(w, you, E('toasts.leavesSwitch', names), step('m07', 'switch', names)).then(update);
             },
           }),
         );
@@ -736,19 +757,31 @@ const m07: MissionDef = {
     });
     offs.forEach((off) => off());
 
+    // sewing: either begins at the flat stone and is clothed, then the
+    // other finishes (the maintainer)
     const stone: Pt = POINTS.sewingStone;
     w.objective(step('m07', 'sew'), stone);
     await useOnce(w, { id: 'sew', at: stone, radius: 80, prompt: () => t('prompt.use') });
-    w.cutscene(true);
-    const o = other(w);
-    await w.walk(o, [stone[0] + (o.x < stone[0] ? -50 : 50), stone[1] + 34]);
-    w.sfx('leaves');
-    await w.fade(1, 700);
+    const sewer = w.player();
+    const second = other(w);
+    const sew = async (a: Actor) => {
+      w.cutscene(true);
+      w.sfx('leaves');
+      w.fx('leaves', [a.x, a.y - 20]);
+      await w.fade(1, 600);
+      a.setOutfit('fig');
+      await w.wait(500);
+      await w.fade(0, 600);
+      w.cutscene(false);
+    };
+    await sew(sewer);
+    const names = { name: nameOf(w, sewer), other: nameOf(w, second), key: KEY_LABELS.switch };
+    await teachSwitch(w, second, E('toasts.sewSwitch', names), step('m07', 'switch', names));
+    w.objective(step('m07', 'sewOther', names), stone);
+    await useOnce(w, { id: 'sew2', at: stone, radius: 80, prompt: () => t('prompt.use'), enabled: () => w.player() === second });
     w.take('figLeaf', LEAF_GOAL);
+    await sew(second);
     w.setOutfit('fig');
-    await w.wait(700);
-    await w.fade(0, 700);
-    w.cutscene(false);
   },
 };
 

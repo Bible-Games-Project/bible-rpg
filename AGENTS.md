@@ -391,8 +391,8 @@ $1 play at `WALK_FPS` 15 at the player's
   the player; the one speaking and the one spoken to turn to look at them.
 - What Adam picks up he carries in his hand until it has served (the stick,
   the seeds, the gourd empty then full) and then sets it down beside him
-  (`putDown`, `dropProp`). Seeds are gathered one press at a time. Adam
-  sets the full basket down after the fruit is shared (`basketFull`); it
+  (`putDown`, `dropProp`). Seeds are gathered one press at a time. The
+  one carrying it sets the full basket down after the fruit is shared (`basketFull`); it
   stays there in the later missions, and so do the stick and the gourd
   (a resumed game lays them beside the plot). The gourd starts above the
   three plots, a little right, where God appears later (`POINTS.gourd`).
@@ -431,9 +431,13 @@ $1 play at `WALK_FPS` 15 at the player's
   Eden). Cards still quote the KJV word for word; paraphrased lines carry
   their reference.
 - Gameplay that gives switching a purpose (the maintainer: switching is
-  pointless without different tasks): Adam carries the basket in his arms
-  and Eve picks the fruit; each takes leaves from their own fig tree; the
-  other one's task shows a short "switch" hint. In mission 3 the animals
+  pointless without different tasks; 2026-11-29: either may begin):
+  whichever takes the basket carries it (`carry` grip: from the side
+  behind the near arm) and the other picks the fruit; either gathers half
+  the fig leaves (any tree) and the other the rest; either sews and is
+  clothed first at the stone, then the other. After each first part a big
+  toast and the objective say to switch (`teachSwitch` in
+  `missions/eden.ts`); the other one's task shows a short "switch" hint. In mission 3 the animals
   stay where they graze (they no longer come to Adam), each still unnamed
   one has an arrow, and naming three ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding

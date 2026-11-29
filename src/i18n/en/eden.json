@@ -51,8 +51,9 @@
       "title": "Gifts of the Garden",
       "desc": "Every tree pleasant to the sight and good for food.",
       "steps": {
-        "basket": "Adam: take the basket near the orchard",
-        "gather": "Eve: pick fruit in the orchard ({n}/{total})",
+        "basket": "Take the basket near the orchard (Adam or Eve)",
+        "switch": "Press {key} to play as {other}",
+        "gather": "{name}: pick fruit in the orchard ({n}/{total})",
         "share": "Bring the fruit to the clearing in the orchard"
       }
     },
@@ -67,8 +68,10 @@
       "title": "Coverings of Fig Leaves",
       "desc": "Their eyes were opened, and they knew that they were naked.",
       "steps": {
-        "leaves": "Each takes leaves from a fig tree ({n}/{total})",
-        "sew": "Sew the leaves together at the flat stone"
+        "leaves": "Gather fig leaves, half each ({n}/{total})",
+        "switch": "Press {key} to play as {other}",
+        "sew": "Sew the leaves together at the flat stone",
+        "sewOther": "{other}: finish the sewing at the flat stone"
       }
     },
     "m08": {
@@ -189,9 +192,11 @@
     "needBasket": "Find the basket first.",
     "noMoreFruit": "There is no more ripe fruit on this tree.",
     "basketFull": "The basket is full.",
-    "adamBasket": "Adam carries the basket. {key} to switch.",
-    "evePicks": "Eve picks the fruit. {key} to switch.",
-    "figOf": "This fig tree is {name}'s. {key} to switch."
+    "basketSwitch": "{name} carries the basket. Now press {key} to play as {other} and pick the fruit!",
+    "carrierPicks": "{name} carries the basket: {other} picks the fruit. {key} to switch.",
+    "leavesSwitch": "{name} has gathered their part. Press {key}: {other} gathers the rest!",
+    "leavesOther": "{name} has gathered their part: {other} gathers the rest. {key} to switch.",
+    "sewSwitch": "{name} is clothed. Press {key}: {other} finishes the sewing!"
   },
   "animals": {
     "sheep": "Sheep",
