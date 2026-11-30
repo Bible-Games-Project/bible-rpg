@@ -1438,8 +1438,9 @@ export class CainScene extends Phaser.Scene {
   }
 
   /** The dog barks: heard, and seen at its mouth as three short pixel
-   * strokes fanning out, in two steps (the maintainer: pixel and simple, for
-   * a player with the sound off). */
+   * strokes fanning out, in two steps, kept at its mouth as it runs (the
+   * maintainer: pixel and simple, no dark edge; for a player with the sound
+   * off). */
   bark(): void {
     audio.variant('bark', { pitch: 0.95 + Math.random() * 0.1 });
     const d = this.dog;
@@ -1455,14 +1456,19 @@ export class CainScene extends Phaser.Scene {
       const mx = Math.round(d.x + dir * s.displayWidth * 0.4);
       const my = Math.round(d.topY() + s.displayHeight * 0.3);
       const px = STROKES.flat().map(([x, y]) => [mx + dir * (x + out) * P - (dir < 0 ? P : 0), my + y * P] as const);
-      g.fillStyle(0x1c140c, 0.7);
-      for (const [x, y] of px) g.fillRect(x - 1, y - 1, P + 2, P + 2);
-      g.fillStyle(0xfff3d6, 1);
+      g.fillStyle(0xfff3d6, 0.85);
       for (const [x, y] of px) g.fillRect(x, y, P, P);
     };
-    draw(0);
-    this.time.delayedCall(130, () => draw(1));
-    this.time.delayedCall(330, () => g.destroy());
+    // drawn again every frame at the mouth: it runs with the dog (the maintainer)
+    let out = 0;
+    const tick = () => draw(out);
+    tick();
+    this.events.on('postupdate', tick);
+    this.time.delayedCall(130, () => (out = 1));
+    this.time.delayedCall(330, () => {
+      this.events.off('postupdate', tick);
+      g.destroy();
+    });
   }
 
   /**
