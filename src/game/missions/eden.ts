@@ -533,9 +533,8 @@ const m04: MissionDef = {
     w.allowSwitch(true);
     w.follow(true);
     w.cutscene(false);
+    // told, not required: playing as Eve is up to the player (the maintainer)
     await w.say('m04_switch', { switch: KEY_LABELS.switch });
-    w.objective(step('m04', 'switch', { key: KEY_LABELS.switch }), w.eve);
-    await w.until(() => w.activeId() === 'eve');
     await w.wait(400);
   },
 };
@@ -574,14 +573,31 @@ const m05: MissionDef = {
     });
     const picker = carrier === w.adam ? w.eve : w.adam;
     const names = { name: nameOf(w, carrier), other: nameOf(w, picker), key: KEY_LABELS.switch };
-    await teachSwitch(w, picker, E('toasts.basketSwitch', names), step('m05', 'switch', names));
-
-    const update = () =>
-      w.objective(step('m05', 'gather', { n: w.count('fruit'), total: FRUIT_GOAL, name: names.other }), () => {
-        const trees = new Set(w.fruitOf(ORCHARD).map((f) => f.tree));
-        return [...trees].map((id) => w.treeAt(id));
-      });
+    // who picks, said plainly and shown over their head; while the other
+    // is played, the objective says to switch and points at the picker (the
+    // maintainer did not see who had to pick)
+    if (w.player() !== picker) w.toast(E('toasts.basketSwitch', names), true);
+    picker.emote('exclaim', 2500);
+    const update = () => {
+      const p = { ...names, n: w.count('fruit'), total: FRUIT_GOAL };
+      if (w.player() !== picker) w.objective(step('m05', 'switch', p), picker);
+      else
+        w.objective(step('m05', 'gather', { n: p.n, total: p.total, name: names.other }), () => {
+          const trees = new Set(w.fruitOf(ORCHARD).map((f) => f.tree));
+          return [...trees].map((id) => w.treeAt(id));
+        });
+    };
     update();
+    let gathering = true;
+    void (async () => {
+      while (gathering) {
+        const who = w.player();
+        await w.until(() => !gathering || w.player() !== who);
+        if (!gathering) return;
+        update();
+        if (w.player() !== picker) picker.emote('exclaim', 2000);
+      }
+    })();
     const offs: (() => void)[] = [];
     let harvesting = false;
     let harvests = 0;
@@ -593,7 +609,7 @@ const m05: MissionDef = {
             id: `fruit-${id}`,
             at: [at[0], at[1] - 10],
             radius: 95,
-            prompt: () => t('prompt.pick'),
+            prompt: () => (w.player() === picker ? t('prompt.pick') : E('toasts.pickerPrompt', names)),
             enabled: () => w.count('fruit') < FRUIT_GOAL && w.fruitOf([id]).length > 0,
             onUse: () => {
               if (w.player() !== picker) {
@@ -644,6 +660,7 @@ const m05: MissionDef = {
       const ft = w.treeAt('forbiddenTree');
       offs.push(w.interact({ id: 'forbidden-touch', at: [ft[0], ft[1] - 10], radius: 110, prompt: () => t('prompt.examine'), onUse: () => w.say('m05_forbidden_touch') }));
     });
+    gathering = false;
     offs.forEach((off) => off());
 
     w.objective(step('m05', 'share'), POINTS.shareSpot);

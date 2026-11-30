@@ -446,7 +446,10 @@ $1 play at `WALK_FPS` 15 at the player's
   the fig leaves (any tree) and the other the rest; either sews and is
   clothed first at the stone, then the other. After each first part a big
   toast and the objective say to switch (`teachSwitch` in
-  `missions/eden.ts`); the other one's task shows a short "switch" hint. In mission 3 the animals
+  `missions/eden.ts`); the other one's task shows a short "switch" hint. Mission 5 does not wait for the switch: the picker gets a "!" over the
+  head, and while the carrier is played the objective (arrow on the picker)
+  and the trees' prompt say who picks and the key. The end of mission 4 only
+  tells about switching; it is not required (the maintainer). In mission 3 the animals
   stay where they graze (they no longer come to Adam), each still unnamed
   one has an arrow, and naming three ends the mission. One hint per animal.
 - God appears as a luminous human figure and is never an enemy; the hiding
