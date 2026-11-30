@@ -118,5 +118,7 @@ export interface WorldApi {
   cherubim(on: boolean, drop?: boolean): Promise<void>;
   stealth(seconds: number): Promise<void>;
   namingPuzzle(animalIds: string[]): Promise<string[]>;
+  /** The harvest (match three): true when `goal` fruit are gathered in time, false when left. */
+  harvestPuzzle(goal: number, seconds: number): Promise<boolean>;
   chapterComplete(): Promise<void>;
 }

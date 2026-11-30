@@ -85,6 +85,10 @@ export class HUD {
   private freshMission = false;
   private closeTimer = 0;
   private panelAnim: Animation | null = null;
+  /** tester only (devMode): jump to any mission of the chapter */
+  private devJump = h('select', { class: 'dev-jump', 'aria-label': 'Tester: mission' }) as HTMLSelectElement;
+  private devItems: { id: string; label: string }[] = [];
+  private devPick: ((id: string) => void) | null = null;
 
   constructor(host: HTMLElement, actions: { pause(): void; switchCharacter(): void }) {
     // one line: what to do and the Bible reference ("Go to the Lord God
@@ -114,12 +118,26 @@ export class HUD {
     this.timer = h('div', { class: 'timer panel', hidden: true }, this.timerText, h('div', { class: 'bar' }, this.timerBar));
     this.fader = h('div', { class: 'fader' });
     this.banners = h('div', { class: 'hud-banners', 'aria-live': 'assertive' });
-    const buttons = h('div', { class: 'hud-buttons' }, h('button', { class: 'btn small', onclick: actions.pause, 'aria-label': t('hud.pause') }, `☰ ${t('hud.pause')}`));
+    this.devJump.hidden = true;
+    this.devJump.addEventListener('change', () => {
+      const id = this.devJump.value;
+      this.devJump.blur();
+      if (id) this.devPick?.(id);
+    });
+    const buttons = h('div', { class: 'hud-buttons' }, this.devJump, h('button', { class: 'btn small', onclick: actions.pause, 'aria-label': t('hud.pause') }, `☰ ${t('hud.pause')}`));
     // the Missions button, with the mission and the notices to its right (the maintainer)
     const left = h('div', { class: 'hud-left' }, this.missionsBtn, h('div', { class: 'hud-notes' }, this.mission, this.toasts));
     this.root = h('div', { class: 'hud', hidden: true }, left, buttons, this.inventory, this.charChip, this.prompt, this.timer, this.arrow, this.banners, this.fader);
     wireButtonSounds(this.root);
     host.append(this.root);
+  }
+
+  /** Tester only: the dropdown to jump to a mission (null hides it). */
+  setDevJump(items: { id: string; label: string }[] | null, onPick?: (id: string) => void): void {
+    this.devItems = items ?? [];
+    this.devPick = onPick ?? null;
+    this.devJump.hidden = !items;
+    this.devJump.replaceChildren(...this.devItems.map((it) => h('option', { value: it.id }, it.label)));
   }
 
   show(v: boolean): void {
@@ -134,6 +152,7 @@ export class HUD {
    * still on show closes softly first.
    */
   setMission(info: MissionInfo | null): void {
+    if (info && this.devItems[info.number - 1]) this.devJump.value = this.devItems[info.number - 1].id;
     this.hasMission = !!info;
     this.missionsBtn.hidden = !info;
     if (!info) {

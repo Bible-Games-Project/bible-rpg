@@ -127,6 +127,15 @@ class SaveStore {
     this.persist();
   }
 
+  /** Tester only: make a mission the one to continue from. */
+  jumpTo(chapterId: string, missionId: string, activeCharacter: string): void {
+    const c = this.data.chapters[chapterId] ?? this.startChapter(chapterId, missionId, activeCharacter);
+    c.currentMission = missionId;
+    c.completed = false;
+    c.updatedAt = Date.now();
+    this.persist();
+  }
+
   eraseChapter(id: string): void {
     delete this.data.chapters[id];
     this.persist();

@@ -11,6 +11,7 @@ import type { Line } from '../ui/DialogueBox';
 import { hiddenBottom } from '../ui/HUD';
 import { CreationOverlay } from '../ui/CreationOverlay';
 import { openNamingPuzzle } from '../ui/NamingPuzzle';
+import { openHarvestPuzzle } from '../ui/HarvestPuzzle';
 import { ui } from './bridge';
 import { ART_RESOLUTION, pixelRatio } from './display';
 import { MANIFEST, sized, textureScale } from './manifest';
@@ -1212,6 +1213,10 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
   namingPuzzle(animalIds: string[]): Promise<string[]> {
     const items = animalIds.map((id) => ({ id, species: ANIMALS.find((a) => a.id === id)!.species }));
     return openNamingPuzzle(items);
+  }
+
+  harvestPuzzle(goal: number, seconds: number): Promise<boolean> {
+    return openHarvestPuzzle({ goal, seconds });
   }
 
   chapterComplete(): Promise<void> {

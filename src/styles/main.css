@@ -2473,3 +2473,110 @@ select:focus-visible {
   display: block;
   color: #f0c8b8;
 }
+
+/* Tester only (devMode): jump to a mission of the chapter */
+.dev-jump {
+  max-width: calc(170px * var(--ui-scale));
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--ivory);
+  background: rgba(21, 24, 32, 0.7);
+  border: 1px dashed var(--gold-dim);
+  border-radius: 4px;
+  padding: 2px 4px;
+  opacity: 0.75;
+}
+
+.dev-jump:hover,
+.dev-jump:focus {
+  opacity: 1;
+}
+
+/* The harvest: a match-three round at a fruit tree (HarvestPuzzle.ts) */
+.harvest {
+  width: min(420px, 100%);
+  gap: 10px;
+}
+
+.harvest-help {
+  margin: 0;
+  font-size: var(--fs-s);
+  color: var(--g-200);
+}
+
+.harvest-stats {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.harvest-count {
+  min-width: 4.5em;
+  font-weight: bold;
+  color: var(--g-100);
+}
+
+.harvest-time {
+  flex: 1;
+  height: 10px;
+  border: 1px solid var(--g-500);
+  background: var(--g-950);
+}
+
+.harvest-time .fill {
+  height: 100%;
+  background: var(--g-300);
+  transition: width 0.1s linear;
+}
+
+.harvest-time .fill.low {
+  background: var(--danger);
+}
+
+.harvest-board {
+  position: relative;
+  width: min(100%, 52vh, 340px);
+  aspect-ratio: 1;
+  background: var(--g-950);
+  border: 2px solid var(--g-500);
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.harvest-tile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / 6);
+  height: calc(100% / 6);
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s ease-in;
+  cursor: pointer;
+}
+
+.harvest-tile img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.harvest-tile.sel img {
+  transform: scale(1.2);
+}
+
+.harvest-tile.sel,
+.harvest-tile.cursor {
+  box-shadow: inset 0 0 0 2px var(--g-200);
+  background: rgba(213, 230, 88, 0.15);
+}
+
+.harvest-tile.pop img {
+  transform: scale(1.5);
+  opacity: 0;
+}

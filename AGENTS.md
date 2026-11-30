@@ -403,6 +403,12 @@ $1 play at `WALK_FPS` 15 at the player's
   rock drawings built again bigger (`BIGGER` in `from_generated.py`), so
   their pixels match; `build_props` can be run alone and leaves the other
   props byte-identical.
+- Eden m05: the picker's use of a fruit tree opens the harvest
+  (`src/ui/HarvestPuzzle.ts`, an original match-three on a 6×6 board of
+  the fruit sprites plus fig leaves, which clear but do not count): line up
+  `HARVEST_GOAL` fruit in `HARVEST_SECONDS`, else the round starts over;
+  winning drops that tree's fruit into the basket. A trial the maintainer
+  asked for ("provamos"): keep it easy to remove.
 - The naming puzzle uses the meadow's green in light and dark steps (the
   maintainer found its old green foreign to the game).
 - New art comes from the OpenAI Image API (maintainer's decision), with a
@@ -749,7 +755,10 @@ $1 play at `WALK_FPS` 15 at the player's
 - Dev tools (`src/core/dev.ts`): the main menu shows Voices and a "Game Dev
   Debug" switch (every playable chapter opens on the story map) on
   `*.pages.dev`, in `bun run dev` and after `#dev`; never in the published
-  app. The maintainer asked that they never reach players.
+  app. The maintainer asked that they never reach players. In the game the
+  HUD also shows a "Tester" dropdown of the chapter's missions there
+  (`HUD.setDevJump`, `App.devJump` → `save.jumpTo`): picking one restarts
+  the scene from that mission with `mode: 'continue'`.
 - Shorts (YouTube/Instagram, 1080×1920, ~20 s, English): `tools/shorts/`; the
   full recipe for people and other agents (voice, narrator, end card, texts) is
   `docs/shorts.md`, keep it up to date.

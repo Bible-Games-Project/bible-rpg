@@ -13,6 +13,10 @@ import { NoahScene } from '../game/noah/NoahScene';
 /** The scene that plays each chapter; its key is also its i18n namespace. */
 const CHAPTER_SCENES: Record<string, 'eden' | 'cain' | 'noah'> = { eden: 'eden', 'cain-abel': 'cain', noah: 'noah' };
 import { DialogueBox } from './DialogueBox';
+import { save } from '../core/save';
+import { EDEN_MISSION_IDS } from '../data/eden/missionOrder';
+import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
+import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
 import { h } from './dom';
 import { HUD } from './HUD';
 import { openNamingPuzzle } from './NamingPuzzle';
@@ -41,6 +45,8 @@ export class App {
   private playing = false;
   /** the scene of the chapter being played */
   private sceneKey: 'eden' | 'cain' | 'noah' = 'eden';
+  /** the save id of the chapter being played */
+  private chapterId = 'eden';
 
   constructor(private host: HTMLElement) {
     this.hud = new HUD(host, {
@@ -147,6 +153,7 @@ export class App {
     await this.assetsReady;
     if (key === 'cain') await buildCainPortraits();
     this.sceneKey = key;
+    this.chapterId = id;
     this.setScreen(null);
     // measured again as it begins: a size missed while in the menus would
     // leave the game drawn at the old one (the maintainer)
@@ -159,6 +166,24 @@ export class App {
     this.hud.show(true);
     const data: EdenStartData = { mode };
     this.game.scene.start(key, data);
+    this.setDevJump();
+  }
+
+  /** Tester only (the preview, never the published app): a dropdown in the
+   * game to jump to any mission of the chapter (the maintainer). */
+  private setDevJump(): void {
+    if (!devMode()) return this.hud.setDevJump(null);
+    const ids: readonly string[] = { eden: EDEN_MISSION_IDS, cain: CAIN_MISSION_IDS, noah: NOAH_MISSION_IDS }[this.sceneKey];
+    const items = ids.map((id, i) => ({ id, label: `${i + 1}. ${t(`${this.sceneKey}.missions.${id.split('.')[1]}.title`)}` }));
+    this.hud.setDevJump(items, (id) => this.devJump(id));
+  }
+
+  private devJump(missionId: string): void {
+    const who = { eden: 'adam', cain: 'cain', noah: 'noah' }[this.sceneKey];
+    save.jumpTo(this.chapterId, missionId, who);
+    this.stopScene();
+    this.resetHud();
+    this.game.scene.start(this.sceneKey, { mode: 'continue' } satisfies EdenStartData);
   }
 
   /**

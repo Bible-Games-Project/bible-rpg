@@ -26,6 +26,9 @@ const ORCHARD = ['fig1', 'pom1', 'pom2', 'fig2', 'palm1', 'palm2', 'vine1', 'vin
 const FIG_TREES = ['fig3', 'fig4'];
 /** Who gathers leaves from each fig tree in mission 7. */
 const FRUIT_GOAL = 8;
+/** the harvest at each fruit tree (match three): fruit to line up, and seconds for it */
+const HARVEST_GOAL = 9;
+const HARVEST_SECONDS = 30;
 /** Animals to name in mission 3 (of the eight that can be named). */
 const NAME_GOAL = 3; // the maintainer: three are enough (it was five)
 const LEAVES_PER_TREE = 3;
@@ -578,6 +581,7 @@ const m05: MissionDef = {
       });
     update();
     const offs: (() => void)[] = [];
+    let harvesting = false;
     await new Promise<void>((resolve) => {
       for (const id of ORCHARD) {
         const at = w.treeAt(id);
@@ -598,15 +602,28 @@ const m05: MissionDef = {
                 w.toast(E('toasts.noMoreFruit'));
                 return;
               }
-              const f = fruit[0];
-              w.pickFruit(f.tree, f.index);
-              w.give('fruit');
-              // the basket in the other's arms fills up
-              if (w.count('fruit') === Math.ceil(FRUIT_GOAL / 2)) carrier.hold('basket-full', 'carry');
-              w.sfx('pickup');
-              w.toast(E('toasts.fruit', { item: itemName(FRUIT_ITEM[f.type] ?? 'fruit'), n: w.count('fruit'), total: FRUIT_GOAL }));
-              update();
-              if (w.count('fruit') >= FRUIT_GOAL) resolve();
+              // the harvest: a short match-three round, and the tree's fruit
+              // falls into the basket (the maintainer asked to try one; when
+              // time runs out, the round starts over)
+              if (harvesting) return;
+              harvesting = true;
+              void (async () => {
+                const ok = await w.harvestPuzzle(HARVEST_GOAL, HARVEST_SECONDS);
+                harvesting = false;
+                if (!ok) return;
+                for (const f of w.fruitOf([id])) {
+                  if (w.count('fruit') >= FRUIT_GOAL) break;
+                  w.pickFruit(f.tree, f.index);
+                  w.give('fruit');
+                  // the basket in the other's arms fills up
+                  if (w.count('fruit') === Math.ceil(FRUIT_GOAL / 2)) carrier.hold('basket-full', 'carry');
+                  w.sfx('pickup');
+                  w.toast(E('toasts.fruit', { item: itemName(FRUIT_ITEM[f.type] ?? 'fruit'), n: w.count('fruit'), total: FRUIT_GOAL }));
+                  update();
+                  await w.wait(250);
+                }
+                if (w.count('fruit') >= FRUIT_GOAL) resolve();
+              })();
             },
           }),
         );

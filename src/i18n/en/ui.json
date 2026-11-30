@@ -296,6 +296,14 @@
     "close": "Close",
     "typeHint": "You can also type the letters."
   },
+  "harvest": {
+    "title": "Gather the fruit",
+    "help": "Swap two side by side to line up three of a kind.",
+    "count": "{n}/{total}",
+    "timeUp": "Time's up! Try again.",
+    "done": "The basket is full!",
+    "leave": "Leave"
+  },
   "stealth": {
     "timer": "Hide among the trees",
     "seen": "The LORD God caught up with you. Fear and shame send you back to hide.",
