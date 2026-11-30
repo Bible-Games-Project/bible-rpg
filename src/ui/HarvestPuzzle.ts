@@ -8,8 +8,9 @@ import { openOverlay, type OverlayHandle } from './overlays';
  * The harvest: a short match-three round at a fruit tree (Eden, mission 5;
  * the maintainer asked to try one). Swap two fruits side by side to line up
  * three or more of a kind; they drop into the basket and new ones fall in.
- * Leaves clear too but are not fruit. Gather `goal` fruit before the time
- * runs out; when it does, the round starts over. Resolves true when the
+ * Leaves clear too but are not fruit. Make `goal` lines of fruit (a line
+ * of four or five counts as one; the maintainer counts "tríos") before the
+ * time runs out; when it does, the round starts over. Resolves true when the
  * round is won, false when the player leaves it (Esc or the button).
  */
 
@@ -86,23 +87,33 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number }): Prom
       }
     };
 
-    const matches = (): Cell[] => {
-      const out = new Map<string, Cell>();
-      const at = (r: number, c: number) => grid[r][c]?.kind;
+    /** The lines on the board: each run of three or more of a kind. */
+    const runs = (): { kind: number; cells: Cell[] }[] => {
+      const out: { kind: number; cells: Cell[] }[] = [];
+      const at = (r: number, c: number) => (r >= 0 && c >= 0 && r < SIZE && c < SIZE ? grid[r][c]?.kind : undefined);
       for (let r = 0; r < SIZE; r++) {
         for (let c = 0; c < SIZE; c++) {
           const k = at(r, c);
           if (k === undefined) continue;
-          if (c <= SIZE - 3 && at(r, c + 1) === k && at(r, c + 2) === k) {
-            let e = c;
-            while (e < SIZE && at(r, e) === k) out.set(`${r},${e}`, [r, e++]);
+          // a run starts here (not in the middle of a longer one)
+          if (c <= SIZE - 3 && at(r, c - 1) !== k && at(r, c + 1) === k && at(r, c + 2) === k) {
+            const cells: Cell[] = [];
+            for (let e = c; e < SIZE && at(r, e) === k; e++) cells.push([r, e]);
+            out.push({ kind: k, cells });
           }
-          if (r <= SIZE - 3 && at(r + 1, c) === k && at(r + 2, c) === k) {
-            let e = r;
-            while (e < SIZE && at(e, c) === k) out.set(`${e},${c}`, [e++, c]);
+          if (r <= SIZE - 3 && (r === 0 || at(r - 1, c) !== k) && at(r + 1, c) === k && at(r + 2, c) === k) {
+            const cells: Cell[] = [];
+            for (let e = r; e < SIZE && at(e, c) === k; e++) cells.push([e, c]);
+            out.push({ kind: k, cells });
           }
         }
       }
+      return out;
+    };
+
+    const matches = (): Cell[] => {
+      const out = new Map<string, Cell>();
+      for (const run of runs()) for (const [r, c] of run.cells) out.set(`${r},${c}`, [r, c]);
       return [...out.values()];
     };
 
@@ -178,14 +189,10 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number }): Prom
         const found = matches();
         if (!found.length) break;
         combo++;
-        let fruit = 0;
-        for (const [r, c] of found) {
-          const tile = grid[r][c]!;
-          tile.el.classList.add('pop');
-          if (tile.kind !== LEAF) fruit++;
-        }
+        const lines = runs().filter((run) => run.kind !== LEAF).length;
+        for (const [r, c] of found) grid[r][c]!.el.classList.add('pop');
         audio.play('pickup', { pitch: 1 + Math.min(combo - 1, 5) * 0.08 });
-        collected = Math.min(opts.goal, collected + fruit);
+        collected = Math.min(opts.goal, collected + lines);
         show();
         await wait(200);
         for (const [r, c] of found) {
@@ -332,7 +339,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number }): Prom
       'div',
       { class: 'panel puzzle harvest' },
       h('h2', { class: 'panel-title' }, t('harvest.title')),
-      h('p', { class: 'harvest-help' }, t('harvest.help')),
+      h('p', { class: 'harvest-help' }, t('harvest.help', { total: opts.goal })),
       h('div', { class: 'harvest-stats' }, count, h('div', { class: 'harvest-time' }, bar)),
       board,
       feedback,

@@ -181,6 +181,7 @@
   "toasts": {
     "got": "{item} added",
     "fruit": "{item} added to the basket ({n}/{total})",
+    "harvest": "{item} ×{count} added to the basket ({n}/{total})",
     "leaf": "Fig leaf gathered ({n}/{total})",
     "tilled": "Soil tilled",
     "planted": "Seeds planted",

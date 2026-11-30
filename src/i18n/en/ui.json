@@ -298,7 +298,7 @@
   },
   "harvest": {
     "title": "Gather the fruit",
-    "help": "Swap two side by side to line up three of a kind.",
+    "help": "Swap two side by side to line up three fruit of a kind. Make {total} lines!",
     "count": "{n}/{total}",
     "timeUp": "Time's up! Try again.",
     "done": "The basket is full!",

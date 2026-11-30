@@ -405,9 +405,12 @@ $1 play at `WALK_FPS` 15 at the player's
   props byte-identical.
 - Eden m05: the picker's use of a fruit tree opens the harvest
   (`src/ui/HarvestPuzzle.ts`, an original match-three on a 6×6 board of
-  the fruit sprites plus fig leaves, which clear but do not count): line up
-  `HARVEST_GOAL` fruit in `HARVEST_SECONDS`, else the round starts over;
-  winning drops that tree's fruit into the basket. A trial the maintainer
+  the fruit sprites plus fig leaves, which clear but do not count): make
+  `HARVEST_LINES` lines of fruit (4 at the first tree, 6 after; a line of
+  four or five counts as one) in `HARVEST_SECONDS`, else the round starts
+  over; winning drops that tree's fruit into the basket with one notice for
+  the tree (one per fruit was too much). Cain's two fruit trees in cain.m01
+  open it too (4, then 6). A trial the maintainer
   asked for ("provamos"): keep it easy to remove.
 - The naming puzzle uses the meadow's green in light and dark steps (the
   maintainer found its old green foreign to the game).

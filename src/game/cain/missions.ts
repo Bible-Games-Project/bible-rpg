@@ -6,6 +6,7 @@ import { LAMBS, POINTS } from '../../data/cain/map';
 import type { Pt } from '../../data/eden/map';
 import type { InteractSpec } from '../WorldApi';
 import { ui } from '../bridge';
+import { openHarvestPuzzle } from '../../ui/HarvestPuzzle';
 import type { Brother, CainScene } from './CainScene';
 import GEN from '../../data/cain/generatedArt.json';
 
@@ -106,6 +107,11 @@ function stage(w: CainScene, n: number, place: boolean): void {
   w.cameraSnap();
 }
 
+/** the harvest at Cain's fruit trees (match three): lines of three at the
+ * first tree and the second, and the seconds for it */
+const HARVEST_LINES = [4, 6];
+const HARVEST_SECONDS = 30;
+
 const MISSIONS: CainMission[] = [
   // 1 — the offering asked for; Cain gathers the fruit of the ground
   {
@@ -145,8 +151,26 @@ const MISSIONS: CainMission[] = [
       const left = () => w.world.produce.filter((p) => !p.picked);
       const update = () => w.objective(step('m01', 'gather', { n: total - left().length, total }), () => left().map((p) => p.at), { markAll: true });
       update();
+      // the fruit trees open the harvest first, as in Eden (the maintainer):
+      // 4 lines of three at the first tree, 6 at the second
+      let harvesting = false;
+      let harvests = 0;
       await new Promise<void>((resolve) => {
-        w.world.produce.forEach((p, i) =>
+        w.world.produce.forEach((p, i) => {
+          const gather = async () => {
+            // he bends down and picks it (the maintainer)
+            w.cain.face({ x: p.at[0], y: p.at[1] });
+            await w.cain.stoop();
+            w.sfx(p.kind === 'fruit' ? 'leafPick' : p.kind === 'grain' ? 'rustle' : 'pickup');
+            w.setPicked(i, true);
+            w.give('produce');
+            // the basket is in his hands from the first fruit on (the maintainer)
+            if (!w.cain.holding()) w.cain.hold('cain-basket', 'carry');
+            update();
+            // and straightens up before going on
+            await w.wait(400);
+            if (!left().length) resolve();
+          };
           w.interact({
             id: `produce${i}`,
             at: p.at,
@@ -154,21 +178,19 @@ const MISSIONS: CainMission[] = [
             prompt: () => t(p.kind === 'fruit' ? 'prompt.pick' : 'prompt.gather'),
             enabled: () => !p.picked,
             onUse: async () => {
-              // he bends down and picks it (the maintainer)
-              w.cain.face({ x: p.at[0], y: p.at[1] });
-              await w.cain.stoop();
-              w.sfx(p.kind === 'fruit' ? 'leafPick' : p.kind === 'grain' ? 'rustle' : 'pickup');
-              w.setPicked(i, true);
-              w.give('produce');
-              // the basket is in his hands from the first fruit on (the maintainer)
-              if (!w.cain.holding()) w.cain.hold('cain-basket', 'carry');
-              update();
-              // and straightens up before going on
-              await w.wait(400);
-              if (!left().length) resolve();
+              if (p.kind !== 'fruit') return gather();
+              if (harvesting) return;
+              harvesting = true;
+              void (async () => {
+                const ok = await openHarvestPuzzle({ goal: HARVEST_LINES[Math.min(harvests, HARVEST_LINES.length - 1)], seconds: HARVEST_SECONDS });
+                harvesting = false;
+                if (!ok || p.picked) return;
+                harvests++;
+                await gather();
+              })();
             },
-          }),
-        );
+          });
+        });
       });
       w.clearInteractions();
       w.toast(C('toasts.basket'));
