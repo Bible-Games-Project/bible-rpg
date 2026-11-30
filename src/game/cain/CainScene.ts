@@ -1432,9 +1432,39 @@ export class CainScene extends Phaser.Scene {
   /** The player makes the dog bark (E): the sheep near it run from it. */
   private dogBark(): void {
     if (this.time.now < this.barkAt) return;
-    audio.variant('bark', { pitch: 0.95 + Math.random() * 0.1 });
+    this.bark();
     this.barkAt = this.time.now + 400;
     this.barkedAt = this.time.now;
+  }
+
+  /** The dog barks: heard, and seen at its mouth (sound lines widening out
+   * and fading), for a player with the sound off (the maintainer). */
+  bark(): void {
+    audio.variant('bark', { pitch: 0.95 + Math.random() * 0.1 });
+    const d = this.dog;
+    if (!d.visible) return;
+    const g = this.add.graphics().setDepth(DEPTH_OVERLAY - 10);
+    const st = { k: 0 };
+    const draw = () => {
+      g.clear();
+      const s = d.sprite;
+      const dir = s.flipX ? -1 : 1;
+      const mx = d.x + dir * s.displayWidth * 0.4;
+      const my = d.topY() + s.displayHeight * 0.3;
+      const a0 = dir > 0 ? -0.75 : Math.PI - 0.75;
+      for (let i = 0; i < 3; i++) {
+        const r = 4 + i * 5 + st.k * 7;
+        const alpha = (1 - st.k) * (1 - i * 0.22);
+        for (const [w, c, a] of [[4, 0x1c140c, alpha * 0.55], [2, 0xfff3d6, alpha]] as const) {
+          g.lineStyle(w, c, a);
+          g.beginPath();
+          g.arc(mx, my, r, a0, a0 + 1.5);
+          g.strokePath();
+        }
+      }
+    };
+    draw();
+    this.tweens.add({ targets: st, k: 1, duration: 520, ease: 'Sine.easeOut', onUpdate: draw, onComplete: () => g.destroy() });
   }
 
   /**

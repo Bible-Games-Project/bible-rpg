@@ -61,6 +61,9 @@ export interface InputLayer {
 /** How far out the touch stick is pushed to run (1: its rim). */
 const RUN_TILT = 0.9;
 
+/** What a left click on stays UI (never a blow). */
+const UI_TARGETS = 'button, a, input, select, textarea, label, [role="button"], .panel, .overlay, .screen, .pregame, .dialogue .box, .touch-controls';
+
 class InputManager {
   private down = new Set<Action>();
   private layers: InputLayer[] = [];
@@ -73,8 +76,13 @@ class InputManager {
     window.addEventListener('blur', () => this.down.clear());
     window.addEventListener('touchstart', () => (this.lastDevice = 'touch'), { passive: true });
     // a left click on the game itself attacks (the maintainer: Cain strikes with the mouse)
+    // Not only on the canvas itself: the HUD's full-screen layer took the
+    // clicks (the maintainer: the left click did not strike Abel); anything
+    // that is UI (buttons, panels, menus, a dialogue being read) keeps them
     window.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch' || e.button !== 0 || (e.target as HTMLElement | null)?.tagName !== 'CANVAS') return;
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      const el = e.target as HTMLElement | null;
+      if (!el || (el.tagName !== 'CANVAS' && el.closest(UI_TARGETS))) return;
       this.lastDevice = 'keyboard';
       this.dispatch('attack');
     });

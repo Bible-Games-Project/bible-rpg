@@ -832,6 +832,13 @@ select:focus-visible {
   pointer-events: auto;
 }
 
+/* `#ui > *` outweighs `.hud`: without this the HUD's full-screen layer
+   caught every click meant for the game (the left-click blow) */
+#ui > .hud,
+#ui > .dialogue.passive {
+  pointer-events: none;
+}
+
 .hud-left {
   position: absolute;
   left: calc(12px + var(--safe-l));

@@ -727,11 +727,16 @@ $1 play at `WALK_FPS` 15 at the player's
   both floating with the arm and staying planted). Sheep move slowly calm
   (`CALM_HERD`) and run with quicker legs only when the dog frightened them
   (`rush`, `RUSH_LEGS`); Abel alone only makes them walk.
-- Cain strikes with the `attack` action (left click on the canvas, or F,
+- Cain strikes with the `attack` action (left click on the game, or F,
   never shown: a Mac trackpad drops taps while keys are held; the
   touch pad's ⚔ button shown while `input.setAttack(true)`); the dog's bark
   and other sounds with numbered slots (`bark-1..3`) play through
-  `audio.variant`, one at random, never the same twice in a row. Dirt steps
+  `audio.variant`, one at random, never the same twice in a row. The barks are
+  the library's 2, 3 and 7 (the maintainer), and `CainScene.bark()` also
+  draws sound lines at the dog's mouth (for players without sound). A left
+  click counts unless it lands on UI (`UI_TARGETS` in `core/input.ts`):
+  `#ui > *` gives every UI layer pointer events, so the full-screen `.hud`
+  had swallowed the clicks until `#ui > .hud` was set to none. Dirt steps
   have five slots. Abel runs in the chase (`ABEL_FLEE_STRIDE`). Characters
   run from 1.15× their walk speed. Conversations never pause when the
   player walks away (the maintainer: "que fluya").

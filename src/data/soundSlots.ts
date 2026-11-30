@@ -61,8 +61,8 @@ export const SOUND_SLOTS: SoundSlot[] = [
   { id: 'drop', group: 'other', category: 'other', sound: sfx('drop'), gain: 0.45 },
   // Cain and Abel: synthesised (free) until the maintainer chooses recordings
   ...(['cut', 'hit', 'swing', 'whistle', 'flame'] as const).map((id) => ({ id, group: 'cain' as const, category: `cain-${id}`, sound: null, gain: 0.5 })),
-  // the dog's bark: three slots, one at random each time, never the same twice running (the maintainer); synthesised with none filled
-  ...['bark-6', 'bark-1', 'bark-2'].map((f, i) => ({ id: `bark-${i + 1}`, group: 'cain' as const, category: 'cain-bark', sound: `assets/sfx/cain/${f}.mp3`, gain: 0.5 })),
+  // the dog's bark: three slots, one at random each time, never the same twice running (the maintainer: barks 2, 3 and 7); synthesised with none filled
+  ...['bark-2', 'bark-3', 'bark-7'].map((f, i) => ({ id: `bark-${i + 1}`, group: 'cain' as const, category: 'cain-bark', sound: `assets/sfx/cain/${f}.mp3`, gain: 0.5 })),
   // recordings only (ElevenLabs, tools/audio/build_cain_sfx.mjs): Abel's cry when struck, and the burial heard over black
   ...(['hurt', 'dig', 'drag', 'stones'] as const).map((id) => ({ id, group: 'cain' as const, category: `cain-${id}`, sound: `assets/sfx/cain/${id}-1.mp3`, gain: id === 'hurt' ? 0.55 : 0.5 })),
   // Abel's last cry, at the blow that kills him: chosen among the same cries (the maintainer: the second)
