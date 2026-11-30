@@ -63,10 +63,8 @@ const TINTS: Record<TimeOfDay, { color: number; alpha: number }> = {
 
 /** Hiding (mission 8): how far ahead of the LORD God his sight reaches past his feet. */
 const SIGHT_AHEAD = 70;
-/** Hiding: how long the exclamation mark shows once they have hidden, then how long he searches slowly, and how fast. */
+/** Hiding: how long he stays still with the exclamation mark once they have hidden. */
 const LOST_SECONDS = 1.5;
-const WANDER_SECONDS = 4;
-const GOD_WANDER_SPEED = 60;
 /** He catches them by coming this close (world px), in the open or behind cover. */
 const CATCH_DISTANCE = 40;
 /** How far he leans flying sideways while hiding (radians, as the spirit in Noah). */
@@ -1070,16 +1068,14 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
 
   /**
    * Hiding from the LORD God (Genesis 3:8), as the maintainer asked
-   * (2026-11-29): he flies straight after them, as fast as they run; when
-   * the one being played gets behind a tree or a bush other than the one
-   * where he last lost them (any tree, while he flies; the maintainer) an
-   * exclamation mark shows over him for 1.5 s, then he searches slowly here and there for a while
-   * and comes straight at them again (hiding in the same place gets you
-   * found), every time they hide; seeing them in the open while he searches
-   * sets him after them at once. Only his reaching them is a catch (being
-   * seen was one too, which caught them every time: the maintainer); it
-   * sends the player back, as many times as it takes. Every attempt starts with the two of them where they stood and
-   * him at the west, then "Run and hide!".
+   * (2026-11-30): he flies from the far side of the river straight after
+   * them, as fast as they run. Whenever both of them are behind trees or
+   * bushes other than those where he last lost them, an exclamation mark
+   * shows over him and he stays still for 1.5 s, then flies straight at them
+   * again: staying put gets you found, so they go from tree to tree. Only
+   * his reaching one of them is a catch; it sends the player back, as many
+   * times as it takes. Every attempt starts with the two of them where they
+   * stood and him across the river, then "Run and hide!".
    */
   stealth(seconds: number): Promise<void> {
     return new Promise((resolve) => {
@@ -1089,12 +1085,10 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
       let done = false;
       const sight = this.add.image(god.x, god.y, 'shadow-large').setTint(0xfff2c0).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.35).setDepth(DEPTH_GROUND + 20).setScale(4, 3.2);
       // where the two of them were when the hiding began (every catch puts
-      // them back there, and him back at the west)
+      // them back there, and him back across the river)
       let starts: Pt[] = [];
-      let mode: 'chase' | 'lost' | 'wander' = 'chase';
-      let target: Pt = [god.x, god.y];
-      let modeFor = 0;
-      let legFor = 0;
+      // how long he stays still, lost (the exclamation mark)
+      let lostFor = 0;
       // the tree (or bush, rock…) where he last lost them
       let lostAt: string | null = null;
       god.scripted = false;
@@ -1103,19 +1097,13 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
       let grace = 2;
       let found = false;
       let staging = true;
-      const wanderTo = (): Pt => {
-        const a = Math.random() * Math.PI * 2;
-        const r = 60 + Math.random() * 160;
-        return [Phaser.Math.Clamp(god.x + Math.cos(a) * r, 40, WORLD_W - 40), Phaser.Math.Clamp(god.y + Math.sin(a) * r * 0.8, 60, WORLD_H - 40)];
-      };
       const stage = async (first: boolean) => {
         staging = true;
         god.stop();
         const reset = () => {
           god.setPosition(POINTS.godHideStart[0], POINTS.godHideStart[1]);
           god.face('right');
-          mode = 'chase';
-          modeFor = 0;
+          lostFor = 0;
           lostAt = null;
           remaining = seconds;
           grace = 2;
@@ -1157,12 +1145,12 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           const fy = god.facing === 'up' ? -1 : god.facing === 'down' ? 1 : 0;
           const eye: Pt = [god.x + fx * SIGHT_AHEAD, god.y + fy * SIGHT_AHEAD * 0.8];
           sight.setPosition(sight.x + (eye[0] - sight.x) * 0.3, sight.y + (eye[1] - sight.y) * 0.3);
-          // He goes by the one being played: the one following counts as
-          // hidden with a hidden leader (it is on its way to join them).
+          // both of them must be hidden (the maintainer), behind any tree or bush
           const lead = this.player();
           const other = this.other();
           const spot = this.objects.hidingSpot(lead.x, lead.y);
-          const hidden = spot !== null;
+          const otherSpot = other.visible ? this.objects.hidingSpot(other.x, other.y) : spot;
+          const hidden = spot !== null && otherSpot !== null;
           // he catches them by reaching them, in the open or in cover
           let caught = false;
           for (const p of [lead, other]) {
@@ -1175,47 +1163,28 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
             void stage(false);
             return;
           }
-          // while he searches slowly, the one being played coming out of
-          // hiding sets him flying fast after them at once (the maintainer)
-          const spotted = mode === 'wander' && !hidden;
-          modeFor -= 0.1;
-          if (mode !== 'lost' && spot !== null && spot !== lostAt && grace <= 0) {
-            // hidden behind a new tree while he flies: he has lost them
-            // (behind the one where he lost them last, he finds them)
-            mode = 'lost';
-            modeFor = LOST_SECONDS;
-            lostAt = spot;
+          lostFor -= 0.1;
+          const key = hidden ? `${spot}|${otherSpot}` : null;
+          if (lostFor <= 0 && key !== null && key !== lostAt && grace <= 0) {
+            // hidden behind new trees while he flies: he has lost them for a
+            // moment (behind the ones where he lost them last, he finds them)
+            lostFor = LOST_SECONDS;
+            lostAt = key;
             god.stop();
             god.emote('exclaim', LOST_SECONDS * 1000, 26);
-          } else if (mode === 'chase') {
-            target = [lead.x, lead.y];
-          } else if (mode === 'lost') {
-            god.stop();
-            if (modeFor <= 0) {
-              mode = 'wander';
-              modeFor = WANDER_SECONDS;
-              legFor = 0;
-              target = wanderTo();
-            }
-          } else if (modeFor <= 0 || spotted) {
-            // and then straight at them again
-            mode = 'chase';
-            target = [lead.x, lead.y];
           }
-          if (mode !== 'lost') {
-            const dx = target[0] - god.x;
-            const dy = target[1] - god.y;
+          if (lostFor > 0) {
+            god.stop();
+          } else {
+            // then straight at them again, as fast as they run: at the one in
+            // the open if only one is hidden
+            const who = other.visible && spot !== null && otherSpot === null ? other : lead;
+            const dx = who.x - god.x;
+            const dy = who.y - god.y;
             const left = Math.hypot(dx, dy);
-            legFor += 0.1;
-            if (mode === 'wander' && (left < 12 || legFor > 3)) {
-              legFor = 0;
-              target = wanderTo();
-            } else if (left < 6) {
-              god.stop();
-            } else {
-              const speed = mode === 'chase' ? CHARACTERS.adam.speed * RUN : GOD_WANDER_SPEED;
-              god.move((dx / left) * speed, (dy / left) * speed);
-            }
+            const speed = CHARACTERS.adam.speed * RUN;
+            if (left < 6) god.stop();
+            else god.move((dx / left) * speed, (dy / left) * speed);
           }
           hud.setTimer(remaining, seconds, hidden ? t('stealth.hidden') : t('stealth.exposed'));
           if (remaining <= 0) finish();
@@ -1307,7 +1276,8 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     // walk to a spot beside the leader (never on top of them)
     const side = f.x < leader.x ? -1 : 1;
     const tx = leader.x + side * this.followGap;
-    const ty = leader.y + 6;
+    // while they hide, level with the leader or a little behind (further up), to be hidden too
+    const ty = leader.y + (this.godFlies ? -6 : 6);
     const dx = tx - f.x;
     const dy = ty - f.y;
     const gap = Math.hypot(dx, dy);

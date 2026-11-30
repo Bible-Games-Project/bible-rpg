@@ -446,28 +446,25 @@ $1 play at `WALK_FPS` 15 at the player's
   only sends the player back, as many times as it takes (it no longer
   passes by itself after a few failures), and the canonical conversation
   always happens.
-  Since 2026-11-29 (the maintainer's design, replacing his round, hunches
-  and hearing): he flies like the spirit in Noah (`flyGod`, `setGodFlying`:
-  bobbing, leaning, ADD blend at 0.62, his glow following; a tree he flies
-  behind fades as for Adam and Eve) straight after them at their running
-  speed; when both are in cover an exclamation mark shows over him for
-  1.5 s, he searches slowly at random for 4 s (`LOST_SECONDS`,
-  `WANDER_SECONDS`) and then comes straight at them again, so they must
-  change hiding place. Any tree or bush hides (`hidingSpot`: where its
-  canopy fades for them, or a cover radius); whenever he is flying (chasing
-  or searching) and the one being played is behind a tree other than the
-  one where he last lost them, he stops with the "!" again (`lostAt`). He goes by the
-  one being played (the follower counts as hidden with a hidden leader).
-  Only his reaching either of them (`CATCH_DISTANCE`) is a catch: being
-  seen in his light for 0.6 s was one too and caught them every time (the
-  maintainer); the player coming out of cover ends his slow search at once
-  and he flies fast after them again (the maintainer). His column of light shows only
+  The maintainer's design (2026-11-29/30, replacing his round, hunches,
+  hearing and being seen): he flies like the spirit in Noah (`flyGod`,
+  `setGodFlying`: bobbing, leaning, ADD blend at 0.62, his glow following;
+  a tree he flies behind fades as for Adam and Eve) straight after them at
+  their running speed. Whenever BOTH are hidden behind trees or bushes other
+  than those where he last lost them (`lostAt`), an exclamation mark shows
+  over him and he stays still 1.5 s (`LOST_SECONDS`), then flies straight
+  at them again (no random search: the maintainer did not want it), so they
+  go from tree to tree. Any tree or bush hides (`hidingSpot`, generous:
+  behind it where its canopy fades, beside the trunk, or a cover radius);
+  the follower keeps level with the leader while they hide so it hides too.
+  Only his reaching either of them (`CATCH_DISTANCE`) is a catch (being
+  seen caught them every time). His column of light shows only
   at his first appearance (`godLight(true, true)`) and fades once he moves;
   the glow and the motes stay. He comes and leaves with a fade (`appear`,
   `vanish`). The hiding starts where Adam and
   Eve reach the grove's arrow (`groveEntry`), without moving them (the
-  maintainer did not want them teleported), with the LORD God coming in a
-  little west, on the near bank of the river (`godHideStart`); "Run and
+  maintainer did not want them teleported), with the LORD God coming from
+  across the river, at the west edge of the view (`godHideStart`); "Run and
   hide!" fills the middle of the screen (`hud.banner`). A catch fades out
   and puts all three back where that attempt began (`stage` in
   `stealth()`). Afterwards the camera glides to him as he walks up, stays

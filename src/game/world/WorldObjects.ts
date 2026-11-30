@@ -442,12 +442,19 @@ export class WorldObjects {
 
   /**
    * Where someone standing at x, y hides (mission 8): behind any tree or bush
-   * (where its canopy fades for them) or close by something with a cover
-   * radius; the place as a key ("x,y" of what hides them), or null.
+   * (where its canopy fades for them), beside its trunk under the leaves, or
+   * close by something with a cover radius; the place as a key ("x,y" of
+   * what hides them), or null. Generous: the maintainer found trees that did
+   * not hide.
    */
   hidingSpot(x: number, y: number): string | null {
-    for (const t of this.trees) if (y < t.y - 4 && Phaser.Geom.Rectangle.Contains(t.bounds, x, y - 40)) return `${t.x},${t.y}`;
-    return this.covers.find((c) => Math.hypot(c.x - x, (c.y - y) * 1.3) < c.r)?.key ?? null;
+    for (const t of this.trees) {
+      if (y < t.y - 4 && Phaser.Geom.Rectangle.Contains(t.bounds, x, y - 40)) return `${t.x},${t.y}`;
+      // beside the trunk, level with it, under the canopy's spread
+      const half = Math.max(30, t.bounds.width * 0.32);
+      if (Math.abs(x - t.x) < half && y >= t.y - 4 && y < t.y + 16) return `${t.x},${t.y}`;
+    }
+    return this.covers.find((c) => Math.hypot(c.x - x, (c.y - y) * 1.3) < c.r * 1.2)?.key ?? null;
   }
 
   /** Trunks between two points block the line of sight (hiding behind a tree). */

@@ -93,9 +93,9 @@ export const POINTS: Record<string, Pt> = {
   adamSerpent: [3080, 1700],
   serpentBranch: [3010, 1450],
   sewingStone: [2690, 2010],
-  // where the LORD God comes into the grove when they hide (mission 8): a
-  // little west of his round, on the near bank of the river
-  godHideStart: [2150, 2230],
+  // where the LORD God comes from when they hide (mission 8): across the
+  // river, at the west edge of the view from the grove's entry (the maintainer)
+  godHideStart: [1680, 2300],
   // the way into the grove (mission 8's arrow): the hiding starts there
   groveEntry: [2470, 2420],
   eveGrove: [2440, 2460],
