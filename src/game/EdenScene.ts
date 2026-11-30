@@ -64,7 +64,7 @@ const TINTS: Record<TimeOfDay, { color: number; alpha: number }> = {
 /** Hiding (mission 8): how far ahead of the LORD God his sight reaches past his feet. */
 const SIGHT_AHEAD = 70;
 /** Hiding: how long he stays still with the exclamation mark once they have hidden. */
-const LOST_SECONDS = 1.5;
+const LOST_SECONDS = 1;
 /** He catches them by coming this close (world px), in the open or behind cover. */
 const CATCH_DISTANCE = 40;
 /** How far he leans flying sideways while hiding (radians, as the spirit in Noah). */
@@ -1151,10 +1151,13 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           const spot = this.objects.hidingSpot(lead.x, lead.y);
           const otherSpot = other.visible ? this.objects.hidingSpot(other.x, other.y) : spot;
           const hidden = spot !== null && otherSpot !== null;
-          // he catches them by reaching them, in the open or in cover
+          // he catches them by reaching either of them, in the open or in
+          // cover (the maintainer: Adam or Eve, not only the one played); a
+          // little further up and down, where he and they overlap on screen
+          const reach = (p: Actor) => Math.hypot(p.x - god.x, (p.y - god.y) * 0.65);
           let caught = false;
           for (const p of [lead, other]) {
-            if (p.visible && Phaser.Math.Distance.Between(p.x, p.y, god.x, god.y) < CATCH_DISTANCE) caught = true;
+            if (p.visible && reach(p) < CATCH_DISTANCE) caught = true;
           }
           if (caught && grace <= 0) {
             found = hidden;
@@ -1175,10 +1178,13 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
           }
           if (lostFor > 0) {
             god.stop();
+            // a hiding place they reach while he stands still does not stop
+            // him again: never more than 1 s at a time (the maintainer)
+            if (key !== null) lostAt = key;
           } else {
-            // then straight at them again, as fast as they run: at the one in
-            // the open if only one is hidden
-            const who = other.visible && spot !== null && otherSpot === null ? other : lead;
+            // then straight at them again, as fast as they run: at the
+            // nearer of the two (either is caught)
+            const who = other.visible && reach(other) < reach(lead) ? other : lead;
             const dx = who.x - god.x;
             const dy = who.y - god.y;
             const left = Math.hypot(dx, dy);

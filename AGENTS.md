@@ -452,13 +452,15 @@ $1 play at `WALK_FPS` 15 at the player's
   a tree he flies behind fades as for Adam and Eve) straight after them at
   their running speed. Whenever BOTH are hidden behind trees or bushes other
   than those where he last lost them (`lostAt`), an exclamation mark shows
-  over him and he stays still 1.5 s (`LOST_SECONDS`), then flies straight
+  over him and he stays still 1 s (`LOST_SECONDS`; a new hiding place
+  reached while he stands still does not stop him again), then flies straight
   at them again (no random search: the maintainer did not want it), so they
   go from tree to tree. Any tree or bush hides (`hidingSpot`, generous:
   behind it where its canopy fades, beside the trunk, or a cover radius);
   the follower keeps level with the leader while they hide so it hides too.
-  Only his reaching either of them (`CATCH_DISTANCE`) is a catch (being
-  seen caught them every time). His column of light shows only
+  Only his reaching either of them (`CATCH_DISTANCE`, Adam or Eve, not only
+  the one played; he flies at the nearer) is a catch (being seen caught
+  them every time). His column of light shows only
   at his first appearance (`godLight(true, true)`) and fades once he moves;
   the glow and the motes stay. He comes and leaves with a fade (`appear`,
   `vanish`). The hiding starts where Adam and
