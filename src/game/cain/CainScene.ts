@@ -174,6 +174,9 @@ export class CainScene extends Phaser.Scene {
   private altarThings: Phaser.GameObjects.GameObject[] = [];
   private altarFire: Phaser.GameObjects.Sprite | null = null;
   private smoke: Phaser.Time.TimerEvent | null = null;
+  /** the fire on Cain's altar (fanned by the player in mission 3) and its low smoke */
+  private cainFire: Phaser.GameObjects.Sprite | null = null;
+  private cainSmoke: Phaser.Time.TimerEvent | null = null;
   private npcsTalk = true;
   private chaseState: ChaseState | null = null;
   private healthBar!: Phaser.GameObjects.Graphics;
@@ -217,6 +220,8 @@ export class CainScene extends Phaser.Scene {
     this.altarThings = [];
     this.altarFire = null;
     this.smoke = null;
+    this.cainFire = null;
+    this.cainSmoke = null;
     this.npcsTalk = true;
     this.chaseState = null;
     input.setAttack(false);
@@ -752,19 +757,22 @@ export class CainScene extends Phaser.Scene {
   }
 
   /** What lies on the altars: Cain's basket of produce, Abel's fat, the fire. */
-  setAltars(state: { cain: boolean; abel: boolean; fire?: 'none' | 'burning' | 'embers' }): void {
+  setAltars(state: { cain: boolean; abel: boolean; fire?: 'none' | 'small' | 'burning' | 'embers'; cainFire?: 'none' | 'small' | 'embers' }): void {
     for (const o of this.altarThings) o.destroy();
     this.altarThings = [];
     this.smoke?.remove();
     this.smoke = null;
     this.altarFire = null;
+    this.cainSmoke?.remove();
+    this.cainSmoke = null;
+    this.cainFire = null;
     const top = this.world.altarTop;
     if (state.cain) this.altarThings.push(sized(this.add.image(top.cain[0], top.cain[1] + 2, 'cain-basket').setOrigin(0.5, 1).setDepth(POINTS.altarCain[1] + 1)));
     // the fat laid in the middle of the altar's top, big enough to see; the fire burns on it
     if (state.abel && state.fire !== 'embers') {
       for (const [dx, dy] of [[-10, -3], [10, -2], [0, 1]]) this.altarThings.push(this.add.image(top.abel[0] + dx, top.abel[1] + dy, 'cain-fat').setOrigin(0.5, 1).setScale(ART * 1.3).setDepth(POINTS.altarAbel[1] + 1));
     }
-    if (state.fire === 'burning' || state.fire === 'embers') {
+    if (state.fire && state.fire !== 'none') {
       const big = state.fire === 'burning';
       const key = big ? 'cain-fire-big' : 'cain-fire';
       const a = MANIFEST.sprites[key];
@@ -773,14 +781,39 @@ export class CainScene extends Phaser.Scene {
       f.play(`${key}:loop`);
       this.altarFire = f;
       this.altarThings.push(f);
-      // the smoke going up from Abel's offering
-      this.smoke = this.time.addEvent({ delay: big ? 260 : 700, loop: true, callback: () => this.puff(top.abel[0], top.abel[1] - (big ? 40 : 16), big ? 0.6 : 0.35) });
+      // the smoke going up from Abel's offering, straight up to heaven
+      const strong = state.fire !== 'embers';
+      this.smoke = this.time.addEvent({ delay: big ? 260 : strong ? 420 : 700, loop: true, callback: () => this.puff(top.abel[0], top.abel[1] - (big ? 40 : 16), big ? 0.6 : strong ? 0.5 : 0.35) });
     }
+    if (state.cainFire && state.cainFire !== 'none') {
+      const a = MANIFEST.sprites['cain-fire'];
+      const f = this.add.sprite(top.cain[0], top.cain[1] - 2, 'cain-fire').setOrigin(a.anchorX / a.frameWidth, 1).setScale(ART * (state.cainFire === 'small' ? 0.45 : 0.6)).setDepth(POINTS.altarCain[1] + 2);
+      f.play('cain-fire:loop');
+      this.cainFire = f;
+      this.altarThings.push(f);
+      this.cainSmoke = this.time.addEvent({ delay: 650, loop: true, callback: () => this.puffLow(top.cain[0], top.cain[1] - 10, 0.4) });
+    }
+  }
+
+  /**
+   * Cain's fire, fanned (mission 3: `k` from 0 to 1, how far): it grows and
+   * smokes more, but its smoke never rises; it creeps low over the ground
+   * (an inspired picture of Genesis 4:5, the maintainer's choice).
+   */
+  fanCain(k: number): void {
+    const f = this.cainFire;
+    if (!f) return;
+    const top = this.world.altarTop;
+    const s = ART * (0.45 + 0.45 * k);
+    this.tweens.add({ targets: f, scale: s, duration: 220, ease: 'Back.easeOut' });
+    this.cainSmoke?.remove();
+    this.cainSmoke = this.time.addEvent({ delay: 650 - 330 * k, loop: true, callback: () => this.puffLow(top.cain[0], top.cain[1] - 10 - 10 * k, 0.4 + 0.2 * k) });
   }
 
   /** The fire coming on Abel's offering (Genesis 4:4): it flares up. */
   kindleAltar(): void {
-    this.setAltars({ cain: true, abel: true, fire: 'burning' });
+    const cainFire = this.cainFire ? 'embers' : 'none';
+    this.setAltars({ cain: true, abel: true, fire: 'burning', cainFire });
     const f = this.altarFire;
     if (!f) return;
     const s = f.scaleX;
@@ -792,7 +825,18 @@ export class CainScene extends Phaser.Scene {
   private puff(x: number, y: number, alpha: number): void {
     if (settings.get().reduceMotion && Math.random() < 0.6) return;
     const m = this.add.image(x + (Math.random() - 0.5) * 10, y, 'fx-mist').setDepth(DEPTH_OVERLAY - 160).setAlpha(alpha).setScale(0.35);
-    this.tweens.add({ targets: m, y: y - 150 - Math.random() * 60, x: m.x + 30 + Math.random() * 40, scale: 1.2, alpha: 0, duration: 3200, onComplete: () => m.destroy() });
+    // straight up (Abel's offering; the maintainer: the smoke that rises)
+    this.tweens.add({ targets: m, y: y - 200 - Math.random() * 70, x: m.x + (Math.random() - 0.5) * 16, scale: 1.2, alpha: 0, duration: 3600, onComplete: () => m.destroy() });
+  }
+
+  /** Smoke that will not rise: it sinks back and spreads low, grey (Cain's fire). */
+  private puffLow(x: number, y: number, alpha: number): void {
+    if (settings.get().reduceMotion && Math.random() < 0.6) return;
+    const side = Math.random() < 0.5 ? -1 : 1;
+    const m = this.add.image(x + (Math.random() - 0.5) * 8, y, 'fx-mist').setDepth(POINTS.altarCain[1] + 3).setAlpha(alpha).setScale(0.3).setTint(0x8c8478);
+    this.tweens.add({ targets: m, y: y - 16, duration: 700, ease: 'Sine.easeOut' });
+    this.tweens.add({ targets: m, y: y + 34, delay: 700, duration: 2300, ease: 'Sine.easeIn' });
+    this.tweens.add({ targets: m, x: m.x + side * (50 + Math.random() * 50), scaleX: 1.5, scaleY: 0.8, alpha: 0, duration: 3000, onComplete: () => m.destroy() });
   }
 
   private steamRising(): void {

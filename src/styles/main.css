@@ -2587,3 +2587,95 @@ select:focus-visible {
   transform: scale(1.5);
   opacity: 0;
 }
+
+/* Fanning the fire (Cain and Abel, mission 3; FireRhythm.ts): low on the
+   screen, so the altars and their smoke stay in sight */
+.fire-rhythm {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18px + var(--safe-b, 0px));
+  transform: translateX(-50%);
+  width: min(calc(380px * var(--ui-scale)), calc(100% - 24px));
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.35s;
+}
+
+.fire-rhythm.out {
+  opacity: 0;
+}
+
+.fire-rhythm .panel-title {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.fire-help {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--ivory-dim);
+}
+
+.fire-bar {
+  position: relative;
+  height: 18px;
+  background: #1a120c;
+  border: 2px solid var(--gold-dim);
+}
+
+.fire-bar.good {
+  border-color: var(--gold-bright);
+}
+
+.fire-bar.miss {
+  border-color: var(--danger);
+}
+
+.fire-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(#e8a03a, #b4511e);
+  opacity: 0.75;
+  transition: left 0.2s;
+}
+
+.fire-spark {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 22px;
+  margin-left: -3px;
+  background: #fff1c4;
+  box-shadow: 0 0 6px #ffd27a;
+}
+
+.fire-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-xs);
+}
+
+.fire-count {
+  min-width: 3em;
+  font-weight: bold;
+  color: var(--gold-bright);
+}
+
+.fire-time {
+  flex: 1;
+  height: 6px;
+  background: #1a120c;
+  border: 1px solid var(--gold-dim);
+}
+
+.fire-time .fill {
+  height: 100%;
+  background: var(--gold);
+}

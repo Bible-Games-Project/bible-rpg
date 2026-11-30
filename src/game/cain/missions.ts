@@ -7,6 +7,7 @@ import type { Pt } from '../../data/eden/map';
 import type { InteractSpec } from '../WorldApi';
 import { ui } from '../bridge';
 import { openHarvestPuzzle } from '../../ui/HarvestPuzzle';
+import { openFireRhythm } from '../../ui/FireRhythm';
 import type { Brother, CainScene } from './CainScene';
 import GEN from '../../data/cain/generatedArt.json';
 
@@ -72,7 +73,7 @@ function useOnce(w: CainScene, spec: Omit<InteractSpec, 'onUse'> & { onUse?: () 
 function stage(w: CainScene, n: number, place: boolean): void {
   const active = MISSIONS[n - 1].active;
   w.world.produce.forEach((_, i) => w.setPicked(i, n >= 2));
-  w.setAltars({ cain: n >= 2, abel: n >= 3, fire: n >= 4 ? 'embers' : 'none' });
+  w.setAltars({ cain: n >= 2, abel: n >= 3, fire: n >= 4 ? 'embers' : 'none', cainFire: n >= 4 ? 'embers' : 'none' });
   LAMBS.forEach((_, i) => w.setLamb(i, n < 3 || i >= LAMBS_TO_OFFER));
   w.penFlock(n >= 3);
   w.showJawbone(n <= 4);
@@ -111,6 +112,9 @@ function stage(w: CainScene, n: number, place: boolean): void {
  * first tree and the second, and the seconds for it */
 const HARVEST_LINES = [4, 6];
 const HARVEST_SECONDS = 30;
+/** fanning Cain's fire (mission 3): good beats to end it, and the most seconds it lasts */
+const FIRE_BEATS = 6;
+const FIRE_SECONDS = 15;
 
 const MISSIONS: CainMission[] = [
   // 1 — the offering asked for; Cain gathers the fruit of the ground
@@ -328,8 +332,19 @@ const MISSIONS: CainMission[] = [
       w.abel.hold(...STAFF);
       w.cameraSnap();
       await w.cameraTo([POINTS.godAltars[0], POINTS.godAltars[1] + 80], 1);
+      // the brothers kindle their offerings, and the player fans Cain's fire:
+      // however well, its smoke stays low while Abel's goes straight up (an
+      // inspired picture the maintainer chose; the text only says the LORD
+      // had respect to one and not to the other)
+      w.sfx('flame');
+      w.setAltars({ cain: true, abel: true, fire: 'small', cainFire: 'small' });
       await w.fade(0, 900);
       w.music('solemn');
+      await w.wait(600);
+      await openFireRhythm({ goal: FIRE_BEATS, seconds: FIRE_SECONDS, onBeat: (good, n) => good && w.fanCain(n / FIRE_BEATS) });
+      await w.wait(1800);
+      w.cain.emote('question', 1800, -10);
+      await w.wait(1400);
       await w.appear(w.god, POINTS.godAltars, 'down', { beam: true });
       await w.wait(500);
       w.sfx('flame');

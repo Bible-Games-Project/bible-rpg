@@ -1,4 +1,10 @@
 {
+  "fire": {
+    "title": "Fan the fire of your offering",
+    "help": "Press {key} (or click) when the spark is in the glow",
+    "helpTouch": "Tap when the spark is in the glow",
+    "count": "{n}/{total}"
+  },
   "chapter": { "title": "Cain and Abel", "reference": "Genesis 4" },
   "missions": {
     "m01": {

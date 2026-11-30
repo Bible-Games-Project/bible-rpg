@@ -740,6 +740,13 @@ $1 play at `WALK_FPS` 15 at the player's
   have five slots. Abel runs in the chase (`ABEL_FLEE_STRIDE`). Characters
   run from 1.15× their walk speed. Conversations never pause when the
   player walks away (the maintainer: "que fluya").
+- cain.m03 opens with both offerings burning ('small' fires, `setAltars`
+  `cainFire`) and a short rhythm game (`src/ui/FireRhythm.ts`, `FIRE_BEATS`
+  good beats or `FIRE_SECONDS`, no failing): E, a click or a tap while the
+  spark is in the glow fans Cain's fire (`fanCain`), yet its smoke
+  (`puffLow`) always sinks and spreads while Abel's rises straight up. An
+  inspired picture the maintainer chose (Genesis 4 does not say how the
+  LORD showed respect); grain offerings were burned too (Leviticus 2).
 - Cain's basket of produce is generated art (`cain-basket`); the drawn one
   did not fit the style.
 - Images: `node tools/art/gen_images.mjs run <jobs> --jobs art/prompts/cain.json
