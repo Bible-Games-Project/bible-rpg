@@ -28,7 +28,7 @@ type Cell = [number, number];
 
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 
-export function openHarvestPuzzle(opts: { goal: number; seconds: number }): Promise<boolean> {
+export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** this tree fills the basket: say so when won */ last?: boolean }): Promise<boolean> {
   return new Promise((resolve) => {
     let handle: OverlayHandle | null = null;
     let closed = false;
@@ -168,7 +168,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number }): Prom
       over = true;
       audio.play('correct');
       feedback.className = 'feedback good';
-      feedback.textContent = t('harvest.done');
+      feedback.textContent = t(opts.last ? 'harvest.done' : 'harvest.good');
       await wait(1100);
       close(true);
     };

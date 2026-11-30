@@ -119,6 +119,6 @@ export interface WorldApi {
   stealth(seconds: number): Promise<void>;
   namingPuzzle(animalIds: string[]): Promise<string[]>;
   /** The harvest (match three): true when `goal` fruit are gathered in time, false when left. */
-  harvestPuzzle(goal: number, seconds: number): Promise<boolean>;
+  harvestPuzzle(goal: number, seconds: number, last?: boolean): Promise<boolean>;
   chapterComplete(): Promise<void>;
 }

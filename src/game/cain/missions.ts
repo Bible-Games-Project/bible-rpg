@@ -152,9 +152,10 @@ const MISSIONS: CainMission[] = [
       const update = () => w.objective(step('m01', 'gather', { n: total - left().length, total }), () => left().map((p) => p.at), { markAll: true });
       update();
       // the fruit trees open the harvest first, as in Eden (the maintainer):
-      // 4 lines of three at the first tree, 6 at the second
-      let harvesting = false;
-      let harvests = 0;
+      // 4 lines of three at the first tree, 6 at the second. A tree won is
+      // taken at once, so it never opens again (the maintainer could replay
+      // the left one without end)
+      const won = new Set<number>();
       await new Promise<void>((resolve) => {
         w.world.produce.forEach((p, i) => {
           const gather = async () => {
@@ -176,18 +177,15 @@ const MISSIONS: CainMission[] = [
             at: p.at,
             radius: 72,
             prompt: () => t(p.kind === 'fruit' ? 'prompt.pick' : 'prompt.gather'),
-            enabled: () => !p.picked,
+            enabled: () => !p.picked && !won.has(i),
             onUse: async () => {
               if (p.kind !== 'fruit') return gather();
-              if (harvesting) return;
-              harvesting = true;
-              void (async () => {
-                const ok = await openHarvestPuzzle({ goal: HARVEST_LINES[Math.min(harvests, HARVEST_LINES.length - 1)], seconds: HARVEST_SECONDS });
-                harvesting = false;
-                if (!ok || p.picked) return;
-                harvests++;
-                await gather();
-              })();
+              // still busy while it is open: nothing else starts meanwhile
+              const goal = HARVEST_LINES[Math.min(won.size, HARVEST_LINES.length - 1)];
+              const ok = await openHarvestPuzzle({ goal, seconds: HARVEST_SECONDS, last: left().length === 1 });
+              if (!ok || p.picked || won.has(i)) return;
+              won.add(i);
+              await gather();
             },
           });
         });

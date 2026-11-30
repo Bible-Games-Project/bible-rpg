@@ -1215,8 +1215,8 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
     return openNamingPuzzle(items);
   }
 
-  harvestPuzzle(goal: number, seconds: number): Promise<boolean> {
-    return openHarvestPuzzle({ goal, seconds });
+  harvestPuzzle(goal: number, seconds: number, last?: boolean): Promise<boolean> {
+    return openHarvestPuzzle({ goal, seconds, last });
   }
 
   chapterComplete(): Promise<void> {

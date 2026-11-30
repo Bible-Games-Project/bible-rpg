@@ -612,7 +612,9 @@ const m05: MissionDef = {
               harvesting = true;
               void (async () => {
                 const lines = HARVEST_LINES[Math.min(harvests, HARVEST_LINES.length - 1)];
-                const ok = await w.harvestPuzzle(lines, HARVEST_SECONDS);
+                // "the basket is full" only when this tree fills it (the maintainer)
+                const last = w.count('fruit') + w.fruitOf([id]).length >= FRUIT_GOAL;
+                const ok = await w.harvestPuzzle(lines, HARVEST_SECONDS, last);
                 harvesting = false;
                 if (!ok) return;
                 harvests++;

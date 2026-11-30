@@ -302,6 +302,7 @@
     "count": "{n}/{total}",
     "timeUp": "Time's up! Try again.",
     "done": "The basket is full!",
+    "good": "Well done!",
     "leave": "Leave"
   },
   "stealth": {
