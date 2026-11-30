@@ -1437,34 +1437,32 @@ export class CainScene extends Phaser.Scene {
     this.barkedAt = this.time.now;
   }
 
-  /** The dog barks: heard, and seen at its mouth (sound lines widening out
-   * and fading), for a player with the sound off (the maintainer). */
+  /** The dog barks: heard, and seen at its mouth as three short pixel
+   * strokes fanning out, in two steps (the maintainer: pixel and simple, for
+   * a player with the sound off). */
   bark(): void {
     audio.variant('bark', { pitch: 0.95 + Math.random() * 0.1 });
     const d = this.dog;
     if (!d.visible) return;
     const g = this.add.graphics().setDepth(DEPTH_OVERLAY - 10);
-    const st = { k: 0 };
-    const draw = () => {
+    // the strokes in art pixels from the mouth: up, ahead, down
+    const STROKES = [[[1, -2], [2, -3]], [[1, 0], [2, 0], [3, 0]], [[1, 2], [2, 3]]];
+    const P = 2;
+    const draw = (out: number) => {
       g.clear();
       const s = d.sprite;
       const dir = s.flipX ? -1 : 1;
-      const mx = d.x + dir * s.displayWidth * 0.4;
-      const my = d.topY() + s.displayHeight * 0.3;
-      const a0 = dir > 0 ? -0.75 : Math.PI - 0.75;
-      for (let i = 0; i < 3; i++) {
-        const r = 4 + i * 5 + st.k * 7;
-        const alpha = (1 - st.k) * (1 - i * 0.22);
-        for (const [w, c, a] of [[4, 0x1c140c, alpha * 0.55], [2, 0xfff3d6, alpha]] as const) {
-          g.lineStyle(w, c, a);
-          g.beginPath();
-          g.arc(mx, my, r, a0, a0 + 1.5);
-          g.strokePath();
-        }
-      }
+      const mx = Math.round(d.x + dir * s.displayWidth * 0.4);
+      const my = Math.round(d.topY() + s.displayHeight * 0.3);
+      const px = STROKES.flat().map(([x, y]) => [mx + dir * (x + out) * P - (dir < 0 ? P : 0), my + y * P] as const);
+      g.fillStyle(0x1c140c, 0.7);
+      for (const [x, y] of px) g.fillRect(x - 1, y - 1, P + 2, P + 2);
+      g.fillStyle(0xfff3d6, 1);
+      for (const [x, y] of px) g.fillRect(x, y, P, P);
     };
-    draw();
-    this.tweens.add({ targets: st, k: 1, duration: 520, ease: 'Sine.easeOut', onUpdate: draw, onComplete: () => g.destroy() });
+    draw(0);
+    this.time.delayedCall(130, () => draw(1));
+    this.time.delayedCall(330, () => g.destroy());
   }
 
   /**
