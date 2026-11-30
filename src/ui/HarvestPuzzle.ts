@@ -41,6 +41,10 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
     let left = opts.seconds;
     let busy = false;
     let over = false;
+    /** the round is won: it can no longer be left, only closed as won (the
+     * maintainer lost a won tree pressing Leave in the moment before it closed) */
+    let done = false;
+    const leave = h('button', { class: 'btn', onclick: () => close(false) }, t('harvest.leave')) as HTMLButtonElement;
     let selected: Cell | null = null;
     let cursor: Cell = [0, 0];
     let keyboard = false;
@@ -166,6 +170,8 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
 
     const won = async () => {
       over = true;
+      done = true;
+      leave.hidden = true;
       audio.play('correct');
       feedback.className = 'feedback good';
       feedback.textContent = t(opts.last ? 'harvest.done' : 'harvest.good');
@@ -193,6 +199,11 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
         for (const [r, c] of found) grid[r][c]!.el.classList.add('pop');
         audio.play('pickup', { pitch: 1 + Math.min(combo - 1, 5) * 0.08 });
         collected = Math.min(opts.goal, collected + lines);
+        // reached in the middle of a cascade: it is won already
+        if (collected >= opts.goal) {
+          done = true;
+          leave.hidden = true;
+        }
         show();
         await wait(200);
         for (const [r, c] of found) {
@@ -327,7 +338,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
     }, 100);
 
     const close = (ok: boolean) => {
-      if (closed) return;
+      if (closed || (done && !ok)) return;
       closed = true;
       window.clearInterval(timer);
       window.removeEventListener('keydown', onKey, true);
@@ -343,7 +354,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
       h('div', { class: 'harvest-stats' }, count, h('div', { class: 'harvest-time' }, bar)),
       board,
       feedback,
-      h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => close(false) }, t('harvest.leave'))),
+      h('div', { class: 'actions' }, leave),
     );
     handle = openOverlay(box, () => close(false));
     reset();
