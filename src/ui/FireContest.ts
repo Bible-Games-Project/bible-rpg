@@ -363,9 +363,11 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       if (text) banner.textContent = text;
       banner.classList.toggle('big', state === 'count');
     };
+    let counted = -1;
     const setState = (s: State) => {
       state = s;
       since = 0;
+      counted = -1;
       el.dataset.state = s;
     };
     const showCounts = () => {
@@ -486,6 +488,11 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       }
       if (state === 'count') {
         const n = 3 - Math.floor(since / 0.8);
+        // a beat on each number and a call on "Fan!" (the maintainer)
+        if (n !== counted) {
+          counted = n;
+          audio.play(n > 0 ? 'countTick' : 'countGo', { volume: 0.9 });
+        }
         say(n > 0 ? String(n) : t('cain.contest.go'));
         if (since >= 2.4) {
           setState('race');

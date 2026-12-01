@@ -50,6 +50,8 @@ export const SFX = [
   'hit',
   'cut',
   'bark',
+  'countTick',
+  'countGo',
 ] as const;
 
 export type Sfx = (typeof SFX)[number];
@@ -581,6 +583,18 @@ class AudioManager {
         break;
       case 'grow':
         [0, 2, 4, 7, 9, 12].forEach((s, i) => this.tone(523 * Math.pow(2, s / 12), t + i * 0.09, 0.6, 0.04 * v, 'sine'));
+        break;
+      case 'countTick':
+        // a countdown's beat (the fire contest's 3, 2, 1): a knock on a hand drum
+        this.tone(196, t, 0.18, 0.22 * v, 'sine', undefined, 110);
+        this.tone(440, t, 0.12, 0.06 * v, 'triangle');
+        this.noiseBurst(t, 0.05, 0.12 * v, 'bandpass', 1800, 0.6);
+        break;
+      case 'countGo':
+        // and its "go": the drum struck hard, a bright call and a rush of air
+        this.tone(147, t, 0.3, 0.3 * v, 'sine', undefined, 80);
+        [0, 7, 12].forEach((st) => this.tone(587 * Math.pow(2, st / 12), t, 0.45, 0.05 * v, 'triangle'));
+        this.noiseBurst(t, 0.5, 0.12 * v, 'bandpass', 900, 0.8);
         break;
       case 'flame':
         this.noiseBurst(t, 1.2, 0.08 * v, 'bandpass', 700, 0.5);
