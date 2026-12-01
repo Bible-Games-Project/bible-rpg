@@ -665,3 +665,36 @@ export function drawKnife(): Drawing {
   return { frames: [p], ax: 7, ay: 6 };
 }
 
+
+/**
+ * A hand fan of dried palm leaf (mission 3, the brothers fanning their
+ * offerings): pleated ribs spread from the top of a short wooden handle,
+ * their tips scalloped. Drawn upright, held by the handle's foot.
+ */
+export function drawFan(): Drawing {
+  const w = 44;
+  const h = 54;
+  const p = new Pixels(w, h);
+  const cx = 22;
+  const hy = 30;
+  const R = 26;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = x + 0.5 - cx;
+      const dy = y + 0.5 - hy;
+      const r = Math.hypot(dx, dy);
+      const ang = Math.atan2(dx, -dy);
+      if (r < 2 || Math.abs(ang) > 1.3) continue;
+      // the pleats: a ridge every few degrees, the leaf's tips at the ridges
+      const ridge = (Math.cos(ang * 15) + 1) / 2;
+      if (r > R - (1 - ridge) * 3.4) continue;
+      const v = 0.3 + 0.5 * ridge + 0.12 * (r / R) - (ang > 0 ? 0.08 : 0);
+      p.set(x, y, tone(STRAW, v, x, y));
+    }
+  }
+  // the binding where the ribs meet, and the handle below it
+  limb(p, cx, h - 2, cx, hy - 1, 3.6, 2.8, (x, y, a) => tone(BARK, 0.6 - a * 0.35, x, y));
+  for (let x = cx - 2; x <= cx + 1; x++) p.set(x, hy + 2, BARK[1]);
+  p.outline(STRAW[0]);
+  return { frames: [p], ax: cx, ay: h - 1 };
+}

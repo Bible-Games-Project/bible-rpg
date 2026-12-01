@@ -268,6 +268,7 @@ export class CainScene extends Phaser.Scene {
     cam.setBounds(0, 0, WORLD_W, WORLD_H);
     cam.setRoundPixels(false);
     cam.setBackgroundColor(NIGHT_BACKGROUND);
+    this.closeK = 1;
     this.applyZoom();
     this.scale.on('resize', this.applyZoom, this);
     this.cameraFollow();
@@ -326,9 +327,34 @@ export class CainScene extends Phaser.Scene {
     input.setAttack(false);
   }
 
+  /** How much closer than play the camera is drawn (closeUp()). */
+  private closeK = 1;
+
+  /** The camera drawn closer (`k` > 1, a contest to watch) or back to play (1). */
+  closeUp(k: number, ms = 900): Promise<void> {
+    return new Promise((resolve) => {
+      const o = { v: this.closeK };
+      this.tweens.add({
+        targets: o,
+        v: k,
+        duration: settings.get().reduceMotion ? 1 : ms,
+        ease: 'Sine.easeInOut',
+        onUpdate: () => {
+          this.closeK = o.v;
+          this.cameras.main.setZoom(this.viewZoom() * o.v);
+        },
+        onComplete: () => {
+          this.closeK = k;
+          this.applyZoom();
+          resolve();
+        },
+      });
+    });
+  }
+
   private applyZoom(): void {
     if (!this.cameras?.main) return; // the scene has stopped
-    const z = this.viewZoom();
+    const z = this.viewZoom() * this.closeK;
     for (const key of this.textures.getTextureKeys()) {
       const perPixel = z * textureScale(key);
       const smooth = key.startsWith('fx-') || key === 'tiles-extruded' || key === 'cain-tiles-extruded';
@@ -808,6 +834,16 @@ export class CainScene extends Phaser.Scene {
     this.tweens.add({ targets: f, scale: s, duration: 220, ease: 'Back.easeOut' });
     this.cainSmoke?.remove();
     this.cainSmoke = this.time.addEvent({ delay: 650 - 330 * k, loop: true, callback: () => this.puffLow(top.cain[0], top.cain[1] - 10 - 10 * k, 0.4 + 0.2 * k) });
+  }
+
+  /** Abel's fire, fanned (mission 3, `k` from 0 to 1): it grows, and its smoke goes up thicker and higher. */
+  fanAbel(k: number): void {
+    const f = this.altarFire;
+    if (!f) return;
+    const top = this.world.altarTop;
+    this.tweens.add({ targets: f, scale: ART * (0.7 + 0.3 * k), duration: 220, ease: 'Back.easeOut' });
+    this.smoke?.remove();
+    this.smoke = this.time.addEvent({ delay: 420 - 170 * k, loop: true, callback: () => this.puff(top.abel[0], top.abel[1] - 16 - 12 * k, 0.5 + 0.12 * k) });
   }
 
   /** The fire coming on Abel's offering (Genesis 4:4): it flares up. */

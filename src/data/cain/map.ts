@@ -67,6 +67,9 @@ export const POINTS: Record<string, Pt> = {
   altarCain: [2160, 1890],
   altarAbel: [2340, 1890],
   godAltars: [2250, 1760],
+  // where the brothers stand to fan their fires (mission 3): Cain on the left, Abel on the right
+  cainFan: [2104, 1902],
+  abelFan: [2396, 1902],
   cainAltar: [2150, 2010],
   abelAltar: [2350, 2010],
   // Abel among his flock (mission 2)

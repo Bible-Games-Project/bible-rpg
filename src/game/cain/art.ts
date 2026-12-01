@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { MANIFEST, assetUrl, charKey, gripKey, shadowKey, type Direction, type PortraitAsset, type SheetAsset } from '../manifest';
 import { Pixels, ramp, type RGB } from './pixels';
 import { DOG_RIG, DOG_RUN_SCALE, dogGallop, enlarge, scaledRig } from './dogRun';
-import { drawAnger, drawFat, drawFire, drawKnife, drawShadow, type Drawing } from './drawings';
+import { drawAnger, drawFan, drawFat, drawFire, drawKnife, drawShadow, type Drawing } from './drawings';
 import { NIGHT_RAMPS, nightPixels, rampAt } from './palette';
 import GEN from '../../data/cain/generatedArt.json';
 
@@ -354,6 +354,8 @@ export function buildCainArt(scene: Phaser.Scene): void {
   addDrawing(scene, 'cain-fat', drawFat(), true, true);
   addGen(scene, 'cain-basket', 'basket', { icon: true, sink: 2, paint: basketTone });
   addDrawing(scene, 'cain-knife', drawKnife(), false, true);
+  // the palm fans of mission 3 (its picture also stands in the contest's panel)
+  addDrawing(scene, 'cain-fan', drawFan(), true, true);
   addGen(scene, 'cain-staff', 'staff', { wood: true });
   addGen(scene, 'cain-grave', 'grave');
   // Abel's sheepdog: its own colours, like the sheep (dimmed at night in CainScene)

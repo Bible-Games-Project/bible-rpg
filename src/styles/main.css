@@ -2595,7 +2595,7 @@ select:focus-visible {
   left: 50%;
   bottom: calc(18px + var(--safe-b, 0px));
   transform: translateX(-50%);
-  width: min(calc(380px * var(--ui-scale)), calc(100% - 24px));
+  width: min(calc(440px * var(--ui-scale)), calc(100% - 24px));
   padding: 10px 14px 12px;
   display: flex;
   flex-direction: column;
@@ -2655,15 +2655,100 @@ select:focus-visible {
   box-shadow: 0 0 6px #ffd27a;
 }
 
-.fire-stats {
+/* the two sides of the contest: Cain (the player) left, Abel right */
+.fire-sides {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fire-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+}
+
+.fire-side.abel {
+  flex-direction: row-reverse;
+}
+
+.fire-side.won {
+  border-color: var(--gold-bright);
+  background: rgba(232, 160, 58, 0.12);
+}
+
+.fire-fan {
+  width: calc(32px * var(--ui-scale));
+  height: calc(40px * var(--ui-scale));
+  image-rendering: pixelated;
+  transform-origin: 50% 92%;
+}
+
+.fire-side.cain .fire-fan {
+  --lean: 1;
+}
+
+.fire-side.abel .fire-fan {
+  --lean: -1;
+  scale: -1 1;
+}
+
+.fire-side.wave .fire-fan {
+  animation: fire-fan-wave 0.46s ease-in-out;
+}
+
+@keyframes fire-fan-wave {
+  20% {
+    rotate: calc(var(--lean) * -30deg);
+  }
+  45% {
+    rotate: calc(var(--lean) * 45deg);
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+.fire-who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
+.fire-side.abel .fire-who {
+  align-items: flex-end;
+}
+
+.fire-name {
   font-size: var(--fs-xs);
+  color: var(--ivory-dim);
+}
+
+.fire-vs {
+  font-size: var(--fs-xs);
+  color: var(--gold-dim);
+}
+
+.fire-first {
+  display: none;
+  font-size: var(--fs-xs);
+  color: var(--gold-bright);
+}
+
+.fire-side.won .fire-first {
+  display: inline;
+}
+
+.fire-bar.idle {
+  opacity: 0.45;
 }
 
 .fire-count {
-  min-width: 3em;
   font-weight: bold;
   color: var(--gold-bright);
 }
