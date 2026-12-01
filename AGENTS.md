@@ -750,12 +750,12 @@ $1 play at `WALK_FPS` 15 at the player's
 - noah.m05–m07 fly the birds in a one-button side-on flight over the flood
   (`src/ui/FloodFlight.ts` via `NoahScene.floodFlight`, a canvas under the
   narration): gaps between mountain tops and low clouds, a touch is a fall
-  into the water and the leg starts again. The raven is slowest and falls
-  into the water at the end (the maintainer's choice, though Genesis 8:7
-  says it went to and fro); dove 1 (normal speed) turns back when Noah calls
+  into the water and the leg starts again. The raven is slowest and at the end
+  flies on out of sight, never back (Genesis 8:7; the maintainer asked for
+  the most biblical ending over it falling into the water); dove 1 (normal speed) turns back when Noah calls
   (`aside('call-back')`, a passive line) and flies home; dove 2 (`olive`,
   fastest, longest, narrower gaps) plucks the leaf on a hilltop and flies
-  home. The maintainer asked to drop the older flight over the map with the
+  home with the leaf drawn at her beak's tip (`BEAK`, per frame). The maintainer asked to drop the older flight over the map with the
   fog over the bird's sight but keep its code (`fly()`, `flightState`,
   `pluckOlive`, unused).
 - Cain's basket of produce is generated art (`cain-basket`); the drawn one

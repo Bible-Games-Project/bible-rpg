@@ -12,8 +12,8 @@ import { uiHost } from './overlays';
  * clouds hang low: the bird flaps (Space, E, W, ↑, a click or a tap) through
  * the gaps between them, and falls into the water if it touches anything.
  *
- * - raven: the slowest; at the end there is no land, and it falls into the
- *   water (the maintainer's choice).
+ * - raven: the slowest; at the end there is no land, and it flies on
+ *   out of sight and does not come back (Genesis 8:7).
  * - dove: normal speed; at the end there is no land, Noah calls her and she
  *   flies the same way back to the ark.
  * - olive: the fastest and longest, with narrower gaps; at the end the olive
@@ -73,6 +73,8 @@ const hash = (n: number) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
+/** the tip of the dove's beak in each flying frame of animal-dove (x, y in the frame) */
+const BEAK: Record<number, [number, number]> = { 3: [34, 25], 4: [34, 25], 5: [34, 24], 6: [33, 24] };
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** a mountain top: its half width on one side (0 left, 1 right) `d` px under the tip, rough */
@@ -128,7 +130,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     const isleCloud: Gate = { x: isle, y: 60 + T.gap / 2, w: 70, seed: 77 };
     const isleHW = (d: number) => Math.min(58, 12 + d * 1.5);
 
-    type State = 'ready' | 'fly' | 'pluck' | 'turn' | 'crash' | 'down' | 'tired' | 'home' | 'over';
+    type State = 'ready' | 'fly' | 'pluck' | 'turn' | 'crash' | 'down' | 'away' | 'home' | 'over';
     let state: State = 'ready';
     let leg: 'out' | 'back' = 'out';
     let bx = WINDOW[0];
@@ -143,6 +145,8 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     let flapAt = -1;
     let from: [number, number] = [0, 0];
     let gone = false;
+    /** the view stops following (the raven flies out of it) */
+    let camLock: number | null = null;
     const drops: { x: number; y: number; vx: number; vy: number; life: number }[] = [];
 
     const say = (text: string | null) => {
@@ -259,7 +263,8 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
           from = [bx, by];
         } else if (leg === 'out' && opts.kind !== 'olive' && bx >= T.length) {
           if (opts.kind === 'raven') {
-            setState('tired');
+            setState('away');
+            camLock = bx - W * 0.3;
             say(t('noah.flight.ravenEnd'));
           } else {
             setState('turn');
@@ -307,16 +312,16 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
           setState('down');
           say(t(touchPadOn() ? 'noah.flight.retryTouch' : 'noah.flight.retry'));
         }
-      } else if (state === 'tired') {
-        // no land anywhere: the raven gives out and falls into the water
-        vy = since < 1.4 ? 18 : Math.min(MAX_FALL, vy + GRAVITY * dt);
-        by += vy * dt;
-        bx += dir * T.speed * 0.4 * dt;
-        if (since > 1.4) spin += dt * 4;
-        if (by > WATER && !gone) {
+      } else if (state === 'away') {
+        // no land anywhere: the raven flies on, to and fro, and does not
+        // come back (Genesis 8:7); the view stays and it flies out of it
+        flapAt = time;
+        vy = 0;
+        by += (70 + Math.sin(since * 2.2) * 18 - by) * Math.min(1, dt * 1.5);
+        bx += T.speed * 1.5 * dt;
+        if (bx - (camLock ?? 0) > W + 40 && !gone) {
           gone = true;
-          splash(bx);
-          finish(1800);
+          finish(1600);
         }
       } else if (state === 'home') {
         // into the window
@@ -480,23 +485,30 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       const f = state === 'down' ? opts.frames[0] : opts.frames[Math.floor(time * (fast ? 16 : 9)) % n];
       ctx.save();
       ctx.translate(Math.round(sx), Math.round(by));
-      const tilt = state === 'crash' || state === 'tired' || state === 'down' ? spin * dir : clamp(vy / 520, -0.45, 0.6) * dir;
+      const tilt = state === 'crash' || state === 'down' ? spin * dir : clamp(vy / 520, -0.45, 0.6) * dir;
       ctx.rotate(tilt);
       // the flying frames face right
       if (dir < 0) ctx.scale(-1, 1);
       ctx.drawImage(opts.sheet, f * opts.frameW, 0, opts.frameW, opts.frameH, -Math.round(opts.frameW / 2), -27, opts.frameW, opts.frameH);
       if (carrying) {
-        ctx.fillStyle = '#6f8a3c';
-        ctx.fillRect(13, -11, 6, 2);
-        ctx.fillStyle = '#9bb55e';
-        ctx.fillRect(15, -12, 3, 1);
+        // the leaf held at the tip of her beak, frame by frame
+        const [tx, ty] = BEAK[f] ?? BEAK[3];
+        const x = tx - Math.round(opts.frameW / 2);
+        const y = ty - 27;
+        ctx.fillStyle = '#4f6a2c';
+        ctx.fillRect(x - 1, y, 2, 1);
+        ctx.fillRect(x + 1, y + 1, 4, 1);
+        ctx.fillRect(x + 4, y + 2, 2, 1);
+        ctx.fillStyle = '#8fae55';
+        ctx.fillRect(x + 1, y + 2, 3, 1);
+        ctx.fillRect(x + 2, y + 3, 2, 1);
       }
       ctx.restore();
     };
 
     const draw = () => {
       const screenX = W * (0.3 + 0.4 * camK);
-      const cam = bx - screenX;
+      const cam = camLock ?? bx - screenX;
       ctx.fillStyle = sky!;
       ctx.fillRect(0, 0, W, WATER);
       drawFar(cam);
@@ -505,7 +517,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       for (const g of gates) drawGate(g, cam);
       if (opts.kind === 'olive') drawIsle(cam);
       drawWater(cam);
-      drawBird(screenX);
+      drawBird(bx - cam);
       ctx.fillStyle = '#d8ecf6';
       for (const d of drops) ctx.fillRect(Math.round(d.x - cam), Math.round(d.y), 2, 2);
     };
