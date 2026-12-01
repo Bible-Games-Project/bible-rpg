@@ -741,9 +741,16 @@ $1 play at `WALK_FPS` 15 at the player's
   run from 1.15× their walk speed. Conversations never pause when the
   player walks away (the maintainer: "que fluya").
 - cain.m03 opens with both offerings burning ('small' fires, `setAltars`
-  `cainFire`) and a short rhythm game (`src/ui/FireRhythm.ts`, `FIRE_BEATS`
-  good beats or `FIRE_SECONDS`, no failing): E, a click or a tap while the
-  spark is in the glow fans Cain's fire (`fanCain`), yet its smoke
+  `cainFire`) and a contest (the maintainer): Cain left of his altar, Abel
+  right of his (`POINTS.cainFan`/`abelFan`), each holding a palm fan
+  (`cain-fan`, `Actor.wave()`), the camera closer (`CainScene.closeUp`,
+  back to 1 before `cameraFollow`). `src/ui/FireRhythm.ts`: Cain's side
+  left (the player: E, click or tap while the spark is in the glow), Abel's
+  right, fanning by himself every `ABEL_FANS` s (`fanAbel`); first to
+  `FIRE_BEATS` is marked, it ends when both are done or `FIRE_SECONDS`
+  run out, no failing. Abel's staff lies down meanwhile. Headless Chromium
+  (max texture 8192) draws the side-facing brothers' shadow sheet (13904 px)
+  as a dark box: not a game bug. However well Cain fans (`fanCain`), his smoke
   (`puffLow`) always sinks and spreads while Abel's rises straight up. An
   inspired picture the maintainer chose (Genesis 4 does not say how the
   LORD showed respect); grain offerings were burned too (Leviticus 2).
