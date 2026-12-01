@@ -369,7 +369,7 @@ export function drawStones(w: number, h: number, rows: number, seed: number, fla
 }
 
 /** A ring of stones with a small fire; `frames` flames, flickering. */
-export function drawFire(frames: number, big = false, hearth = !big): Drawing {
+export function drawFire(frames: number, big = false, hearth = !big, flame = true): Drawing {
   const w = big ? 44 : 34;
   const h = big ? 64 : 44;
   const out: Pixels[] = [];
@@ -389,6 +389,10 @@ export function drawFire(frames: number, big = false, hearth = !big): Drawing {
       limb(p, ax - 10, ay - 2, ax + 9, ay - 5, 4, 3, (x, y, a) => tone(BARK, 0.4 - a * 0.3, x, y));
       limb(p, ax - 8, ay - 6, ax + 10, ay - 1, 4, 3, (x, y, a) => tone(BARK, 0.5 - a * 0.3, x, y));
     }
+    if (!flame) {
+      out.push(p);
+      continue;
+    }
     const fh = big ? 50 : 28;
     const fw = big ? 15 : 9;
     const base = ay - (big ? 6 : 5);
@@ -407,6 +411,12 @@ export function drawFire(frames: number, big = false, hearth = !big): Drawing {
     out.push(p);
   }
   return { frames: out, ax, ay };
+}
+
+/** The hearth of drawFire alone, its stones and logs without the flame
+ * (the fire contest of mission 3, where only the flame grows). */
+export function drawHearth(): Drawing {
+  return drawFire(1, false, true, false);
 }
 
 /** A torch: a pole with a bundle of reeds bound at the top (its flame is

@@ -744,8 +744,12 @@ $1 play at `WALK_FPS` 15 at the player's
   in-world version): `src/ui/FireContest.ts` via `CainScene.fireContest()`,
   a canvas drawn from the chapter's own textures (altars, basket, fat,
   `cain-fire` frames, `cain-fan`, the brothers' idle frames brought to the
-  ART scale). Cain and his altar left, Abel's right; the player is Abel. Each
-  side has its bar: E, click or tap with the spark in the glow fans the fire
+  ART scale). Cain and his altar left, Abel's right; the player is Abel. The
+  fan is in the near hand (`hands` of the sheet): rest in the staff pose with
+  the grip fist over it, a stroke lifts it (work.lift) and pushes it out
+  (work.pour). Each side in its own monochrome tones (`TONES`, fan recoloured
+  too). Only the flame grows: the hearth (`cain-logs`, drawFire without
+  flame) stays under the offering. Only Abel has a bar, Cain only pips: E, click or tap with the spark in the glow fans the fire
   a step bigger (GOAL 8), a miss holds the fan back. Cain fans by himself;
   if he gets there first the race starts again, him a little slower each
   time. Cain's smoke sinks and spreads, Abel's rises (an inspired picture

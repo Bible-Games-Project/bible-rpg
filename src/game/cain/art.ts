@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { MANIFEST, assetUrl, charKey, gripKey, shadowKey, type Direction, type PortraitAsset, type SheetAsset } from '../manifest';
 import { Pixels, ramp, type RGB } from './pixels';
 import { DOG_RIG, DOG_RUN_SCALE, dogGallop, enlarge, scaledRig } from './dogRun';
-import { drawAnger, drawFan, drawFat, drawFire, drawKnife, drawShadow, type Drawing } from './drawings';
+import { drawAnger, drawFan, drawFat, drawFire, drawHearth, drawKnife, drawShadow, type Drawing } from './drawings';
 import { NIGHT_RAMPS, nightPixels, rampAt } from './palette';
 import GEN from '../../data/cain/generatedArt.json';
 
@@ -336,6 +336,7 @@ export function buildCainArt(scene: Phaser.Scene): void {
   addDrawing(scene, 'cain-fire', drawFire(4), false, true);
   addDrawing(scene, 'cain-fire-big', drawFire(2, true), false, true);
   addDrawing(scene, 'cain-flame', drawFire(4, false, false), false, true);
+  addDrawing(scene, 'cain-logs', drawHearth(), false, true);
   addGen(scene, 'cain-torch', 'torch');
   torchLight(scene);
   loop(scene, 'cain-fire', 8);

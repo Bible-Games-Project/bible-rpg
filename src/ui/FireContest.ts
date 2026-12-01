@@ -19,18 +19,36 @@ export interface ContestPicture {
   k?: number;
 }
 
+/** A brother's pose, with where his near hand is (from his foot point, canvas px). */
+export interface ContestPose extends ContestPicture {
+  hand: [number, number];
+}
+
+export interface ContestBrother {
+  /** standing, the fan held ahead at the waist */
+  rest: ContestPose;
+  /** the fist alone in the rest pose, drawn over the fan's handle */
+  grip?: ContestPose;
+  /** the fan lifted before the chest */
+  lift: ContestPose;
+  /** the arm pushed out toward the fire */
+  push: ContestPose;
+}
+
 export interface ContestArt {
-  cain: ContestPicture[];
-  abel: ContestPicture[];
+  cain: ContestBrother;
+  abel: ContestBrother;
   cainAltar: ContestPicture;
   abelAltar: ContestPicture;
   basket: ContestPicture;
   fat: ContestPicture;
   fan: ContestPicture;
-  /** the flame's frames */
+  /** the stones and logs under each offering (they stay; only the flame grows) */
+  hearth: ContestPicture;
+  /** the flame's frames, without the hearth */
   flame: ContestPicture[];
-  /** how far above its foot the top of an altar is */
-  altarTop: number;
+  /** how far above its foot the top of each altar is */
+  altarTop: Record<'cain' | 'abel', number>;
 }
 
 export interface FireContestOptions {
@@ -83,6 +101,32 @@ interface Bit {
   vy: number;
   life: number;
   color: string;
+}
+
+/** each brother's own colours, dark to light (the maintainer: a monochrome
+ * look for each side): Cain's of the tilled earth, Abel's of the wool */
+const TONES: Record<Side, string[]> = {
+  cain: ['#2e1610', '#5e2a1c', '#94472b', '#c9703f', '#efa577'],
+  abel: ['#2c2412', '#6b5528', '#a88a45', '#d8bd72', '#f8e9b8'],
+};
+
+/** A picture in one side's colours: each pixel's lightness on its ramp. */
+function toned(p: ContestPicture, ramp: string[]): ContestPicture {
+  const c = document.createElement('canvas');
+  c.width = p.sw;
+  c.height = p.sh;
+  const x = c.getContext('2d')!;
+  x.drawImage(p.img, p.sx, p.sy, p.sw, p.sh, 0, 0, p.sw, p.sh);
+  const d = x.getImageData(0, 0, p.sw, p.sh);
+  const rgb = ramp.map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
+  for (let i = 0; i < d.data.length; i += 4) {
+    if (!d.data[i + 3]) continue;
+    const l = (0.3 * d.data[i] + 0.59 * d.data[i + 1] + 0.11 * d.data[i + 2]) / 255;
+    const c2 = rgb[Math.min(rgb.length - 1, Math.floor(Math.min(0.999, l * 1.15) * rgb.length))];
+    [d.data[i], d.data[i + 1], d.data[i + 2]] = c2;
+  }
+  x.putImageData(d, 0, 0);
+  return { ...p, img: c, sx: 0, sy: 0 };
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -162,6 +206,8 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
 
     const fresh = (): Fire => ({ level: 0, shown: 0, pos: 0, dir: 1, zoneAt: 0.4, cool: 0, waveAt: -9, waveK: 1, flash: 0, good: true, smokeIn: 0 });
     const fires: Record<Side, Fire> = { cain: fresh(), abel: fresh() };
+    const fans: Record<Side, ContestPicture> = { cain: toned(art.fan, TONES.cain), abel: toned(art.fan, TONES.abel) };
+    const top = (s: Side) => art.altarTop[s];
     const puffs: Puff[] = [];
     const bits: Bit[] = [];
 
@@ -226,7 +272,7 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
         audio.play('flame', { volume: mine ? 0.7 : 0.35, pitch: 0.9 + f.level * 0.05 });
         const p = at();
         const fx = s === 'cain' ? p.cainAltar : p.abelAltar;
-        for (let i = 0; i < 6; i++) bits.push({ x: fx + (Math.random() - 0.5) * 14, y: GY - art.altarTop - 6, vx: (Math.random() - 0.5) * 30, vy: -50 - Math.random() * 60, life: 0.7 + Math.random() * 0.4, color: Math.random() < 0.5 ? '#ffd27a' : '#ff9a3a' });
+        for (let i = 0; i < 6; i++) bits.push({ x: fx + (Math.random() - 0.5) * 14, y: GY - top(s) - 6, vx: (Math.random() - 0.5) * 30, vy: -50 - Math.random() * 60, life: 0.7 + Math.random() * 0.4, color: Math.random() < 0.5 ? '#ffd27a' : '#ff9a3a' });
       } else {
         f.cool = MISS_PAUSE;
         if (mine) audio.play('uiBack', { volume: 0.5 });
@@ -285,7 +331,7 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       f.smokeIn = 0.55 - f.shown * 0.045;
       const p = at();
       const x = s === 'cain' ? p.cainAltar : p.abelAltar;
-      const y = GY - art.altarTop - 12 - f.shown * 4;
+      const y = GY - top(s) - 12 - f.shown * 4;
       const k = 0.6 + f.shown * 0.12;
       if (s === 'abel') puffs.push({ side: s, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 4, vy: -38 - f.shown * 4, r: 4 * k, age: 0, life: 3.4, });
       else puffs.push({ side: s, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 14), vy: -20, r: 4 * k, age: 0, life: 3.2 });
@@ -379,9 +425,9 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       ctx.fillRect(0, GY - 6, W, 1);
     };
 
-    const glow = (x: number, k: number) => {
+    const glow = (s: Side, x: number, k: number) => {
       const r = 34 + k * 9;
-      const y = GY - art.altarTop - 6;
+      const y = GY - top(s) - 6;
       const g = ctx.createRadialGradient(x, y, 2, x, y, r);
       g.addColorStop(0, `rgba(255, 170, 70, ${0.18 + k * 0.025})`);
       g.addColorStop(1, 'rgba(255, 150, 60, 0)');
@@ -389,30 +435,39 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       ctx.fillRect(x - r, y - r, r * 2, r * 2);
     };
 
-    const drawFire = (x: number, f: Fire) => {
+    /** only the flame grows with the fanning; the hearth under it stays */
+    const drawFire = (s: Side, x: number) => {
       const n = art.flame.length;
-      const fr = art.flame[Math.floor(time * 9 + (x > W / 2 ? 2 : 0)) % n];
-      const k = 0.5 + f.shown * 0.2;
-      pic(fr, x, GY - art.altarTop + 2, k);
+      const fr = art.flame[Math.floor(time * 9 + (s === 'abel' ? 2 : 0)) % n];
+      const k = 0.5 + fires[s].shown * 0.2;
+      pic(fr, x, GY - top(s) - 1, k);
     };
 
-    /** the fan's tilt: back, then swept forward to the fire, then upright again */
-    const tilt = (f: Fire) => {
-      const p = (time - f.waveAt) / 0.42;
-      if (p < 0 || p > 1) return 0.15 * Math.sin(time * 1.3);
-      const k = f.waveK;
-      return k * (p < 0.2 ? -0.6 * (p / 0.2) : p < 0.45 ? -0.6 + 1.6 * ((p - 0.2) / 0.25) : 1.0 * (1 - (p - 0.45) / 0.55) ** 2);
+    /**
+     * A brother fanning: the fan lifted before his chest and tipped back,
+     * then the arm pushed out and the fan swept toward the fire, then lifted
+     * again and back to rest. A miss only lifts it and lets it down.
+     */
+    const stroke = (f: Fire): { pose: 'rest' | 'lift' | 'push'; tilt: number } => {
+      const p = (time - f.waveAt) / 0.46;
+      if (p < 0 || p >= 1) return { pose: 'rest', tilt: 0.06 * Math.sin(time * 1.3) };
+      if (f.waveK < 1) return { pose: 'lift', tilt: -0.25 * Math.sin(p * Math.PI) };
+      if (p < 0.22) return { pose: 'lift', tilt: -0.45 * (p / 0.22) };
+      if (p < 0.62) return { pose: 'push', tilt: -0.1 + 0.6 * Math.min(1, (p - 0.22) / 0.2) };
+      return { pose: 'lift', tilt: 0.3 * (1 - (p - 0.62) / 0.38) };
     };
 
     const drawBrother = (s: Side, x: number) => {
-      const frames = art[s];
-      const fr = frames[Math.floor(time * 1.4) % frames.length];
-      // Abel faces left: his right-facing frame, mirrored
+      const b = art[s];
+      const { pose, tilt } = stroke(fires[s]);
+      const fr = b[pose];
+      // Abel faces left: his right-facing frames, mirrored
       const flip = s === 'abel';
-      pic(fr, x, GY, 1, flip);
       const dir = flip ? -1 : 1;
-      const f = fires[s];
-      pic(art.fan, x + dir * 22, GY - 62, 0.8, flip, dir * tilt(f));
+      pic(fr, x, GY, 1, flip);
+      // the fan's handle in his fist, its foot a little under it
+      pic(fans[s], x + dir * fr.hand[0], GY + fr.hand[1] + 5, 0.72, flip, dir * tilt);
+      if (pose === 'rest' && b.grip) pic(b.grip, x, GY, 1, flip);
     };
 
     const drawPuffs = () => {
@@ -430,42 +485,55 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       }
     };
 
-    const drawBar = (s: Side) => {
+    /** how full each fire is: a row of pips under its brother's side */
+    const drawPips = (s: Side) => {
       const f = fires[s];
+      const tone = TONES[s];
       const x = Math.round(barX(s));
+      for (let i = 0; i < GOAL; i++) {
+        const px = x + Math.round(((i + 0.5) / GOAL) * BAR_W) - 5;
+        ctx.fillStyle = tone[0];
+        ctx.fillRect(px - 1, BAR_Y - 13, 12, 7);
+        ctx.fillStyle = i < f.level ? tone[4] : tone[1];
+        ctx.fillRect(px, BAR_Y - 12, 10, 5);
+      }
+    };
+
+    /** the player's bar (Abel's alone: Cain fans by himself), in Abel's tones */
+    const drawBar = () => {
+      const f = fires.abel;
+      const tone = TONES.abel;
+      const x = Math.round(barX('abel'));
       const y = BAR_Y;
-      ctx.fillStyle = f.flash > 0 ? (f.good ? '#ffd98a' : '#c2463a') : '#8a6a3a';
+      ctx.fillStyle = f.flash > 0 ? (f.good ? tone[4] : tone[0]) : tone[2];
       ctx.fillRect(x - 2, y - 2, BAR_W + 4, 14);
-      ctx.fillStyle = '#1a120c';
+      ctx.fillStyle = tone[0];
       ctx.fillRect(x, y, BAR_W, 10);
       if (state === 'race' || state === 'count') {
-        ctx.fillStyle = s === 'abel' ? '#d9822f' : '#9a6a3a';
+        ctx.fillStyle = tone[3];
         ctx.fillRect(x + Math.round(f.zoneAt * BAR_W), y, Math.round(ZONE * BAR_W), 10);
-        ctx.fillStyle = '#e8a03a';
+        ctx.fillStyle = tone[4];
         ctx.fillRect(x + Math.round(f.zoneAt * BAR_W), y, Math.round(ZONE * BAR_W), 2);
       }
       // the spark
-      ctx.fillStyle = f.cool > 0.2 ? '#7d6a55' : '#fff1c4';
+      ctx.fillStyle = f.cool > 0.2 ? tone[1] : '#fffaf0';
       ctx.fillRect(x + Math.round(f.pos * BAR_W) - 2, y - 3, 4, 16);
-      // how full the fire is: a row of pips over the bar
-      for (let i = 0; i < GOAL; i++) {
-        ctx.fillStyle = i < f.level ? '#ffb347' : '#3a2c22';
-        ctx.fillRect(x + Math.round(((i + 0.5) / GOAL) * BAR_W) - 4, y - 10, 8, 4);
-      }
     };
 
     const draw = () => {
       const p = at();
       drawBack();
-      glow(p.cainAltar, fires.cain.shown);
-      glow(p.abelAltar, fires.abel.shown);
+      glow('cain', p.cainAltar, fires.cain.shown);
+      glow('abel', p.abelAltar, fires.abel.shown);
       pic(art.cainAltar, p.cainAltar, GY);
       pic(art.abelAltar, p.abelAltar, GY);
-      // the offerings on top, the fires over them
-      pic(art.basket, p.cainAltar, GY - art.altarTop + 3);
-      for (const [dx, dy] of [[-12, -3], [12, -2], [0, 1]]) pic(art.fat, p.abelAltar + dx, GY - art.altarTop + dy, 1.3);
-      drawFire(p.cainAltar, fires.cain);
-      drawFire(p.abelAltar, fires.abel);
+      // on each altar the stones and logs, the offering laid on them, the flame over it
+      pic(art.hearth, p.cainAltar, GY - top('cain') + 1);
+      pic(art.hearth, p.abelAltar, GY - top('abel') + 1);
+      pic(art.basket, p.cainAltar, GY - top('cain') + 1);
+      for (const [dx, dy] of [[-9, -3], [9, -2], [0, 0]]) pic(art.fat, p.abelAltar + dx, GY - top('abel') + dy, 1.2);
+      drawFire('cain', p.cainAltar);
+      drawFire('abel', p.abelAltar);
       drawBrother('cain', p.cain);
       drawBrother('abel', p.abel);
       drawPuffs();
@@ -473,8 +541,9 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
         ctx.fillStyle = b.color;
         ctx.fillRect(Math.round(b.x), Math.round(b.y), b.color.startsWith('rgba') ? 4 : 1, 1);
       }
-      drawBar('cain');
-      drawBar('abel');
+      drawPips('cain');
+      drawPips('abel');
+      drawBar();
     };
 
     // -------------------------------------------------------------- input

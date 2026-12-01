@@ -9,11 +9,11 @@ import { CHARACTERS } from '../../data/characters';
 import { BOUNDS, ESCAPE, FOLD, LAMBS, PENNED, POINTS, SAFE, SHEEP, WORLD_H, WORLD_W, ZONES } from '../../data/cain/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
-import { openFireContest, type ContestPicture } from '../../ui/FireContest';
+import { openFireContest, type ContestBrother, type ContestPicture, type ContestPose } from '../../ui/FireContest';
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
-import { MANIFEST, sized, textureScale } from '../manifest';
+import { MANIFEST, gripKey, sized, textureScale } from '../manifest';
 import { Actor, DEPTH_OVERLAY, DEPTH_SHADOW, PLAYER_WALK, type Facing } from '../world/Actor';
 import { Atmosphere } from '../world/Atmosphere';
 import { GodLight } from '../world/GodLight';
@@ -825,17 +825,30 @@ export class CainScene extends Phaser.Scene {
       const img = fr.source.image as CanvasImageSource;
       return { img, sx: fr.cutX, sy: fr.cutY, sw: fr.cutWidth, sh: fr.cutHeight, ax: e.anchorX, ay: e.anchorY, k };
     };
-    const brother = (id: string): ContestPicture[] => {
+    // a brother from the side: standing with the fan held ahead at the
+    // waist (his staff pose), the fan lifted before the chest, and pushed out
+    // with the arm (his garden poses), the near hand's point in each
+    const brother = (id: string): ContestBrother => {
       const key = `char:${id}:tunic:right`;
       const sheet = MANIFEST.characters[id]?.tunic?.right;
-      const frames = sheet?.idle?.length ? sheet.idle : [0];
-      return frames.map((i) => {
-        const fr = this.textures.getFrame(key, i);
-        const k = textureScale(key) / ART;
-        return { img: fr.source.image as CanvasImageSource, sx: fr.cutX, sy: fr.cutY, sw: fr.cutWidth, sh: fr.cutHeight, ax: sheet?.anchorX ?? fr.cutWidth / 2, ay: sheet?.anchorY ?? fr.cutHeight, k };
-      });
+      const k = textureScale(key) / ART;
+      const pose = (i: number, grip = false): ContestPose => {
+        const tex = grip ? gripKey(key) : key;
+        const fr = this.textures.getFrame(tex, i);
+        const ax = sheet?.anchorX ?? fr.cutWidth / 2;
+        const ay = sheet?.anchorY ?? fr.cutHeight;
+        const hand = sheet?.hands?.[i] ?? [ax + 20, ay - 80];
+        return { img: fr.source.image as CanvasImageSource, sx: fr.cutX, sy: fr.cutY, sw: fr.cutWidth, sh: fr.cutHeight, ax, ay, k, hand: [(hand[0] - ax) * k, (hand[1] - ay) * k] };
+      };
+      const rest = sheet?.staff?.idle?.[0] ?? 0;
+      return {
+        rest: pose(rest),
+        grip: this.textures.exists(gripKey(key)) ? pose(rest, true) : undefined,
+        lift: pose(sheet?.work?.lift?.[0] ?? rest),
+        push: pose(sheet?.work?.pour?.[0] ?? rest),
+      };
     };
-    const flames = MANIFEST.sprites['cain-fire']?.frames ?? 1;
+    const flames = MANIFEST.sprites['cain-flame']?.frames ?? 1;
     return openFireContest({
       art: {
         cain: brother('cain'),
@@ -845,8 +858,10 @@ export class CainScene extends Phaser.Scene {
         basket: pic('cain-basket'),
         fat: pic('cain-fat'),
         fan: pic('cain-fan'),
-        flame: Array.from({ length: flames }, (_, i) => pic('cain-fire', i)),
-        altarTop: Math.round(34 / ART),
+        hearth: pic('cain-logs'),
+        flame: Array.from({ length: flames }, (_, i) => pic('cain-flame', i)),
+        // the flat tops, above the altars' feet (Abel's altar is the taller)
+        altarTop: { cain: Math.round(34 / ART), abel: Math.round(34 / ART) + 9 },
       },
       cancel: (stop) => this.events.once(Phaser.Scenes.Events.SHUTDOWN, stop),
     });

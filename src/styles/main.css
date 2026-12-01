@@ -2659,12 +2659,12 @@ select:focus-visible {
   align-items: baseline;
   white-space: nowrap;
   font-weight: bold;
-  color: #d8cbb0;
+  color: #efa577;
   text-shadow: 0 1px 0 #000;
 }
 
 .contest-name.abel {
-  color: #ffd27a;
+  color: #f8e9b8;
 }
 
 .contest-count {
