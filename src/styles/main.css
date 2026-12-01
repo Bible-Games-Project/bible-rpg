@@ -2679,3 +2679,120 @@ select:focus-visible {
   height: 100%;
   background: var(--gold);
 }
+
+/* Noah's birds over the flood (src/ui/FloodFlight.ts): under the narration */
+.flood-flight {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  background: #1b2230;
+  opacity: 0;
+  transition: opacity 0.4s;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.flood-flight.in {
+  opacity: 1;
+}
+
+.flight-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.flight-top {
+  position: absolute;
+  top: calc(12px + var(--safe-t, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(360px * var(--ui-scale)), calc(100% - 24px));
+  padding: 8px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.flight-label {
+  font-size: var(--fs-s);
+  font-weight: bold;
+  color: var(--g-100);
+}
+
+.flight-track {
+  position: relative;
+  height: 6px;
+  margin: 0 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.flight-end {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+}
+
+.flight-end.ark {
+  left: 0;
+  background: #7a5434;
+}
+
+.flight-end.goal {
+  left: 100%;
+  background: #8fa0b6;
+}
+
+.flight-end.goal.olive {
+  background: #7b8f58;
+  border-radius: 50%;
+}
+
+.flight-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f4ecd8;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+.flood-flight.raven .flight-dot {
+  background: #2a2e38;
+  box-shadow: 0 0 0 2px #c9d2df;
+}
+
+.flight-dot.leaf {
+  background: #9bb55e;
+}
+
+.flight-banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(10, 14, 22, 0.62);
+  color: var(--g-100);
+  font-size: var(--fs-m);
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+}
+
+#ui:has(.flood-flight) .touch-controls {
+  visibility: hidden;
+}

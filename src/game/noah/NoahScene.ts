@@ -9,6 +9,7 @@ import { CHARACTERS } from '../../data/characters';
 import { ARK, ARK_DOOR, BOUNDS, CITY_HOUSES, FAMILY, PAIRS, POINTS, SINS, WORLD_H, WORLD_W, ZONES } from '../../data/noah/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
+import { openFloodFlight, type FlightKind } from '../../ui/FloodFlight';
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
@@ -1233,6 +1234,35 @@ export class NoahScene extends Phaser.Scene {
     return new Promise((resolve) => {
       this.flight = { kind, left: total, total, called: false, carrying: false, resolve };
     });
+  }
+
+  /**
+   * The birds' flight as the maintainer asked for it (missions 5–7): the
+   * one-button flight over the waters in src/ui/FloodFlight.ts. (The older
+   * flight over the map with the fog over the bird's sight, fly(), stays
+   * here unused.)
+   */
+  floodFlight(kind: FlightKind, label: (leg: 'out' | 'back') => string, onTurn?: () => void): Promise<void> {
+    const key = kind === 'raven' && this.textures.exists('noah-raven') ? 'noah-raven' : 'animal-dove';
+    const a = MANIFEST.sprites['animal-dove'];
+    this.player().stop();
+    return openFloodFlight({
+      kind,
+      sheet: this.textures.get(key).getSourceImage() as CanvasImageSource,
+      frameW: a.frameWidth,
+      frameH: a.frameHeight,
+      frames: a.fly?.length ? a.fly : [3, 4, 5, 6],
+      label,
+      onTurn,
+      cancel: (stop) => this.events.once(Phaser.Scenes.Events.SHUTDOWN, stop),
+    });
+  }
+
+  /** A line said without holding anything up (Noah calling the dove back over the flight). */
+  async aside(id: string): Promise<void> {
+    const raw = tRaw<{ s: string; t: string; ref?: string }[]>(`noah.dialogue.${id}`);
+    if (!Array.isArray(raw)) return;
+    for (const [i, l] of raw.entries()) await ui().dialogue.narrate(this.line(l.s, l.t, l.ref, `noah.${id}.${i}`));
   }
 
   /** Where the bird is in its flight. */

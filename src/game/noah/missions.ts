@@ -29,8 +29,6 @@ const nameOf = (id: string) => t(CHARACTERS[id]?.nameKey ?? id);
 /** the seven days (the maintainer: within seven days); a day of play, in ms */
 const DAY_MS = 80000;
 const FOOD_NEEDED = FOOD.length;
-/** the first dove is called back once half her strength is spent */
-const CALL_AT = 0.6;
 /** where the family stand by the altar after the flood */
 const AFTER: Record<FamilyId, Pt> = {
   'noah-wife': [1790, 1560],
@@ -495,9 +493,10 @@ const MISSIONS: NoahMission[] = [
       w.music('tension');
       // told while the raven flies (the maintainer: narration during the flight, not before it)
       w.time.delayedCall(700, () => void w.scripture('window'));
-      const watch = w.time.addEvent({ delay: 250, loop: true, callback: () => flightObjective(w, 'm05', 'land') });
-      await w.fly('raven');
-      watch.remove();
+      // the maintainer: a one-button flight over the waters; the raven flies
+      // slowest, finds no land and falls into the water
+      w.objective(step('m05', 'land'), null);
+      await w.floodFlight('raven', () => step('m05', 'land'));
       w.objective('', null);
       w.cutscene(true, true);
       await w.say('raven-lost');
@@ -518,30 +517,10 @@ const MISSIONS: NoahMission[] = [
       w.music('peaceful');
       // read as she flies, not before (the maintainer)
       w.time.delayedCall(700, () => void w.scripture('dove'));
-      for (;;) {
-        let calling = false;
-        const watch = w.time.addEvent({
-          delay: 250,
-          loop: true,
-          callback: () => {
-            const f = w.flightState();
-            if (!f) return;
-            if (!f.called && f.left <= f.total * CALL_AT && !calling) {
-              calling = true;
-              w.callBack();
-              void w.say('call-back');
-            }
-            flightObjective(w, 'm06', f.called ? 'back' : 'land');
-          },
-        });
-        const ok = await w.fly('dove');
-        watch.remove();
-        if (ok) break;
-        w.toast(N('toasts.tryAgain'));
-        await w.fade(1, 600);
-        await w.fade(0, 600);
-        w.cutscene(false);
-      }
+      // the maintainer: a one-button flight over the waters at normal speed;
+      // at the end no land, Noah calls her and she flies back to the ark
+      w.objective(step('m06', 'land'), null);
+      await w.floodFlight('dove', (leg) => step('m06', leg === 'out' ? 'land' : 'back'), () => void w.aside('call-back'));
       w.cutscene(true);
       w.objective('', null);
       w.hide(w.dove);
@@ -562,26 +541,10 @@ const MISSIONS: NoahMission[] = [
       w.music('peaceful');
       // read as she flies, not before (the maintainer)
       w.time.delayedCall(700, () => void w.scripture('again'));
-      const [ix, iy] = POINTS.island;
-      for (;;) {
-        const off = w.interact({
-          id: 'olive',
-          at: [ix + 20, iy - 30],
-          radius: 120,
-          prompt: () => N('prompts.olive'),
-          enabled: () => !!w.flightState() && !w.flightState()!.carrying,
-          onUse: () => w.pluckOlive(),
-        });
-        const watch = w.time.addEvent({ delay: 250, loop: true, callback: () => flightObjective(w, 'm07', w.flightState()?.carrying ? 'back' : 'olive') });
-        const ok = await w.fly('olive');
-        watch.remove();
-        off();
-        if (ok) break;
-        w.toast(N('toasts.tryAgain'));
-        await w.fade(1, 600);
-        await w.fade(0, 600);
-        w.cutscene(false);
-      }
+      // the maintainer: the same flight, faster, further and harder, to the
+      // olive tree on a hilltop and back with a leaf
+      w.objective(step('m07', 'olive'), null);
+      await w.floodFlight('olive', (leg) => step('m07', leg === 'out' ? 'olive' : 'back'));
       w.cutscene(true, true);
       w.objective('', null);
       await w.scripture('olive');
@@ -897,13 +860,6 @@ const MISSIONS: NoahMission[] = [
   },
 ];
 
-/** The flight's objective, with the bird's strength left (the maintainer: a flight counter). */
-function flightObjective(w: NoahScene, m: string, s: 'land' | 'back' | 'olive'): void {
-  const f = w.flightState();
-  if (!f) return;
-  const target: Pt | null = s === 'back' ? [ARK.x - 40, ARK.y - 210] : s === 'olive' ? [POINTS.island[0] + 20, POINTS.island[1] - 30] : null;
-  w.objective(`${step(m, s)} · ${N('hud.strength', { s: Math.ceil(f.left) })}`, target);
-}
 
 /**
  * The seven days (Genesis 7:1–10): Noah calls his house, takes of all food

@@ -722,6 +722,16 @@
     "look": "Look into the tent",
     "cover": "Cover your father"
   },
+  "flight": {
+    "help": "Space, E or click: flap your wings",
+    "helpTouch": "Tap to flap your wings",
+    "retry": "Into the water! Space, E or click to try again",
+    "retryTouch": "Into the water! Tap to try again",
+    "noLand": "No dry land anywhere…",
+    "olive": "An olive leaf!",
+    "home": "Back in the ark!",
+    "ravenEnd": "No land anywhere. The raven can fly no more…"
+  },
   "toasts": {
     "spirit": "You are the Spirit of the LORD. Look upon the earth.",
     "axe": "Strike a gopher tree to fell it.",
