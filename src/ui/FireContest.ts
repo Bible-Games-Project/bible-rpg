@@ -85,6 +85,8 @@ interface Fire {
 
 interface Puff {
   side: Side;
+  /** its own shape: where its lumps sit */
+  seed: number;
   x: number;
   y: number;
   vx: number;
@@ -160,6 +162,35 @@ function holding(p: ContestPose, pose: Pose): Held {
   const A = (px: number, py: number) => (px < 0 || py < 0 || px >= w || py >= hgt ? 0 : d.data[(py * w + px) * 4 + 3]);
   const cx = Math.round(p.ax + p.hand[0] / k + FIST_AT[pose][0]);
   const cy = Math.round(p.ay + p.hand[1] / k + FIST_AT[pose][1]);
+  // the sheet's arm turned forward brings the dark strip that ran down its
+  // back with it, and lies along the top of the forearm and fist like a
+  // second arm (the maintainer: the hands too wide, "la mano alejada"): off
+  // the arm where it stands clear of the body, its dark top rows go
+  const lum = (px: number, py: number) => {
+    const i = (py * w + px) * 4;
+    return 0.3 * d.data[i] + 0.59 * d.data[i + 1] + 0.11 * d.data[i + 2];
+  };
+  let ref = 0;
+  for (let py = cy - 3; py <= cy + 3; py++) for (let px = cx - 4; px <= cx + 2; px++) if (A(px, py)) ref = Math.max(ref, lum(px, py));
+  for (let px = 0; px < w; px++) {
+    let py = Math.max(0, cy - 26);
+    while (py <= Math.min(hgt - 1, cy + 12)) {
+      if (!A(px, py)) {
+        py++;
+        continue;
+      }
+      let st = py;
+      while (st > 0 && A(px, st - 1)) st--;
+      let e = py;
+      while (e + 1 < hgt && A(px, e + 1)) e++;
+      if (e - st + 1 <= 18) {
+        let top = st;
+        while (top < e - 5 && lum(px, top) < ref * 0.8) d.data[(top++ * w + px) * 4 + 3] = 0;
+        if (top > st) for (let j = 0; j < 3; j++) d.data[(top * w + px) * 4 + j] = Math.round(d.data[(top * w + px) * 4 + j] * 0.86);
+      }
+      py = e + 1;
+    }
+  }
   // the fist's box: the columns from its middle forward, the run of pixels round its middle row
   let maxX = cx;
   let minY = cy;
@@ -174,8 +205,25 @@ function holding(p: ContestPose, pose: Pose): Held {
     minY = Math.min(minY, t);
     maxY = Math.max(maxY, b);
   }
-  const r = 3;
   const cleared = new Set<number>();
+  // the sheet's hand is the hanging hand turned up, as long as fingers: cut
+  // to a fist's length (the maintainer: the hands too wide)
+  const trim = pose === 'rest' ? 3 : 4;
+  for (let py = minY; py <= maxY; py++) {
+    for (let px = maxX - trim + 1; px <= maxX; px++) {
+      d.data[(py * w + px) * 4 + 3] = 0;
+      cleared.add(py * w + px);
+    }
+  }
+  maxX -= trim;
+  // and a little slimmer: a row off its top and bottom at the front
+  for (const py of [minY, maxY]) {
+    for (let px = maxX - 3; px <= maxX; px++) {
+      d.data[(py * w + px) * 4 + 3] = 0;
+      cleared.add(py * w + px);
+    }
+  }
+  const r = 3;
   for (const [ccy, below] of [[minY + r, false], [maxY + 1 - r, true]] as const) {
     const ccx = maxX + 1 - r;
     for (let py = minY; py <= maxY; py++) {
@@ -208,7 +256,7 @@ function holding(p: ContestPose, pose: Pose): Held {
   const x0 = cx - 4;
   fc.getContext('2d')!.drawImage(c, x0, minY - 1, maxX - x0 + 1, maxY - minY + 3, x0, minY - 1, maxX - x0 + 1, maxY - minY + 3);
   const body = { ...p, img: c, sx: 0, sy: 0 };
-  return { body, fist: { ...body, img: fc }, at: [(cx + 0.5 - p.ax) * k, ((minY + maxY + 1) / 2 - p.ay) * k] };
+  return { body, fist: { ...body, img: fc }, at: [(maxX - 2 - p.ax) * k, ((minY + maxY + 1) / 2 - p.ay) * k] };
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -423,8 +471,8 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       const x = s === 'cain' ? p.cainAltar : p.abelAltar;
       const y = GY - top(s) - 12 - f.shown * 4;
       const k = 0.6 + f.shown * 0.12;
-      if (s === 'abel') puffs.push({ side: s, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 4, vy: -38 - f.shown * 4, r: 4 * k, age: 0, life: 3.4, });
-      else puffs.push({ side: s, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 14), vy: -20, r: 4 * k, age: 0, life: 3.2 });
+      if (s === 'abel') puffs.push({ side: s, seed: Math.random() * 1000, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() - 0.5) * 4, vy: -38 - f.shown * 4, r: 4 * k, age: 0, life: 3.4, });
+      else puffs.push({ side: s, seed: Math.random() * 1000, x: x + (Math.random() - 0.5) * 6, y, vx: (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 14), vy: -20, r: 4 * k, age: 0, life: 3.2 });
     };
 
     const update = (dt: number) => {
@@ -499,6 +547,25 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       }
     };
 
+    /**
+     * An altar's shadow, its footprint on the ground (the maintainer: the
+     * oval under it made it float): wider than the stones and centred back
+     * under them, so it shows at their sides and as a thin dark rim in front,
+     * darker the nearer the stones, its edge soft.
+     */
+    const altarShadow = (x: number, rx: number) => {
+      const cy = GY - 9;
+      for (const [g, al] of [[1, 0.14], [0.88, 0.16], [0.74, 0.22]] as const) {
+        const ex = rx * g;
+        const ey = 10 * g;
+        ctx.fillStyle = `rgba(14, 9, 6, ${al})`;
+        for (let y = -Math.floor(ey); y <= Math.floor(ey); y++) {
+          const w = Math.round(ex * Math.sqrt(Math.max(0, 1 - (y / (ey + 0.5)) ** 2)));
+          if (w > 0) ctx.fillRect(Math.round(x - w), cy + y, w * 2, 1);
+        }
+      }
+    };
+
     const drawBack = () => {
       ctx.fillStyle = sky!;
       ctx.fillRect(0, 0, W, HZ);
@@ -569,17 +636,56 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       pic(h.fist, x, GY, 1, flip);
     };
 
+    const puffAlpha = (p: Puff) => {
+      const k = p.age / p.life;
+      return k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
+    };
+
+    /**
+     * The smoke (the maintainer: the round puffs were too round). Abel's is
+     * one thin column going up, swaying and widening as it rises, drawn row
+     * by row through its puffs; Cain's is low, flat streaks of haze.
+     */
     const drawPuffs = () => {
+      const col = puffs.filter((p) => p.side === 'abel').sort((p, q) => p.age - q.age);
+      for (let i = 0; i + 1 < col.length; i++) {
+        const lo = col[i];
+        const hi = col[i + 1];
+        const y0 = Math.round(hi.y);
+        const y1 = Math.round(lo.y);
+        for (let y = y0; y <= y1; y++) {
+          const t = y1 === y0 ? 0 : (y1 - y) / (y1 - y0);
+          const r = lo.r + (hi.r - lo.r) * t;
+          const al = 0.2 * (puffAlpha(lo) + (puffAlpha(hi) - puffAlpha(lo)) * t);
+          const rise = Math.max(0, GY - 40 - y);
+          const sway = Math.sin(y * 0.07 - time * 1.3) * Math.min(7, rise * 0.06) + Math.sin(y * 0.19 + time * 0.8) * Math.min(2, rise * 0.03);
+          const x = lo.x + (hi.x - lo.x) * t + sway;
+          // ragged edges and thinner places, the column breaking into wisps
+          const w = r * (0.55 + 0.25 * Math.sin(y * 0.43 + time * 2.1) + 0.2 * Math.sin(y * 0.17 - time * 1.4));
+          const thin = 0.65 + 0.35 * Math.sin(y * 0.29 - time * 2.6);
+          for (const [g, ga] of [[1, 0.45], [0.45, 1]] as const) {
+            const hw = Math.round(w * g);
+            if (hw < 1) continue;
+            ctx.fillStyle = `rgba(232, 232, 240, ${al * ga * thin})`;
+            ctx.fillRect(Math.round(x - hw), y, hw * 2, 1);
+          }
+        }
+      }
       for (const p of puffs) {
-        const k = p.age / p.life;
-        const a = (p.side === 'abel' ? 0.26 : 0.42) * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85);
-        ctx.fillStyle = p.side === 'abel' ? `rgba(232, 232, 240, ${a})` : `rgba(110, 102, 92, ${a})`;
-        const r = Math.round(p.r);
-        // squashed low (Cain's), round (Abel's)
-        const ry = p.side === 'cain' ? Math.max(2, Math.round(r * 0.6)) : r;
-        for (let y = -ry; y <= ry; y++) {
-          const w = Math.round(Math.sqrt(1 - (y / (ry + 0.5)) ** 2) * r);
-          ctx.fillRect(Math.round(p.x - w), Math.round(p.y + y), w * 2, 1);
+        if (p.side !== 'cain') continue;
+        const a = 0.24 * puffAlpha(p);
+        // a few flat streaks of haze, each its own length and drift
+        for (let i = 0; i < 4; i++) {
+          const h1 = hash(p.seed + i * 7.3);
+          const h2 = hash(p.seed + i * 3.1 + 40);
+          const len = Math.round(p.r * (1.2 + 1.6 * h1));
+          const ox = (h2 - 0.5) * p.r * 2 + Math.sin(p.age * 1.3 + i) * 2;
+          const oy = Math.round((i - 1.5) * Math.max(1, p.r * 0.35) + (hash(p.seed + i * 5.7) - 0.5) * 2);
+          for (const [g, ga, th] of [[1, 0.5, 2], [0.6, 1, 1]] as const) {
+            ctx.fillStyle = `rgba(110, 102, 92, ${a * ga})`;
+            const hw = Math.round(len * g);
+            ctx.fillRect(Math.round(p.x + ox - hw), Math.round(p.y + oy), hw * 2, th);
+          }
         }
       }
     };
@@ -624,8 +730,8 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       drawBack();
       glow('cain', p.cainAltar, fires.cain.shown);
       glow('abel', p.abelAltar, fires.abel.shown);
-      shadow(p.cainAltar, 40);
-      shadow(p.abelAltar, 36);
+      altarShadow(p.cainAltar, 58);
+      altarShadow(p.abelAltar, 51);
       pic(art.cainAltar, p.cainAltar, GY);
       pic(art.abelAltar, p.abelAltar, GY);
       // Cain's fruits laid on stones and logs; Abel's fat straight on his altar (the maintainer)

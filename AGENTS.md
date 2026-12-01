@@ -747,14 +747,20 @@ $1 play at `WALK_FPS` 15 at the player's
   ART scale). Cain and his altar left, Abel's right; the player is Abel. The
   fan is in the near hand (`hands` of the sheet): rest in the staff pose, a stroke lifts it (work.lift) and pushes it out
   (work.pour); the fan turns about the fist, and the sheet's square fists get
-  their front corners rounded and are drawn again over the handle
-  (`holding`). Each side in its own monochrome tones (`TONES`, fan recoloured
+  their front corners rounded, trimmed shorter and are drawn again over the
+  handle (`holding`). The side poses turn the arm box forward with the dark
+  strip down its back, which then lies on top of the forearm like a second
+  arm ("la mano alejada"): `holding` drops the arm's dark top rows where it
+  stands clear of the body. Each side in its own monochrome tones (`TONES`, fan recoloured
   too). Only the flame grows: the hearth (`cain-logs`, drawFire without
   flame) stays under Cain's offering only (Abel's fat lies on the altar). The
   ground line (`HZ`) is above the feet so the altars stand on it. Only Abel has a bar, Cain only pips: E, click or tap with the spark in the glow fans the fire
   a step bigger (GOAL 8), a miss holds the fan back. Cain fans by himself;
   if he gets there first the race starts again, him a little slower each
-  time. Cain's smoke sinks and spreads, Abel's rises (an inspired picture
+  time. Cain's smoke sinks and spreads as flat haze streaks, Abel's rises
+  as one swaying column drawn row by row through its puffs (round puffs
+  were "too round"). The altars' shadows are soft footprints wider than
+  the stones (an oval under them made them float). (Abel's rising smoke is an inspired picture
   the maintainer chose; Genesis 4 does not say how the LORD showed respect).
   Then the world fades in with both fires burning and God appears. Headless
   Chromium (max texture 8192) draws the side-facing brothers' shadow sheet
