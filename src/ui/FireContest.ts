@@ -410,6 +410,8 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
         f.zoneAt = 0.06 + Math.random() * (0.88 - ZONE);
         gust(s);
         audio.play('flame', { volume: mine ? 0.7 : 0.35, pitch: 0.9 + f.level * 0.05 });
+        // the player hears each good stroke, a step higher each time (the maintainer)
+        if (mine) audio.play('fanHit', { pitch: Math.pow(2, (f.level - 1) / 12) });
         const p = at();
         const fx = s === 'cain' ? p.cainAltar : p.abelAltar;
         for (let i = 0; i < 6; i++) bits.push({ x: fx + (Math.random() - 0.5) * 14, y: GY - top(s) - 6, vx: (Math.random() - 0.5) * 30, vy: -50 - Math.random() * 60, life: 0.7 + Math.random() * 0.4, color: Math.random() < 0.5 ? '#ffd27a' : '#ff9a3a' });
