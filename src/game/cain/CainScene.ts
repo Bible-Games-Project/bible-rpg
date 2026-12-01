@@ -9,6 +9,7 @@ import { CHARACTERS } from '../../data/characters';
 import { BOUNDS, ESCAPE, FOLD, LAMBS, PENNED, POINTS, SAFE, SHEEP, WORLD_H, WORLD_W, ZONES } from '../../data/cain/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
+import { openFireContest, type ContestPicture } from '../../ui/FireContest';
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
@@ -268,7 +269,6 @@ export class CainScene extends Phaser.Scene {
     cam.setBounds(0, 0, WORLD_W, WORLD_H);
     cam.setRoundPixels(false);
     cam.setBackgroundColor(NIGHT_BACKGROUND);
-    this.closeK = 1;
     this.applyZoom();
     this.scale.on('resize', this.applyZoom, this);
     this.cameraFollow();
@@ -327,34 +327,9 @@ export class CainScene extends Phaser.Scene {
     input.setAttack(false);
   }
 
-  /** How much closer than play the camera is drawn (closeUp()). */
-  private closeK = 1;
-
-  /** The camera drawn closer (`k` > 1, a contest to watch) or back to play (1). */
-  closeUp(k: number, ms = 900): Promise<void> {
-    return new Promise((resolve) => {
-      const o = { v: this.closeK };
-      this.tweens.add({
-        targets: o,
-        v: k,
-        duration: settings.get().reduceMotion ? 1 : ms,
-        ease: 'Sine.easeInOut',
-        onUpdate: () => {
-          this.closeK = o.v;
-          this.cameras.main.setZoom(this.viewZoom() * o.v);
-        },
-        onComplete: () => {
-          this.closeK = k;
-          this.applyZoom();
-          resolve();
-        },
-      });
-    });
-  }
-
   private applyZoom(): void {
     if (!this.cameras?.main) return; // the scene has stopped
-    const z = this.viewZoom() * this.closeK;
+    const z = this.viewZoom();
     for (const key of this.textures.getTextureKeys()) {
       const perPixel = z * textureScale(key);
       const smooth = key.startsWith('fx-') || key === 'tiles-extruded' || key === 'cain-tiles-extruded';
@@ -834,6 +809,47 @@ export class CainScene extends Phaser.Scene {
     this.tweens.add({ targets: f, scale: s, duration: 220, ease: 'Back.easeOut' });
     this.cainSmoke?.remove();
     this.cainSmoke = this.time.addEvent({ delay: 650 - 330 * k, loop: true, callback: () => this.puffLow(top.cain[0], top.cain[1] - 10 - 10 * k, 0.4 + 0.2 * k) });
+  }
+
+  /**
+   * The fire contest (mission 3, the maintainer's minigame): the two altars,
+   * offerings, fires, brothers and fans of this chapter, drawn on their own
+   * screen. Resolves when Abel (the player) wins.
+   */
+  fireContest(): Promise<void> {
+    // every picture at one texture pixel to one screen pixel: the chapter's
+    // art shares one scale, the characters' sheets are brought to it
+    const pic = (key: string, frame: string | number = 0, k = 1): ContestPicture => {
+      const fr = this.textures.getFrame(key, frame);
+      const e = MANIFEST.sprites[key] ?? { anchorX: fr.cutWidth / 2, anchorY: fr.cutHeight };
+      const img = fr.source.image as CanvasImageSource;
+      return { img, sx: fr.cutX, sy: fr.cutY, sw: fr.cutWidth, sh: fr.cutHeight, ax: e.anchorX, ay: e.anchorY, k };
+    };
+    const brother = (id: string): ContestPicture[] => {
+      const key = `char:${id}:tunic:right`;
+      const sheet = MANIFEST.characters[id]?.tunic?.right;
+      const frames = sheet?.idle?.length ? sheet.idle : [0];
+      return frames.map((i) => {
+        const fr = this.textures.getFrame(key, i);
+        const k = textureScale(key) / ART;
+        return { img: fr.source.image as CanvasImageSource, sx: fr.cutX, sy: fr.cutY, sw: fr.cutWidth, sh: fr.cutHeight, ax: sheet?.anchorX ?? fr.cutWidth / 2, ay: sheet?.anchorY ?? fr.cutHeight, k };
+      });
+    };
+    const flames = MANIFEST.sprites['cain-fire']?.frames ?? 1;
+    return openFireContest({
+      art: {
+        cain: brother('cain'),
+        abel: brother('abel'),
+        cainAltar: pic('cain-altar'),
+        abelAltar: pic('cain-altar-b'),
+        basket: pic('cain-basket'),
+        fat: pic('cain-fat'),
+        fan: pic('cain-fan'),
+        flame: Array.from({ length: flames }, (_, i) => pic('cain-fire', i)),
+        altarTop: Math.round(34 / ART),
+      },
+      cancel: (stop) => this.events.once(Phaser.Scenes.Events.SHUTDOWN, stop),
+    });
   }
 
   /** Abel's fire, fanned (mission 3, `k` from 0 to 1): it grows, and its smoke goes up thicker and higher. */

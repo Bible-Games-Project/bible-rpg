@@ -1,13 +1,14 @@
 {
-  "fire": {
-    "title": "Fan your offering: Cain against Abel",
+  "contest": {
+    "title": "The two offerings: fan your fire, Abel!",
     "help": "Press {key} (or click) when the spark is in the glow",
     "helpTouch": "Tap when the spark is in the glow",
     "count": "{n}/{total}",
-    "cain": "Cain (you)",
-    "abel": "Abel",
-    "vs": "against",
-    "first": "First!"
+    "cain": "Cain",
+    "abel": "Abel (you)",
+    "go": "Fan!",
+    "won": "Abel's fire is the first!",
+    "lost": "Cain's fire got there first. Try again!"
   },
   "chapter": { "title": "Cain and Abel", "reference": "Genesis 4" },
   "missions": {

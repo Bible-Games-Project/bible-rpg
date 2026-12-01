@@ -740,20 +740,23 @@ $1 play at `WALK_FPS` 15 at the player's
   have five slots. Abel runs in the chase (`ABEL_FLEE_STRIDE`). Characters
   run from 1.15× their walk speed. Conversations never pause when the
   player walks away (the maintainer: "que fluya").
-- cain.m03 opens with both offerings burning ('small' fires, `setAltars`
-  `cainFire`) and a contest (the maintainer): Cain left of his altar, Abel
-  right of his (`POINTS.cainFan`/`abelFan`), each holding a palm fan
-  (`cain-fan`, `Actor.wave()`), the camera closer (`CainScene.closeUp`,
-  back to 1 before `cameraFollow`). `src/ui/FireRhythm.ts`: Cain's side
-  left (the player: E, click or tap while the spark is in the glow), Abel's
-  right, fanning by himself every `ABEL_FANS` s (`fanAbel`); first to
-  `FIRE_BEATS` is marked, it ends when both are done or `FIRE_SECONDS`
-  run out, no failing. Abel's staff lies down meanwhile. Headless Chromium
-  (max texture 8192) draws the side-facing brothers' shadow sheet (13904 px)
-  as a dark box: not a game bug. However well Cain fans (`fanCain`), his smoke
-  (`puffLow`) always sinks and spreads while Abel's rises straight up. An
-  inspired picture the maintainer chose (Genesis 4 does not say how the
-  LORD showed respect); grain offerings were burned too (Leviticus 2).
+- cain.m03 is a full-screen minigame (the maintainer, after disliking an
+  in-world version): `src/ui/FireContest.ts` via `CainScene.fireContest()`,
+  a canvas drawn from the chapter's own textures (altars, basket, fat,
+  `cain-fire` frames, `cain-fan`, the brothers' idle frames brought to the
+  ART scale). Cain and his altar left, Abel's right; the player is Abel. Each
+  side has its bar: E, click or tap with the spark in the glow fans the fire
+  a step bigger (GOAL 8), a miss holds the fan back. Cain fans by himself;
+  if he gets there first the race starts again, him a little slower each
+  time. Cain's smoke sinks and spreads, Abel's rises (an inspired picture
+  the maintainer chose; Genesis 4 does not say how the LORD showed respect).
+  Then the world fades in with both fires burning and God appears. Headless
+  Chromium (max texture 8192) draws the side-facing brothers' shadow sheet
+  (13904 px) as a dark box: not a game bug.
+- Minigames (`src/ui/minigames.ts`): the HUD Menu button and the tester's
+  mission list sit above them (z 46 over `.overlay.minigame` 44 and the
+  canvas ones at 41); each registers an abort so leaving the game or jumping
+  missions removes it, and they stand still while the pause menu is open.
 - noah.m05–m07 fly the birds in a one-button side-on flight over the flood
   (`src/ui/FloodFlight.ts` via `NoahScene.floodFlight`, a canvas under the
   narration): gaps between mountain tops and low clouds, a touch is a fall

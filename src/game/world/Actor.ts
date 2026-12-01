@@ -334,34 +334,6 @@ export class Actor {
     return i % half === (run ? Math.round(half / 2) : 0);
   }
 
-  /** How far what is held is tipped by wave() (radians, forward the way they look). */
-  private tilt = { v: 0 };
-  private waving: Phaser.Tweens.Tween | null = null;
-
-  /**
-   * A wave of what is held (a fan): tipped back, swept forward, then easing
-   * back upright; `k` how hard (1 a full sweep).
-   */
-  wave(k = 1): void {
-    const t = this.tilt;
-    this.waving?.stop();
-    const o = { p: 0 };
-    this.waving = this.scene.tweens.add({
-      targets: o,
-      p: 1,
-      duration: 460,
-      onUpdate: () => {
-        const p = o.p;
-        t.v = k * (p < 0.2 ? -0.55 * (p / 0.2) : p < 0.45 ? -0.55 + 1.45 * ((p - 0.2) / 0.25) : 0.9 * (1 - (p - 0.45) / 0.55) ** 2);
-        this.refresh();
-      },
-      onComplete: () => {
-        t.v = 0;
-        this.refresh();
-      },
-    });
-  }
-
   /** What is held now (to hold it again later), or null. */
   holding(): [string, 'hand' | 'arms' | 'carry' | 'staff', [number, number]] | null {
     return this.heldArgs;
@@ -697,7 +669,6 @@ export class Actor {
       dy += by * 1.3 + b.lift;
       turn = side ? side * b.turn : (this.facing === 'down' ? 1 : -1) * (b.aim * Math.PI * 0.5 + b.turn * 0.4);
     }
-    if (s === this.heldSprite && this.tilt.v) turn += (this.facing === 'left' ? -1 : 1) * this.tilt.v;
     const job = this.task;
     if (job && s === this.heldSprite && !arms) {
       const side = this.facing === 'left' ? -1 : this.facing === 'right' ? 1 : 0;

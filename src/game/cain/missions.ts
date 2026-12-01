@@ -6,9 +6,7 @@ import { LAMBS, POINTS } from '../../data/cain/map';
 import type { Pt } from '../../data/eden/map';
 import type { InteractSpec } from '../WorldApi';
 import { ui } from '../bridge';
-import { MANIFEST } from '../manifest';
 import { openHarvestPuzzle } from '../../ui/HarvestPuzzle';
-import { openFireRhythm } from '../../ui/FireRhythm';
 import type { Brother, CainScene } from './CainScene';
 import GEN from '../../data/cain/generatedArt.json';
 
@@ -113,17 +111,6 @@ function stage(w: CainScene, n: number, place: boolean): void {
  * first tree and the second, and the seconds for it */
 const HARVEST_LINES = [4, 6];
 const HARVEST_SECONDS = 30;
-/** fanning Cain's fire (mission 3): good beats to end it, and the most seconds it lasts */
-const FIRE_BEATS = 6;
-const FIRE_SECONDS = 20;
-/** Abel fans once every this many seconds (a range): about 11 s for his six */
-const ABEL_FANS: [number, number] = [1.5, 2.1];
-/** the palm fan held by its handle's foot */
-const FAN_GRIP: [number, number] = [0.5, 0.95];
-const FAN_LIFT = { left: -12, right: -12 };
-/** the contest watched from closer than play, the two altars in the middle */
-const CONTEST_VIEW: Pt = [2250, 1830];
-const CONTEST_ZOOM = 1.6;
 
 const MISSIONS: CainMission[] = [
   // 1 — the offering asked for; Cain gathers the fruit of the ground
@@ -335,50 +322,25 @@ const MISSIONS: CainMission[] = [
     active: 'cain',
     opensInDark: true,
     async run(w) {
-      // each beside his own altar with a palm fan, Cain on the left and Abel
-      // on the right, Abel's staff laid down meanwhile (the maintainer: a
-      // contest between the two)
-      w.show(w.cain, POINTS.cainFan, 'right');
-      w.show(w.abel, POINTS.abelFan, 'left');
-      w.abel.hold(null);
-      w.layStaff(true);
-      // lifted to the height of the fire on the altar
-      w.cain.hold('cain-fan', 'hand', FAN_GRIP, FAN_LIFT);
-      w.abel.hold('cain-fan', 'hand', FAN_GRIP, FAN_LIFT);
+      w.show(w.cain, POINTS.cainAltar, 'up');
+      w.show(w.abel, POINTS.abelAltar, 'up');
+      w.layStaff(false);
+      w.abel.hold(...STAFF);
       w.cameraSnap();
-      await w.cameraTo(CONTEST_VIEW, 1);
-      await w.closeUp(CONTEST_ZOOM, 1);
-      // the brothers kindle their offerings and fan them, the player Cain's:
-      // however well, its smoke stays low while Abel's goes straight up (an
-      // inspired picture the maintainer chose; the text only says the LORD
-      // had respect to one and not to the other)
+      await w.cameraTo([POINTS.godAltars[0], POINTS.godAltars[1] + 80], 1);
+      w.setAltars({ cain: true, abel: true });
+      // the two offerings fanned, a contest on its own screen with the
+      // player as Abel; it starts again until Abel wins (the maintainer's
+      // minigame). Cain's smoke stays low there however big his fire grows.
+      await w.fireContest();
+      // back at the altars, both fires burning
       w.sfx('flame');
       w.setAltars({ cain: true, abel: true, fire: 'small', cainFire: 'small' });
+      w.fanCain(1);
+      w.fanAbel(1);
       await w.fade(0, 900);
       w.music('solemn');
-      await w.wait(600);
-      await openFireRhythm({
-        goal: FIRE_BEATS,
-        seconds: FIRE_SECONDS,
-        icon: MANIFEST.sprites['cain-fan']?.file,
-        onBeat: (good, n) => {
-          w.cain.wave(good ? 1 : 0.5);
-          if (good) w.fanCain(n / FIRE_BEATS);
-        },
-        rival: {
-          every: ABEL_FANS,
-          onBeat: (n) => {
-            w.abel.wave(1);
-            w.fanAbel(n / FIRE_BEATS);
-          },
-        },
-      });
       await w.wait(1400);
-      // the fans put down, Abel's staff taken up again
-      w.cain.hold(null);
-      w.abel.hold(...STAFF);
-      w.layStaff(false);
-      await w.wait(400);
       w.cain.emote('question', 1800, -10);
       await w.wait(1400);
       await w.appear(w.god, POINTS.godAltars, 'down', { beam: true });
@@ -396,7 +358,6 @@ const MISSIONS: CainMission[] = [
       await w.say('rebuke');
       await w.vanish(w.god);
       w.flag('offered', true);
-      await w.closeUp(1, 700);
       w.cameraFollow();
       w.cutscene(false);
     },
