@@ -27,8 +27,6 @@ export interface ContestPose extends ContestPicture {
 export interface ContestBrother {
   /** standing, the fan held ahead at the waist */
   rest: ContestPose;
-  /** the fist alone in the rest pose, drawn over the fan's handle */
-  grip?: ContestPose;
   /** the fan lifted before the chest */
   lift: ContestPose;
   /** the arm pushed out toward the fire */
@@ -60,6 +58,8 @@ export interface FireContestOptions {
 const H = 270;
 /** the ground line, where the brothers and the altars stand */
 const GY = 192;
+/** where the ground meets the hills, well above the feet: the altars stand on it */
+const HZ = GY - 32;
 /** good beats to fan a fire full */
 const GOAL = 8;
 /** the glow on the bar: this share of it */
@@ -129,6 +129,88 @@ function toned(p: ContestPicture, ramp: string[]): ContestPicture {
   return { ...p, img: c, sx: 0, sy: 0 };
 }
 
+type Pose = 'rest' | 'lift' | 'push';
+/** the fist's middle from the sheet's hand point, per pose (frame px) */
+const FIST_AT: Record<Pose, [number, number]> = { rest: [-3, -1], lift: [-5, 0], push: [-5, 0] };
+
+interface Held {
+  /** the brother, his fist with its corners rounded */
+  body: ContestPicture;
+  /** the fist alone, drawn again over the fan's handle */
+  fist: ContestPicture;
+  /** the fist's middle from his foot point (canvas px) */
+  at: [number, number];
+}
+
+/**
+ * A pose ready to hold the fan: the sheet's fists are square blocks (the
+ * maintainer: "las manos están como cuadradas"), so their front corners are
+ * rounded off and edged, and the fist is cut out to be drawn over the handle.
+ */
+function holding(p: ContestPose, pose: Pose): Held {
+  const k = p.k ?? 1;
+  const w = p.sw;
+  const hgt = p.sh;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = hgt;
+  const x = c.getContext('2d')!;
+  x.drawImage(p.img, p.sx, p.sy, w, hgt, 0, 0, w, hgt);
+  const d = x.getImageData(0, 0, w, hgt);
+  const A = (px: number, py: number) => (px < 0 || py < 0 || px >= w || py >= hgt ? 0 : d.data[(py * w + px) * 4 + 3]);
+  const cx = Math.round(p.ax + p.hand[0] / k + FIST_AT[pose][0]);
+  const cy = Math.round(p.ay + p.hand[1] / k + FIST_AT[pose][1]);
+  // the fist's box: the columns from its middle forward, the run of pixels round its middle row
+  let maxX = cx;
+  let minY = cy;
+  let maxY = cy;
+  for (let px = cx - 2; px <= cx + 9; px++) {
+    if (!A(px, cy) && !A(px, cy - 1) && !A(px, cy + 1)) continue;
+    maxX = Math.max(maxX, px);
+    let t = cy;
+    while (t > cy - 8 && A(px, t - 1)) t--;
+    let b = cy;
+    while (b < cy + 8 && A(px, b + 1)) b++;
+    minY = Math.min(minY, t);
+    maxY = Math.max(maxY, b);
+  }
+  const r = 3;
+  const cleared = new Set<number>();
+  for (const [ccy, below] of [[minY + r, false], [maxY + 1 - r, true]] as const) {
+    const ccx = maxX + 1 - r;
+    for (let py = minY; py <= maxY; py++) {
+      for (let px = cx; px <= maxX; px++) {
+        const fx = px + 0.5;
+        const fy = py + 0.5;
+        if (fx <= ccx || (below ? fy <= ccy : fy >= ccy)) continue;
+        if ((fx - ccx) ** 2 + (fy - ccy) ** 2 > r * r) {
+          d.data[(py * w + px) * 4 + 3] = 0;
+          cleared.add(py * w + px);
+        }
+      }
+    }
+  }
+  // the new edge a little darker, like the fist's own outline
+  for (let py = minY; py <= maxY; py++) {
+    for (let px = cx; px <= maxX; px++) {
+      const i = (py * w + px) * 4;
+      if (!d.data[i + 3]) continue;
+      if (cleared.has(py * w + px + 1) || cleared.has((py - 1) * w + px) || cleared.has((py + 1) * w + px) || px === maxX) {
+        for (let j = 0; j < 3; j++) d.data[i + j] = Math.round(d.data[i + j] * 0.78);
+      }
+    }
+  }
+  x.putImageData(d, 0, 0);
+  // the fist alone: from its middle a little back to its front
+  const fc = document.createElement('canvas');
+  fc.width = w;
+  fc.height = hgt;
+  const x0 = cx - 4;
+  fc.getContext('2d')!.drawImage(c, x0, minY - 1, maxX - x0 + 1, maxY - minY + 3, x0, minY - 1, maxX - x0 + 1, maxY - minY + 3);
+  const body = { ...p, img: c, sx: 0, sy: 0 };
+  return { body, fist: { ...body, img: fc }, at: [(cx + 0.5 - p.ax) * k, ((minY + maxY + 1) / 2 - p.ay) * k] };
+}
+
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const hash = (n: number) => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -175,13 +257,18 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
 
     let W = 480;
     let sky: CanvasGradient | null = null;
+    let ground: CanvasGradient | null = null;
     const resize = () => {
       const r = el.getBoundingClientRect();
       W = Math.round(clamp((H * (r.width || 16)) / (r.height || 9), 420, 600));
       canvas.width = W;
       canvas.height = H;
       ctx.imageSmoothingEnabled = false;
-      sky = ctx.createLinearGradient(0, 0, 0, GY);
+      ground = ctx.createLinearGradient(0, HZ, 0, H);
+      ground.addColorStop(0, '#2a1f18');
+      ground.addColorStop(0.4, '#3b2b22');
+      ground.addColorStop(1, '#463428');
+      sky = ctx.createLinearGradient(0, 0, 0, HZ);
       sky.addColorStop(0, '#0e1322');
       sky.addColorStop(1, '#2a2c42');
       // the labels over the picture, wherever it is letterboxed
@@ -206,7 +293,10 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
 
     const fresh = (): Fire => ({ level: 0, shown: 0, pos: 0, dir: 1, zoneAt: 0.4, cool: 0, waveAt: -9, waveK: 1, flash: 0, good: true, smokeIn: 0 });
     const fires: Record<Side, Fire> = { cain: fresh(), abel: fresh() };
-    const fans: Record<Side, ContestPicture> = { cain: toned(art.fan, TONES.cain), abel: toned(art.fan, TONES.abel) };
+    // the fan held a little above its handle's foot, so the handle shows under the fist
+    const fans: Record<Side, ContestPicture> = { cain: { ...toned(art.fan, TONES.cain), ay: art.fan.ay - 8 }, abel: { ...toned(art.fan, TONES.abel), ay: art.fan.ay - 8 } };
+    const held = (b: ContestBrother): Record<Pose, Held> => ({ rest: holding(b.rest, 'rest'), lift: holding(b.lift, 'lift'), push: holding(b.push, 'push') });
+    const poses: Record<Side, Record<Pose, Held>> = { cain: held(art.cain), abel: held(art.abel) };
     const top = (s: Side) => art.altarTop[s];
     const puffs: Puff[] = [];
     const bits: Bit[] = [];
@@ -400,29 +490,38 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       ctx.restore();
     };
 
+    /** a soft shadow on the ground under what stands there */
+    const shadow = (x: number, rx: number) => {
+      ctx.fillStyle = 'rgba(10, 6, 4, 0.35)';
+      for (let y = -2; y <= 2; y++) {
+        const w = Math.round(rx * Math.sqrt(1 - (y / 3) ** 2));
+        ctx.fillRect(Math.round(x - w), GY + y - 1, w * 2, 1);
+      }
+    };
+
     const drawBack = () => {
       ctx.fillStyle = sky!;
-      ctx.fillRect(0, 0, W, GY);
+      ctx.fillRect(0, 0, W, HZ);
       ctx.fillStyle = '#c9cfe6';
       for (let i = 0; i < 46; i++) {
         const tw = hash(i + 3) > 0.8 && Math.sin(time * 2 + i) > 0.6;
         ctx.globalAlpha = tw ? 0.4 : 0.85;
-        ctx.fillRect(Math.round(hash(i) * W), Math.round(hash(i + 50) * (GY - 70)), 1, 1);
+        ctx.fillRect(Math.round(hash(i) * W), Math.round(hash(i + 50) * (HZ - 60)), 1, 1);
       }
       ctx.globalAlpha = 1;
       // far hills
       ctx.fillStyle = '#1c2033';
       for (let x = 0; x < W; x += 2) {
-        const y = GY - 34 - Math.round(Math.sin(x * 0.012) * 10 + Math.sin(x * 0.031 + 2) * 5);
-        ctx.fillRect(x, y, 2, GY - y);
+        const y = HZ - 26 - Math.round(Math.sin(x * 0.012) * 10 + Math.sin(x * 0.031 + 2) * 5);
+        ctx.fillRect(x, y, 2, HZ - y);
       }
-      // the ground
-      ctx.fillStyle = '#3b2b22';
-      ctx.fillRect(0, GY - 6, W, H - GY + 6);
-      ctx.fillStyle = '#33251d';
-      for (let i = 0; i < 70; i++) ctx.fillRect(Math.round(hash(i + 9) * W), Math.round(GY - 4 + hash(i + 19) * (H - GY)), 3 + Math.round(hash(i + 29) * 5), 1);
-      ctx.fillStyle = '#4a3729';
-      ctx.fillRect(0, GY - 6, W, 1);
+      // the ground, darker toward the hills
+      ctx.fillStyle = ground!;
+      ctx.fillRect(0, HZ, W, H - HZ);
+      ctx.fillStyle = 'rgba(20, 12, 8, 0.35)';
+      for (let i = 0; i < 90; i++) ctx.fillRect(Math.round(hash(i + 9) * W), Math.round(HZ + 3 + hash(i + 19) * (H - HZ)), 3 + Math.round(hash(i + 29) * 5), 1);
+      ctx.fillStyle = '#2c2019';
+      ctx.fillRect(0, HZ, W, 1);
     };
 
     const glow = (s: Side, x: number, k: number) => {
@@ -448,7 +547,7 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
      * then the arm pushed out and the fan swept toward the fire, then lifted
      * again and back to rest. A miss only lifts it and lets it down.
      */
-    const stroke = (f: Fire): { pose: 'rest' | 'lift' | 'push'; tilt: number } => {
+    const stroke = (f: Fire): { pose: Pose; tilt: number } => {
       const p = (time - f.waveAt) / 0.46;
       if (p < 0 || p >= 1) return { pose: 'rest', tilt: 0.06 * Math.sin(time * 1.3) };
       if (f.waveK < 1) return { pose: 'lift', tilt: -0.25 * Math.sin(p * Math.PI) };
@@ -458,16 +557,16 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
     };
 
     const drawBrother = (s: Side, x: number) => {
-      const b = art[s];
       const { pose, tilt } = stroke(fires[s]);
-      const fr = b[pose];
+      const h = poses[s][pose];
       // Abel faces left: his right-facing frames, mirrored
       const flip = s === 'abel';
       const dir = flip ? -1 : 1;
-      pic(fr, x, GY, 1, flip);
-      // the fan's handle in his fist, its foot a little under it
-      pic(fans[s], x + dir * fr.hand[0], GY + fr.hand[1] + 5, 0.72, flip, dir * tilt);
-      if (pose === 'rest' && b.grip) pic(b.grip, x, GY, 1, flip);
+      shadow(x, 15);
+      pic(h.body, x, GY, 1, flip);
+      // the fan turns about his fist, its handle through it
+      pic(fans[s], x + dir * h.at[0], GY + h.at[1], 0.72, flip, dir * tilt);
+      pic(h.fist, x, GY, 1, flip);
     };
 
     const drawPuffs = () => {
@@ -525,11 +624,12 @@ export function openFireContest(opts: FireContestOptions): Promise<void> {
       drawBack();
       glow('cain', p.cainAltar, fires.cain.shown);
       glow('abel', p.abelAltar, fires.abel.shown);
+      shadow(p.cainAltar, 40);
+      shadow(p.abelAltar, 36);
       pic(art.cainAltar, p.cainAltar, GY);
       pic(art.abelAltar, p.abelAltar, GY);
-      // on each altar the stones and logs, the offering laid on them, the flame over it
+      // Cain's fruits laid on stones and logs; Abel's fat straight on his altar (the maintainer)
       pic(art.hearth, p.cainAltar, GY - top('cain') + 1);
-      pic(art.hearth, p.abelAltar, GY - top('abel') + 1);
       pic(art.basket, p.cainAltar, GY - top('cain') + 1);
       for (const [dx, dy] of [[-9, -3], [9, -2], [0, 0]]) pic(art.fat, p.abelAltar + dx, GY - top('abel') + dy, 1.2);
       drawFire('cain', p.cainAltar);

@@ -13,7 +13,7 @@ import { openFireContest, type ContestBrother, type ContestPicture, type Contest
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
-import { MANIFEST, gripKey, sized, textureScale } from '../manifest';
+import { MANIFEST, sized, textureScale } from '../manifest';
 import { Actor, DEPTH_OVERLAY, DEPTH_SHADOW, PLAYER_WALK, type Facing } from '../world/Actor';
 import { Atmosphere } from '../world/Atmosphere';
 import { GodLight } from '../world/GodLight';
@@ -832,9 +832,8 @@ export class CainScene extends Phaser.Scene {
       const key = `char:${id}:tunic:right`;
       const sheet = MANIFEST.characters[id]?.tunic?.right;
       const k = textureScale(key) / ART;
-      const pose = (i: number, grip = false): ContestPose => {
-        const tex = grip ? gripKey(key) : key;
-        const fr = this.textures.getFrame(tex, i);
+      const pose = (i: number): ContestPose => {
+        const fr = this.textures.getFrame(key, i);
         const ax = sheet?.anchorX ?? fr.cutWidth / 2;
         const ay = sheet?.anchorY ?? fr.cutHeight;
         const hand = sheet?.hands?.[i] ?? [ax + 20, ay - 80];
@@ -843,7 +842,6 @@ export class CainScene extends Phaser.Scene {
       const rest = sheet?.staff?.idle?.[0] ?? 0;
       return {
         rest: pose(rest),
-        grip: this.textures.exists(gripKey(key)) ? pose(rest, true) : undefined,
         lift: pose(sheet?.work?.lift?.[0] ?? rest),
         push: pose(sheet?.work?.pour?.[0] ?? rest),
       };
