@@ -787,6 +787,11 @@ $1 play at `WALK_FPS` 15 at the player's
   drawn as one shape (`cloudPuffs`, the collision is the same puffs; the
   old pointed ones were not read as clouds). A drowned bird sinks slowly,
   tinted by the water, until it is out of the picture.
+  The rocks and the olive's hill are stone drawn once per rock
+  (`stoneArt`, cached): blocks with some cracked seams, lit from the left;
+  the drawn outline is only art, the collision stays `peakHW`/`isleHW`.
+  The ark's house reaches past its window (the window once stood outside
+  it); the olive trunk (`drawTrunk`) forks into two limbs under the crown.
 - Cain's basket of produce is generated art (`cain-basket`); the drawn one
   did not fit the style.
 - Images: `node tools/art/gen_images.mjs run <jobs> --jobs art/prompts/cain.json

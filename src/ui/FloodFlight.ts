@@ -95,9 +95,17 @@ const hash = (n: number) => {
 const BEAK: Record<number, [number, number]> = { 3: [34, 25], 4: [34, 25], 5: [34, 24], 6: [33, 24] };
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-/** a mountain top: its half width on one side (0 left, 1 right) `d` px under the tip, rough */
-const peakHW = (g: Gate, d: number, side: number) =>
-  Math.min(g.w * 0.8, 2 + d * 0.5) + (d > 5 ? Math.round((hash(g.seed + side * 50 + Math.floor(d / 4)) - 0.5) * 4) : 0);
+/**
+ * A mountain top: its half width on one side (0 left, 1 right) `d` px under
+ * the tip. Steep, a shoulder of rock on one side or both, the edge a little
+ * broken.
+ */
+const peakHW = (g: Gate, d: number, side: number) => {
+  const at = 16 + hash(g.seed + side * 13) * 30;
+  const shoulder = hash(g.seed + side * 7) > 0.35 && d > at ? Math.min(6, (d - at) * 0.35) : 0;
+  const rough = d > 4 ? Math.round((hash(g.seed + side * 50 + Math.floor(d / 3)) - 0.5) * 2.4) : 0;
+  return Math.min(g.w * 0.8, 2 + d * 0.5 + shoulder) + rough;
+};
 /**
  * A low cloud hanging from the cloud cover down to `bottom` (the maintainer
  * could not tell what the old pointed ones were): a column of round puffs, a
@@ -421,21 +429,6 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
 
     // ------------------------------------------------------------ drawing
 
-    const rows = (x: number, y0: number, y1: number, hw: (y: number, side: number) => number, fill: (y: number, side: number) => string) => {
-      for (let y = Math.floor(y0); y < y1; y++) {
-        const l = Math.round(hw(y, 0));
-        const r = Math.round(hw(y, 1));
-        if (l > 0) {
-          ctx.fillStyle = fill(y, 0);
-          ctx.fillRect(Math.round(x - l), y, l, 1);
-        }
-        if (r > 0) {
-          ctx.fillStyle = fill(y, 1);
-          ctx.fillRect(Math.round(x), y, r, 1);
-        }
-      }
-    };
-
     /** the clouds' tones: outline, shadow, body, light */
     const CLOUD =
       opts.kind === 'raven'
@@ -483,19 +476,112 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       }
     };
 
+    /**
+     * A mountain top, drawn once (the maintainer asked for better rocks than
+     * the striped cones): lit from the left, its ridge wandering, the stone
+     * grained, broken by a few ledges with their lit lips, a dark outline,
+     * and wet and dark where the water laps at it.
+     */
+    const peaks = new Map<object, { c: HTMLCanvasElement; ox: number; top: number }>();
+    /** stone, darkest to lightest */
+    const STONE = ['#2b2723', '#3a3530', '#49433d', '#59524a', '#6a6258', '#7c7366', '#8f8575', '#a39886', '#b8ad99'];
+    const GRASS = ['#4f6835', '#67823f', '#80995a', '#9db471'];
+    const peakArt = (g: Gate) => stoneArt(g, g.seed, Math.round(g.y + T.gap / 2), Math.ceil(g.w * 0.8) + 4, (d, side) => peakHW(g, d, side), false);
+    /**
+     * Stone from `top` down into the water, `hw` wide each side of the
+     * middle at each depth, drawn once and kept under `key`; `grass` grows
+     * on its top (the olive tree's hill).
+     */
+    const stoneArt = (key: object, seed: number, top: number, ox: number, hw: (d: number, side: number) => number, grass: boolean) => {
+      let art = peaks.get(key);
+      if (art) return art;
+      const g = { seed };
+      const c = document.createElement('canvas');
+      c.width = ox * 2;
+      c.height = WATER + 2 - top;
+      const pc = c.getContext('2d')!;
+      // the stone is broken into blocks (the nearest of some scattered
+      // points), each a little lighter or darker, with cracks between them
+      const CW = 17;
+      const CH = 9;
+      const cell = (i: number, j: number) => {
+        const k = g.seed * 3.7 + i * 17.3 + j * 31.9;
+        return { x: (i + 0.15 + hash(k) * 0.7) * CW, y: (j + 0.15 + hash(k + 1.3) * 0.7) * CH, v: hash(k + 2.9) };
+      };
+      const block = (x: number, y: number) => {
+        // stretched along the slopes so the blocks lie like strata
+        const sx = x;
+        const sy = y + x * 0.35 * Math.sign(x);
+        const ci = Math.floor(sx / CW);
+        const cj = Math.floor(sy / CH);
+        let d1 = Infinity;
+        let d2 = Infinity;
+        let v = 0;
+        let v2 = 0;
+        for (let i = ci - 1; i <= ci + 1; i++)
+          for (let j = cj - 1; j <= cj + 1; j++) {
+            const p = cell(i, j);
+            const dd = (p.x - sx) ** 2 + ((p.y - sy) * 1.4) ** 2;
+            if (dd < d1) [d2, v2, d1, v] = [d1, v, dd, p.v];
+            else if (dd < d2) [d2, v2] = [dd, p.v];
+          }
+        // only some of the seams between blocks are cracked open
+        const open = hash((v + v2) * 91.7) > 0.4;
+        return { v, edge: open ? Math.sqrt(d2) - Math.sqrt(d1) : 9 };
+      };
+      const rows: { l: number; r: number; ridge: number }[] = [];
+      for (let y = 0; y < c.height; y++) {
+        const l = Math.round(hw(y, 0));
+        const r = Math.round(hw(y, 1));
+        const ridge = Math.round(Math.sin(y * 0.09 + g.seed) * Math.min(3, y * 0.12) + (hash(g.seed + Math.floor(y / 9)) - 0.5) * Math.min(2, y * 0.1));
+        rows.push({ l, r, ridge });
+      }
+      const tone = (x: number, y: number) => {
+        const { l, r, ridge } = rows[y];
+        if (x < -l || x >= r) return -1;
+        if (grass && y < 5 + Math.floor(hash(seed + x * 0.37) * 4 + (Math.abs(x) > l * 0.6 ? 3 : 0))) return -2 - (y === 0 ? 3 : x < ridge ? 2 : 1);
+        if (x === -l || x === r - 1) return 0;
+        const b = block(x, y);
+        // lit face left of the ridge, a half tone at it, shade to the right
+        let t = x < ridge - 1 ? 6 : x <= ridge ? 5 : 3;
+        // a bit lighter toward the lit edge, darker toward the shaded one
+        if (x < ridge && x - -l < 3) t += 1;
+        if (x > ridge && r - 1 - x < 3) t -= 1;
+        t += b.v < 0.3 ? -1 : b.v > 0.78 ? 1 : 0;
+        if (b.edge < 1.1 && y > 3) t -= 2;
+        else if (b.edge < 2.2 && y > 3 && x < ridge) t += 1;
+        // speckles
+        const n = hash(g.seed * 0.37 + x * 12.9898 + y * 78.233);
+        if (n > 0.93) t -= 1;
+        else if (n < 0.04) t += 1;
+        if (y < 3) t += 1;
+        // dark and wet where the water laps
+        const wet = WATER - (top + y);
+        if (wet < 7) t -= wet < 3 ? 3 : 2;
+        return clamp(t, 1, STONE.length - 1);
+      };
+      for (let y = 0; y < c.height; y++) {
+        const { l, r } = rows[y];
+        for (let x = -l; x < r; x++) {
+          const t = tone(x, y);
+          if (t === -1) continue;
+          pc.fillStyle = t < -1 ? GRASS[-t - 2] : STONE[t];
+          pc.fillRect(x + ox, y, 1, 1);
+        }
+      }
+      art = { c, ox, top };
+      peaks.set(key, art);
+      return art;
+    };
+
     const drawGate = (g: Gate, cam: number, peak = true) => {
       const x = g.x - cam;
       if (x < -70 || x > W + 70) return;
-      const top = g.y + T.gap / 2;
       drawPuffs(g.puffs, x);
-      if (peak)
-        rows(x, top, WATER + 2, (y, side) => peakHW(g, y - top, side), (y, side) => {
-          const d = y - top;
-          if (WATER - y < 5) return side ? '#3f3a35' : '#5a5148';
-          if (d < 4) return side ? '#8c8273' : '#b3a896';
-          const strata = Math.floor(d / 4 + g.seed) % 5 === 0;
-          return side ? (strata ? '#4f4841' : '#5d554c') : strata ? '#776d60' : '#877c6d';
-        });
+      if (peak) {
+        const a = peakArt(g);
+        ctx.drawImage(a.c, Math.round(x) - a.ox, a.top);
+      }
     };
 
     const drawArk = (cam: number) => {
@@ -508,37 +594,94 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
         ctx.fillStyle = (y - WATER) % 6 === 0 ? '#4a3220' : k < 0.12 ? '#7a5434' : '#5f4129';
         ctx.fillRect(x - 190 + inset, y, 206 - inset * 2, 1);
       }
-      // the house on it, its roof and the window the birds go out of
+      // the house on it, reaching past the window (the maintainer: the window
+      // stood out beyond the ark), its posts, its roof
+      const hx0 = x - 150;
+      const hx1 = x + 18;
       ctx.fillStyle = '#7a5434';
-      ctx.fillRect(x - 150, WATER - 62, 142, 28);
+      ctx.fillRect(hx0, WATER - 62, hx1 - hx0, 28);
       ctx.fillStyle = '#6a4a2e';
-      for (let y = WATER - 58; y < WATER - 34; y += 5) ctx.fillRect(x - 150, y, 142, 1);
+      for (let y = WATER - 58; y < WATER - 34; y += 5) ctx.fillRect(hx0, y, hx1 - hx0, 1);
+      ctx.fillStyle = '#4e3522';
+      for (const px of [hx0, x - 96, x - 42, hx1 - 3]) ctx.fillRect(px, WATER - 62, 3, 28);
+      ctx.fillStyle = '#8a6240';
+      for (const px of [hx0, x - 96, x - 42, hx1 - 3]) ctx.fillRect(px, WATER - 62, 1, 28);
       for (let i = 0; i < 6; i++) {
         ctx.fillStyle = i % 2 ? '#4a3220' : '#583c25';
-        ctx.fillRect(x - 156 + i * 2, WATER - 68 + i, 154 - i * 4, 1);
+        ctx.fillRect(hx0 - 6 + i * 2, WATER - 68 + i, hx1 - hx0 + 14 - i * 4, 1);
       }
       ctx.fillStyle = '#3e2a1a';
-      ctx.fillRect(x - 158, WATER - 63, 158, 2);
-      ctx.fillStyle = '#1d140c';
-      ctx.fillRect(x - 10, WINDOW[1] - 6, 16, 12);
+      ctx.fillRect(hx0 - 8, WATER - 63, hx1 - hx0 + 16, 2);
+      // the window in the wall: its dark opening, a frame round it, a sill
+      const wx = x - 8;
+      const wy = WINDOW[1] - 6;
+      ctx.fillStyle = '#4a3220';
+      ctx.fillRect(wx - 2, wy - 2, 20, 16);
       ctx.fillStyle = '#a07246';
-      ctx.fillRect(x - 11, WINDOW[1] - 7, 18, 1);
+      ctx.fillRect(wx - 1, wy - 1, 18, 14);
+      ctx.fillStyle = '#1d140c';
+      ctx.fillRect(wx, wy, 16, 12);
+      ctx.fillStyle = '#2c1e12';
+      ctx.fillRect(wx, wy, 16, 2);
+      ctx.fillStyle = '#b8875a';
+      ctx.fillRect(wx - 3, wy + 13, 22, 2);
+      ctx.fillStyle = '#5f4129';
+      ctx.fillRect(wx - 3, wy + 15, 22, 1);
+    };
+
+    const BARK = { edge: '#33271a', dark: '#4d3c27', mid: '#6e5839', light: '#8b734f', streak: '#59462e', knot: '#2a1f14' };
+    /** a run of bark from `a` to `b` (screen x) on row `y`, lit from the left */
+    const barkRow = (a: number, b: number, y: number, seed: number) => {
+      const w = b - a;
+      for (let i = 0; i < w; i++) {
+        let col = i === 0 || i === w - 1 ? BARK.edge : i <= 2 && w > 5 ? BARK.light : i >= w - 3 && w > 5 ? BARK.dark : BARK.mid;
+        if (col === BARK.mid && hash(seed + i * 3.1 + Math.floor(y / 3) * 0.7) > 0.72) col = BARK.streak;
+        ctx.fillStyle = col;
+        ctx.fillRect(a + i, y, 1, 1);
+      }
+    };
+    const drawTrunk = (x: number, cy: number) => {
+      const ground = isleTop + 1;
+      const fork = 0.36;
+      const span = ground - (cy + 2);
+      for (let y = ground; y >= cy + 2; y--) {
+        const k = (ground - y) / span;
+        const tx = x + Math.sin(k * 3.4 + 0.4) * 3 - 1;
+        if (k < fork) {
+          // the trunk, its roots flaring out over the rock
+          const w = 10 - k * 5 + (k < 0.14 ? (0.14 - k) * 55 : 0);
+          barkRow(Math.round(tx - w / 2), Math.round(tx + w / 2), y, 11);
+        } else {
+          // two limbs going up and out into the crown
+          const u = k - fork;
+          const w = Math.max(3, 6 - u * 6);
+          const lx = tx - 1 - u * 30;
+          const rx = tx + 2 + u * 24;
+          barkRow(Math.round(lx - w / 2), Math.round(lx + w / 2), y, 23);
+          barkRow(Math.round(rx - w / 2), Math.round(rx + w / 2), y, 37);
+        }
+      }
+      // a knot and a hollow in the old wood
+      const ky = Math.round(ground - span * 0.3);
+      const kx = Math.round(x + Math.sin(0.3 * 3.4 + 0.4) * 3);
+      ctx.fillStyle = BARK.knot;
+      ctx.fillRect(kx, ky, 2, 3);
+      ctx.fillRect(kx - 1, ky + 1, 1, 1);
+      ctx.fillStyle = BARK.light;
+      ctx.fillRect(kx - 1, ky - 1, 3, 1);
     };
 
     const drawIsle = (cam: number) => {
       const x = isle - cam;
       if (!(x > -90 && x < W + 90)) return;
       drawGate(isleCloud, cam, false);
-      rows(x, isleTop, WATER + 2, (y) => isleHW(y - isleTop), (y, side) => (y - isleTop < 3 ? '#7f9a55' : side ? '#5e5244' : '#7c6c58'));
-      // the olive tree
-      // a gnarled trunk, forking under the crown
+      const hill = stoneArt(isleCloud.puffs, 91, isleTop, 64, (d, side) => isleHW(d) + (d > 3 ? Math.round((hash(91 + side * 50 + Math.floor(d / 3)) - 0.5) * 2.4) : 0), true);
+      ctx.drawImage(hill.c, Math.round(x) - hill.ox, hill.top);
+      // the olive tree: a gnarled trunk, thick and twisting, its roots
+      // spread on the rock, forking into two limbs under the crown (the
+      // maintainer asked for a better trunk than the thin wavy line)
       const cy = CANOPY;
-      ctx.fillStyle = '#5a4630';
-      for (let y = cy + 6; y < isleTop + 1; y++) {
-        const k = (y - (cy + 6)) / (isleTop - cy - 6);
-        const tx = Math.round(x + Math.sin(k * 3.2) * 3);
-        ctx.fillRect(tx - 2 - Math.round((1 - k) * 2), y, 4 + Math.round((1 - k) * 2) + (k > 0.85 ? 3 : 0), 1);
-      }
+      drawTrunk(x, cy);
       // the crown in round clumps, silver green
       const clumps: [number, number, number][] = [[-14, 2, 11], [12, 3, 12], [0, -6, 14], [-4, 6, 10], [20, -4, 8], [-22, -2, 7]];
       for (const [shade, dy] of [['#55683f', 1], ['#7b8f58', 0], ['#93a56c', -2]] as [string, number][]) {
