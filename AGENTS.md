@@ -779,7 +779,14 @@ $1 play at `WALK_FPS` 15 at the player's
   fastest, longest, narrower gaps) plucks the leaf on a hilltop and flies
   home with the leaf drawn at her beak's tip (`BEAK`, per frame). The maintainer asked to drop the older flight over the map with the
   fog over the bird's sight but keep its code (`fly()`, `flightState`,
-  `pluckOlive`, unused).
+  `pluckOlive`, unused). The world is not seen between the three flights
+  (the maintainer): the raven's and dove 1's flights pass `stay`, so their
+  screen (the sea, the bird gone) stays up under the lines between missions,
+  its keys and clicks given back, until the next flight takes its place;
+  the olive's flight closes it. The low clouds are columns of round puffs
+  drawn as one shape (`cloudPuffs`, the collision is the same puffs; the
+  old pointed ones were not read as clouds). A drowned bird sinks slowly,
+  tinted by the water, until it is out of the picture.
 - Cain's basket of produce is generated art (`cain-basket`); the drawn one
   did not fit the style.
 - Images: `node tools/art/gen_images.mjs run <jobs> --jobs art/prompts/cain.json

@@ -1255,6 +1255,9 @@ export class NoahScene extends Phaser.Scene {
       label,
       onTurn,
       cancel: (stop) => this.events.once(Phaser.Scenes.Events.SHUTDOWN, stop),
+      // the sea stays up from the raven to the olive leaf (the maintainer: the
+      // world not seen between the three flights); the olive's flight ends it
+      stay: kind !== 'olive',
     });
   }
 

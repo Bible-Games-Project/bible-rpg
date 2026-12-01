@@ -2714,6 +2714,16 @@ select:focus-visible {
   opacity: 1;
 }
 
+/* left up between two flights: only the sea, the game's clicks pass through */
+.flood-flight.kept {
+  pointer-events: none;
+  cursor: default;
+}
+
+.flood-flight.kept .flight-top {
+  visibility: hidden;
+}
+
 .flight-canvas {
   width: 100%;
   height: 100%;

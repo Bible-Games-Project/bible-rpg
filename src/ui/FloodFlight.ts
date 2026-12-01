@@ -38,7 +38,16 @@ export interface FlightOptions {
   onTurn?(): void;
   /** gets a function that takes the flight away unfinished (the scene is left) */
   cancel?(stop: () => void): void;
+  /**
+   * the screen stays up once the flight is over (the sea, the bird gone) and
+   * the next flight takes its place (the maintainer: the world is not seen
+   * between the three flights); its keys and clicks go back to the game
+   */
+  stay?: boolean;
 }
+
+/** a flight's screen left up after it (`stay`), until the next flight or its abort */
+let kept: (() => void) | null = null;
 
 const H = 250;
 const WATER = H - 34;
@@ -68,6 +77,14 @@ interface Gate {
   y: number;
   w: number;
   seed: number;
+  /** the low cloud hanging over the gap, as round puffs (x from the gate's middle) */
+  puffs: Puff[];
+}
+
+interface Puff {
+  x: number;
+  y: number;
+  r: number;
 }
 
 const hash = (n: number) => {
@@ -81,8 +98,37 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** a mountain top: its half width on one side (0 left, 1 right) `d` px under the tip, rough */
 const peakHW = (g: Gate, d: number, side: number) =>
   Math.min(g.w * 0.8, 2 + d * 0.5) + (d > 5 ? Math.round((hash(g.seed + side * 50 + Math.floor(d / 4)) - 0.5) * 4) : 0);
-/** a low cloud: its half width on one side `u` px over its underside, in puffs */
-const cloudHW = (g: Gate, u: number, side: number) => Math.min(g.w / 2 + 12, 7 + u * 1.6) + Math.round(Math.abs(Math.sin(u * 0.16 + g.seed + side * 1.7)) * 6);
+/**
+ * A low cloud hanging from the cloud cover down to `bottom` (the maintainer
+ * could not tell what the old pointed ones were): a column of round puffs, a
+ * rounded underside of two or three of them, the lowest touching `bottom`.
+ */
+function cloudPuffs(seed: number, w: number, bottom: number): Puff[] {
+  const half = w / 2 + 8;
+  const out: Puff[] = [];
+  const n = half > 40 ? 3 : 2;
+  const low = Math.floor(hash(seed + 3) * n);
+  for (let i = 0; i < n; i++) {
+    const r = 10 + hash(seed + i) * 4;
+    const x = (i - (n - 1) / 2) * ((half * 1.5) / n) + (hash(seed + i + 20) - 0.5) * 4;
+    out.push({ x, y: bottom - r - (i === low ? 0 : 2 + hash(seed + i + 40) * 5), r });
+  }
+  let k = 0;
+  // up to the cover: rows of puffs, the side ones bulging out and in by turns
+  let row = 0;
+  for (let y = bottom - 20; y > -14; y -= 13) {
+    for (const side of [-1, 0, 1]) {
+      const r = (side ? 10 : 13) + hash(seed + 60 + k) * 7;
+      const bulge = side ? side * ((row + (side > 0 ? 1 : 0)) % 2 ? 6 : -2) : 0;
+      out.push({ x: side * Math.max(2, half - r * 0.8) + bulge + (hash(seed + 90 + k) - 0.5) * 6, y: y - hash(seed + 120 + k) * 5, r });
+      k++;
+    }
+    row++;
+  }
+  // the upper ones are drawn first, the lower ones over them
+  return out.sort((a, b) => a.y - b.y);
+}
+const inPuffs = (puffs: Puff[], x: number, y: number) => puffs.some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 <= p.r * p.r);
 
 export function openFloodFlight(opts: FlightOptions): Promise<void> {
   return new Promise((resolve) => {
@@ -96,6 +142,13 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     const el = h('div', { class: `flood-flight ${opts.kind}` }, canvas, h('div', { class: 'flight-top panel' }, label, track), banner);
     uiHost().append(el);
     requestAnimationFrame(() => el.classList.add('in'));
+    // the screen the last flight left up goes once this one is over it
+    const before = kept;
+    kept = null;
+    if (before) {
+      el.classList.add('in');
+      window.setTimeout(before, 60);
+    }
 
     let W = 400;
     let sky: CanvasGradient | null = null;
@@ -121,14 +174,16 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     let gy = WATER - 70;
     for (let x = 240; x <= T.length - 140; x += T.spacing + (rnd() - 0.5) * 30) {
       gy = clamp(gy + (rnd() - 0.5) * 140, lo, hi);
-      gates.push({ x, y: gy, w: 30 + rnd() * 14, seed: rnd() * 1000 });
+      const w = 30 + rnd() * 14;
+      const sd = rnd() * 1000;
+      gates.push({ x, y: gy, w, seed: sd, puffs: cloudPuffs(sd, w, gy - T.gap / 2) });
     }
     // the olive tree's hilltop at the end, a cloud low over it
     const isle = opts.kind === 'olive' ? T.length + 90 : NaN;
     const isleTop = WATER - 50;
     /** the middle of the olive tree's crown */
     const CANOPY = isleTop - 40;
-    const isleCloud: Gate = { x: isle, y: 60 + T.gap / 2, w: 70, seed: 77 };
+    const isleCloud: Gate = { x: isle, y: 60 + T.gap / 2, w: 70, seed: 77, puffs: cloudPuffs(77, 70, 60) };
     const isleHW = (d: number) => Math.min(58, 12 + d * 1.5);
 
     type State = 'ready' | 'fly' | 'pluck' | 'turn' | 'crash' | 'down' | 'away' | 'home' | 'over';
@@ -149,6 +204,9 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     /** the view stops following (the raven flies out of it) */
     let camLock: number | null = null;
     const drops: { x: number; y: number; vx: number; vy: number; life: number }[] = [];
+    /** bubbles going up from the drowned bird */
+    const bubbles: { x: number; y: number; t: number }[] = [];
+    let bubbleIn = 0;
 
     const say = (text: string | null) => {
       banner.hidden = !text;
@@ -169,6 +227,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
 
     const ready = () => {
       setState('ready');
+      bubbles.length = 0;
       vy = 0;
       spin = 0;
       if (leg === 'out') {
@@ -210,7 +269,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     };
 
     const blocked = (x: number, y: number) => {
-      for (const g of gates) if (Math.abs(g.x - x) < g.w) if (inGate(g, x, y)) return true;
+      for (const g of gates) if (Math.abs(g.x - x) < g.w + 20) if (inGate(g, x, y)) return true;
       if (opts.kind === 'olive') {
         if (y >= isleTop && Math.abs(x - isle) <= isleHW(y - isleTop)) return true;
         if (inGate(isleCloud, x, y, false)) return true;
@@ -222,7 +281,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       const bottom = g.y - T.gap / 2;
       const side = x < g.x ? 0 : 1;
       if (peak && y >= top && Math.abs(x - g.x) <= peakHW(g, y - top, side)) return true;
-      return y <= bottom && Math.abs(x - g.x) <= cloudHW(g, bottom - y, side);
+      return y <= bottom && inPuffs(g.puffs, x - g.x, y);
     };
     const hits = () => {
       const k = R * 0.7;
@@ -234,7 +293,13 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       setState('over');
       window.setTimeout(() => {
         if (closed) return;
-        close();
+        if (opts.stay) {
+          // the sea stays on screen for the next flight; the game gets its keys back
+          release();
+          say(null);
+          el.classList.add('kept');
+          kept = close;
+        } else close();
         resolve();
       }, ms);
     };
@@ -249,6 +314,12 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
         d.life -= dt;
       }
       for (let i = drops.length - 1; i >= 0; i--) if (drops[i].life <= 0 || drops[i].y > H) drops.splice(i, 1);
+      for (const b of bubbles) {
+        b.t += dt;
+        b.y -= 22 * dt;
+        b.x += Math.sin(b.t * 7) * 0.15;
+      }
+      for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].y < WATER + 2) bubbles.splice(i, 1);
 
       if (state === 'ready') {
         by += Math.sin(time * 4) * 0.15;
@@ -311,7 +382,18 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
         if (by > WATER) {
           splash(bx);
           setState('down');
+          vy = 26;
           say(t(touchPadOn() ? 'noah.flight.retryTouch' : 'noah.flight.retry'));
+        }
+      } else if (state === 'down') {
+        // it sinks slowly to the bottom, out of sight (the maintainer)
+        vy += (9 - vy) * Math.min(1, dt * 2);
+        by += vy * dt;
+        spin += dt * 0.7;
+        bubbleIn -= dt;
+        if (bubbleIn <= 0 && by < H + 12) {
+          bubbleIn = 0.25 + Math.random() * 0.5;
+          bubbles.push({ x: bx + (Math.random() - 0.5) * 8, y: by - 4, t: Math.random() * 3 });
         }
       } else if (state === 'away') {
         // no land anywhere: the raven flies on, to and fro, and does not
@@ -354,19 +436,58 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       }
     };
 
+    /** the clouds' tones: outline, shadow, body, light */
+    const CLOUD =
+      opts.kind === 'raven'
+        ? ['#1c2129', '#2c323d', '#3b4250', '#4a5262']
+        : opts.kind === 'olive'
+          ? ['#4e5068', '#6c6f8a', '#8e8fa8', '#b0abbd']
+          : ['#4d586c', '#6b778e', '#8a95ab', '#a6afc1'];
+    const disc = (cx: number, cy: number, r: number) => {
+      for (let y = -Math.floor(r); y <= Math.floor(r); y++) {
+        const w = Math.round(Math.sqrt(Math.max(0, 1 - (y / (r + 0.5)) ** 2)) * r);
+        if (w > 0) ctx.fillRect(Math.round(cx - w), Math.round(cy + y), w * 2, 1);
+      }
+    };
+    /**
+     * One cloud from its round puffs, as one shape: its outline, the shadow
+     * under each bulge, the body above it and the light on the bulges' tops
+     * (each tone over all the puffs, so no seams show inside it).
+     */
+    const drawPuffs = (puffs: Puff[], ox: number) => {
+      const on = puffs.filter((p) => ox + p.x > -p.r - 2 && ox + p.x < W + p.r + 2);
+      const pass = (list: Puff[], tone: number, grow: number, up: number, k: number, dx = 0) => {
+        ctx.fillStyle = CLOUD[tone];
+        for (const p of list) disc(ox + p.x - p.r * dx, p.y - p.r * up, p.r * k + grow);
+      };
+      pass(on, 0, 1.5, 0, 1);
+      pass(on, 1, 0.5, 0, 1);
+      // lit from the upper left: the shadow shows along the right and under each bulge
+      pass(on, 2, 0, 0.2, 0.86, 0.1);
+      // and the light along its left side, row by row (lit spots on the puffs
+      // looked like polka dots)
+      if (!on.length) return;
+      ctx.fillStyle = CLOUD[3];
+      const y0 = Math.floor(Math.min(...on.map((p) => p.y - p.r)));
+      const y1 = Math.ceil(Math.max(...on.map((p) => p.y + p.r)));
+      for (let y = Math.max(0, y0); y <= y1; y++) {
+        let left = Infinity;
+        let lr = 0;
+        for (const p of on) {
+          const dy = (y - p.y) / (p.r + 0.5);
+          if (Math.abs(dy) >= 1) continue;
+          const l = ox + p.x - Math.round(Math.sqrt(1 - dy * dy) * p.r);
+          if (l < left) [left, lr] = [l, p.r];
+        }
+        if (left < Infinity) ctx.fillRect(Math.round(left) + 1, y, Math.max(1, Math.round(lr * 0.15)), 1);
+      }
+    };
+
     const drawGate = (g: Gate, cam: number, peak = true) => {
       const x = g.x - cam;
-      if (x < -60 || x > W + 60) return;
-      const bottom = g.y - T.gap / 2;
+      if (x < -70 || x > W + 70) return;
       const top = g.y + T.gap / 2;
-      const dark = opts.kind === 'raven';
-      const c = dark ? ['#262c36', '#353c49', '#454e5e', '#566072'] : ['#59647a', '#76829a', '#8f9ab0', '#aab4c6'];
-      rows(x, 0, bottom, (y, side) => cloudHW(g, bottom - y, side), (y, side) => {
-        const u = bottom - y;
-        if (u < 3) return c[0];
-        if (u < 7) return c[1];
-        return side ? c[1] : c[2];
-      });
+      drawPuffs(g.puffs, x);
       if (peak)
         rows(x, top, WATER + 2, (y, side) => peakHW(g, y - top, side), (y, side) => {
           const d = y - top;
@@ -434,20 +555,13 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       for (let i = 0; i < 14; i++) ctx.fillRect(Math.round(x - 24 + hash(i) * 46), Math.round(cy - 16 + hash(i + 9) * 28), 2, 1);
     };
 
-    /** the low clouds the columns hang from, all along the top */
+    /** the cloud cover the low clouds hang from, all along the top, in the same puffs */
     const drawCeiling = (cam: number) => {
-      const dark = opts.kind === 'raven';
-      const c = dark ? ['#262c36', '#353c49', '#454e5e'] : ['#59647a', '#76829a', '#8f9ab0'];
-      for (let x = 0; x < W; x += 2) {
-        const wx = x + Math.round(cam * 0.9);
-        const d = 6 + Math.round(Math.abs(Math.sin(wx * 0.045)) * 7 + Math.sin(wx * 0.013) * 3);
-        ctx.fillStyle = c[2];
-        ctx.fillRect(x, 0, 2, d - 3);
-        ctx.fillStyle = c[1];
-        ctx.fillRect(x, d - 3, 2, 2);
-        ctx.fillStyle = c[0];
-        ctx.fillRect(x, d - 1, 2, 1);
-      }
+      const step = 16;
+      const first = Math.floor(cam / step) - 2;
+      const row: Puff[] = [];
+      for (let i = first; i < first + W / step + 4; i++) row.push({ x: i * step - cam, y: -3 + hash(i * 3.7) * 6, r: 9 + hash(i * 5.3 + 1) * 5 });
+      drawPuffs(row, 0);
     };
 
     const drawWater = (cam: number) => {
@@ -479,8 +593,15 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       }
     };
 
+    // the drowned bird drawn here first, tinted by the water over it
+    const under = document.createElement('canvas');
+    under.width = opts.frameW;
+    under.height = opts.frameH;
+    const uctx = under.getContext('2d')!;
+
     const drawBird = (sx: number) => {
       if (gone) return;
+      if (state === 'down' && by - 20 > H) return;
       const fast = time - flapAt < 0.3;
       const n = opts.frames.length;
       const f = state === 'down' ? opts.frames[0] : opts.frames[Math.floor(time * (fast ? 16 : 9)) % n];
@@ -490,7 +611,20 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       ctx.rotate(tilt);
       // the flying frames face right
       if (dir < 0) ctx.scale(-1, 1);
-      ctx.drawImage(opts.sheet, f * opts.frameW, 0, opts.frameW, opts.frameH, -Math.round(opts.frameW / 2), -27, opts.frameW, opts.frameH);
+      const depth = state === 'down' ? clamp((by - WATER) / 40, 0, 1) : 0;
+      if (depth > 0) {
+        uctx.globalCompositeOperation = 'source-over';
+        uctx.clearRect(0, 0, under.width, under.height);
+        uctx.drawImage(opts.sheet, f * opts.frameW, 0, opts.frameW, opts.frameH, 0, 0, opts.frameW, opts.frameH);
+        uctx.globalCompositeOperation = 'source-atop';
+        uctx.globalAlpha = 0.35 + depth * 0.4;
+        uctx.fillStyle = '#244a66';
+        uctx.fillRect(0, 0, under.width, under.height);
+        uctx.globalAlpha = 1;
+        ctx.globalAlpha = 1 - depth * 0.45;
+        ctx.drawImage(under, -Math.round(opts.frameW / 2), -27);
+        ctx.globalAlpha = 1;
+      } else ctx.drawImage(opts.sheet, f * opts.frameW, 0, opts.frameW, opts.frameH, -Math.round(opts.frameW / 2), -27, opts.frameW, opts.frameH);
       if (carrying) {
         // the leaf held at the tip of her beak, frame by frame
         const [tx, ty] = BEAK[f] ?? BEAK[3];
@@ -521,6 +655,11 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       drawBird(bx - cam);
       ctx.fillStyle = '#d8ecf6';
       for (const d of drops) ctx.fillRect(Math.round(d.x - cam), Math.round(d.y), 2, 2);
+      ctx.fillStyle = 'rgba(190, 225, 240, 0.7)';
+      for (const b of bubbles) {
+        const r = b.t > 0.6 ? 2 : 1;
+        ctx.fillRect(Math.round(b.x - cam), Math.round(b.y), r, r);
+      }
     };
 
     // -------------------------------------------------------------- input
@@ -538,6 +677,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     const layer: InputLayer = { allowMovement: false, onAction: (a) => a !== 'pause' };
     input.push(layer);
     el.addEventListener('pointerdown', (e) => {
+      if (released) return;
       e.preventDefault();
       flap();
     });
@@ -554,14 +694,26 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     };
 
     let closed = false;
+    let released = false;
+    const release = () => {
+      if (released) return;
+      released = true;
+      window.removeEventListener('keydown', onKey, true);
+      input.remove(layer);
+    };
     const close = () => {
       if (closed) return;
       closed = true;
+      if (kept === close) kept = null;
       unregister();
       cancelAnimationFrame(raf);
-      window.removeEventListener('keydown', onKey, true);
+      release();
       window.removeEventListener('resize', resize);
-      input.remove(layer);
+      // taken over by the next flight: gone at once, under it
+      if (el.nextElementSibling?.classList.contains('flood-flight')) {
+        el.remove();
+        return;
+      }
       el.classList.remove('in');
       window.setTimeout(() => el.remove(), 450);
     };
