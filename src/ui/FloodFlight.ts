@@ -4,6 +4,7 @@ import { t } from '../core/i18n';
 import { h } from './dom';
 import { touchPadOn } from './HUD';
 import { uiHost } from './overlays';
+import { minigameOpened } from './minigames';
 
 /**
  * The birds over the flood (Noah, missions 5–7; the maintainer's idea): a
@@ -556,6 +557,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     const close = () => {
       if (closed) return;
       closed = true;
+      unregister();
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKey, true);
       window.removeEventListener('resize', resize);
@@ -565,6 +567,7 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
     };
 
     opts.cancel?.(close);
+    const unregister = minigameOpened(close);
     ready();
     raf = requestAnimationFrame(frame);
   });

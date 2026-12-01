@@ -3,6 +3,7 @@ import { t } from '../core/i18n';
 import { assetUrl, MANIFEST } from '../game/manifest';
 import { h } from './dom';
 import { openOverlay, type OverlayHandle } from './overlays';
+import { menuOpen, minigameOpened } from './minigames';
 
 /**
  * The harvest: a short match-three round at a fruit tree (Eden, mission 5;
@@ -305,7 +306,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
 
     const DIRS: Record<string, Cell> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], w: [-1, 0], s: [1, 0], a: [0, -1], d: [0, 1] };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return;
+      if (e.key === 'Escape' || menuOpen()) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       const dir = DIRS[key];
       if (dir) {
@@ -331,15 +332,25 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
     window.addEventListener('keydown', onKey, true);
 
     const timer = window.setInterval(() => {
-      if (over || closed) return;
+      // the clock stops while the pause menu is open
+      if (over || closed || menuOpen()) return;
       left = Math.max(0, left - 0.1);
       show();
       if (left <= 0 && !busy) void lost();
     }, 100);
 
+    let unregister: () => void = () => undefined;
+    /** taken away unfinished (the game is left): nothing resolves */
+    const abort = () => {
+      closed = true;
+      window.clearInterval(timer);
+      window.removeEventListener('keydown', onKey, true);
+      handle?.close();
+    };
     const close = (ok: boolean) => {
       if (closed || (done && !ok)) return;
       closed = true;
+      unregister();
       window.clearInterval(timer);
       window.removeEventListener('keydown', onKey, true);
       handle?.close();
@@ -357,6 +368,8 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
       h('div', { class: 'actions' }, leave),
     );
     handle = openOverlay(box, () => close(false));
+    handle.el.classList.add('minigame');
+    unregister = minigameOpened(abort);
     reset();
   });
 }

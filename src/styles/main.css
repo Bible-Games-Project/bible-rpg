@@ -365,6 +365,11 @@ body {
   z-index: 50;
 }
 
+/* a minigame's panel (the harvest, the naming): under the Menu button */
+.overlay.minigame {
+  z-index: 44;
+}
+
 .dialog {
   width: min(560px, 100%);
   max-height: 100%;
@@ -967,7 +972,9 @@ select:focus-visible {
 }
 
 
+/* over the minigames too (the maintainer), under the pause menu */
 .hud-buttons {
+  z-index: 46;
   position: absolute;
   right: calc(12px + var(--safe-r));
   top: calc(12px + var(--safe-t));

@@ -3,6 +3,7 @@ import { graphemes, t, currentLanguage } from '../core/i18n';
 import { assetUrl, MANIFEST } from '../game/manifest';
 import { h } from './dom';
 import { openOverlay, type OverlayHandle } from './overlays';
+import { menuOpen, minigameOpened } from './minigames';
 
 /**
  * The naming puzzle: arrange the scrambled letters of the animal's name.
@@ -57,8 +58,13 @@ export function openNamingPuzzle(items: PuzzleItem[]): Promise<string[]> {
     let handle: OverlayHandle | null = null;
     const box = h('div', { class: 'panel puzzle' });
     let onKey: (e: KeyboardEvent) => void = () => undefined;
-    const keyHandler = (e: KeyboardEvent) => onKey(e);
+    // (the keys are the pause menu's while it is open over the puzzle)
+    const keyHandler = (e: KeyboardEvent) => {
+      if (!menuOpen()) onKey(e);
+    };
+    let unregister: () => void = () => undefined;
     const finish = () => {
+      unregister();
       handle?.close();
       window.removeEventListener('keydown', keyHandler, true);
       resolve(named);
@@ -235,6 +241,11 @@ export function openNamingPuzzle(items: PuzzleItem[]): Promise<string[]> {
 
     window.addEventListener('keydown', keyHandler, true);
     handle = openOverlay(box, finish);
+    handle.el.classList.add('minigame');
+    unregister = minigameOpened(() => {
+      handle?.close();
+      window.removeEventListener('keydown', keyHandler, true);
+    });
     render();
   });
 }

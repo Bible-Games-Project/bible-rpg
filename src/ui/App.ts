@@ -26,6 +26,7 @@ import { devLibraryScreen } from './DevLibrary';
 import { funScreen, mainMenuScreen, moreGamesScreen, storyMapScreen } from './screens';
 import { openSettings } from './SettingsPanel';
 import { TouchControls } from './TouchControls';
+import { closeMinigames } from './minigames';
 import { pixelRatio } from '../game/display';
 import { applyOrientation, onViewChange, usingMouse, viewSize } from './orientation';
 
@@ -283,6 +284,7 @@ export class App {
   private stopScene(): void {
     const s = this.chapterScene();
     s?.halt();
+    closeMinigames();
     this.dialogue.dismiss();
     if (s) this.game.scene.stop(this.sceneKey);
     input.releaseAll();
