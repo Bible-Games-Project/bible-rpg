@@ -745,7 +745,11 @@ $1 play at `WALK_FPS` 15 at the player's
   heavy)` thunders often, `audio.setAmbience('rain')`). Prop shadows on a
   ground line are tucked under them (`TUCK`, `contact` in `castShadow.ts`)
   so there is no light seam at the walls' feet. m10's vines open the
-  harvest match-three with `only: 'fruit-grapes'` (only grape lines count). Ham was redrawn light-skinned (`noah-portraits-ham`);
+  harvest match-three with `only: 'fruit-grapes'` (only grape lines count).
+  The flood seen from above is three tiles of different sizes (`sea.ts`:
+  water, troughs, crests) so no pattern repeats. The animal sheets are side
+  views with short steps: animals walking alone zigzag up long runs north
+  (`weave`) and lion/goat legs play faster (`STRIDE`), or they slide. Ham was redrawn light-skinned (`noah-portraits-ham`);
   the maintainer asked to keep the old dark-skinned face and body for a
   later character: `stranger` in `FACES`, `noah_people.mjs` and `PEOPLE`.
 - Phaser reuses a Scene object between games: field initialisers run once.
