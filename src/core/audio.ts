@@ -53,6 +53,7 @@ export const SFX = [
   'countTick',
   'countGo',
   'fanHit',
+  'letterCatch',
 ] as const;
 
 export type Sfx = (typeof SFX)[number];
@@ -591,6 +592,13 @@ class AudioManager {
         this.noiseBurst(t, 0.18, 0.16 * v, 'bandpass', 1400, 0.9);
         this.tone(784 * p, t + 0.02, 0.22, 0.07 * v, 'triangle');
         this.tone(1175 * p, t + 0.08, 0.3, 0.05 * v, 'sine');
+        break;
+      case 'letterCatch':
+        // a letter of the animal's name caught (the naming game): a bright
+        // pluck and its fifth, higher with `pitch` letter by letter
+        this.tone(880 * p, t, 0.16, 0.09 * v, 'triangle');
+        this.tone(1320 * p, t + 0.05, 0.22, 0.06 * v, 'sine');
+        this.noiseBurst(t, 0.04, 0.05 * v, 'highpass', 5000, 0.7);
         break;
       case 'countTick':
         // a countdown's beat (the fire contest's 3, 2, 1): a knock on a hand drum

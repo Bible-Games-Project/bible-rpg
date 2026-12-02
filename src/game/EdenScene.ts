@@ -10,7 +10,7 @@ import { PLOT_PATCHES, POINTS, TILE, WORLD_H, WORLD_W, ZONES, type Pt } from '..
 import type { Line } from '../ui/DialogueBox';
 import { hiddenBottom } from '../ui/HUD';
 import { CreationOverlay } from '../ui/CreationOverlay';
-import { openNamingPuzzle } from '../ui/NamingPuzzle';
+import { openLetterCatch } from '../ui/LetterCatch';
 import { openHarvestPuzzle } from '../ui/HarvestPuzzle';
 import { ui } from './bridge';
 import { ART_RESOLUTION, pixelRatio } from './display';
@@ -1212,7 +1212,7 @@ export class EdenScene extends Phaser.Scene implements WorldApi {
 
   namingPuzzle(animalIds: string[]): Promise<string[]> {
     const items = animalIds.map((id) => ({ id, species: ANIMALS.find((a) => a.id === id)!.species }));
-    return openNamingPuzzle(items);
+    return openLetterCatch(items);
   }
 
   harvestPuzzle(goal: number, seconds: number, last?: boolean): Promise<boolean> {

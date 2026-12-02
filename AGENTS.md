@@ -451,7 +451,13 @@ $1 play at `WALK_FPS` 15 at the player's
   and the trees' prompt say who picks and the key. The end of mission 4 only
   tells about switching; it is not required (the maintainer). In mission 3 the animals
   stay where they graze (they no longer come to Adam), each still unnamed
-  one has an arrow, and naming three ends the mission. One hint per animal.
+  one has an arrow, and naming three ends the mission. Naming one opens
+  its own screen (`src/ui/LetterCatch.ts`, the maintainer wanted it fun):
+  the player moves the animal over a meadow and catches the falling letters
+  of its name in order (shown faintly in the slots), in `10 + 4 × letters`
+  seconds; a wrong letter costs 2 s, time up restarts the round. The old
+  anagram (`NamingPuzzle.ts`) is kept but unused; the Fun screen uses the
+  new one too.
 - God appears as a luminous human figure and is never an enemy; the hiding
   challenge (mission 8, 25 seconds: the maintainer found a minute too long,
   then 20 s too easy, then 40 s too easy at walking pace)

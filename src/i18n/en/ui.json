@@ -296,6 +296,14 @@
     "close": "Close",
     "typeHint": "You can also type the letters."
   },
+  "catch": {
+    "help": "Catch the letters of its name, in order!",
+    "move": "← → or A D to move",
+    "moveTouch": "Hold and drag to move",
+    "go": "Go!",
+    "timeUp": "Time's up! Try again.",
+    "leave": "Leave"
+  },
   "harvest": {
     "title": "Gather the fruit",
     "help": "Swap two side by side to line up three fruit of a kind. Make {total} lines!",

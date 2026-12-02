@@ -19,7 +19,7 @@ import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
 import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
 import { h } from './dom';
 import { HUD } from './HUD';
-import { openNamingPuzzle } from './NamingPuzzle';
+import { openLetterCatch } from './LetterCatch';
 import { confirmDialog, openOverlay, wireButtonSounds, type OverlayHandle } from './overlays';
 import { devMode, debugUnlockAll, setDebugUnlockAll } from '../core/dev';
 import { devLibraryScreen } from './DevLibrary';
@@ -138,7 +138,7 @@ export class App {
         back: () => this.showMenu(),
         playNaming: () => {
           const ids = [...NAMEABLE].sort(() => Math.random() - 0.5);
-          void openNamingPuzzle(ids.map((id) => ({ id, species: ANIMALS.find((a) => a.id === id)!.species })));
+          void openLetterCatch(ids.map((id) => ({ id, species: ANIMALS.find((a) => a.id === id)!.species })));
         },
       }),
     );
