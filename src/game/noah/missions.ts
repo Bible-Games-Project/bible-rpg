@@ -437,6 +437,8 @@ const MISSIONS: NoahMission[] = [
       await w.board(w.noah, 120);
       await w.wait(400);
       w.world.setDoor(false);
+      // the rain begins as the LORD shuts him in (Genesis 7:10–12)
+      w.setRain(true);
       audio.play('land');
       w.cameras.main.shake(260, 0.006);
       await w.scripture('shut');
@@ -457,9 +459,10 @@ const MISSIONS: NoahMission[] = [
       w.cutscene(true, true);
       w.cameraAt([POINTS.well[0], POINTS.well[1] - 120]);
       w.music('tension');
-      w.setRain(true);
-      w.setStorm(true);
+      w.setRain(true, true);
+      w.setStorm(true, true);
       await w.fade(0, 1200);
+      w.lightning();
       await w.scripture('fountains');
       void w.setWater(0.5, 7000);
       for (const [a, b] of Object.values(w.sinners)) {
@@ -467,6 +470,7 @@ const MISSIONS: NoahMission[] = [
         b.emote('exclaim', 2200);
         void w.walk(b, [b.x + 40 - Math.random() * 80, b.y - 60], 160);
       }
+      w.lightning();
       await w.say('drowning');
       await w.wait(1500);
       for (const [a, b] of Object.values(w.sinners)) {

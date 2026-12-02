@@ -185,6 +185,8 @@ export class NoahScene extends Phaser.Scene {
   private water!: Phaser.GameObjects.TileSprite;
   private rain: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private storm: Phaser.Time.TimerEvent | null = null;
+  /** the sky darkened over a downpour */
+  private gloom: Phaser.GameObjects.Rectangle | null = null;
   /** the one of the people Noah is talking with (small talk) */
   private chatting: Actor | null = null;
   /** The city's people's small steps of their own (see updateSinners). */
@@ -242,6 +244,7 @@ export class NoahScene extends Phaser.Scene {
     this.phase = 'before';
     this.trail = [];
     this.rain = null;
+    this.gloom = null;
     this.flight = null;
     this.island = [];
     this.arkBob = null;
@@ -1222,17 +1225,18 @@ export class NoahScene extends Phaser.Scene {
    * Thunder now and then, each with a flash of lightning (the maintainer:
    * from halfway through the building of the ark, through the seven days).
    */
-  setStorm(on: boolean): void {
+  setStorm(on: boolean, heavy = false): void {
     this.storm?.remove();
     this.storm = null;
     if (!on) return;
+    // heavy: the flood coming (the maintainer: much rain and thunder before the people drown)
     const strike = () => {
-      this.storm = this.time.delayedCall(16000 + Math.random() * 16000, () => {
+      this.storm = this.time.delayedCall(heavy ? 2200 + Math.random() * 3500 : 16000 + Math.random() * 16000, () => {
         this.lightning();
         strike();
       });
     };
-    this.storm = this.time.delayedCall(4000 + Math.random() * 5000, () => {
+    this.storm = this.time.delayedCall(heavy ? 500 + Math.random() * 700 : 4000 + Math.random() * 5000, () => {
       this.lightning();
       strike();
     });
@@ -1264,7 +1268,22 @@ export class NoahScene extends Phaser.Scene {
     this.time.delayedCall(350 + Math.random() * 900, () => audio.play('thunder', { volume: 0.7 + Math.random() * 0.3, pitch: 0.9 + Math.random() * 0.15 }));
   }
 
-  setRain(on: boolean): void {
+  /** Rain (`heavy`: a downpour under a dark sky, its roar heard), or none. */
+  setRain(on: boolean, heavy = false): void {
+    const g = this.gloom;
+    if (g) {
+      this.tweens.killTweensOf(g);
+      this.tweens.add({ targets: g, alpha: on && heavy ? 0.34 : 0, duration: 1500, onComplete: () => g.alpha === 0 && g.setVisible(false) });
+      if (on && heavy) g.setVisible(true);
+    } else if (on && heavy) {
+      this.gloom = this.add.rectangle(0, 0, WORLD_W, WORLD_H, 0x141c2a).setOrigin(0).setDepth(RAIN_DEPTH - 1).setAlpha(0);
+      this.tweens.add({ targets: this.gloom, alpha: 0.34, duration: 1500 });
+    }
+    audio.setAmbience(on ? 'rain' : 'outside');
+    if (this.rain && on) {
+      this.rain.setQuantity(settings.get().reduceMotion ? 2 : heavy ? 18 : 7);
+      return;
+    }
     if (!on) {
       this.rain?.stop();
       const r = this.rain;
@@ -1280,7 +1299,7 @@ export class NoahScene extends Phaser.Scene {
       speedY: { min: 900, max: 1200 },
       speedX: { min: -140, max: -100 },
       lifespan: 1300,
-      quantity: settings.get().reduceMotion ? 2 : 7,
+      quantity: settings.get().reduceMotion ? 2 : heavy ? 18 : 7,
       frequency: 16,
       alpha: { start: 0.55, end: 0.25 },
       rotate: 6,

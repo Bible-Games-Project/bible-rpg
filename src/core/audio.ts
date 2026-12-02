@@ -59,7 +59,7 @@ export const SFX = [
 export type Sfx = (typeof SFX)[number];
 
 export type Mood = 'none' | 'peaceful' | 'wonder' | 'solemn' | 'tension' | 'sorrow';
-export type Ambience = 'none' | 'garden' | 'evening' | 'outside';
+export type Ambience = 'none' | 'garden' | 'evening' | 'outside' | 'rain';
 
 /** Level of a recorded river (looped) at full closeness, and of the
  * synthesised one it replaces. */
@@ -856,8 +856,10 @@ class AudioManager {
     this.ambGain.connect(this.sfx);
     this.ambNodes.push(this.ambGain);
     // wind / leaves
-    const wind = this.loopNoise('lowpass', a === 'outside' ? 500 : 900, a === 'outside' ? 0.05 : 0.025, 0.07);
+    const wind = this.loopNoise('lowpass', a === 'outside' || a === 'rain' ? 500 : 900, a === 'outside' || a === 'rain' ? 0.05 : 0.025, 0.07);
     this.ambNodes.push(...wind);
+    // rain: its hiss on everything, and a low roar under it
+    if (a === 'rain') this.ambNodes.push(...this.loopNoise('bandpass', 2600, 0.11, 0.23), ...this.loopNoise('lowpass', 260, 0.07, 0.05));
     this.startWater();
     if (a === 'garden') this.scheduleBirds();
     if (a === 'evening') this.scheduleCrickets();
