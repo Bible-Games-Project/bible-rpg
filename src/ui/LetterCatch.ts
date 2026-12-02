@@ -21,8 +21,7 @@ import type { PuzzleItem } from './NamingPuzzle';
 /** the meadow, in its own pixels; the feet stand on GY */
 const H = 240;
 const GY = 206;
-const SPEED = 175;
-const PENALTY = 2;
+const SPEED = 205;
 const secondsFor = (letters: number) => 10 + letters * 4;
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -132,50 +131,126 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
           }
         }
       }
-      // two lines of hills
-      const hills = (base: number, amp: number, k: number, seed: number, col: string) => {
-        b.fillStyle = col;
+      // two lines of hills, the far one paler
+      const hillY = (x: number, base: number, amp: number, k: number, seed: number) =>
+        Math.round(base - amp * (0.6 * Math.sin(x * k + seed) + 0.4 * Math.sin(x * k * 2.3 + seed * 3)));
+      const hills = (base: number, amp: number, k: number, seed: number, col: string, top?: string) => {
         for (let x = 0; x < W; x++) {
-          const y = Math.round(base - amp * (0.6 * Math.sin(x * k + seed) + 0.4 * Math.sin(x * k * 2.3 + seed * 3)));
+          const y = hillY(x, base, amp, k, seed);
+          b.fillStyle = col;
           b.fillRect(x, y, 1, H - y);
+          if (top) {
+            b.fillStyle = top;
+            b.fillRect(x, y, 1, 1);
+          }
         }
       };
-      hills(150, 14, 0.012, 1, '#a6c58a');
-      hills(170, 9, 0.02, 4, '#8bb065');
-      // trees on the far meadow, small
-      const tree = (key: string, x: number, s: number) => {
+      /** a tree from the world's art, standing at (x, y), its shadow under it */
+      const tree = (key: string, x: number, y: number, s: number, alpha = 1, shadow = true) => {
         const tr = MANIFEST.trees[key];
         if (!tr) return;
+        b.globalAlpha = alpha;
+        if (shadow && tr.shadow) {
+          const im = image(tr.shadow.file, drawMeadow);
+          if (im.complete && im.naturalWidth)
+            b.drawImage(im, 0, 0, tr.shadow.frameWidth, tr.shadow.frameHeight, Math.round(x - tr.shadow.anchorX * s), Math.round(y - tr.shadow.anchorY * s * 0.6), Math.round(tr.shadow.frameWidth * s), Math.round(tr.shadow.frameHeight * s * 0.6));
+        }
         for (const file of [tr.trunk, tr.canopy]) {
           const im = image(file, drawMeadow);
-          if (im.complete && im.naturalWidth) b.drawImage(im, Math.round(x - tr.anchorX * s), Math.round(182 - tr.anchorY * s), Math.round(tr.width * s), Math.round(tr.height * s));
+          if (im.complete && im.naturalWidth) b.drawImage(im, Math.round(x - tr.anchorX * s), Math.round(y - tr.anchorY * s), Math.round(tr.width * s), Math.round(tr.height * s));
         }
+        b.globalAlpha = 1;
       };
-      tree('cypress-a', W * 0.06, 0.24);
-      tree('oak-medium-a', W * 0.2, 0.3);
-      tree('bush-flower', W * 0.36, 0.3);
-      tree('olive-a', W * 0.78, 0.3);
-      tree('bush-round', W * 0.92, 0.3);
-      // the grass the animal walks on
-      b.fillStyle = '#7aa24e';
-      b.fillRect(0, 182, W, H - 182);
-      b.fillStyle = '#8bb35a';
-      b.fillRect(0, 182, W, 3);
-      b.fillStyle = '#6c9443';
-      for (let y = 192; y < H; y += 9) b.fillRect(0, y, W, 1);
-      const PROPS = ['grass-tuft-0', 'grass-tuft-1', 'grass-tuft-2', 'flowers-yellow', 'flowers-white', 'flowers-red', 'flowers-pink', 'flowers-blue'];
-      for (let i = 0; i < Math.round(W / 14); i++) {
-        const key = PROPS[Math.floor(hash(i * 3.3) * PROPS.length)];
-        const s = MANIFEST.sprites[key];
-        if (!s) continue;
-        const im = image(s.file, drawMeadow);
-        if (!im.complete || !im.naturalWidth) continue;
-        const x = hash(i * 5.1 + 2) * W;
-        const y = 188 + hash(i * 7.7 + 1) * 50;
-        // the near ones, under the animal's feet, a little bigger
-        const k = (s.scale ?? 0.7) * (y > GY ? 0.85 : 0.65);
-        b.drawImage(im, 0, 0, s.frameWidth, s.frameHeight, Math.round(x - s.anchorX * k), Math.round(y - s.anchorY * k), Math.round(s.frameWidth * k), Math.round(s.frameHeight * k));
+      /** a prop (a tuft, flowers, a stone) at (x, y), scaled by `m`, with its shadow */
+      const prop = (key: string, x: number, y: number, m: number) => {
+        const sp = MANIFEST.sprites[key];
+        if (!sp) return;
+        const kk = (sp.scale ?? 0.7) * m;
+        if (sp.shadow) {
+          const im = image(sp.shadow.file, drawMeadow);
+          if (im.complete && im.naturalWidth)
+            b.drawImage(im, 0, 0, sp.shadow.frameWidth, sp.shadow.frameHeight, Math.round(x - sp.shadow.anchorX * kk), Math.round(y - sp.shadow.anchorY * kk * 0.6), Math.round(sp.shadow.frameWidth * kk), Math.round(sp.shadow.frameHeight * kk * 0.6));
+        }
+        const im = image(sp.file, drawMeadow);
+        if (im.complete && im.naturalWidth) b.drawImage(im, 0, 0, sp.frameWidth, sp.frameHeight, Math.round(x - sp.anchorX * kk), Math.round(y - sp.anchorY * kk), Math.round(sp.frameWidth * kk), Math.round(sp.frameHeight * kk));
+      };
+      hills(142, 14, 0.012, 1, '#b4cf9a', '#c3d9ab');
+      // a far line of trees on it, pale in the haze
+      const FAR = ['oak-medium-a', 'olive-a', 'cypress-a', 'oak-small-a', 'fig-a', 'bush-round'];
+      for (let i = 0; i < Math.round(W / 26); i++) {
+        const x = (i + hash(i * 1.7) * 0.8) * 26;
+        tree(FAR[Math.floor(hash(i * 2.9) * FAR.length)], x, hillY(x, 142, 14, 0.012, 1) + 6, 0.07 + hash(i * 4.1) * 0.04, 0.55, false);
       }
+      hills(163, 8, 0.02, 4, '#98bb74', '#a9c886');
+      for (let i = 0; i < Math.round(W / 60); i++) {
+        const x = (i + 0.2 + hash(i * 3.7 + 1) * 0.6) * 60;
+        tree(FAR[Math.floor(hash(i * 5.3 + 2) * FAR.length)], x, hillY(x, 163, 8, 0.02, 4) + 8, 0.12 + hash(i * 6.1) * 0.04, 0.8, false);
+      }
+      // a river across the garden, behind the meadow
+      for (let x = 0; x < W; x++) {
+        const t0 = 171 + Math.round(Math.sin(x * 0.05) * 0.8);
+        const t1 = 179 + Math.round(Math.sin(x * 0.037 + 2) * 0.8);
+        b.fillStyle = '#6f9b4a';
+        b.fillRect(x, t0 - 1, 1, 1);
+        b.fillStyle = '#74b6d2';
+        b.fillRect(x, t0, 1, t1 - t0);
+        b.fillStyle = '#5c9cbc';
+        b.fillRect(x, t1 - 2, 1, 2);
+      }
+      b.fillStyle = '#c4e8f2';
+      for (let i = 0; i < Math.round(W / 9); i++) b.fillRect(Math.round(hash(i * 8.3) * W), 173 + Math.floor(hash(i * 9.1) * 4), 3 + Math.floor(hash(i) * 5), 1);
+      // the meadow: a bank, then grass in patches of lighter and darker green
+      const ground = b.createLinearGradient(0, 179, 0, H);
+      ground.addColorStop(0, '#86ad57');
+      ground.addColorStop(1, '#6f9944');
+      b.fillStyle = ground;
+      b.fillRect(0, 179, W, H - 179);
+      b.fillStyle = '#5f8a3c';
+      b.fillRect(0, 179, W, 1);
+      for (let i = 0; i < Math.round(W * 0.45); i++) {
+        const y = 181 + hash(i * 1.31) * (H - 181);
+        const near = (y - 181) / (H - 181);
+        const w = Math.round(4 + hash(i * 2.17) * 10 * (0.5 + near));
+        b.fillStyle = hash(i * 3.71) > 0.5 ? 'rgba(160, 196, 104, 0.55)' : 'rgba(84, 122, 50, 0.4)';
+        b.fillRect(Math.round(hash(i * 4.33) * W), Math.round(y), w, near > 0.5 ? 2 : 1);
+      }
+      // a trodden strip where the animal goes, its edge broken
+      for (let x = 0; x < W; x++) {
+        const t0 = GY - 5 + Math.round((hash(Math.floor(x / 3) * 1.9) - 0.5) * 2);
+        const t1 = GY + 6 + Math.round((hash(Math.floor(x / 3) * 2.3 + 5) - 0.5) * 2);
+        b.fillStyle = 'rgba(176, 170, 104, 0.45)';
+        b.fillRect(x, t0, 1, t1 - t0);
+        b.fillStyle = 'rgba(196, 186, 120, 0.4)';
+        b.fillRect(x, t0 + 2, 1, t1 - t0 - 4);
+      }
+      b.fillStyle = '#cfc596';
+      for (let i = 0; i < Math.round(W / 16); i++) b.fillRect(Math.round(hash(i * 6.7) * W), GY - 3 + Math.floor(hash(i * 7.9) * 8), 2, 1);
+      // trees and bushes along the river bank, then the props, back to front
+      const things: [number, () => void][] = [];
+      const MID: [string, number, number][] = [
+        ['cypress-a', 0.05, 0.21],
+        ['oak-medium-a', 0.2, 0.24],
+        ['bush-flower', 0.33, 0.26],
+        ['fig-a', 0.63, 0.2],
+        ['olive-a', 0.8, 0.24],
+        ['bush-round', 0.94, 0.26],
+      ];
+      for (const [key, fx, s] of MID) things.push([186, () => tree(key, W * fx, 186, s)]);
+      things.push([194, () => prop('rock-mossy', W * 0.46, 194, 0.55)]);
+      things.push([192, () => prop('mushrooms', W * 0.27, 192, 0.8)]);
+      const PROPS = ['grass-tuft-0', 'grass-tuft-1', 'grass-tuft-2', 'flowers-yellow', 'flowers-white', 'flowers-red', 'flowers-pink', 'flowers-blue', 'flowers-purple', 'grass-tuft-1'];
+      for (let i = 0; i < Math.round(W / 12); i++) {
+        let y = 186 + hash(i * 7.7 + 1) * 52;
+        // not on the strip the animal walks
+        if (y > GY - 7 && y < GY + 9) y += 16;
+        if (y > H + 2) continue;
+        const key = PROPS[Math.floor(hash(i * 3.3) * PROPS.length)];
+        const x = hash(i * 5.1 + 2) * W;
+        // nearer, bigger
+        const m = 0.6 + ((y - 186) / 54) * 0.5;
+        things.push([y, () => prop(key, x, y, m)]);
+      }
+      things.sort((p, q) => p[0] - q[0]).forEach(([, draw]) => draw());
     };
     resize();
     window.addEventListener('resize', resize);
@@ -277,7 +352,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       const want = word[next];
       const falling = letters.some((l) => !l.dead && l.key === norm(want) && l.y < GY - 40);
       let g: string;
-      if (!falling && (neededFor > 1.3 || Math.random() < 0.4)) {
+      if (!falling && (neededFor > 1.6 || Math.random() < 0.4)) {
         g = want;
         neededFor = 0;
       } else if (Math.random() < 0.55) {
@@ -295,7 +370,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         x = 16 + Math.random() * (W - 32);
         if (Math.abs(x - lastX) > 40) break;
       }
-      letters.push({ g, key: norm(g), x, y: -14, vx: 0, vy: 30 + Math.random() * 16 + next * 1.5, phase: Math.random() * 6, dead: false, fade: 1 });
+      letters.push({ g, key: norm(g), x, y: -14, vx: 0, vy: 62 + Math.random() * 14 + next * 3, phase: Math.random() * 6, dead: false, fade: 1 });
     };
 
     const burst = (x: number, y: number, n: number, cols: string[]) => {
@@ -320,10 +395,13 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         l.dead = true;
         l.vy = -70;
         l.vx = (l.x < ax ? -1 : 1) * 60;
-        left = Math.max(0, left - PENALTY);
         shake = 0.35;
-        floaters.push({ text: `-${PENALTY}s`, x: ax, y: box().top - 6, life: 1, col: '#ff6b5a' });
-        showTime();
+        // a wrong letter takes back the last one caught
+        if (next > 0) {
+          next--;
+          floaters.push({ text: upper(word[next]), x: ax, y: box().top - 6, life: 1, col: '#ff6b5a' });
+          showSlots();
+        }
       }
     };
 
@@ -373,9 +451,9 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         left -= dt;
         neededFor += dt;
         spawnIn -= dt;
-        if (spawnIn <= 0 && letters.filter((l) => !l.dead).length < 7) {
+        if (spawnIn <= 0 && letters.filter((l) => !l.dead).length < 4) {
           spawn();
-          spawnIn = 0.7 + Math.random() * 0.3;
+          spawnIn = 1 + Math.random() * 0.3;
         }
         showTime();
         if (left <= 0) {
@@ -474,12 +552,17 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       const bob = flies() ? Math.sin(time * 4) * 2 - 26 : 0;
       const x = ax + (shake > 0 ? Math.sin(shake * 60) * 2 : 0);
       const y = GY + hop + bob;
-      // its shadow on the grass
-      ctx.fillStyle = 'rgba(30, 50, 20, 0.25)';
-      const sw = Math.max(10, sheet.frameWidth * kk * 0.34) * (flies() ? 0.6 : 1);
-      ctx.beginPath();
-      ctx.ellipse(ax, GY, sw, 3, 0, 0, Math.PI * 2);
-      ctx.fill();
+      // its shadow on the grass: its own silhouette laid toward the lower
+      // right (the sun at the upper left), the flipped sprite's own cells;
+      // the dove's, flying, fainter and on the ground under it
+      const sh = sheet.shadow;
+      const si = sh ? image(sh.file, () => undefined) : undefined;
+      if (sh && si && si.complete && si.naturalWidth) {
+        const cell = (facing < 0 ? sh.frames : 0) + Math.min(frame, sh.frames - 1);
+        ctx.globalAlpha = flies() ? 0.5 : 1;
+        ctx.drawImage(si, cell * sh.frameWidth, 0, sh.frameWidth, sh.frameHeight, Math.round(x - sh.anchorX * kk), Math.round(GY - sh.anchorY * kk), sh.frameWidth * kk, sh.frameHeight * kk);
+        ctx.globalAlpha = 1;
+      }
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       if (facing < 0) ctx.scale(-1, 1);

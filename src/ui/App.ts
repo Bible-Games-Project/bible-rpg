@@ -42,6 +42,8 @@ export class App {
   private touch: TouchControls;
   private screen: HTMLElement | null = null;
   private assetsReady: Promise<void>;
+  private assetsDone = false;
+  private loadProgress = 0;
   private pause: OverlayHandle | null = null;
   private playing = false;
   /** the scene of the chapter being played */
@@ -79,9 +81,19 @@ export class App {
       physics: { default: 'arcade', arcade: { debug: false, fixedStep: false } },
       input: { keyboard: false },
       audio: { noAudio: true },
+      // a request the network left hanging used to wait forever, the game
+      // stuck on "Loading…" (the maintainer, now and then): given up after
+      // 20 s and asked again, up to three times
+      loader: { timeout: 20000, maxRetries: 3 },
       scene: [BootScene, EdenScene, CainScene, NoahScene],
     });
-    this.assetsReady = new Promise((resolve) => this.game.events.once('assets-ready', () => resolve()));
+    this.assetsReady = new Promise((resolve) =>
+      this.game.events.once('assets-ready', () => {
+        this.assetsDone = true;
+        resolve();
+      }),
+    );
+    this.game.events.on('load-progress', (p: number) => (this.loadProgress = p));
     onViewChange(() => this.fit());
   }
 
@@ -151,7 +163,12 @@ export class App {
     if (!key) return;
     const loading = h('div', { class: 'loading', role: 'status' }, t('app.loading'));
     this.setScreen(loading);
+    // how far it has got, so a slow network does not look stuck
+    const shown = window.setInterval(() => {
+      if (!this.assetsDone) loading.textContent = `${t('app.loading')} ${Math.round(this.loadProgress * 100)}%`;
+    }, 250);
     await this.assetsReady;
+    window.clearInterval(shown);
     if (key === 'cain') await buildCainPortraits();
     this.sceneKey = key;
     this.chapterId = id;

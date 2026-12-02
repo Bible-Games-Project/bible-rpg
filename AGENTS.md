@@ -455,7 +455,10 @@ $1 play at `WALK_FPS` 15 at the player's
   its own screen (`src/ui/LetterCatch.ts`, the maintainer wanted it fun):
   the player moves the animal over a meadow and catches the falling letters
   of its name in order (shown faintly in the slots), in `10 + 4 × letters`
-  seconds; a wrong letter costs 2 s, time up restarts the round. The old
+  seconds; a wrong letter erases the last one caught (no time penalty),
+  time up restarts the round. The maintainer asked for few letters at once
+  but fast (at most 4 falling, one every 1–1.3 s), real sprite shadows (no
+  ellipses) and a richer meadow (keep its sky and clouds). The old
   anagram (`NamingPuzzle.ts`) is kept but unused; the Fun screen uses the
   new one too.
 - God appears as a luminous human figure and is never an enemy; the hiding
