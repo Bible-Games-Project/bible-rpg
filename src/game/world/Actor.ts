@@ -126,6 +126,8 @@ export class Actor {
   private running = false;
   /** added to the depth (e.g. the serpent drawn on a branch, in front of the canopy) */
   depthBias = 0;
+  /** the least depth it is drawn at (e.g. going up a ramp, never behind it) */
+  depthFloor = -Infinity;
 
   constructor(scene: Phaser.Scene, o: ActorOptions) {
     this.scene = scene;
@@ -539,7 +541,7 @@ export class Actor {
     const y = this.feet.y;
     const [bx, by] = this.blowOffset();
     this.sprite.setPosition(x + bx, y - this.lift + by);
-    this.sprite.setDepth(y + this.depthBias);
+    this.sprite.setDepth(Math.max(y + this.depthBias, this.depthFloor));
     this.emoteSprite?.setPosition(x, this.topY() - this.emoteLift);
     const tex = this.textureFor(this.facing);
     if (this.sprite.texture.key !== tex) {

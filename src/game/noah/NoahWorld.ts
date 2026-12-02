@@ -233,7 +233,7 @@ export class NoahWorld {
     g.fillStyle(0x0d0805, 1).fillPoints(DOORWAY.map(([x, y]) => new Phaser.Math.Vector2(x, y)), true);
     // a little light on the floor just inside, none higher up
     g.fillStyle(0x24160c, 1).fillPoints([[bl[0], bl[1] - 5], [br[0], br[1] - 5], br, bl].map(([x, y]) => new Phaser.Math.Vector2(x, y)), true);
-    g.fillStyle(0x060403, 1).fillRect(tl[0], tl[1], tr[0] - tl[0], 14);
+    g.fillStyle(0x060403, 1).fillPoints([tl, tr, [tr[0], tr[1] + 14], [tl[0], tl[1] + 14]].map(([x, y]) => new Phaser.Math.Vector2(x, y)), true);
     this.setArk(-1);
   }
 

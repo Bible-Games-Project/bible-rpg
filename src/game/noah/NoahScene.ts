@@ -56,7 +56,8 @@ const SWING_COOLDOWN = 0.55;
 /** how far apart (world px) those following Noah keep from one another */
 const FOLLOW_ROOM = 34;
 /** on the ramp, drawn this much deeper: over the ramp and the open doorway (NoahWorld.setDoor) */
-const RAMP_BIAS = 112;
+/** going up or down the ramp, drawn at least this deep: over the ramp's strips (1052) and the dark doorway (1062); a bias only from its foot left them behind the ramp for a moment, a blink (the maintainer) */
+const RAMP_DEPTH = 1066;
 /** the walk up the ramp: its direction (world px from the foot to the top) */
 const RAMP_UP: Pt = [RAMP_TOP[0] - RAMP_FOOT[0], RAMP_TOP[1] - RAMP_FOOT[1]];
 /** the axe in the fist, by its handle */
@@ -798,23 +799,23 @@ export class NoahScene extends Phaser.Scene {
     const top: Pt = [RAMP_TOP[0] + side * 0.8, RAMP_TOP[1] + side * 0.18];
     // straight at the ramp, from below it
     const below: Pt = [foot[0] - RAMP_UP[0] * 0.4, foot[1] - RAMP_UP[1] * 0.4];
+    actor.depthFloor = RAMP_DEPTH;
     if (actor.y > foot[1] - 4) await actor.walkPath([below], speed);
     await actor.walkPath([foot], speed);
-    actor.depthBias = RAMP_BIAS;
     const near: Pt = [foot[0] + RAMP_UP[0] * 0.55, foot[1] + RAMP_UP[1] * 0.55];
     await actor.walkPath([near], speed);
     const slow = speed * 0.6;
     const ms = ((Math.hypot(top[0] - near[0], top[1] - near[1]) + 8) / slow) * 1000;
     await Promise.all([actor.walkPath([top, [top[0], top[1] - 8]], slow), this.vanish(actor, ms)]);
-    actor.depthBias = 0;
+    actor.depthFloor = -Infinity;
   }
 
   /** Out of the ark: from the dark of the door down the ramp, then on to `to`. */
   async unboard(actor: Actor, to: Pt[], speed = 130, side = 0): Promise<void> {
     const foot: Pt = [RAMP_FOOT[0] + side, RAMP_FOOT[1] + side * 0.2];
     const top: Pt = [RAMP_TOP[0] + side * 0.8, RAMP_TOP[1] + side * 0.18];
+    actor.depthFloor = RAMP_DEPTH;
     this.show(actor, [top[0], top[1] - 8], 'down');
-    actor.depthBias = RAMP_BIAS;
     const parts = [actor.sprite, actor.shadow, ...actor.carried].filter((o): o is NonNullable<typeof o> => !!o);
     const full = parts.map((o) => o.alpha);
     parts.forEach((o) => o.setAlpha(0));
@@ -824,8 +825,9 @@ export class NoahScene extends Phaser.Scene {
     parts.forEach((o, i) => this.tweens.add({ targets: o, alpha: full[i], duration: ms }));
     await actor.walkPath([top, near], slow);
     await actor.walkPath([foot], speed);
-    actor.depthBias = 0;
-    await actor.walkPath([[foot[0] - RAMP_UP[0] * 0.4, foot[1] - RAMP_UP[1] * 0.4], ...to], speed);
+    await actor.walkPath([[foot[0] - RAMP_UP[0] * 0.4, foot[1] - RAMP_UP[1] * 0.4]], speed);
+    actor.depthFloor = -Infinity;
+    await actor.walkPath(to, speed);
   }
 
   vanish(actor: Actor, ms = 1100): Promise<void> {
@@ -960,6 +962,7 @@ export class NoahScene extends Phaser.Scene {
       // (a fade into the door ended now, before they are shown again)
       for (const tw of this.tweens.getTweensOf(a.sprite)) tw.complete();
       a.depthBias = 0;
+      a.depthFloor = -Infinity;
       a.scripted = false;
       a.stop();
       a.lift = 0;
