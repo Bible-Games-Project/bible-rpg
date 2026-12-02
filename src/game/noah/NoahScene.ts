@@ -41,7 +41,8 @@ const ARMS_HEIGHT = 45;
 const attackKey = (): string => (document.documentElement.classList.contains('touch-ui') ? '⚔' : KEY_LABELS.attack);
 
 /** The spirit of God and the birds fly over everything. */
-const SPIRIT_SPEED = 250;
+// (faster: the maintainer)
+const SPIRIT_SPEED = 400;
 const BIRD_SPEED = 215;
 /** what stands above the flood's water, and the water itself */
 const WATER_DEPTH = 800000;
@@ -658,7 +659,7 @@ export class NoahScene extends Phaser.Scene {
 
   async walk(actor: Actor, to: Pt | Pt[], speed?: number): Promise<void> {
     const pts: Pt[] = Array.isArray(to[0]) ? (to as Pt[]) : [to as Pt];
-    await actor.walkPath(pts, speed ?? (actor === this.god ? 90 : 130));
+    await actor.walkPath(pts, speed ?? (actor === this.god ? 150 : 130));
   }
 
   cameraTo(at: Pt | Actor, ms = 900): Promise<void> {

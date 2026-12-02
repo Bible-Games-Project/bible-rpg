@@ -84,7 +84,8 @@ function stage(w: NoahScene, n: number, place: boolean): void {
   w.world.setDoor(n === 3 || n >= 8);
   w.world.gopher.forEach((_, i) => w.world.setGopher(i, n <= 2 ? 'standing' : 'taken'));
   w.world.axe.setVisible(true);
-  w.world.food.forEach((f) => f.setVisible(n === 3));
+  // (lying there from the start, not appearing on the seventh day: the maintainer)
+  w.world.food.forEach((f) => f.setVisible(n <= 3));
   w.showCity(n <= 4);
   w.setWater(afloat ? 1 : 0);
   w.setAfloat(afloat);
