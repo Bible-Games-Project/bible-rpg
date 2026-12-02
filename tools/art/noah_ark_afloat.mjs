@@ -56,8 +56,27 @@ function patch(x0, x1, top, gap = 12) {
 
 // the blocks' tops show over the hull's edge
 for (const [x0, x1] of [[172, 238], [612, 672], [798, 868]]) patch(x0, x1, (x) => Math.round(edge(x)) - 24);
-// the ramp lies over the hull from under the door down to its edge
-patch(336, 498, () => 366);
+// the ramp lies over the hull from under the door down to its edge; the
+// patch starts at the door's own foot, slanting with the hull (cut level
+// at one row it took the door's right corner off: "the floating ark's door
+// is badly made at the bottom")
+const sill = (x) => 361 + 0.19 * (x - 382);
+patch(326, 512, (x) => Math.max(330, Math.min(392, Math.round(sill(x)) + 1)));
+// and a sill under the door, made of the lintel above it (same wood, same slant)
+{
+  const from = new Uint8Array(o.data);
+  const lintel = (x) => 249 + 0.142 * (x - 363);
+  for (let x = 363; x <= 491; x++)
+    for (let d = -1; d <= 5; d++) {
+      const y = Math.round(sill(x)) + d;
+      const i = at(x, y);
+      const j = at(x, Math.round(lintel(x)) + d + 3);
+      // its lower edge in shade, as the lintel's
+      const k = d === 5 ? 0.55 : d === 4 ? 0.8 : 1;
+      for (let c = 0; c < 3; c++) o.data[i + c] = Math.round(from[j + c] * k);
+      o.data[i + 3] = 255;
+    }
+}
 // under the hull's edge nothing but air (blocks, ramp, the ramp's legs)
 for (let x = EDGE[0][0]; x <= EDGE[EDGE.length - 1][0]; x++)
   for (let y = Math.round(edge(x)) + 1; y < H; y++) o.data.fill(0, at(x, y), at(x, y) + 4);
