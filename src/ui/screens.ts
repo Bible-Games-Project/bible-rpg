@@ -2,6 +2,7 @@ import { t } from '../core/i18n';
 import { save } from '../core/save';
 import { CHAPTERS, MAP_ART, MAP_HEIGHT, chaptersOf, newTestamentOpen, previousChapter, type ChapterDef, type Testament } from '../data/chapters';
 import { MORE_GAMES } from '../data/moreGames';
+import { animateMap } from './mapMotion';
 import { EDEN_MISSION_IDS } from '../data/eden/missionOrder';
 import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
 import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
@@ -156,12 +157,14 @@ export function storyMapScreen(a: MapActions, initial: Testament = 'ot'): HTMLEl
     mapInner.style.background = '';
     // it takes a moment to load: the screen comes out of black once it has
     const img = h('img', { class: 'map-art', src: `${BASE}${art.file}`, alt: '', draggable: 'false' }) as HTMLImageElement;
-    if (img.complete && img.naturalWidth) reveal();
+    // and once it has, it comes to life (fire, clouds, water, the light)
+    const live = () => animateMap(mapInner, img, art);
+    mapInner.append(img);
+    if (img.complete && img.naturalWidth) (reveal(), live());
     else {
-      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener('load', () => (reveal(), live()), { once: true });
       img.addEventListener('error', reveal, { once: true });
     }
-    mapInner.append(img);
     list.forEach((c, i) => {
       const st = chapterStatus(c);
       const look = st === 'completed' ? 'done' : st === 'locked' || st === 'soon' ? 'locked' : 'open';

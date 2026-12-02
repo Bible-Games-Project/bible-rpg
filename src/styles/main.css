@@ -686,6 +686,48 @@ select:focus-visible {
   user-select: none;
 }
 
+/* the painting's life (src/ui/mapMotion.ts): its own pixels moved */
+.story-map .map-motion,
+.story-map .map-light {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* the light over Jacob's stairway: a glow that breathes, rays that turn */
+.story-map .map-light {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 220, 0.55) 0%, rgba(255, 240, 190, 0.22) 30%, rgba(255, 235, 170, 0) 68%);
+  mix-blend-mode: screen;
+  animation: map-light 4.5s ease-in-out infinite alternate;
+}
+
+.story-map .map-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 248, 215, 0.3) 0deg 5deg, rgba(255, 248, 215, 0) 9deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 8%, #000 18%, rgba(0, 0, 0, 0.5) 45%, transparent 70%);
+  mask-image: radial-gradient(circle, transparent 8%, #000 18%, rgba(0, 0, 0, 0.5) 45%, transparent 70%);
+  animation: map-rays 60s linear infinite;
+}
+
+@keyframes map-light {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes map-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* a screen that opens from black (the story path) */
 .screen-cover {
   position: absolute;

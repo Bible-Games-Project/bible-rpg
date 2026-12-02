@@ -324,6 +324,12 @@ $1 play at `WALK_FPS` 15 at the player's
   `tools/art/ui_markers.py`): closed for a story still locked, open for one
   that can be played or is done, the tip on the road. The chosen one grows
   and shrinks from its tip with a warm glow (`node-glow`).
+  The painting moves subtly (`src/ui/mapMotion.ts`, the maintainer's
+  request): clouds, Sodom's fire and smoke (with embers), the water of
+  Eden's falls and of the river, by redrawing its own pixels (picked by
+  colour) shifted a pixel or two, plus a CSS glow and turning rays on
+  Jacob's stairway. Its regions are in painting pixels: a new painting
+  needs them measured again. Off with reduce-motion.
 - Before the game: a black screen suggesting headphones (moves on by itself
   or with any key or tap), then the controls drawn as a small keyboard (Esc
   top left, Tab, W A S D, E, Shift where they are on a real one, each action
