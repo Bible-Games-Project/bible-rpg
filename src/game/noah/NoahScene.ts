@@ -143,6 +143,37 @@ interface Flight {
  * spirit of God over the earth, felling gopher wood, the seven days, the
  * flood, the birds, the altar, the bow in the cloud, the vineyard).
  */
+/**
+ * The walk's pace (px/s) for each animal's sheet: the lion's and the goat's
+ * drawn steps are short, so their legs go faster for the same speed (the
+ * maintainer: the lions and the goats slid on their way to the ark).
+ */
+const STRIDE: Record<string, number> = { lion: 22, goat: 22 };
+
+/**
+ * A way with its long straight runs north or south broken into a zigzag: the
+ * animals are drawn from the side only, and going straight up the screen
+ * they slid along as if on ice.
+ */
+function weave(from: Pt, route: Pt[], phase: number): Pt[] {
+  const out: Pt[] = [];
+  let [x0, y0] = from;
+  let turn = phase;
+  for (const [x1, y1] of route) {
+    const dy = y1 - y0;
+    if (Math.abs(dy) > 300 && Math.abs(dy) > Math.abs(x1 - x0) * 1.4) {
+      const n = Math.ceil(Math.abs(dy) / 240);
+      for (let i = 1; i < n; i++) {
+        out.push([x0 + ((x1 - x0) * i) / n + turn * 75, y0 + (dy * i) / n]);
+        turn = -turn;
+      }
+    }
+    out.push([x1, y1]);
+    [x0, y0] = [x1, y1];
+  }
+  return out;
+}
+
 export class NoahScene extends Phaser.Scene {
   world!: NoahWorld;
   noah!: Actor;
@@ -944,7 +975,7 @@ export class NoahScene extends Phaser.Scene {
   private animals(): void {
     PAIRS.forEach((p, i) => {
       for (const side of [-1, 1]) {
-        const actor = new Actor(this, { id: `${p.species}-${i}-${side}`, x: p.at[0] + side * 26, y: p.at[1] + (side > 0 ? 8 : 0), sheet: `animal-${p.species}`, body: { w: 20, h: 9 }, facing: side < 0 ? 'right' : 'left', stridePace: p.species === 'dove' ? undefined : 40 });
+        const actor = new Actor(this, { id: `${p.species}-${i}-${side}`, x: p.at[0] + side * 26, y: p.at[1] + (side > 0 ? 8 : 0), sheet: `animal-${p.species}`, body: { w: 20, h: 9 }, facing: side < 0 ? 'right' : 'left', stridePace: p.species === 'dove' ? undefined : STRIDE[p.species] ?? 40 });
         this.followers.push({ actor, kind: 'animal', pair: i, state: 'wait', flies: p.species === 'dove' });
       }
     });
@@ -1022,8 +1053,9 @@ export class NoahScene extends Phaser.Scene {
           const a = f.actor;
           if (f.flies) a.lift = 34;
           const side = k ? 14 : -14;
-          const speed = f.flies ? 170 : 135;
-          await a.walkPath(route.map(([x, y]): Pt => [x + side, y + (k ? 6 : 0)]), speed);
+          const speed = f.flies ? 170 : 95;
+          const path = f.flies ? route : weave([a.x, a.y], route, k ? 1 : -1);
+          await a.walkPath(path.map(([x, y]): Pt => [x + side, y + (k ? 6 : 0)]), speed);
           if (round !== this.boarding) return;
           await this.board(a, speed, k ? 9 : -9);
           if (round !== this.boarding) return;
