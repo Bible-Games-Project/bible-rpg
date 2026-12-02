@@ -369,20 +369,20 @@
    }
   ]
  },
- "ham": {
-  "file": "assets/noah/faces/ham.png",
+ "stranger": {
+  "file": "assets/noah/faces/stranger.png",
   "width": 94,
   "height": 87,
   "mouth": [
    {
-    "file": "assets/noah/faces/ham-mouth-0.png",
+    "file": "assets/noah/faces/stranger-mouth-0.png",
     "x": 40,
     "y": 48,
     "w": 16,
     "h": 13
    },
    {
-    "file": "assets/noah/faces/ham-mouth-1.png",
+    "file": "assets/noah/faces/stranger-mouth-1.png",
     "x": 40,
     "y": 48,
     "w": 16,
@@ -391,14 +391,14 @@
   ],
   "eyes": [
    {
-    "file": "assets/noah/faces/ham-eyes-0.png",
+    "file": "assets/noah/faces/stranger-eyes-0.png",
     "x": 33,
     "y": 30,
     "w": 33,
     "h": 8
    },
    {
-    "file": "assets/noah/faces/ham-eyes-1.png",
+    "file": "assets/noah/faces/stranger-eyes-1.png",
     "x": 33,
     "y": 30,
     "w": 33,
@@ -662,6 +662,43 @@
     "y": 35,
     "w": 33,
     "h": 7
+   }
+  ]
+ },
+ "ham": {
+  "file": "assets/noah/faces/ham.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/noah/faces/ham-mouth-0.png",
+    "x": 42,
+    "y": 50,
+    "w": 12,
+    "h": 7
+   },
+   {
+    "file": "assets/noah/faces/ham-mouth-1.png",
+    "x": 42,
+    "y": 50,
+    "w": 12,
+    "h": 7
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/noah/faces/ham-eyes-0.png",
+    "x": 33,
+    "y": 30,
+    "w": 33,
+    "h": 8
+   },
+   {
+    "file": "assets/noah/faces/ham-eyes-1.png",
+    "x": 33,
+    "y": 30,
+    "w": 33,
+    "h": 8
    }
   ]
  }

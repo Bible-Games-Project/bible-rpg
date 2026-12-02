@@ -67,6 +67,16 @@
     "art/reference/v2/style-scene.webp"
    ],
    "prompt": "A sheet of four different houses for a town of the age before the Flood, in one row with wide clear space between them, all seen from the top-down three-quarter view of the reference scene, all about the same size, each clearly different from the others in shape and colour: 1) a flat-roofed house of warm tan mud bricks with rounded edges, a low parapet around the roof, a wooden ladder leaning on its side up to the roof and a dark doorway; 2) a tall two-storey house of pale cream plastered stone with a flat roof, small dark windows on both floors and a wooden balcony; 3) a long low house of brown fieldstones with a roof of golden reed thatch, a wooden door and a small window; 4) a square house of reddish-ochre mud brick with a flat roof covered by a striped cloth awning on poles, a woven reed mat hanging over the door and two clay pots by the wall."
+  },
+  {
+   "id": "noah-portraits-ham",
+   "title": "Ham again, not dark-skinned (the maintainer: he did not fit with his family; the dark-skinned face is kept as another man)",
+   "size": "1024x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "One single dialogue portrait, centred, for a family Bible game set before the Flood. THE MOUTH IS CLOSED: lips together, no teeth showing (the game opens the mouth when he talks). HAM, a son of Noah, a cheerful strong grown man with light olive skin like his father and brothers (a Middle Eastern look), a broad round face, short curly dark-brown hair, a short dark-brown beard, warm brown eyes, a warm closed-mouth smile, an ochre-yellow tunic."
   }
  ],
  "portraitStyle": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference portrait of Adam: the same small soft pixel blocks, gentle painterly shading with light from the upper left, warm natural colours, smooth flat areas with little texture noise, and NO dark outlines. Every portrait matches the reference EXACTLY in framing and scale: head and shoulders, facing the viewer, centered in its place, the head the same size as Adam’s, the bust cut straight at the bottom, the same big friendly eyes with white and dark-brown iris and the same simple mouth. The reference shows the style only: each person is a different, new face (different face shape, nose, brows, age, hair and expression); do not copy Adam’s face. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the portraits, with no shadow, glow or texture on it. Leave wide clear magenta space between portraits; they never touch. No text, letters, numbers, labels, borders or frames."

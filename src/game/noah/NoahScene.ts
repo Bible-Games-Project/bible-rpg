@@ -83,6 +83,7 @@ const PORTRAITS: Record<string, string> = {
   'noah-wife': 'noah-noah-wife',
   shem: 'noah-shem',
   ham: 'noah-ham',
+  stranger: 'noah-stranger',
   japheth: 'noah-japheth',
   'shem-wife': 'noah-shem-wife',
   'ham-wife': 'noah-ham-wife',

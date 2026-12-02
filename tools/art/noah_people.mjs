@@ -80,7 +80,9 @@ const BODIES = {
 export const PEOPLE = {
   noah: { body: 'man-robe', hair: { tex: 'straight', vol: 1.5, len: 17, fringe: -1, part: true }, beard: 'long' },
   shem: { body: 'man-robe', hair: { tex: 'straight', vol: 0.5, len: 2, fringe: -1, tail: 16, part: true }, beard: 'short' },
-  ham: { body: 'man-robe', hair: { tex: 'curly', vol: 1.5, len: 1, fringe: 0 }, beard: 'short' },
+  ham: { body: 'man-robe', hair: { tex: 'curly', vol: 2.5, len: 3, fringe: 1 }, beard: 'short' },
+  // the first, dark-skinned Ham, kept as a man for later (the maintainer)
+  stranger: { body: 'man-robe', hair: { tex: 'curly', vol: 1.5, len: 1, fringe: 0 }, beard: 'short' },
   japheth: { body: 'man-robe', hair: { tex: 'wavy', vol: 2, len: 13, fringe: 2 }, beard: 'stubble' },
   'noah-wife': { body: 'woman', hair: { tex: 'straight', vol: 1, len: 6, fringe: 1, part: true, braid: 'side' } },
   'shem-wife': { body: 'woman', hair: { tex: 'straight', vol: 0.5, len: 2, fringe: 1, part: true, bun: 'top' } },

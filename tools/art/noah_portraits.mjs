@@ -28,7 +28,10 @@ const SHEETS = {
   'noah-portraits-men': ['noah', 'shem', null, 'japheth', 'wicked', null, 'wicked-c', 'giant'],
   'noah-portraits-women': ['noah-wife', 'shem-wife', null, 'japheth-wife', 'wicked-woman'],
   // the people of the city each their own face (the maintainer: faces were repeated)
-  'noah-portraits-more': ['ham', 'wicked-b', 'thief', 'baker', 'debtor', 'farmer', 'mocker', 'ham-wife'],
+  // (the first, dark-skinned, was Ham's: kept as a man for later, the maintainer)
+  'noah-portraits-more': ['stranger', 'wicked-b', 'thief', 'baker', 'debtor', 'farmer', 'mocker', 'ham-wife'],
+  // Ham again, with his family's skin (the maintainer: a dark-skinned son did not fit)
+  'noah-portraits-ham': ['ham'],
 };
 
 /**
@@ -41,7 +44,16 @@ const SHEETS = {
 const FACES = {
   noah: { eyes: [[37.7, 34.9], [57, 34.9]], mouth: [47, 53, 12] },
   shem: { eyes: [[39.2, 34.2], [57.7, 34.2]], mouth: [47.5, 52, 12] },
-  ham: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12] },
+  // (an oval drawn by hand: the lens over his lips opened as a box)
+  ham: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12, 0],
+    shape: [
+      [[-3.5, 3.5], [-2.5, 2.5]],
+      [[-3.5, 3.5], [-4.5, 4.5], [-3.5, 3.5], [-2.5, 2.5]],
+    ],
+    // (the lower lip's colour from beside the mouth: above it is his moustache)
+    lipAt: [-5, 1],
+  },
+  stranger: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12] },
   // (seam held on its line: the lips' light middle pulled it a row down, a notch over the open mouth)
   japheth: { eyes: [[36.3, 37.7], [56.3, 37.7]], mouth: [45.5, 54, 15, 0] },
   wicked: { eyes: [[45.6, 34.2], [62.6, 34.2]], mouth: [54.5, 52, 13] },
@@ -254,9 +266,9 @@ function talk(p, m) {
  * dark, its top row deeper, and a lower lip, the upper lip's colour darkened,
  * under the last row.
  */
-function shaped(p, m, shape) {
+function shaped(p, m, shape, lipAt = [0, -1]) {
   const d = p.data;
-  const lip = shade(px(d, Math.round(m.cx), m.y - 1), 0.82);
+  const lip = shade(px(d, Math.round(m.cx) + lipAt[0], m.y + lipAt[1]), 0.82);
   const inside = [52, 16, 14, 255];
   const deep = [34, 10, 10, 255];
   const span = Math.max(...shape.flat().map(([a, b]) => Math.max(-a, b))) + 1;
@@ -304,7 +316,7 @@ for (const [job, names] of Object.entries(SHEETS)) {
     const [mx, my, mw, reach = 1] = face.mouth;
     const m = { x0: Math.round(mx - mw / 2), x1: Math.round(mx - mw / 2) + mw - 1, y: Math.round(my), reach, cx: mx };
     if (face.shape) {
-      entry.mouth = shaped(p, m, face.shape).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
+      entry.mouth = shaped(p, m, face.shape, face.lipAt).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
       out[id] = entry;
       return;
     }

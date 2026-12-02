@@ -37,7 +37,9 @@ export const PEOPLE: Record<string, Person> = {
   noah: { body: 'man-robe', hair: '#e9e6df', cloth: '#d9ceb0', skin: [0.98, 0.95, 0.93] },
   'noah-wife': { body: 'woman', hair: '#b3aba3', cloth: '#3f6e8e', accent: '#8a7a5a', skin: [0.98, 0.95, 0.94] },
   shem: { body: 'man-robe', hair: '#3a2416', cloth: '#b0352c', skin: [1, 0.98, 0.96] },
-  ham: { body: 'man-robe', hair: '#17110e', cloth: '#c98a2a', skin: [0.74, 0.7, 0.68] },
+  // (the maintainer: a dark-skinned son did not fit his family; that look is kept as `stranger`, for later)
+  ham: { body: 'man-robe', hair: '#5e3519', cloth: '#c98a2a', skin: [0.93, 0.88, 0.85] },
+  stranger: { body: 'man-robe', hair: '#17110e', cloth: '#c98a2a', skin: [0.74, 0.7, 0.68] },
   japheth: { body: 'man-robe', hair: '#b4521e', cloth: '#2e6a8e', skin: [1.06, 1.04, 1.03] },
   'shem-wife': { body: 'woman', hair: '#2a1a12', cloth: '#8e3a5a', skin: [1, 0.97, 0.95] },
   'ham-wife': { body: 'woman', hair: '#140e0c', cloth: '#6a8a3a', accent: '#4e5e26', skin: [0.78, 0.73, 0.7] },

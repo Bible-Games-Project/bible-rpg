@@ -2647,5 +2647,27 @@
    "total_tokens": 2046
   },
   "at": "20261127-150921"
+ },
+ {
+  "job": "noah-portraits-ham",
+  "chapter": "noah",
+  "file": "art/generated/noah-portraits-ham/20261202-145717-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0197,
+  "usage": {
+   "input_tokens": 1851,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 315
+   },
+   "output_tokens": 196,
+   "output_tokens_details": {
+    "image_tokens": 196,
+    "text_tokens": 0
+   },
+   "total_tokens": 2047
+  },
+  "at": "20261202-145717"
  }
 ]
