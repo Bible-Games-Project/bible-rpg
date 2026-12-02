@@ -214,6 +214,8 @@ export class NoahScene extends Phaser.Scene {
   private trail: Pt[] = [];
   /** the flood: its water, the rain, the fog over the birds' sight */
   private water!: Phaser.GameObjects.TileSprite;
+  private shade!: Phaser.GameObjects.TileSprite;
+  private crests!: Phaser.GameObjects.TileSprite;
   private rain: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private storm: Phaser.Time.TimerEvent | null = null;
   /** the sky darkened over a downpour */
@@ -383,7 +385,7 @@ export class NoahScene extends Phaser.Scene {
     const z = this.viewZoom();
     for (const key of this.textures.getTextureKeys()) {
       const perPixel = z * textureScale(key);
-      const smooth = key.startsWith('fx-') || key.endsWith('tiles-extruded') || key === 'noah-water' || key === 'noah-fog' || key === 'noah-glow';
+      const smooth = key.startsWith('fx-') || key.endsWith('tiles-extruded') || key === 'noah-fog' || key === 'noah-glow';
       const crisp = key === 'ui-arrows' || (!smooth && perPixel >= 0.98 && Math.abs(perPixel - Math.round(perPixel)) < 0.02);
       this.textures.get(key).setFilter(crisp ? Phaser.Textures.FilterMode.NEAREST : Phaser.Textures.FilterMode.LINEAR);
     }
@@ -1195,7 +1197,10 @@ export class NoahScene extends Phaser.Scene {
   // ---------------------------------------------------------------- the flood
 
   private flood(): void {
-    this.water = this.add.tileSprite(0, 0, WORLD_W, WORLD_H, 'noah-water').setOrigin(0).setDepth(WATER_DEPTH).setAlpha(0).setVisible(false);
+    // (each texel two world px: the size of the art's own pixels on screen)
+    this.water = this.add.tileSprite(0, 0, WORLD_W, WORLD_H, 'noah-water').setOrigin(0).setTileScale(2).setDepth(WATER_DEPTH).setAlpha(0).setVisible(false);
+    this.shade = this.add.tileSprite(0, 0, WORLD_W, WORLD_H, 'noah-shade').setOrigin(0).setTileScale(2).setDepth(WATER_DEPTH).setAlpha(0).setVisible(false);
+    this.crests = this.add.tileSprite(0, 0, WORLD_W, WORLD_H, 'noah-crests').setOrigin(0).setTileScale(2).setDepth(WATER_DEPTH).setAlpha(0).setVisible(false);
     // the fog over a bird's sight: clear round it, dark beyond
     if (!this.textures.exists('noah-fog')) {
       const size = 1024;
@@ -1642,7 +1647,15 @@ export class NoahScene extends Phaser.Scene {
     const cam = this.cameras.main;
     this.atmosphere.update(delta, cam);
     this.world.updateWater(delta);
-    if (this.water.visible) this.water.tilePositionX = time * 0.012;
+    if (this.water.visible) {
+      // the water drifts east, its crests a little slower and rocking (tilePosition is in texels)
+      this.water.tilePositionX = time * 0.004;
+      this.shade.tilePositionX = time * 0.0032;
+      this.crests.tilePositionX = time * 0.0025;
+      this.crests.tilePositionY = Math.sin(time / 2300) * 3;
+    }
+    this.shade.setVisible(this.water.visible).setAlpha(this.water.alpha);
+    this.crests.setVisible(this.water.visible).setAlpha(this.water.alpha * (0.75 + Math.sin(time / 900) * 0.2));
     if (this.rain) this.rain.setPosition(cam.worldView.centerX, cam.worldView.centerY);
     this.world.updateCanopies(p.x, p.y, cam.worldView, delta);
     if (!settings.get().reduceMotion) this.world.updateWind(time, cam.worldView, this.wind);

@@ -4,11 +4,12 @@ import { castShadows } from '../world/castShadow';
 import { loadCainArt } from '../cain/art';
 import { drawFire, drawShadow } from '../cain/drawings';
 import { drawOffering } from './offering';
+import { drawSea, drawSeaCrests, drawSeaShade } from './sea';
 import { Pixels, ellipse, type RGB } from '../cain/pixels';
 import CAIN_GEN from '../../data/cain/generatedArt.json';
 import GEN from '../../data/noah/generatedArt.json';
 import { groundLine } from '../world/groundLine';
-import { dayPixels, NOAH_RAMPS, rampAt, type DayOptions } from './colors';
+import { dayPixels, NOAH_RAMPS, type DayOptions } from './colors';
 import { buildNoahPeople, loadNoahPeople } from './people';
 
 /**
@@ -293,31 +294,10 @@ function weather(scene: Phaser.Scene): void {
   c.fillStyle = g;
   c.fillRect(1, 0, 1, 26);
   drop.refresh();
-  // the water of the flood: the picture's blues, in slow swells
-  const S = 256;
-  const water = scene.textures.createCanvas('noah-water', S, S)!;
-  const wc = water.getContext();
-  const img = wc.createImageData(S, S);
-  const { BLUE } = NOAH_RAMPS;
-  for (let y = 0; y < S; y++)
-    for (let x = 0; x < S; x++) {
-      const t2 = Math.PI * 2;
-      const v =
-        0.42 +
-        0.1 * Math.sin((x / S) * t2 * 2 + Math.sin((y / S) * t2 * 3) * 1.2) +
-        0.08 * Math.sin((y / S) * t2 * 5 + (x / S) * t2) +
-        0.05 * Math.sin(((x + y) / S) * t2 * 7);
-      // a glint on the crests
-      const crest = Math.sin((y / S) * t2 * 8 + Math.sin((x / S) * t2 * 2) * 2) > 0.93 ? 0.16 : 0;
-      const c3 = rampAt(BLUE, v + crest);
-      const i = (y * S + x) * 4;
-      img.data[i] = c3[0];
-      img.data[i + 1] = c3[1];
-      img.data[i + 2] = c3[2];
-      img.data[i + 3] = 255;
-    }
-  wc.putImageData(img, 0, 0);
-  water.refresh();
+  // the water of the flood, and the crests drifting over it (src/game/noah/sea.ts)
+  scene.textures.addCanvas('noah-water', canvasOf(drawSea()));
+  scene.textures.addCanvas('noah-shade', canvasOf(drawSeaShade()));
+  scene.textures.addCanvas('noah-crests', canvasOf(drawSeaCrests()));
   // a soft white glow, for the spirit of God and the light in the dark
   const glow = scene.textures.createCanvas('noah-glow', 128, 128)!;
   const gc = glow.getContext();
