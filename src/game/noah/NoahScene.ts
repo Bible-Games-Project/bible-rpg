@@ -1370,11 +1370,31 @@ export class NoahScene extends Phaser.Scene {
     const g = this.add.graphics().setDepth(DEPTH_OVERLAY - 300).setBlendMode(Phaser.BlendModes.SCREEN).setAlpha(0);
     const [cx, cy] = [POINTS.altar[0] + 40, POINTS.altar[1] + 260];
     const colours = [0xe04a3a, 0xf08a3a, 0xf6e04a, 0x7cb342, 0x4a8ab0, 0x5a4ab0, 0x8a4ab0];
+    // its two ends fade away into the air (the maintainer: its start and
+    // end should not be seen); the bands drawn in short arcs, each fainter
+    // toward the ends
+    const [a0, a1] = [Math.PI * 1.02, Math.PI * 1.98];
+    const N = 72;
     colours.forEach((c, i) => {
-      g.lineStyle(14, c, 0.85);
-      g.beginPath();
-      g.arc(cx, cy, 760 - i * 14, Math.PI * 1.08, Math.PI * 1.92);
-      g.strokePath();
+      for (let k = 0; k < N; k++) {
+        const t = (k + 0.5) / N;
+        const edge = Math.min(t, 1 - t) / 0.3;
+        const a = 0.85 * (edge >= 1 ? 1 : edge * edge * (3 - 2 * edge));
+        if (a < 0.02) continue;
+        // a piece of the band, filled edge to edge with the next (stroked arcs overlapped in lines)
+        const r = 760 - i * 14;
+        const [b0, b1] = [a0 + ((a1 - a0) * k) / N, a0 + ((a1 - a0) * (k + 1)) / N];
+        g.fillStyle(c, a);
+        g.fillPoints(
+          [
+            [r - 7, b0],
+            [r + 7, b0],
+            [r + 7, b1],
+            [r - 7, b1],
+          ].map(([rr, b]) => new Phaser.Math.Vector2(cx + Math.cos(b) * rr, cy + Math.sin(b) * rr)),
+          true,
+        );
+      }
     });
     this.bow = g;
     this.tweens.add({ targets: g, alpha: 0.75, duration: ms || 1 });
