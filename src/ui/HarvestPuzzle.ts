@@ -29,12 +29,22 @@ type Cell = [number, number];
 
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 
-export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** this tree fills the basket: say so when won */ last?: boolean }): Promise<boolean> {
+export function openHarvestPuzzle(opts: {
+  goal: number;
+  seconds: number;
+  /** this tree fills the basket: say so when won */
+  last?: boolean;
+  /** only lines of this fruit count (Noah's vineyard: the grapes; the maintainer) */
+  only?: string;
+  /** its own title and help ({total}) in place of the garden's */
+  title?: string;
+  help?: string;
+}): Promise<boolean> {
   return new Promise((resolve) => {
     let handle: OverlayHandle | null = null;
     let closed = false;
     const grid: (Tile | null)[][] = Array.from({ length: SIZE }, () => Array<Tile | null>(SIZE).fill(null));
-    const board = h('div', { class: 'harvest-board', role: 'grid', 'aria-label': t('harvest.title') });
+    const board = h('div', { class: 'harvest-board', role: 'grid', 'aria-label': opts.title ?? t('harvest.title') });
     const count = h('span', { class: 'harvest-count' });
     const bar = h('div', { class: 'fill' });
     const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
@@ -196,7 +206,7 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
         const found = matches();
         if (!found.length) break;
         combo++;
-        const lines = runs().filter((run) => run.kind !== LEAF).length;
+        const lines = runs().filter((run) => (opts.only ? KINDS[run.kind] === opts.only : run.kind !== LEAF)).length;
         for (const [r, c] of found) grid[r][c]!.el.classList.add('pop');
         audio.play('pickup', { pitch: 1 + Math.min(combo - 1, 5) * 0.08 });
         collected = Math.min(opts.goal, collected + lines);
@@ -360,8 +370,8 @@ export function openHarvestPuzzle(opts: { goal: number; seconds: number; /** thi
     const box = h(
       'div',
       { class: 'panel puzzle harvest' },
-      h('h2', { class: 'panel-title' }, t('harvest.title')),
-      h('p', { class: 'harvest-help' }, t('harvest.help', { total: opts.goal })),
+      h('h2', { class: 'panel-title' }, opts.title ?? t('harvest.title')),
+      h('p', { class: 'harvest-help' }, opts.help ?? t('harvest.help', { total: opts.goal })),
       h('div', { class: 'harvest-stats' }, count, h('div', { class: 'harvest-time' }, bar)),
       board,
       feedback,

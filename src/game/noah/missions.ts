@@ -8,6 +8,7 @@ import type { Pt } from '../../data/eden/map';
 import type { InteractSpec } from '../WorldApi';
 import type { Actor } from '../world/Actor';
 import { ui } from '../bridge';
+import { openHarvestPuzzle } from '../../ui/HarvestPuzzle';
 import { ARK_STAGES, daySprite } from './art';
 import { FAMILY_IDS, type FamilyId, type NoahScene } from './NoahScene';
 
@@ -23,6 +24,9 @@ import { FAMILY_IDS, type FamilyId, type NoahScene } from './NoahScene';
 export const CHAPTER = 'noah';
 
 const step = (m: string, s: string, p?: Record<string, string | number>) => t(`noah.missions.${m}.steps.${s}`, p);
+/** the grape harvest's match-three rounds (m10): lines of grapes to make, and the time */
+const GRAPE_LINES = 3;
+const GRAPE_SECONDS = 35;
 const N = (key: string, p?: Record<string, string | number>) => t(`noah.${key}`, p);
 const nameOf = (id: string) => t(CHARACTERS[id]?.nameKey ?? id);
 
@@ -754,22 +758,42 @@ const MISSIONS: NoahMission[] = [
       let picked = 0;
       const grapes = [0, 2, 4];
       w.objective(step('m10', 'grapes', { n: 0, total: grapes.length }), () => grapes.filter((i) => w.world.vines[i].state === 'grown').map((i) => w.world.vines[i].at), { markAll: true });
+      // each vine picked in a match-three round where only the grapes count
+      // (the maintainer: "like Adam and Eve's, but only the grapes score")
       await Promise.all(
-        grapes.map((i) =>
-          useOnce(w, {
-            id: `grapes:${i}`,
-            at: [VINES[i][0], VINES[i][1] - 20],
-            radius: 56,
-            prompt: () => N('prompts.grapes'),
-            onUse: async () => {
-              await w.noah.stoop();
-              w.world.setVine(i, 'bare');
-              audio.play('leafPick');
-              w.give('grapes');
-              picked++;
-              w.objective(step('m10', 'grapes', { n: picked, total: grapes.length }), () => grapes.filter((x) => w.world.vines[x].state === 'grown').map((x) => w.world.vines[x].at), { markAll: true });
-            },
-          }),
+        grapes.map(
+          (i) =>
+            new Promise<void>((resolve) => {
+              let open = false;
+              const off = w.interact({
+                id: `grapes:${i}`,
+                at: [VINES[i][0], VINES[i][1] - 20],
+                radius: 56,
+                prompt: () => N('prompts.grapes'),
+                enabled: () => !open,
+                onUse: async () => {
+                  open = true;
+                  const ok = await openHarvestPuzzle({
+                    goal: GRAPE_LINES,
+                    seconds: GRAPE_SECONDS,
+                    last: picked === grapes.length - 1,
+                    only: 'fruit-grapes',
+                    title: N('harvest.title'),
+                    help: N('harvest.help', { total: GRAPE_LINES }),
+                  });
+                  open = false;
+                  if (!ok) return;
+                  off();
+                  await w.noah.stoop();
+                  w.world.setVine(i, 'bare');
+                  audio.play('leafPick');
+                  w.give('grapes');
+                  picked++;
+                  w.objective(step('m10', 'grapes', { n: picked, total: grapes.length }), () => grapes.filter((x) => w.world.vines[x].state === 'grown').map((x) => w.world.vines[x].at), { markAll: true });
+                  resolve();
+                },
+              });
+            }),
         ),
       );
       w.world.vines.forEach((_, i) => w.world.setVine(i, 'grown'));

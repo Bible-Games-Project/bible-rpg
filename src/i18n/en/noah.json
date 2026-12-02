@@ -3,6 +3,10 @@
     "title": "Noah and the Flood",
     "reference": "Genesis 6–9"
   },
+  "harvest": {
+    "title": "Gather the grapes",
+    "help": "Swap two side by side to line up three of a kind. Only lines of grapes count: make {total}!"
+  },
   "missions": {
     "m01": {
       "title": "The Earth Was Corrupt",
