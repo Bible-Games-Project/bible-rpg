@@ -237,8 +237,9 @@ const MISSIONS: NoahMission[] = [
       const left = () => SINS.filter((s) => !seen.has(s.id));
       const aim = () => w.objective(step('m01', 'see', { n: seen.size, total: SINS.length }), () => left().map((s) => s.at), { markAll: true });
       aim();
-      // the Scripture is told while the spirit flies, a verse after each sin seen
-      const told = ['wicked', 'giants', 'corrupt'];
+      // the Scripture is told while the spirit flies: the giants' verse right
+      // before the giant is seen (the maintainer), the corruption after the second sin
+      const told: Record<number, string> = { 2: 'corrupt' };
       void w.scripture('wicked');
       while (seen.size < SINS.length) {
         let found: string | null = null;
@@ -248,6 +249,10 @@ const MISSIONS: NoahMission[] = [
           return !!found;
         });
         seen.add(found!);
+        if (found === 'violence') {
+          w.cutscene(true);
+          await w.scripture('giants');
+        }
         await sin(w, found!);
         aim();
         if (seen.size < SINS.length && told[seen.size]) void w.scripture(told[seen.size]);
@@ -391,8 +396,8 @@ const MISSIONS: NoahMission[] = [
       w.take('axe');
       w.world.axe.setVisible(true);
       w.cutscene(true);
+      // (the maintainer: too much talk after the building; "Thus did Noah" is left out)
       w.objective('', null);
-      await w.scripture('did');
     },
   },
 
@@ -424,10 +429,9 @@ const MISSIONS: NoahMission[] = [
       w.cutscene(true, true);
       w.objective('', null);
       w.music('solemn');
-      await w.say('animals-in');
+      // (the maintainer: too much narration from here on: only "the LORD shut him in")
       await w.walk(w.noah, [ARK_DOOR, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80]], 120);
       w.hide(w.noah);
-      await w.scripture('enter');
       await w.wait(400);
       audio.play('land');
       w.cameras.main.shake(260, 0.006);
@@ -553,8 +557,9 @@ const MISSIONS: NoahMission[] = [
       w.show(w.dove, [ARK.x - 40, ARK.y - 210], 'left');
       w.dove.lift = 46;
       await w.wait(600);
-      void w.walk(w.dove, [ARK.x - 900, ARK.y - 700], 200).then(() => w.hide(w.dove));
-      await w.scripture('not-again');
+      // she flies off and returns not again: shown, not told (the maintainer: less narration)
+      await w.walk(w.dove, [ARK.x - 900, ARK.y - 700], 200);
+      w.hide(w.dove);
       w.showIsland(false);
       w.world.setCity(false);
       w.setAfloat(false);
@@ -647,7 +652,6 @@ const MISSIONS: NoahMission[] = [
       w.fx('holy', [POINTS.altar[0], POINTS.altar[1] - 20]);
       audio.play('holy');
       await w.scripture('savour');
-      await w.scripture('seedtime');
     },
   },
 
@@ -672,7 +676,6 @@ const MISSIONS: NoahMission[] = [
       const sons = ['shem', 'ham', 'japheth'] as const;
       w.objective(step('m09', 'sons', { n: 0, total: 3 }), () => sons.filter((s) => !told.has(s)).map((s) => w.family[s]), { markAll: true });
       await w.scripture('bow');
-      await w.say('remember');
       await w.vanish(w.god);
       w.cutscene(false);
       w.objective(step('m09', 'sons', { n: 0, total: 3 }), () => sons.filter((s) => !told.has(s)).map((s) => w.family[s]), { markAll: true });

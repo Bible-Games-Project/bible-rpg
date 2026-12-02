@@ -290,10 +290,6 @@
       {
         "s": "mocker",
         "t": "Where's the sea, old man?"
-      },
-      {
-        "s": "noah",
-        "t": "Turn from your ways. The LORD sees everything."
       }
     ],
     "come-in": [
@@ -387,10 +383,6 @@
       {
         "s": "wicked",
         "t": "The water! It's everywhere!"
-      },
-      {
-        "s": "wicked-b",
-        "t": "Noah! Open the door!"
       }
     ],
     "raven-lost": [
@@ -411,11 +403,6 @@
         "s": "god",
         "t": "Go out of the ark, you, your wife, your sons and their wives.",
         "ref": "Genesis 8:16"
-      },
-      {
-        "s": "god",
-        "t": "Bring out every living thing with you, that they may fill the earth.",
-        "ref": "Genesis 8:17"
       }
     ],
     "blessed": [
