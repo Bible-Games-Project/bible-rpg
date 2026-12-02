@@ -44,14 +44,13 @@ const SHEETS = {
 const FACES = {
   noah: { eyes: [[37.7, 34.9], [57, 34.9]], mouth: [47, 53, 12] },
   shem: { eyes: [[39.2, 34.2], [57.7, 34.2]], mouth: [47.5, 52, 12] },
-  // (an oval drawn by hand: the lens over his lips opened as a box)
-  ham: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12, 0],
+  // (eyes measured again: the blink lids sat on his brows; the mouth opens
+  // between his moustache and lower lip, drawn by hand: the lens read as a box)
+  ham: { eyes: [[38, 35], [56.5, 35]], mouth: [46.5, 50, 12, 0],
     shape: [
-      [[-3.5, 3.5], [-2.5, 2.5]],
-      [[-3.5, 3.5], [-4.5, 4.5], [-3.5, 3.5], [-2.5, 2.5]],
+      [[-3.5, 4.5], [-1.5, 2.5]],
+      [[-4.5, 5.5], [-3.5, 4.5], [-1.5, 2.5]],
     ],
-    // (the lower lip's colour from beside the mouth: above it is his moustache)
-    lipAt: [-5, 1],
   },
   stranger: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12] },
   // (seam held on its line: the lips' light middle pulled it a row down, a notch over the open mouth)
@@ -60,12 +59,12 @@ const FACES = {
   'wicked-b': { eyes: [[35.3, 30.1], [55.1, 30.1]], mouth: [44, 49, 14] },
   'wicked-c': { eyes: [[36.3, 37], [52.7, 37.3]], mouth: [44.5, 54, 15] },
   // (a narrower mouth opening round, an oval: the lens across the whole width read as a box)
+  // (the mouth opens between his lips, the lower one pulled down: a hole cut
+  // in it, with a lip drawn under, looked worse, the maintainer)
   giant: { eyes: [[38.5, 28.5], [55.5, 28.5]], mouth: [46.5, 48, 9, 0],
-    // drawn by hand, row by row from the seam (columns from the mouth's middle,
-    // 46.5): a small oval, a lower lip under it (the lens read as a box)
     shape: [
-      [[-2.5, 2.5], [-1.5, 1.5]],
-      [[-2.5, 2.5], [-3.5, 3.5], [-2.5, 2.5], [-1.5, 1.5]],
+      [[-3.5, 4.5], [-1.5, 2.5]],
+      [[-4.5, 5.5], [-3.5, 4.5], [-1.5, 2.5]],
     ],
   },
   thief: { eyes: [[37, 39.8], [56.4, 39.8]], mouth: [46, 58, 12] },
@@ -262,28 +261,42 @@ function talk(p, m) {
 
 /**
  * Talk patches drawn by hand (`shape`: per frame, the open rows from the
- * seam down, each a span of columns around the mouth's middle): the inside
- * dark, its top row deeper, and a lower lip, the upper lip's colour darkened,
- * under the last row.
+ * seam down, each a span of columns around the mouth's middle). Each column
+ * opens as far as its rows reach: the inside dark (its top row deeper), and
+ * the lower lip and chin under it pulled down by as much, easing back to the
+ * face by the patch's end (the maintainer: a lip drawn under the hole floated
+ * in the beard).
  */
-function shaped(p, m, shape, lipAt = [0, -1]) {
+function shaped(p, m, shape) {
   const d = p.data;
-  const lip = shade(px(d, Math.round(m.cx) + lipAt[0], m.y + lipAt[1]), 0.82);
   const inside = [52, 16, 14, 255];
-  const deep = [34, 10, 10, 255];
+  const deep = [30, 9, 9, 255];
   const span = Math.max(...shape.flat().map(([a, b]) => Math.max(-a, b))) + 1;
   const x0 = Math.floor(m.cx - span), x1 = Math.ceil(m.cx + span);
-  const top = m.y - 1, bottom = m.y + Math.max(...shape.map((r) => r.length)) + 1;
+  const most = Math.max(...shape.map((r) => r.length));
+  const top = m.y - 1, bottom = m.y + most + 6;
   const pw = x1 - x0 + 1, ph = bottom - top + 1;
   return shape.map((rows) => {
     const o = new PNG({ width: pw, height: ph });
-    for (let y = top; y <= bottom; y++) for (let x = x0; x <= x1; x++) o.data.set(px(d, x, y), ((y - top) * pw + x - x0) * 4);
-    const set = (x, y, c) => o.data.set(c, ((y - top) * pw + x - x0) * 4);
-    rows.forEach(([a, b], r) => {
-      for (let x = Math.round(m.cx + a); x <= Math.round(m.cx + b) - 1; x++) set(x, m.y + r, r === 0 ? deep : inside);
-    });
-    const [a, b] = rows[rows.length - 1];
-    for (let x = Math.round(m.cx + a); x <= Math.round(m.cx + b) - 1; x++) set(x, m.y + rows.length, lip);
+    for (let x = x0; x <= x1; x++) {
+      // how many rows this column is open
+      let g = 0;
+      rows.forEach(([a, b], r) => {
+        if (x >= Math.round(m.cx + a) && x <= Math.round(m.cx + b) - 1) g = r + 1;
+      });
+      for (let y = top; y <= bottom; y++) {
+        let col;
+        if (y < m.y || g === 0) col = px(d, x, y);
+        else if (y < m.y + g) col = y === m.y ? deep : inside;
+        else {
+          // the lips under it, moved down whole for 3 rows, then easing back
+          const k = y - m.y - g;
+          const ease = k < 3 ? 1 : Math.max(0, 1 - (k - 3) / (bottom - m.y - g - 2));
+          col = px(d, x, Math.min(H - 1, Math.round(y - g * ease)));
+        }
+        o.data.set(col, ((y - top) * pw + x - x0) * 4);
+      }
+    }
     return { png: o, x: x0, y: top, w: pw, h: ph };
   });
 }
@@ -316,7 +329,7 @@ for (const [job, names] of Object.entries(SHEETS)) {
     const [mx, my, mw, reach = 1] = face.mouth;
     const m = { x0: Math.round(mx - mw / 2), x1: Math.round(mx - mw / 2) + mw - 1, y: Math.round(my), reach, cx: mx };
     if (face.shape) {
-      entry.mouth = shaped(p, m, face.shape, face.lipAt).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
+      entry.mouth = shaped(p, m, face.shape).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
       out[id] = entry;
       return;
     }
