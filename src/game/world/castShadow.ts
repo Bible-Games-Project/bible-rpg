@@ -19,6 +19,13 @@ const BLUR = 2;
 const MARGIN = 8;
 /** the highest a thing on a ground line (the ark) casts from */
 const ZCAP = 230;
+/**
+ * A prop on a ground line (a house, a stall) casts its shadow this much
+ * higher, tucked under it: the soft edge lay where the walls meet the
+ * ground, a light seam between the building and its shade (the maintainer:
+ * "that the shadow reaches the house, no space between shadow and house")
+ */
+const TUCK = 4;
 
 interface Shot {
   /** where each opaque pixel falls, relative to the feet */
@@ -26,9 +33,24 @@ interface Shot {
   n: number;
 }
 
-function cast(f: Px, ax: number, ay: number, mirror: boolean, ground?: ArrayLike<number>, under?: [number, number]): Shot {
+function cast(f: Px, ax: number, ay: number, mirror: boolean, ground?: ArrayLike<number>, under?: [number, number], contact?: [number, number]): Shot {
   const pts = new Int16Array(f.w * f.h * 2 + (ground ? f.w * f.h * 4 : 0));
   let n = 0;
+  const lift = contact ? TUCK : 0;
+  // a prop's own feet above its ground line (a stall's back posts, its
+  // shelf, a side wall's foot): the ground from them down to the line is
+  // in its shade, the shadow meets them (it began below them, apart)
+  if (ground && contact)
+    for (let x = Math.max(0, contact[0]); x <= Math.min(f.w - 1, contact[1]); x++) {
+      let low = -1;
+      for (let y = f.h - 1; y >= 0 && low < 0; y--) if (f.d[(y * f.w + x) * 4 + 3]) low = y;
+      if (low < 0) continue;
+      const sx = (mirror ? f.w - 1 - x : x) - (mirror ? f.w - ax : ax);
+      for (let y = low - lift; y <= ground[x]; y++) {
+        pts[n++] = sx;
+        pts[n++] = Math.round(y - ay);
+      }
+    }
   // the ground under a long thing raised on blocks (the ark): between its
   // lowest pixel and the line it stands on, it is in its shade (the
   // maintainer: the ark's shadow was badly made, light under the hull)
@@ -75,7 +97,7 @@ function cast(f: Px, ax: number, ay: number, mirror: boolean, ground?: ArrayLike
       const z = Math.min(Math.max(0, g - y), under ? ZCAP : Infinity);
       const sx = (mirror ? f.w - 1 - x : x) - (mirror ? f.w - ax : ax);
       pts[n++] = Math.round(sx + SHADOW_X * z);
-      pts[n++] = Math.round(SHADOW_Y * z + g - ay);
+      pts[n++] = Math.round(SHADOW_Y * z + g - ay - lift);
     }
   return { pts, n };
 }
@@ -109,9 +131,11 @@ function boxBlur(src: Float32Array, w: number, h: number, r: number): Float32Arr
  * The shadow strip of `frames` (feet at ax, ay) and its entry; `file` is unused.
  * `ground`: the row each column stands on, for a long thing seen at a slant (the ark);
  * `under`: the columns (between its blocks) where the ground under it is shaded.
+ * `contact`: for a prop on a ground line, the columns it stands on: its shadow
+ * is tucked under it and reaches its feet.
  */
-export function castShadows(frames: Px[], ax: number, ay: number, ground?: ArrayLike<number>, under?: [number, number]): [HTMLCanvasElement, ShadowAsset] {
-  const shots = [...frames.map((f) => cast(f, ax, ay, false, ground, under)), ...frames.map((f) => cast(f, ax, ay, true, ground, under))];
+export function castShadows(frames: Px[], ax: number, ay: number, ground?: ArrayLike<number>, under?: [number, number], contact?: [number, number]): [HTMLCanvasElement, ShadowAsset] {
+  const shots = [...frames.map((f) => cast(f, ax, ay, false, ground, under, contact)), ...frames.map((f) => cast(f, ax, ay, true, ground, under, contact))];
   let x0 = 0;
   let x1 = 0;
   let y0 = 0;
@@ -143,7 +167,7 @@ export function castShadows(frames: Px[], ax: number, ay: number, ground?: Array
     // each column filled from its first shaded pixel to its last (light
     // streaks were left between the shade under the hull and the cast one,
     // "a line in the middle that shouldn't be there")
-    if (under)
+    if (under || contact)
       for (let x = 0; x < cw; x++) {
         let a = -1;
         let b = -1;

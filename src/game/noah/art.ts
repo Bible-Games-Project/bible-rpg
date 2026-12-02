@@ -90,7 +90,7 @@ function canvasOf(p: Pixels): HTMLCanvasElement {
  * A texture from frames of one size side by side, with its manifest entry;
  * `shadow`: it casts its own shadow on the ground (like Eden's props).
  */
-function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number, ay: number, o: { scale?: number; icon?: boolean; shadow?: boolean; ground?: ArrayLike<number>; under?: [number, number] } = {}): void {
+function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number, ay: number, o: { scale?: number; icon?: boolean; shadow?: boolean; ground?: ArrayLike<number>; under?: [number, number]; contact?: [number, number] } = {}): void {
   const w = frames[0].w;
   const h = frames[0].h;
   if (scene.textures.exists(key)) scene.textures.remove(key);
@@ -102,7 +102,7 @@ function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number
   const file = o.icon ? canvasOf(frames[0]).toDataURL() : '';
   MANIFEST.sprites[key] = { file, frameWidth: w, frameHeight: h, frames: frames.length, anchorX: ax, anchorY: ay, scale: o.scale ?? ART };
   if (o.shadow) {
-    const [strip, shadow] = castShadows(frames.map((f) => ({ w: f.w, h: f.h, d: f.data })), ax, ay, o.ground, o.under);
+    const [strip, shadow] = castShadows(frames.map((f) => ({ w: f.w, h: f.h, d: f.data })), ax, ay, o.ground, o.under, o.contact);
     if (scene.textures.exists(shadowKey(key))) scene.textures.remove(shadowKey(key));
     scene.textures.addSpriteSheet(shadowKey(key), strip as unknown as HTMLImageElement, { frameWidth: shadow.frameWidth, frameHeight: shadow.frameHeight });
     MANIFEST.sprites[key].shadow = shadow;
@@ -117,7 +117,8 @@ function addProp(scene: Phaser.Scene, name: NoahGen, o: { icon?: boolean; sink?:
   const ax = o.centre ? Math.round(g.w / 2) : g.ax;
   // seen at a slant, a prop stands on its front walls' feet, not on one row
   const shadow = o.shadow ?? true;
-  addSheet(scene, `noah-${name}`, [p], ax, g.ay - (o.sink ?? 1), { icon: o.icon, shadow, ground: shadow ? groundLine(p, false, o.straight).ground : undefined });
+  const line = shadow ? groundLine(p, false, o.straight) : undefined;
+  addSheet(scene, `noah-${name}`, [p], ax, g.ay - (o.sink ?? 1), { icon: o.icon, shadow, ground: line?.ground, contact: line?.under });
 }
 
 const leafy = (d: Uint8ClampedArray, i: number) => d[i + 3] > 0 && d[i + 1] > d[i] + 2 && d[i + 1] >= d[i + 2];
