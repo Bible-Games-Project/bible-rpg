@@ -23,7 +23,7 @@ const H = 240;
 const GY = 206;
 const SPEED = 205;
 /** a wrong letter: this share of the speed, for this long */
-const SLOW_SPEED = 0.35;
+const SLOW_SPEED = 0.25;
 const SLOW_FOR = 1;
 /** a plain pixel H for the slots: Pixelify Sans's has a step in its bar that
  * the maintainer read as an M */
@@ -290,6 +290,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
     let shake = 0;
     /** seconds left of the slowness a wrong letter brings */
     let slow = 0;
+    const tint = document.createElement('canvas');
     let time = 0;
     let walkT = 0;
     const k = () => (sheet?.scale ?? 0.7) * 0.8;
@@ -410,6 +411,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         shake = 0.35;
         // a wrong letter slows the animal down for a second (the maintainer)
         slow = SLOW_FOR;
+        floaters.push({ text: t('catch.slow'), x: ax, y: box().top - 14, life: 1, col: '#ff6b5a' });
       }
     };
 
@@ -575,9 +577,43 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       if (facing < 0) ctx.scale(-1, 1);
-      if (slow > 0) ctx.globalAlpha = Math.floor(slow * 12) % 2 ? 0.45 : 1;
-      ctx.drawImage(im, frame * sheet.frameWidth, 0, sheet.frameWidth, sheet.frameHeight, -sheet.anchorX * kk, -sheet.anchorY * kk, sheet.frameWidth * kk, sheet.frameHeight * kk);
+      // slowed by a wrong letter: it flashes red
+      let src: CanvasImageSource = im;
+      let sx = frame * sheet.frameWidth;
+      if (slow > 0 && Math.floor(slow * 10) % 2 === 0) {
+        tint.width = sheet.frameWidth;
+        tint.height = sheet.frameHeight;
+        const tc = tint.getContext('2d')!;
+        tc.globalCompositeOperation = 'source-over';
+        tc.clearRect(0, 0, tint.width, tint.height);
+        tc.drawImage(im, sx, 0, sheet.frameWidth, sheet.frameHeight, 0, 0, sheet.frameWidth, sheet.frameHeight);
+        tc.globalCompositeOperation = 'source-atop';
+        tc.fillStyle = 'rgba(255, 40, 40, 0.72)';
+        tc.fillRect(0, 0, tint.width, tint.height);
+        src = tint;
+        sx = 0;
+      }
+      ctx.drawImage(src, sx, 0, sheet.frameWidth, sheet.frameHeight, -sheet.anchorX * kk, -sheet.anchorY * kk, sheet.frameWidth * kk, sheet.frameHeight * kk);
       ctx.restore();
+      // and dizzy stars turn over its head
+      if (slow > 0) {
+        const top = box().top - 2;
+        ctx.globalAlpha = clamp(slow * 4, 0, 1);
+        for (let i = 0; i < 3; i++) {
+          const a = time * 7 + (i * Math.PI * 2) / 3;
+          const sx2 = Math.round(x + Math.cos(a) * 13);
+          const sy2 = Math.round(top + Math.sin(a) * 3);
+          ctx.fillStyle = '#5a3d10';
+          ctx.fillRect(sx2 - 3, sy2 - 1, 7, 3);
+          ctx.fillRect(sx2 - 1, sy2 - 3, 3, 7);
+          ctx.fillRect(sx2 - 2, sy2 - 2, 5, 5);
+          ctx.fillStyle = '#ffe15a';
+          ctx.fillRect(sx2 - 2, sy2, 5, 1);
+          ctx.fillRect(sx2, sy2 - 2, 1, 5);
+          ctx.fillRect(sx2 - 1, sy2 - 1, 3, 3);
+        }
+        ctx.globalAlpha = 1;
+      }
       // a heart over it once it has its name
       if (state === 'won') {
         const hs = MANIFEST.sprites['emote-heart'];

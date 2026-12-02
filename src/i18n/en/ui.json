@@ -302,7 +302,8 @@
     "moveTouch": "Hold and drag to move",
     "go": "Go!",
     "timeUp": "Time's up! Try again.",
-    "leave": "Leave"
+    "leave": "Leave",
+    "slow": "Slow!"
   },
   "harvest": {
     "title": "Gather the fruit",

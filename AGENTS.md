@@ -455,8 +455,8 @@ $1 play at `WALK_FPS` 15 at the player's
   its own screen (`src/ui/LetterCatch.ts`, the maintainer wanted it fun):
   the player moves the animal over a meadow and catches the falling letters
   of its name in order (shown faintly in the slots), in `10 + 4 × letters`
-  seconds; a wrong letter slows the animal to 35 % for 1 s
-  (it blinks; no letter erased, no time lost: the maintainer's choice after
+  seconds; a wrong letter slows the animal to 25 % for 1 s
+  (it flashes red, dizzy stars over its head, "Slow!"; no letter erased, no time lost: the maintainer's choice after
   trying both), time up restarts the round. Pixelify Sans's H has a step in
   its bar that reads as an M, so the tokens and slots draw a plain H. The maintainer asked for few letters at once
   but fast (at most 4 falling, one every 1–1.3 s), real sprite shadows (no
