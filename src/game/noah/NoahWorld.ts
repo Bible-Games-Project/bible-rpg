@@ -256,6 +256,8 @@ export class NoahWorld {
 
   private showArk(): void {
     const on = this.arkStage >= 0;
+    // afloat, the ark without its blocks and ramp (the maintainer)
+    if (on && this.arkAfloat) this.ark.setTexture('noah-ark-afloat');
     this.ark.setVisible(on && this.arkAfloat);
     for (const p of this.arkParts) p.setVisible(on && !this.arkAfloat);
   }

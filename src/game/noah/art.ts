@@ -61,6 +61,8 @@ export function loadNoahArt(scene: Phaser.Scene): void {
     const key = `noah-gen:${name}`;
     if (!scene.textures.exists(key)) scene.load.image(key, assetUrl(`assets/noah/${name}.png`));
   }
+  // the ark afloat: no blocks under it, no ramp (tools/art/noah_ark_afloat.mjs)
+  if (!scene.textures.exists('noah-gen:ark-afloat')) scene.load.image('noah-gen:ark-afloat', assetUrl('assets/noah/ark-afloat.png'));
   loadNoahPeople(scene);
 }
 
@@ -221,6 +223,8 @@ function arkStages(scene: Phaser.Scene): void {
     addSheet(scene, `noah-ark-${k}`, [p], ax, g.ay - 4, { shadow: true, ground, under });
   }
   addSheet(scene, `noah-ark-${ARK_STAGES - 1}`, [whole], ax, g.ay - 4, { shadow: true, ground, under });
+  // the same size as the whole ark, held by the same point
+  addSheet(scene, 'noah-ark-afloat', [pixelsOf(scene, 'noah-gen:ark-afloat')], ax, g.ay - 4);
 }
 
 /**
