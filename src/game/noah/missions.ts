@@ -30,14 +30,15 @@ const nameOf = (id: string) => t(CHARACTERS[id]?.nameKey ?? id);
 const DAY_MS = 80000;
 const FOOD_NEEDED = FOOD.length;
 /** where the family stand by the altar after the flood */
+// (the sons apart from each other, the maintainer: Noah talks to each in turn)
 const AFTER: Record<FamilyId, Pt> = {
-  'noah-wife': [1790, 1560],
-  shem: [1960, 1560],
-  ham: [2010, 1600],
-  japheth: [2060, 1560],
-  'shem-wife': [1740, 1610],
-  'ham-wife': [1690, 1570],
-  'japheth-wife': [2110, 1610],
+  'noah-wife': [1770, 1560],
+  shem: [1890, 1560],
+  ham: [2000, 1620],
+  japheth: [2110, 1560],
+  'shem-wife': [1720, 1615],
+  'ham-wife': [1660, 1565],
+  'japheth-wife': [2200, 1615],
 };
 /** the garment Shem and Japheth carry (Genesis 9:23) */
 const GARMENT: [string, 'arms', [number, number]] = ['noah-garment', 'arms', [0.5, 0.6]];
