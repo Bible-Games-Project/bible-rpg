@@ -22,6 +22,13 @@ import type { PuzzleItem } from './NamingPuzzle';
 const H = 240;
 const GY = 206;
 const SPEED = 205;
+/** a wrong letter: this share of the speed, for this long */
+const SLOW_SPEED = 0.35;
+const SLOW_FOR = 1;
+/** a plain pixel H for the slots: Pixelify Sans's has a step in its bar that
+ * the maintainer read as an M */
+const PLAIN_H =
+  '<svg class="plain-h" viewBox="0 0 7 9" aria-label="H"><rect x="0" y="0" width="2" height="9"/><rect x="5" y="0" width="2" height="9"/><rect x="2" y="4" width="3" height="2"/></svg>';
 const secondsFor = (letters: number) => 10 + letters * 4;
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -281,6 +288,8 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
     let hop = 0;
     let hopV = 0;
     let shake = 0;
+    /** seconds left of the slowness a wrong letter brings */
+    let slow = 0;
     let time = 0;
     let walkT = 0;
     const k = () => (sheet?.scale ?? 0.7) * 0.8;
@@ -302,7 +311,9 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
           continue;
         }
         const cls = n < next ? 'on' : n === next && state === 'play' ? 'next' : '';
-        slots.append(h('span', { class: `catch-slot ${cls} ${state === 'won' ? 'won' : ''}` }, upper(g)));
+        const slot = h('span', { class: `catch-slot ${cls} ${state === 'won' ? 'won' : ''}` }, upper(g));
+        if (upper(g) === 'H') slot.innerHTML = PLAIN_H;
+        slots.append(slot);
         n++;
       }
     };
@@ -312,6 +323,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
     };
 
     const start = (first: boolean) => {
+      slow = 0;
       target = graphemes(t(`eden.animals.${item.id}`));
       word = target.filter((g) => g.trim());
       next = 0;
@@ -396,12 +408,8 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         l.vy = -70;
         l.vx = (l.x < ax ? -1 : 1) * 60;
         shake = 0.35;
-        // a wrong letter takes back the last one caught
-        if (next > 0) {
-          next--;
-          floaters.push({ text: upper(word[next]), x: ax, y: box().top - 6, life: 1, col: '#ff6b5a' });
-          showSlots();
-        }
+        // a wrong letter slows the animal down for a second (the maintainer)
+        slow = SLOW_FOR;
       }
     };
 
@@ -481,7 +489,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       if (keys.has('arrowright') || keys.has('d')) dir += 1;
       if (!dir && pointerX !== null && Math.abs(pointerX - ax) > 4) dir = clamp((pointerX - ax) / 24, -1, 1);
       if (state === 'won') dir = 0;
-      vx += (dir * SPEED - vx) * Math.min(1, dt * 14);
+      vx += (dir * SPEED * (slow > 0 ? SLOW_SPEED : 1) - vx) * Math.min(1, dt * 14);
       ax = clamp(ax + vx * dt, 14, W - 14);
       if (Math.abs(vx) > 12) {
         facing = vx > 0 ? 1 : -1;
@@ -497,6 +505,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
         }
       }
       shake = Math.max(0, shake - dt);
+      slow = Math.max(0, slow - dt);
 
       // the letters
       const b = box();
@@ -566,6 +575,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       if (facing < 0) ctx.scale(-1, 1);
+      if (slow > 0) ctx.globalAlpha = Math.floor(slow * 12) % 2 ? 0.45 : 1;
       ctx.drawImage(im, frame * sheet.frameWidth, 0, sheet.frameWidth, sheet.frameHeight, -sheet.anchorX * kk, -sheet.anchorY * kk, sheet.frameWidth * kk, sheet.frameHeight * kk);
       ctx.restore();
       // a heart over it once it has its name
@@ -603,10 +613,17 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       ctx.fillStyle = '#fff8e2';
       ctx.fillRect(x - 6, y - 6, 3, 2);
       ctx.fillStyle = '#4a2f18';
-      ctx.font = `bold 13px 'Pixelify Sans', sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(upper(l.g), x + 0.5, y + 1);
+      if (upper(l.g) === 'H') {
+        // drawn by hand: the font's H has a step in its bar and read as an M
+        ctx.fillRect(x - 3, y - 4, 2, 9);
+        ctx.fillRect(x + 2, y - 4, 2, 9);
+        ctx.fillRect(x - 1, y, 3, 2);
+      } else {
+        ctx.font = `bold 13px 'Pixelify Sans', sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(upper(l.g), x + 0.5, y + 1);
+      }
       ctx.globalAlpha = 1;
     };
 

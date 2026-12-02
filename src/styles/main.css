@@ -2979,3 +2979,10 @@ select:focus-visible {
 #ui:has(.letter-catch) .touch-controls {
   visibility: hidden;
 }
+.catch-slot .plain-h {
+  height: 0.62em;
+  width: auto;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+  vertical-align: baseline;
+}
