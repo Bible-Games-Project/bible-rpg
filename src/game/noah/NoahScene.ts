@@ -36,7 +36,8 @@ const VIEW_MIN_WIDTH = 640;
 const MIN_ZOOM = 0.5;
 const HAND_HEIGHT = 41;
 /** the food carried in both arms, against the chest (the maintainer saw it hang at the knees) */
-const ARMS_HEIGHT = 52;
+// (lower, at the hands: the maintainer saw food held up at the chest)
+const ARMS_HEIGHT = 45;
 const attackKey = (): string => (document.documentElement.classList.contains('touch-ui') ? '⚔' : KEY_LABELS.attack);
 
 /** The spirit of God and the birds fly over everything. */

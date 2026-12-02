@@ -17,6 +17,8 @@ export const PLAYER_WALK = 0.75;
 /** How far below the bottom of the fist a held thing ends (world px): the
  * fist closes around its lower part. */
 const HELD_BELOW_FIST = 3;
+/** what is carried in both arms hangs this much lower still from the side (px) */
+const ARMS_BELOW_FIST = 2;
 /** where the digging stick is gripped to dig (its picture lies from lower left to upper right): near the upper end */
 const DIG_GRIP: [number, number] = [0.85, 0.15];
 /** where the gourd is held to pour: round its middle */
@@ -647,8 +649,10 @@ export class Actor {
     let dx = (arms ? { left: -9, right: 9, down: 0, up: 0 } : { left: -7, right: 7, down: -12, up: 12 })[this.facing];
     if (other && (this.facing === 'down' || this.facing === 'up')) dx = -dx;
     let dy = arms ? -this.armsHeight : -this.handHeight;
-    const fist = arms ? null : this.fist();
-    if (fist) [dx, dy] = [fist[0], fist[1] + HELD_BELOW_FIST];
+    const fist = this.fist();
+    // in both arms from the side: at the hand, behind the body (the maintainer: one layer behind them, lower, at the hand)
+    const armsSide = arms && !!fist && (this.facing === 'left' || this.facing === 'right');
+    if (fist && (!arms || armsSide)) [dx, dy] = [fist[0] + (armsSide ? (this.facing === 'left' ? -3 : 3) : 0), fist[1] + HELD_BELOW_FIST + (arms ? ARMS_BELOW_FIST : 0)];
     else if (!arms) {
       // from the front and back, in the hand of this frame when the sheet records it
       const hand = this.frontHand(dx < 0 ? 0 : 1);
@@ -679,7 +683,7 @@ export class Actor {
       else if (job.pose) turn = side ? side * (job.pose === 'dig' ? -1.3 : -1.1) : -1.0;
     }
     // from behind, what is in the hand is hidden by the body, the knife too while Abel stabs (the maintainer saw it through his back); a raised arm shows
-    const behind = this.facing === 'up' && !(b && b.kind === 'swing' && this.blowFrame() !== undefined);
+    const behind = armsSide || (this.facing === 'up' && !(b && b.kind === 'swing' && this.blowFrame() !== undefined));
     s.setPosition(x + dx, y + dy).setRotation(turn).setDepth(behind ? y - 1 : y + 1);
   }
 
