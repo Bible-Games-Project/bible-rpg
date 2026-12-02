@@ -8,7 +8,7 @@ import type { Pt } from '../../data/eden/map';
 import type { InteractSpec } from '../WorldApi';
 import type { Actor } from '../world/Actor';
 import { ui } from '../bridge';
-import { ARK_STAGES } from './art';
+import { ARK_STAGES, daySprite } from './art';
 import { FAMILY_IDS, type FamilyId, type NoahScene } from './NoahScene';
 
 /*
@@ -717,6 +717,8 @@ const MISSIONS: NoahMission[] = [
       await w.scripture('husbandman');
       w.cutscene(false);
       w.music('peaceful');
+      // a digging stick in his hand while he works the ground, as Adam (the maintainer)
+      w.noah.hold(daySprite(w, 'digging-stick'));
       await Promise.all(
         VINES.map((at, i) =>
           useOnce(w, {
@@ -736,6 +738,7 @@ const MISSIONS: NoahMission[] = [
       );
       w.cutscene(true);
       await w.fade(1, 800);
+      w.noah.hold(null);
       w.world.vines.forEach((_, i) => w.world.setVine(i, 'grown'));
       w.world.showTent(true);
       w.toast(N('toasts.seasons'), true);
