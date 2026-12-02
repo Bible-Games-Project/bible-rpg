@@ -192,14 +192,14 @@
    {
     "file": "assets/noah/faces/giant-mouth-0.png",
     "x": 40,
-    "y": 47,
+    "y": 45,
     "w": 14,
     "h": 11
    },
    {
     "file": "assets/noah/faces/giant-mouth-1.png",
     "x": 40,
-    "y": 47,
+    "y": 45,
     "w": 14,
     "h": 11
    }
@@ -673,14 +673,14 @@
    {
     "file": "assets/noah/faces/ham-mouth-0.png",
     "x": 40,
-    "y": 49,
+    "y": 51,
     "w": 14,
     "h": 11
    },
    {
     "file": "assets/noah/faces/ham-mouth-1.png",
     "x": 40,
-    "y": 49,
+    "y": 51,
     "w": 14,
     "h": 11
    }

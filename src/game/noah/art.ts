@@ -254,7 +254,7 @@ function logPile(scene: Phaser.Scene, log: Pixels, at: number[][], key: string):
   addSheet(scene, key, [p], 41, 61, { scale: ART * 0.78 });
 }
 
-/** The raven: the dove in black feathers with a blue sheen (Genesis 8:7). */
+/** The raven: the dove in black slate feathers (Genesis 8:7). */
 function buildRaven(scene: Phaser.Scene): void {
   const a = MANIFEST.sprites['animal-dove'];
   if (!a || !scene.textures.exists('animal-dove')) return;
@@ -263,11 +263,12 @@ function buildRaven(scene: Phaser.Scene): void {
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
     const l = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
-    // the beak and feet (warm) stay dark grey, the feathers near black
-    const k = 0.12 + l * 0.32;
-    d[i] = 255 * k * 0.8;
-    d[i + 1] = 255 * k * 0.85;
-    d[i + 2] = 255 * k * 1.15;
+    // one dark slate ramp, the tones of the storm clouds it flies through
+    // (the maintainer: "darker, a monochrome of the clouds")
+    const t = Math.min(1, l * 0.95);
+    d[i] = 14 + t * 60;
+    d[i + 1] = 17 + t * 65;
+    d[i + 2] = 23 + t * 75;
   }
   const key = 'noah-raven';
   scene.textures.addSpriteSheet(key, canvasOf(p) as unknown as HTMLImageElement, { frameWidth: a.frameWidth, frameHeight: a.frameHeight });

@@ -61,8 +61,8 @@ const WINDOW: [number, number] = [0, WATER - 50];
 
 const TUNE: Record<FlightKind, { speed: number; gap: number; spacing: number; length: number }> = {
   raven: { speed: 50, gap: 82, spacing: 175, length: 1150 },
-  dove: { speed: 64, gap: 74, spacing: 155, length: 950 },
-  olive: { speed: 80, gap: 66, spacing: 140, length: 1350 },
+  dove: { speed: 84, gap: 74, spacing: 155, length: 950 },
+  olive: { speed: 108, gap: 66, spacing: 140, length: 1350 },
 };
 
 const SKY: Record<FlightKind, [string, string]> = {

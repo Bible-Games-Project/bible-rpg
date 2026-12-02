@@ -46,7 +46,7 @@ const FACES = {
   shem: { eyes: [[39.2, 34.2], [57.7, 34.2]], mouth: [47.5, 52, 12] },
   // (eyes measured again: the blink lids sat on his brows; the mouth opens
   // between his moustache and lower lip, drawn by hand: the lens read as a box)
-  ham: { eyes: [[38, 35], [56.5, 35]], mouth: [46.5, 50, 12, 0],
+  ham: { eyes: [[38, 35], [56.5, 35]], mouth: [46.5, 52, 12, 0],
     shape: [
       [[-3.5, 4.5], [-1.5, 2.5]],
       [[-4.5, 5.5], [-3.5, 4.5], [-1.5, 2.5]],
@@ -61,7 +61,7 @@ const FACES = {
   // (a narrower mouth opening round, an oval: the lens across the whole width read as a box)
   // (the mouth opens between his lips, the lower one pulled down: a hole cut
   // in it, with a lip drawn under, looked worse, the maintainer)
-  giant: { eyes: [[38.5, 28.5], [55.5, 28.5]], mouth: [46.5, 48, 9, 0],
+  giant: { eyes: [[38.5, 28.5], [55.5, 28.5]], mouth: [46.5, 46, 9, 0],
     shape: [
       [[-3.5, 4.5], [-1.5, 2.5]],
       [[-4.5, 5.5], [-3.5, 4.5], [-1.5, 2.5]],
