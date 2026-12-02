@@ -42,11 +42,20 @@ const FACES = {
   noah: { eyes: [[37.7, 34.9], [57, 34.9]], mouth: [47, 53, 12] },
   shem: { eyes: [[39.2, 34.2], [57.7, 34.2]], mouth: [47.5, 52, 12] },
   ham: { eyes: [[38.5, 33.5], [58.6, 33.5]], mouth: [47.5, 51, 12] },
-  japheth: { eyes: [[36.3, 37.7], [56.3, 37.7]], mouth: [45.5, 54, 15] },
+  // (seam held on its line: the lips' light middle pulled it a row down, a notch over the open mouth)
+  japheth: { eyes: [[36.3, 37.7], [56.3, 37.7]], mouth: [45.5, 54, 15, 0] },
   wicked: { eyes: [[45.6, 34.2], [62.6, 34.2]], mouth: [54.5, 52, 13] },
   'wicked-b': { eyes: [[35.3, 30.1], [55.1, 30.1]], mouth: [44, 49, 14] },
   'wicked-c': { eyes: [[36.3, 37], [52.7, 37.3]], mouth: [44.5, 54, 15] },
-  giant: { eyes: [[38.5, 28.5], [55.5, 28.5]], mouth: [46.5, 48, 12, 0] },
+  // (a narrower mouth opening round, an oval: the lens across the whole width read as a box)
+  giant: { eyes: [[38.5, 28.5], [55.5, 28.5]], mouth: [46.5, 48, 9, 0],
+    // drawn by hand, row by row from the seam (columns from the mouth's middle,
+    // 46.5): a small oval, a lower lip under it (the lens read as a box)
+    shape: [
+      [[-2.5, 2.5], [-1.5, 1.5]],
+      [[-2.5, 2.5], [-3.5, 3.5], [-2.5, 2.5], [-1.5, 1.5]],
+    ],
+  },
   thief: { eyes: [[37, 39.8], [56.4, 39.8]], mouth: [46, 58, 12] },
   baker: { eyes: [[37, 31], [57, 31]], mouth: [46.5, 50, 12, 0] },
   debtor: { eyes: [[38.5, 33.8], [56.4, 33.8]], mouth: [46.5, 53, 14] },
@@ -239,6 +248,34 @@ function talk(p, m) {
   });
 }
 
+/**
+ * Talk patches drawn by hand (`shape`: per frame, the open rows from the
+ * seam down, each a span of columns around the mouth's middle): the inside
+ * dark, its top row deeper, and a lower lip, the upper lip's colour darkened,
+ * under the last row.
+ */
+function shaped(p, m, shape) {
+  const d = p.data;
+  const lip = shade(px(d, Math.round(m.cx), m.y - 1), 0.82);
+  const inside = [52, 16, 14, 255];
+  const deep = [34, 10, 10, 255];
+  const span = Math.max(...shape.flat().map(([a, b]) => Math.max(-a, b))) + 1;
+  const x0 = Math.floor(m.cx - span), x1 = Math.ceil(m.cx + span);
+  const top = m.y - 1, bottom = m.y + Math.max(...shape.map((r) => r.length)) + 1;
+  const pw = x1 - x0 + 1, ph = bottom - top + 1;
+  return shape.map((rows) => {
+    const o = new PNG({ width: pw, height: ph });
+    for (let y = top; y <= bottom; y++) for (let x = x0; x <= x1; x++) o.data.set(px(d, x, y), ((y - top) * pw + x - x0) * 4);
+    const set = (x, y, c) => o.data.set(c, ((y - top) * pw + x - x0) * 4);
+    rows.forEach(([a, b], r) => {
+      for (let x = Math.round(m.cx + a); x <= Math.round(m.cx + b) - 1; x++) set(x, m.y + r, r === 0 ? deep : inside);
+    });
+    const [a, b] = rows[rows.length - 1];
+    for (let x = Math.round(m.cx + a); x <= Math.round(m.cx + b) - 1; x++) set(x, m.y + rows.length, lip);
+    return { png: o, x: x0, y: top, w: pw, h: ph };
+  });
+}
+
 const out = {};
 const dir = path.join(ROOT, 'public', OUT);
 fs.mkdirSync(dir, { recursive: true });
@@ -265,7 +302,12 @@ for (const [job, names] of Object.entries(SHEETS)) {
     const [frames, x, y] = blink(p, boxes);
     entry.eyes = frames.map((f, i) => ({ file: save(f, `${id}-eyes-${i}`), x, y, w: f.width, h: f.height }));
     const [mx, my, mw, reach = 1] = face.mouth;
-    const m = { x0: Math.round(mx - mw / 2), x1: Math.round(mx - mw / 2) + mw - 1, y: Math.round(my), reach };
+    const m = { x0: Math.round(mx - mw / 2), x1: Math.round(mx - mw / 2) + mw - 1, y: Math.round(my), reach, cx: mx };
+    if (face.shape) {
+      entry.mouth = shaped(p, m, face.shape).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
+      out[id] = entry;
+      return;
+    }
     entry.mouth = talk(p, m).map((t, i) => ({ file: save(t.png, `${id}-mouth-${i}`), x: t.x, y: t.y, w: t.w, h: t.h }));
     if (DEBUG) console.log(id, 'eyes', boxes, 'mouth', m);
     out[id] = entry;

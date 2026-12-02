@@ -81,16 +81,16 @@
    {
     "file": "assets/noah/faces/japheth-mouth-0.png",
     "x": 36,
-    "y": 50,
+    "y": 51,
     "w": 19,
-    "h": 15
+    "h": 13
    },
    {
     "file": "assets/noah/faces/japheth-mouth-1.png",
     "x": 36,
-    "y": 50,
+    "y": 51,
     "w": 19,
-    "h": 15
+    "h": 13
    }
   ],
   "eyes": [
@@ -191,17 +191,17 @@
   "mouth": [
    {
     "file": "assets/noah/faces/giant-mouth-0.png",
-    "x": 39,
-    "y": 45,
-    "w": 16,
-    "h": 13
+    "x": 42,
+    "y": 47,
+    "w": 10,
+    "h": 7
    },
    {
     "file": "assets/noah/faces/giant-mouth-1.png",
-    "x": 39,
-    "y": 45,
-    "w": 16,
-    "h": 13
+    "x": 42,
+    "y": 47,
+    "w": 10,
+    "h": 7
    }
   ],
   "eyes": [
