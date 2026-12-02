@@ -1084,14 +1084,25 @@ export class NoahScene extends Phaser.Scene {
       // rows of two, the pair of animals side by side
       const row = Math.ceil(place / 2);
       const side = place % 2 ? -1 : 1;
-      const back = Math.min(trail.length - 1, row * 6 + 1 + Math.round(seed * 2));
+      const want = row * 6 + 1 + Math.round(seed * 2);
+      const back = Math.min(trail.length - 1, want);
       const i = trail.length - 1 - back;
-      const at = trail[i] ?? [leader.x, leader.y];
+      let at: Pt = trail[i] ?? [leader.x, leader.y];
       const ahead = trail[Math.min(trail.length - 1, i + 2)] ?? at;
       const behind = trail[Math.max(0, i - 2)] ?? at;
       let dx = ahead[0] - behind[0];
       let dy = ahead[1] - behind[1];
-      const dl = Math.hypot(dx, dy) || 1;
+      let dl = Math.hypot(dx, dy);
+      // the way he came too short (he has hardly moved): the rows go on
+      // behind its start, away from him, not all onto one spot
+      if (back < want || dl < 1) {
+        let ux = at[0] - leader.x;
+        let uy = at[1] - leader.y;
+        const ul = Math.hypot(ux, uy);
+        [ux, uy] = ul < 1 ? [0, 1] : [ux / ul, uy / ul];
+        at = [at[0] + ux * (want - back) * 10, at[1] + uy * (want - back) * 10];
+        if (dl < 1) [dx, dy, dl] = [-ux, -uy, 1];
+      }
       dx /= dl;
       dy /= dl;
       const wide = side * (24 + seed * 16) + Math.sin(this.time.now / (1700 + seed * 900) + seed * 6) * 7;
@@ -1110,7 +1121,8 @@ export class NoahScene extends Phaser.Scene {
         const ex = a.x - b.x;
         const ey = (a.y - b.y) * 1.7;
         const e = Math.hypot(ex, ey);
-        const room = b === leader ? FOLLOW_ROOM + 8 : FOLLOW_ROOM;
+        // (a deer needs more room than a dove)
+        const room = Math.max(FOLLOW_ROOM, (a.sprite.displayWidth + b.sprite.displayWidth) * 0.36) + (b === leader ? 8 : 0);
         if (e >= room) continue;
         if (e < 0.5) px += seed - 0.5;
         else {
@@ -1121,9 +1133,10 @@ export class NoahScene extends Phaser.Scene {
       const crowd = Math.hypot(px, py);
       // they set off when left a stride behind, and stop near their place
       const pace = 0.88 + seed * 0.24;
-      const sp = d > 1 ? Math.min(Math.max(80, d * 2.4), 290) * pace : 0;
-      const vx = (ox / (d || 1)) * sp + px * 6;
-      const vy = (oy / (d || 1)) * sp + py * 6;
+      // (near their place, drawn to it gently, so the others can push them off it)
+      const sp = (d > 20 ? Math.min(Math.max(80, d * 2.4), 290) : d * 2.4) * pace;
+      const vx = (ox / (d || 1)) * sp + px * 8;
+      const vy = (oy / (d || 1)) * sp + py * 8;
       // (held between their place and a neighbour, they stand)
       const moving = (a.moving ? d > 10 || crowd > 3 : d > 34 || crowd > 8) && Math.hypot(vx, vy) > 30;
       if (moving) {
