@@ -25,6 +25,8 @@ const SPEED = 205;
 /** a wrong letter: this share of the speed, for this long */
 const SLOW_SPEED = 0.25;
 const SLOW_FOR = 1;
+/** the legs never go faster than this, in frames a second */
+const MAX_WALK_FPS = 34;
 /** a plain pixel H for the slots: Pixelify Sans's has a step in its bar that
  * the maintainer read as an M */
 const PLAIN_H =
@@ -292,7 +294,44 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
     let slow = 0;
     const tint = document.createElement('canvas');
     let time = 0;
+    /** walk cycles gone through */
     let walkT = 0;
+    /** how far the animal goes in one walk cycle, in the meadow's pixels:
+     * about its body's length (its opaque width, measured once), a hare's
+     * bound much more */
+    const strides = new Map<string, number>();
+    const stride = () => {
+      if (!sheet) return 60;
+      const kk = k();
+      let body = strides.get(sheet.file);
+      if (body === undefined) {
+        body = sheet.frameWidth * 0.8;
+        const im = image(sheet.file, () => undefined);
+        if (im.complete && im.naturalWidth) {
+          const c = document.createElement('canvas');
+          c.width = sheet.frameWidth;
+          c.height = sheet.frameHeight;
+          const cx = c.getContext('2d', { willReadFrequently: true })!;
+          cx.drawImage(im, 0, 0);
+          try {
+            const d = cx.getImageData(0, 0, c.width, c.height).data;
+            let lo = c.width;
+            let hi = 0;
+            for (let y = 0; y < c.height; y++)
+              for (let x = 0; x < c.width; x++)
+                if (d[(y * c.width + x) * 4 + 3] > 128) {
+                  if (x < lo) lo = x;
+                  if (x > hi) hi = x;
+                }
+            if (hi > lo) body = hi - lo + 1;
+          } catch {
+            // a tainted canvas: keep the guess
+          }
+          strides.set(sheet.file, body);
+        }
+      }
+      return body * kk * (item.species === 'rabbit' ? 2.5 : 1);
+    };
     const k = () => (sheet?.scale ?? 0.7) * 0.8;
     const flies = () => item.species === 'dove';
 
@@ -495,7 +534,10 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       ax = clamp(ax + vx * dt, 14, W - 14);
       if (Math.abs(vx) > 12) {
         facing = vx > 0 ? 1 : -1;
-        walkT += dt;
+        // the legs keep pace with the ground: one walk cycle per stride,
+        // so it slows with the animal (the wrong letter's penalty too)
+        const n = sheet?.walk?.length ?? 8;
+        walkT += Math.min((Math.abs(vx) * dt) / stride(), (dt * MAX_WALK_FPS) / n);
       }
       if (hop < 0 || hopV !== 0) {
         hopV += 520 * dt;
@@ -559,7 +601,7 @@ export function openLetterCatch(items: PuzzleItem[]): Promise<string[]> {
       const fly = (sheet as { fly?: number[] }).fly;
       let frame = sheet.idle?.[0] ?? 0;
       if (flies() && fly?.length) frame = fly[Math.floor(time * 10) % fly.length];
-      else if (moving && sheet.walk?.length) frame = sheet.walk[Math.floor(walkT * (sheet.walkFps ?? 9) * 1.3) % sheet.walk.length];
+      else if (moving && sheet.walk?.length) frame = sheet.walk[Math.floor(walkT * sheet.walk.length) % sheet.walk.length];
       const bob = flies() ? Math.sin(time * 4) * 2 - 26 : 0;
       const x = ax + (shake > 0 ? Math.sin(shake * 60) * 2 : 0);
       const y = GY + hop + bob;

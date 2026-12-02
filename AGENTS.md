@@ -458,7 +458,10 @@ $1 play at `WALK_FPS` 15 at the player's
   seconds; a wrong letter slows the animal to 25 % for 1 s
   (it flashes red, dizzy stars over its head, "Slow!"; no letter erased, no time lost: the maintainer's choice after
   trying both), time up restarts the round. Pixelify Sans's H has a step in
-  its bar that reads as an M, so the tokens and slots draw a plain H. The maintainer asked for few letters at once
+  its bar that reads as an M, so the tokens and slots draw a plain H.
+  The walk animation keeps pace with the movement (the maintainer: the
+  legs lagged): one cycle per body length travelled (a hare's bound 2.5),
+  capped at 34 frames a second, so it slows with the penalty too. The maintainer asked for few letters at once
   but fast (at most 4 falling, one every 1–1.3 s), real sprite shadows (no
   ellipses) and a richer meadow (keep its sky and clouds). The old
   anagram (`NamingPuzzle.ts`) is kept but unused; the Fun screen uses the
