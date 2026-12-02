@@ -3,6 +3,7 @@ import { MANIFEST, assetUrl, shadowKey } from '../manifest';
 import { castShadows } from '../world/castShadow';
 import { loadCainArt } from '../cain/art';
 import { drawFire, drawShadow } from '../cain/drawings';
+import { drawOffering } from './offering';
 import { Pixels, ellipse, type RGB } from '../cain/pixels';
 import CAIN_GEN from '../../data/cain/generatedArt.json';
 import GEN from '../../data/noah/generatedArt.json';
@@ -412,6 +413,9 @@ export function buildNoahArt(scene: Phaser.Scene): void {
   const fire = drawFire(2, true);
   addSheet(scene, 'noah-fire', fire.frames, Math.round(fire.ax), Math.round(fire.ay) - 1);
   if (!scene.anims.exists('noah-fire:loop')) scene.anims.create({ key: 'noah-fire:loop', frames: scene.anims.generateFrameNumbers('noah-fire', {}), frameRate: 7, repeat: -1 });
+  // the lamb laid on the wood, burning (src/game/noah/offering.ts)
+  const lamb = drawOffering();
+  addSheet(scene, 'noah-offering', lamb.frames, lamb.ax, lamb.ay);
   smallThings(scene);
   buildNoahPeople(scene);
 }

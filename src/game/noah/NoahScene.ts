@@ -198,7 +198,7 @@ export class NoahScene extends Phaser.Scene {
   private flight: Flight | null = null;
   private island: Phaser.GameObjects.GameObject[] = [];
   private arkBob: Phaser.Tweens.Tween | null = null;
-  private altarFire: Phaser.GameObjects.Sprite | null = null;
+  private altarFire: Phaser.GameObjects.Container | null = null;
   private smoke: Phaser.Time.TimerEvent | null = null;
   private bow: Phaser.GameObjects.Graphics | null = null;
   /** the wind after the flood (Genesis 8:1): the trees bend harder */
@@ -1460,10 +1460,20 @@ export class NoahScene extends Phaser.Scene {
     if (!on) return;
     const [ax, ay] = POINTS.altar;
     const a = MANIFEST.sprites['noah-fire'];
-    const top = ay - 34;
-    const f = this.add.sprite(ax, top, 'noah-fire').setOrigin(a.anchorX / a.frameWidth, 1).setScale(ART).setDepth(ay + 2);
-    f.play('noah-fire:loop');
-    this.altarFire = f;
+    const o = MANIFEST.sprites['noah-offering'];
+    const slab = ay - 31;
+    // the lamb on the wood (the maintainer: something burning on it, not
+    // only the fire), the flames rising behind and through it
+    const lamb = this.add.image(ax, slab, 'noah-offering').setOrigin(o.anchorX / o.frameWidth, o.anchorY / o.frameHeight).setScale(ART).setDepth(ay + 2);
+    const flame = (dx: number, dy: number, k: number, _depth: number, delay: number) => {
+      const f = this.add.sprite(ax + dx, slab + dy, 'noah-fire').setOrigin(a.anchorX / a.frameWidth, 1).setScale(ART * k);
+      f.play({ key: 'noah-fire:loop', delay });
+      return f;
+    };
+    // (the flame's own foot is drawn some rows over its origin: hidden in the wool)
+    const parts = [flame(-8, 0, 0.75, 0, 140), flame(18, 0, 0.7, 0, 70), flame(6, -2, 1.3, 0, 0), lamb, flame(-12, 1, 0.3, 0, 200), flame(22, 1, 0.34, 0, 90)];
+    this.altarFire = this.add.container(0, 0, parts).setDepth(ay + 2);
+    const top = slab - 12;
     this.smoke = this.time.addEvent({ delay: 280, loop: true, callback: () => this.puff(ax, top - 40, 0.55) });
   }
 
