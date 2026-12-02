@@ -9,7 +9,7 @@
  * its shadow fell below it, apart from it ("the shadows don't fit").
  * `ark`: its ends curve up off the ground (the line runs from its blocks).
  */
-export function groundLine(p: { w: number; h: number; data: ArrayLike<number> }, ark = false): { ground: Float32Array; under: [number, number] } {
+export function groundLine(p: { w: number; h: number; data: ArrayLike<number> }, ark = false, straight = false): { ground: Float32Array; under: [number, number] } {
   const pts: [number, number][] = [];
   for (let x = 0; x < p.w; x++)
     for (let y = p.h - 1; y >= 0; y--)
@@ -37,6 +37,11 @@ export function groundLine(p: { w: number; h: number; data: ArrayLike<number> },
     while (hull.length > 2 && (hull[1][1] - hull[0][1]) / Math.max(1, hull[1][0] - hull[0][0]) > 0.6) hull.shift();
     while (hull.length > 2 && hull[hull.length - 1][1] < hull[hull.length - 2][1]) hull.pop();
   }
+  // `straight`: a tent seen from a corner stands on the line between its side
+  // corners, the middle of its footprint: from the front corner's V its back
+  // was cast as if it stood high above the ground, a box of shade in front of
+  // the door (the maintainer: "the tent's shadow is a bit wrong")
+  if (straight && hull.length > 2) hull.splice(1, hull.length - 2);
   const g = new Float32Array(p.w);
   // (the ark's first block, not the bow curving up just before it)
   const under: [number, number] = [hull[0][0] + (ark ? 16 : 0), hull[hull.length - 1][0]];

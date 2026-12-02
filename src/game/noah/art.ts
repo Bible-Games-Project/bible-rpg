@@ -108,14 +108,14 @@ function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number
 }
 
 /** A generated prop of this chapter, `noah-<name>`. */
-function addProp(scene: Phaser.Scene, name: NoahGen, o: { icon?: boolean; sink?: number; centre?: boolean; shadow?: boolean } = {}): void {
+function addProp(scene: Phaser.Scene, name: NoahGen, o: { icon?: boolean; sink?: number; centre?: boolean; shadow?: boolean; straight?: boolean } = {}): void {
   const g = GEN[name];
   const p = pixelsOf(scene, `noah-gen:${name}`);
   if (STONE_PROPS.includes(name)) dayPixels(p.data, { walls: true });
   const ax = o.centre ? Math.round(g.w / 2) : g.ax;
   // seen at a slant, a prop stands on its front walls' feet, not on one row
   const shadow = o.shadow ?? true;
-  addSheet(scene, `noah-${name}`, [p], ax, g.ay - (o.sink ?? 1), { icon: o.icon, shadow, ground: shadow ? groundLine(p).ground : undefined });
+  addSheet(scene, `noah-${name}`, [p], ax, g.ay - (o.sink ?? 1), { icon: o.icon, shadow, ground: shadow ? groundLine(p, false, o.straight).ground : undefined });
 }
 
 const leafy = (d: Uint8ClampedArray, i: number) => d[i + 3] > 0 && d[i + 1] > d[i] + 2 && d[i + 1] >= d[i + 2];
@@ -380,7 +380,7 @@ export function buildNoahArt(scene: Phaser.Scene): void {
   for (const [id, name] of Object.entries(TREE_ART)) genTree(scene, id, name);
   for (const name of STONE_PROPS) addProp(scene, name, { sink: name === 'rubble' ? 3 : 2 });
   for (const name of ['house-mud', 'house-tall', 'house-thatch', 'house-awning'] as const) addProp(scene, name, { sink: 2 });
-  addProp(scene, 'tent', { sink: 3 });
+  addProp(scene, 'tent', { sink: 3, straight: true });
   addProp(scene, 'stump', { sink: 3 });
   addProp(scene, 'logs', { sink: 2 });
   addProp(scene, 'planks', { sink: 2 });
@@ -396,7 +396,9 @@ export function buildNoahArt(scene: Phaser.Scene): void {
   // the altar of stones (Genesis 8:20): Cain's chapter's altar in grey stone
   const alt = pixelsOf(scene, 'cain-gen:altar');
   dayPixels(alt.data, { walls: true });
-  addSheet(scene, 'noah-altar', [alt], CAIN_GEN.altar.ax, CAIN_GEN.altar.ay - 2, { shadow: true });
+  // (seen at a slant it stands on its corners' line, not one row: its shadow lay
+  // below it, apart from it, the maintainer: "the altar's shadow is misplaced")
+  addSheet(scene, 'noah-altar', [alt], CAIN_GEN.altar.ax, CAIN_GEN.altar.ay - 2, { shadow: true, ground: groundLine(alt).ground });
   arkStages(scene);
   buildRaven(scene);
   weather(scene);
