@@ -36,6 +36,8 @@ export function openHarvestPuzzle(opts: {
   last?: boolean;
   /** only lines of this fruit count (Noah's vineyard: the grapes; the maintainer) */
   only?: string;
+  /** how often a new tile is that fruit (0 to 1; else every kind alike) */
+  share?: number;
   /** its own title and help ({total}) in place of the garden's */
   title?: string;
   help?: string;
@@ -92,10 +94,14 @@ export function openHarvestPuzzle(opts: {
       return tile;
     };
 
+    const favoured = opts.only ? KINDS.indexOf(opts.only) : -1;
+    /** a new tile's kind (the favoured fruit more often, when asked) */
+    const pick = (): number => (favoured >= 0 && opts.share && Math.random() < opts.share ? favoured : Math.floor(Math.random() * KINDS.length));
+
     /** A kind that makes no line with the two before it, left or above. */
     const calm = (r: number, c: number, kinds: (number | undefined)[][]): number => {
       for (;;) {
-        const k = Math.floor(Math.random() * KINDS.length);
+        const k = pick();
         if (c >= 2 && kinds[r][c - 1] === k && kinds[r][c - 2] === k) continue;
         if (r >= 2 && kinds[r - 1]?.[c] === k && kinds[r - 2]?.[c] === k) continue;
         return k;
@@ -234,7 +240,7 @@ export function openHarvestPuzzle(opts: {
             write--;
           }
           const missing = write + 1;
-          for (let r = 0; r < missing; r++) grid[r][c] = make(Math.floor(Math.random() * KINDS.length), r, c, r - missing);
+          for (let r = 0; r < missing; r++) grid[r][c] = make(pick(), r, c, r - missing);
         }
         await wait(240);
       }

@@ -14,6 +14,8 @@ export interface Settings {
   textSpeed: TextSpeed;
   textSounds: boolean;
   reduceMotion: boolean;
+  /** the player always runs; Shift (or the stick half out) walks (the maintainer) */
+  alwaysRun: boolean;
   uiScale: UiScale;
   touchControls: TouchMode;
 }
@@ -29,6 +31,7 @@ export const DEFAULT_SETTINGS: Settings = {
   textSpeed: 'normal',
   textSounds: true,
   reduceMotion: false,
+  alwaysRun: false,
   uiScale: 'normal',
   touchControls: 'auto',
 };

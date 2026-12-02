@@ -370,12 +370,18 @@ export class NoahWorld {
     }
   }
 
-  setVine(i: number, state: VineState): void {
+  /** `fade`: the soil and the vine come in over that many ms */
+  setVine(i: number, state: VineState, fade = 0): void {
     const v = this.vines[i];
     if (!v) return;
     v.state = state;
     v.soil.setVisible(state !== 'none');
     v.vine.setVisible(state === 'bare' || state === 'grown').setTexture(state === 'grown' ? 'noah-vine' : 'noah-vine-bare');
+    for (const o of [v.soil, v.vine]) {
+      this.scene.tweens.killTweensOf(o);
+      o.setAlpha(fade ? 0 : 1);
+      if (fade) this.scene.tweens.add({ targets: o, alpha: 1, duration: fade });
+    }
   }
 
   // --------------------------------------------------------------- trees

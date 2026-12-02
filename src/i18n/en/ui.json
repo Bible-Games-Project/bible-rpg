@@ -139,6 +139,8 @@
     "textSounds": "Text sounds",
     "reduceMotion": "Reduce motion",
     "reduceMotionHint": "Fewer screen flashes, light pulses and camera moves.",
+    "alwaysRun": "Always run",
+    "alwaysRunHint": "Your character runs without holding Shift; hold Shift to walk.",
     "uiScale": "Text size",
     "uiNormal": "Normal",
     "uiLarge": "Large",

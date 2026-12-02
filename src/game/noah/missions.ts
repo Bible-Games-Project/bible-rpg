@@ -25,8 +25,10 @@ export const CHAPTER = 'noah';
 
 const step = (m: string, s: string, p?: Record<string, string | number>) => t(`noah.missions.${m}.steps.${s}`, p);
 /** the grape harvest's match-three rounds (m10): lines of grapes to make, and the time */
-const GRAPE_LINES = 3;
-const GRAPE_SECONDS = 35;
+const GRAPE_LINES = 4;
+const GRAPE_SECONDS = 45;
+/** how often a new tile is grapes (the maintainer: more grapes) */
+const GRAPE_SHARE = 0.4;
 const N = (key: string, p?: Record<string, string | number>) => t(`noah.${key}`, p);
 const nameOf = (id: string) => t(CHARACTERS[id]?.nameKey ?? id);
 
@@ -729,23 +731,29 @@ const MISSIONS: NoahMission[] = [
       w.music('peaceful');
       // a digging stick in his hand while he works the ground, as Adam (the maintainer)
       w.noah.hold(daySprite(w, 'digging-stick'));
-      await Promise.all(
-        VINES.map((at, i) =>
-          useOnce(w, {
+      // working one row, the whole vineyard is planted: the others fade in
+      // (the maintainer: one is enough)
+      await new Promise<void>((resolve) => {
+        const offs = VINES.map((at, i) =>
+          w.interact({
             id: `vine:${i}`,
             at: [at[0], at[1] - 10],
             radius: 56,
             prompt: () => N('prompts.plant'),
             onUse: async () => {
+              offs.forEach((off) => off());
               await w.noah.work('dig', { strikes: 2 });
               w.world.setVine(i, 'bare');
               audio.play('plant');
-              planted++;
+              VINES.forEach((_, k) => k !== i && w.world.setVine(k, 'bare', 900));
+              await w.wait(900);
+              planted = VINES.length;
               aim();
+              resolve();
             },
           }),
-        ),
-      );
+        );
+      });
       w.cutscene(true);
       await w.fade(1, 800);
       w.noah.hold(null);
@@ -758,44 +766,45 @@ const MISSIONS: NoahMission[] = [
       let picked = 0;
       const grapes = [0, 2, 4];
       w.objective(step('m10', 'grapes', { n: 0, total: grapes.length }), () => grapes.filter((i) => w.world.vines[i].state === 'grown').map((i) => w.world.vines[i].at), { markAll: true });
-      // each vine picked in a match-three round where only the grapes count
-      // (the maintainer: "like Adam and Eve's, but only the grapes score")
-      await Promise.all(
-        grapes.map(
-          (i) =>
-            new Promise<void>((resolve) => {
-              let open = false;
-              const off = w.interact({
-                id: `grapes:${i}`,
-                at: [VINES[i][0], VINES[i][1] - 20],
-                radius: 56,
-                prompt: () => N('prompts.grapes'),
-                enabled: () => !open,
-                onUse: async () => {
-                  open = true;
-                  const ok = await openHarvestPuzzle({
-                    goal: GRAPE_LINES,
-                    seconds: GRAPE_SECONDS,
-                    last: picked === grapes.length - 1,
-                    only: 'fruit-grapes',
-                    title: N('harvest.title'),
-                    help: N('harvest.help', { total: GRAPE_LINES }),
-                  });
-                  open = false;
-                  if (!ok) return;
-                  off();
-                  await w.noah.stoop();
-                  w.world.setVine(i, 'bare');
-                  audio.play('leafPick');
-                  w.give('grapes');
-                  picked++;
-                  w.objective(step('m10', 'grapes', { n: picked, total: grapes.length }), () => grapes.filter((x) => w.world.vines[x].state === 'grown').map((x) => w.world.vines[x].at), { markAll: true });
-                  resolve();
-                },
+      // one match-three round at any of the vines picks them all; only the
+      // grapes count (the maintainer: "like Adam and Eve's, but only the
+      // grapes score"; then: one round is enough, more grapes in it)
+      await new Promise<void>((resolve) => {
+        let open = false;
+        const offs = grapes.map((i) =>
+          w.interact({
+            id: `grapes:${i}`,
+            at: [VINES[i][0], VINES[i][1] - 20],
+            radius: 56,
+            prompt: () => N('prompts.grapes'),
+            enabled: () => !open,
+            onUse: async () => {
+              open = true;
+              const ok = await openHarvestPuzzle({
+                goal: GRAPE_LINES,
+                seconds: GRAPE_SECONDS,
+                last: true,
+                only: 'fruit-grapes',
+                share: GRAPE_SHARE,
+                title: N('harvest.title'),
+                help: N('harvest.help', { total: GRAPE_LINES }),
               });
-            }),
-        ),
-      );
+              open = false;
+              if (!ok) return;
+              offs.forEach((off) => off());
+              await w.noah.stoop();
+              audio.play('leafPick');
+              for (const k of grapes) {
+                w.world.setVine(k, 'bare');
+                w.give('grapes');
+                picked++;
+              }
+              w.objective(step('m10', 'grapes', { n: picked, total: grapes.length }), null);
+              resolve();
+            },
+          }),
+        );
+      });
       w.world.vines.forEach((_, i) => w.world.setVine(i, 'grown'));
       w.take('grapes', grapes.length);
       w.give('wine');

@@ -6,6 +6,8 @@
  * the pressed actions, so movement can never leak into dialogue or menus.
  */
 
+import { settings } from './settings';
+
 export type Action = 'up' | 'down' | 'left' | 'right' | 'interact' | 'cancel' | 'pause' | 'switch' | 'run' | 'attack';
 
 const KEYMAP: Record<string, Action> = {
@@ -147,6 +149,8 @@ class InputManager {
   }
 
   isDown(a: Action): boolean {
+    // "always run" in the settings: Shift held walks instead
+    if (a === 'run' && settings.get().alwaysRun) return !this.down.has('run');
     // on the touch pad, the stick pushed to its rim runs (the maintainer: one could not run)
     if (a === 'run' && this.runningStick()) return true;
     return this.down.has(a);
