@@ -80,6 +80,8 @@ function stage(w: NoahScene, n: number, place: boolean): void {
   w.phase = n <= 2 ? 'before' : n === 3 ? 'days' : n >= 8 ? 'after' : 'none';
   w.gathering = false;
   w.world.setArk(n <= 2 ? -1 : ARK_STAGES - 1);
+  // its door open while they go in, and when they come out
+  w.world.setDoor(n === 3 || n >= 8);
   w.world.gopher.forEach((_, i) => w.world.setGopher(i, n <= 2 ? 'standing' : 'taken'));
   w.world.axe.setVisible(true);
   w.world.food.forEach((f) => f.setVisible(n === 3));
@@ -431,9 +433,9 @@ const MISSIONS: NoahMission[] = [
       w.objective('', null);
       w.music('solemn');
       // (the maintainer: too much narration from here on: only "the LORD shut him in")
-      await w.walk(w.noah, [ARK_DOOR, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80]], 120);
-      w.hide(w.noah);
+      await w.board(w.noah, 120);
       await w.wait(400);
+      w.world.setDoor(false);
       audio.play('land');
       w.cameras.main.shake(260, 0.006);
       await w.scripture('shut');
@@ -587,16 +589,15 @@ const MISSIONS: NoahMission[] = [
       await w.appear(w.god, [ARK_DOOR[0] - 160, ARK_DOOR[1] + 140], 'up', { beam: true });
       await w.say('go-forth');
       // out they come, the family and every beast after their kinds (Genesis 8:18–19)
-      await w.walk(w.noah, [ARK_DOOR, [ARK_DOOR[0] - 30, ARK_DOOR[1] + 70]], 120);
+      await w.unboard(w.noah, [[ARK_DOOR[0] - 30, ARK_DOOR[1] + 70]], 120);
       w.noah.face('down');
       const out: Promise<void>[] = [];
       FAMILY_IDS.forEach((id, k) => {
         const a = w.family[id];
         out.push(
           (async () => {
-            await w.wait(k * 350);
-            w.show(a, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80], 'down');
-            await w.walk(a, [ARK_DOOR, AFTER[id]], 130);
+            await w.wait(k * 550);
+            await w.unboard(a, [AFTER[id]], 130, k % 2 ? 9 : -9);
             a.face('up');
           })(),
         );
@@ -605,12 +606,12 @@ const MISSIONS: NoahMission[] = [
       beasts.forEach((f, k) => {
         out.push(
           (async () => {
-            await w.wait(1200 + k * 220);
+            // a pair at a time, side by side
+            await w.wait(FAMILY_IDS.length * 550 + Math.floor(k / 2) * 650 + (k % 2) * 140);
             const a = f.actor;
-            w.show(a, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80], 'left');
             a.lift = f.flies ? 26 : 0;
             const p = PAIRS[f.pair!];
-            await w.walk(a, [ARK_DOOR, [ARK_DOOR[0] - 200 - Math.random() * 300, ARK_DOOR[1] + 250 + Math.random() * 300], p.at], 170);
+            await w.unboard(a, [[ARK_DOOR[0] - 200 - Math.random() * 300, ARK_DOOR[1] + 250 + Math.random() * 300], p.at], 170, k % 2 ? 9 : -9);
           })(),
         );
       });

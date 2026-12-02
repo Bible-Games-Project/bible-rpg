@@ -6,7 +6,7 @@ import { settings } from '../../core/settings';
 import { voices } from '../../core/voices';
 import type { FlagValue } from '../../core/save';
 import { CHARACTERS } from '../../data/characters';
-import { ARK, ARK_DOOR, BOUNDS, CITY_HOUSES, FAMILY, PAIRS, POINTS, SINS, WORLD_H, WORLD_W, ZONES } from '../../data/noah/map';
+import { ARK, BOUNDS, CITY_HOUSES, FAMILY, PAIRS, POINTS, RAMP_FOOT, RAMP_TOP, SINS, WORLD_H, WORLD_W, ZONES } from '../../data/noah/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
 import { openFloodFlight, type FlightKind } from '../../ui/FloodFlight';
@@ -52,6 +52,12 @@ const FOG_DEPTH = 960000;
 /** a blow of the axe; how many fell a gopher tree */
 const CHOPS = 3;
 const SWING_COOLDOWN = 0.55;
+/** how far apart (world px) those following Noah keep from one another */
+const FOLLOW_ROOM = 34;
+/** on the ramp, drawn this much deeper: over the ramp and the open doorway (NoahWorld.setDoor) */
+const RAMP_BIAS = 112;
+/** the walk up the ramp: its direction (world px from the foot to the top) */
+const RAMP_UP: Pt = [RAMP_TOP[0] - RAMP_FOOT[0], RAMP_TOP[1] - RAMP_FOOT[1]];
 /** the axe in the fist, by its handle */
 const AXE_GRIP: [number, number] = [0.14, 0.6];
 /** where the birds go out from the ark, and come back to it (the window above the deck) */
@@ -780,6 +786,46 @@ export class NoahScene extends Phaser.Scene {
     await Promise.all([this.walk(actor, behind, speed * 0.8), this.vanish(actor, Math.max(400, (last / (speed * 0.8)) * 1000))]);
   }
 
+  /**
+   * Into the ark: up its ramp and in at the open door, fading into the dark
+   * (the maintainer: they vanished at its foot). `side`: px off the ramp's
+   * middle (a pair side by side).
+   */
+  async board(actor: Actor, speed = 130, side = 0): Promise<void> {
+    const foot: Pt = [RAMP_FOOT[0] + side, RAMP_FOOT[1] + side * 0.2];
+    const top: Pt = [RAMP_TOP[0] + side * 0.8, RAMP_TOP[1] + side * 0.18];
+    // straight at the ramp, from below it
+    const below: Pt = [foot[0] - RAMP_UP[0] * 0.4, foot[1] - RAMP_UP[1] * 0.4];
+    if (actor.y > foot[1] - 4) await actor.walkPath([below], speed);
+    await actor.walkPath([foot], speed);
+    actor.depthBias = RAMP_BIAS;
+    const near: Pt = [foot[0] + RAMP_UP[0] * 0.55, foot[1] + RAMP_UP[1] * 0.55];
+    await actor.walkPath([near], speed);
+    const slow = speed * 0.6;
+    const ms = ((Math.hypot(top[0] - near[0], top[1] - near[1]) + 8) / slow) * 1000;
+    await Promise.all([actor.walkPath([top, [top[0], top[1] - 8]], slow), this.vanish(actor, ms)]);
+    actor.depthBias = 0;
+  }
+
+  /** Out of the ark: from the dark of the door down the ramp, then on to `to`. */
+  async unboard(actor: Actor, to: Pt[], speed = 130, side = 0): Promise<void> {
+    const foot: Pt = [RAMP_FOOT[0] + side, RAMP_FOOT[1] + side * 0.2];
+    const top: Pt = [RAMP_TOP[0] + side * 0.8, RAMP_TOP[1] + side * 0.18];
+    this.show(actor, [top[0], top[1] - 8], 'down');
+    actor.depthBias = RAMP_BIAS;
+    const parts = [actor.sprite, actor.shadow, ...actor.carried].filter((o): o is NonNullable<typeof o> => !!o);
+    const full = parts.map((o) => o.alpha);
+    parts.forEach((o) => o.setAlpha(0));
+    const slow = speed * 0.6;
+    const near: Pt = [foot[0] + RAMP_UP[0] * 0.55, foot[1] + RAMP_UP[1] * 0.55];
+    const ms = ((Math.hypot(top[0] - near[0], top[1] - near[1]) + 8) / slow) * 1000;
+    parts.forEach((o, i) => this.tweens.add({ targets: o, alpha: full[i], duration: ms }));
+    await actor.walkPath([top, near], slow);
+    await actor.walkPath([foot], speed);
+    actor.depthBias = 0;
+    await actor.walkPath([[foot[0] - RAMP_UP[0] * 0.4, foot[1] - RAMP_UP[1] * 0.4], ...to], speed);
+  }
+
   vanish(actor: Actor, ms = 1100): Promise<void> {
     return new Promise((resolve) => {
       if (!actor.visible) return resolve();
@@ -909,6 +955,9 @@ export class NoahScene extends Phaser.Scene {
       f.state = inArk ? 'in' : 'wait';
       const a = f.actor;
       this.tweens.killTweensOf(a.feet);
+      // (a fade into the door ended now, before they are shown again)
+      for (const tw of this.tweens.getTweensOf(a.sprite)) tw.complete();
+      a.depthBias = 0;
       a.scripted = false;
       a.stop();
       a.lift = 0;
@@ -947,23 +996,29 @@ export class NoahScene extends Phaser.Scene {
   sendToArk(i: number, delay = 0): void {
     const round = this.boarding;
     const p = PAIRS[i];
+    // each pair by a way of its own from where it waits, the two side by side
+    // (the maintainer: they all came along one straight line): round the
+    // forest by its paths from the west, west of the pond from the meadows
+    const j = (v: number) => (Math.random() - 0.5) * v;
     const route: Pt[] =
       p.at[0] < 1500
-        ? [[1320, 2420], [1300, 1600], [1500, 1236], [1800, 1196], [2050, 1116]]
-        : [[2050, Math.min(p.at[1] - 40, 2700)], [2050, 1500], [2050, 1116]];
+        ? [[1320 + j(60), 2420 + j(80)], [1300 + j(60), 1600 + j(80)], [1500 + j(80), 1270 + j(60)], [1800 + j(80), 1240 + j(50)]]
+        : [[Phaser.Math.Clamp(p.at[0], 1750, 2170) + j(120), Math.min(p.at[1] - 200, 2300 + j(200))], [1980 + j(260), 1560 + j(200)], [2020 + j(120), 1240 + j(60)]];
     this.followers
       .filter((f) => f.pair === i && f.state === 'wait')
       .forEach((f, k) => {
         f.state = 'going';
         void (async () => {
-          await this.wait(delay + k * 450);
+          await this.wait(delay + k * 160);
           if (round !== this.boarding) return;
           const a = f.actor;
           if (f.flies) a.lift = 34;
-          const side = k ? 12 : -12;
-          await a.walkPath([...route.map(([x, y]): Pt => [x + side, y + (k ? 6 : 0)]), ARK_DOOR, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80]], f.flies ? 170 : 135);
+          const side = k ? 14 : -14;
+          const speed = f.flies ? 170 : 135;
+          await a.walkPath(route.map(([x, y]): Pt => [x + side, y + (k ? 6 : 0)]), speed);
           if (round !== this.boarding) return;
-          a.setVisible(false);
+          await this.board(a, speed, k ? 9 : -9);
+          if (round !== this.boarding) return;
           a.lift = 0;
           f.state = 'in';
         })();
@@ -994,12 +1049,11 @@ export class NoahScene extends Phaser.Scene {
     await Promise.all(
       going.map(async (f, k) => {
         f.state = 'in';
-        await this.wait(k * 260);
+        await this.wait(k * 420);
         if (round !== this.boarding) return;
         const a = f.actor;
-        await a.walkPath([ARK_DOOR, [ARK_DOOR[0] + 70, ARK_DOOR[1] - 80]], 150);
+        await this.board(a, 140, k % 2 ? 9 : -9);
         if (round !== this.boarding) return;
-        a.setVisible(false);
         a.lift = 0;
         onIn(f);
       }),
@@ -1030,7 +1084,7 @@ export class NoahScene extends Phaser.Scene {
       // rows of two, the pair of animals side by side
       const row = Math.ceil(place / 2);
       const side = place % 2 ? -1 : 1;
-      const back = Math.min(trail.length - 1, row * 5 + 1 + Math.round(seed * 2));
+      const back = Math.min(trail.length - 1, row * 6 + 1 + Math.round(seed * 2));
       const i = trail.length - 1 - back;
       const at = trail[i] ?? [leader.x, leader.y];
       const ahead = trail[Math.min(trail.length - 1, i + 2)] ?? at;
@@ -1040,18 +1094,40 @@ export class NoahScene extends Phaser.Scene {
       const dl = Math.hypot(dx, dy) || 1;
       dx /= dl;
       dy /= dl;
-      const wide = side * (20 + seed * 16) + Math.sin(this.time.now / (1700 + seed * 900) + seed * 6) * 7;
+      const wide = side * (24 + seed * 16) + Math.sin(this.time.now / (1700 + seed * 900) + seed * 6) * 7;
       const target: Pt = [at[0] - dy * wide, at[1] + dx * wide];
       const ox = target[0] - a.x;
       const oy = target[1] - a.y;
       const d = Math.hypot(ox, oy);
       if (f.flies) a.lift = 24 + Math.sin(this.time.now / 160 + place) * 3;
+      // each keeps a little room round it (the maintainer: they walked as if
+      // fused into one another): pushed off the others and off Noah
+      let px = 0;
+      let py = 0;
+      for (const o of this.followers) {
+        const b = o === f ? leader : o.actor;
+        if (o !== f && (o.state !== 'follow' || !b.visible)) continue;
+        const ex = a.x - b.x;
+        const ey = (a.y - b.y) * 1.7;
+        const e = Math.hypot(ex, ey);
+        const room = b === leader ? FOLLOW_ROOM + 8 : FOLLOW_ROOM;
+        if (e >= room) continue;
+        if (e < 0.5) px += seed - 0.5;
+        else {
+          px += (ex / e) * (room - e);
+          py += ((ey / e) * (room - e)) / 1.7;
+        }
+      }
+      const crowd = Math.hypot(px, py);
       // they set off when left a stride behind, and stop near their place
-      const moving = a.moving ? d > 10 : d > 34;
+      const pace = 0.88 + seed * 0.24;
+      const sp = d > 1 ? Math.min(Math.max(80, d * 2.4), 290) * pace : 0;
+      const vx = (ox / (d || 1)) * sp + px * 6;
+      const vy = (oy / (d || 1)) * sp + py * 6;
+      // (held between their place and a neighbour, they stand)
+      const moving = (a.moving ? d > 10 || crowd > 3 : d > 34 || crowd > 8) && Math.hypot(vx, vy) > 30;
       if (moving) {
-        const pace = 0.88 + seed * 0.24;
-        const sp = Math.min(Math.max(80, d * 2.4), 290) * pace;
-        a.move((ox / d) * sp, (oy / d) * sp);
+        a.move(vx, vy);
         // far behind (stuck out of sight): put back near
         if (d > 600 && !this.cameras.main.worldView.contains(a.x, a.y)) a.setPosition(target[0], target[1]);
       } else if (a.moving) {

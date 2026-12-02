@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { ARK, BOUNDS, CITY, CITY_HOUSES, CLEAR, FOOD, GOPHER, GROVES, PATHS, POINTS, POND, STALLS, TILE, VINES, WORLD_H, WORLD_W } from '../../data/noah/map';
+import { ARK, BOUNDS, DOORWAY, CITY, CITY_HOUSES, CLEAR, FOOD, GOPHER, GROVES, PATHS, POINTS, POND, STALLS, TILE, VINES, WORLD_H, WORLD_W } from '../../data/noah/map';
 import type { Pt } from '../../data/eden/map';
 import type { Surface } from '../../data/soundSlots';
 import { MANIFEST, sized } from '../manifest';
@@ -69,6 +69,9 @@ export class NoahWorld {
   private arkBodies: Phaser.GameObjects.Rectangle[] = [];
   private arkParts: Phaser.GameObjects.Image[] = [];
   private arkAfloat = false;
+  /** the ark's door standing open: its doorway dark (the maintainer: they go up the ramp into a dark open door) */
+  private doorway!: Phaser.GameObjects.Graphics;
+  private doorOpen = false;
   /** the axe by the woodpile */
   axe!: Phaser.GameObjects.Image;
   /** food lying ready for the ark */
@@ -224,7 +227,20 @@ export class NoahWorld {
       const far = Math.min(bottom - 40, Math.max(bottom - 110, top));
       this.arkBodies.push(this.solid((left + right) / 2, (far + bottom) / 2, right - left, bottom - far));
     }
+    // over the strips round the door and its ramp (their feet are at most this low)
+    const g = (this.doorway = this.scene.add.graphics().setDepth(ARK.y + 2));
+    const [tl, tr, br, bl] = DOORWAY;
+    g.fillStyle(0x0d0805, 1).fillPoints(DOORWAY.map(([x, y]) => new Phaser.Math.Vector2(x, y)), true);
+    // a little light on the floor just inside, none higher up
+    g.fillStyle(0x24160c, 1).fillPoints([[bl[0], bl[1] - 5], [br[0], br[1] - 5], br, bl].map(([x, y]) => new Phaser.Math.Vector2(x, y)), true);
+    g.fillStyle(0x060403, 1).fillRect(tl[0], tl[1], tr[0] - tl[0], 14);
     this.setArk(-1);
+  }
+
+  /** The door open (dark) or shut (its planks). */
+  setDoor(open: boolean): void {
+    this.doorOpen = open;
+    this.showArk();
   }
 
   /** The ark at a stage of building (-1: not begun; ARK_STAGES - 1: finished). */
@@ -260,6 +276,7 @@ export class NoahWorld {
     if (on && this.arkAfloat) this.ark.setTexture('noah-ark-afloat');
     this.ark.setVisible(on && this.arkAfloat);
     for (const p of this.arkParts) p.setVisible(on && !this.arkAfloat);
+    this.doorway.setVisible(this.doorOpen && this.arkStage >= ARK_STAGES - 1 && !this.arkAfloat);
   }
 
   // ------------------------------------------------------------- city

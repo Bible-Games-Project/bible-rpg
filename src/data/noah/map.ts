@@ -21,6 +21,10 @@ export const BOUNDS = { left: 150, top: 330, right: 2800, bottom: 4290 };
 export const ARK = { x: 2260, y: 1060, w: 764, h: 358 };
 /** the foot of the ark's ramp, where everyone goes in (Genesis 7:7) */
 export const ARK_DOOR: Pt = [2150, 1078];
+/** the ramp's foot and its top at the door (feet walking up it), and the doorway's corners (top left, top right, bottom right, bottom left) */
+export const RAMP_FOOT: Pt = [2114, 1044];
+export const RAMP_TOP: Pt = [2177, 966];
+export const DOORWAY: Pt[] = [[2142, 890], [2209.5, 890], [2209.5, 967], [2142, 958]];
 
 /** The wicked city: a ring of stone walls with a gate to the north-east. */
 export const CITY = { x: 820, y: 3660, rx: 560, ry: 420, gate: -1.2, gateWidth: 0.42 };
