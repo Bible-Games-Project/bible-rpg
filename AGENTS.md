@@ -738,8 +738,14 @@ $1 play at `WALK_FPS` 15 at the player's
   is its own recording (`treeFall`), not the thunder.
   Everyone goes into the ark up the ramp and fades in its open dark door
   (`NoahScene.board`/`unboard`, `RAMP_FOOT`/`RAMP_TOP`/`DOORWAY` in
-  `map.ts`, `NoahWorld.setDoor`; on the ramp `depthBias` puts them over
-  the ark's strips). Ham was redrawn light-skinned (`noah-portraits-ham`);
+  `map.ts`, `NoahWorld.setDoor`; on the ramp `Actor.depthFloor =
+  RAMP_DEPTH` keeps them over the ark's strips, which are drawn at their
+  own feet's depth: with only `depthBias` they blinked behind them).
+  m04 is a downpour (`setRain(on, heavy)` darkens the world, `setStorm(on,
+  heavy)` thunders often, `audio.setAmbience('rain')`). Prop shadows on a
+  ground line are tucked under them (`TUCK`, `contact` in `castShadow.ts`)
+  so there is no light seam at the walls' feet. m10's vines open the
+  harvest match-three with `only: 'fruit-grapes'` (only grape lines count). Ham was redrawn light-skinned (`noah-portraits-ham`);
   the maintainer asked to keep the old dark-skinned face and body for a
   later character: `stranger` in `FACES`, `noah_people.mjs` and `PEOPLE`.
 - Phaser reuses a Scene object between games: field initialisers run once.
