@@ -736,6 +736,12 @@ $1 play at `WALK_FPS` 15 at the player's
   come by themselves. Thunder with a lightning flash now and then from
   the felling of the trees through the rain (`setStorm`); a tree's fall
   is its own recording (`treeFall`), not the thunder.
+  Everyone goes into the ark up the ramp and fades in its open dark door
+  (`NoahScene.board`/`unboard`, `RAMP_FOOT`/`RAMP_TOP`/`DOORWAY` in
+  `map.ts`, `NoahWorld.setDoor`; on the ramp `depthBias` puts them over
+  the ark's strips). Ham was redrawn light-skinned (`noah-portraits-ham`);
+  the maintainer asked to keep the old dark-skinned face and body for a
+  later character: `stranger` in `FACES`, `noah_people.mjs` and `PEOPLE`.
 - Phaser reuses a Scene object between games: field initialisers run once.
   Reset every list and state in `create` (stale destroyed actors gave a
   black screen on "Erase and start again").
