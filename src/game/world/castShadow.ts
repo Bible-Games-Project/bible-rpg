@@ -17,6 +17,8 @@ const RGB = [14, 30, 24];
 /** the blur: two box passes of this radius (variance 4: the pipeline's gaussian of 2) */
 const BLUR = 2;
 const MARGIN = 8;
+/** the highest a thing on a ground line (the ark) casts from */
+const ZCAP = 230;
 
 interface Shot {
   /** where each opaque pixel falls, relative to the feet */
@@ -25,7 +27,7 @@ interface Shot {
 }
 
 function cast(f: Px, ax: number, ay: number, mirror: boolean, ground?: ArrayLike<number>, under?: [number, number]): Shot {
-  const pts = new Int16Array(f.w * f.h * 2 + (ground ? f.w * f.h * 2 : 0));
+  const pts = new Int16Array(f.w * f.h * 2 + (ground ? f.w * f.h * 4 : 0));
   let n = 0;
   // the ground under a long thing raised on blocks (the ark): between its
   // lowest pixel and the line it stands on, it is in its shade (the
@@ -48,12 +50,29 @@ function cast(f: Px, ax: number, ay: number, mirror: boolean, ground?: ArrayLike
         pts[n++] = Math.round(y - ay);
       }
     }
+  // past the last block, under the stern curving up, the ground below the
+  // hull's edge is in its shade too (it was left light, the shadow cut off
+  // from the stern: "the right side")
+  if (ground && under)
+    for (let x = under[1] + 1; x < f.w; x++) {
+      let low = -1;
+      for (let y = f.h - 1; y >= 0 && low < 0; y--) if (f.d[(y * f.w + x) * 4 + 3]) low = y;
+      if (low < 0) continue;
+      const sx = (mirror ? f.w - 1 - x : x) - (mirror ? f.w - ax : ax);
+      // (only near the ground: higher up, under the post, it filled a box)
+      for (let y = Math.max(low + 1, Math.round(ground[x]) - 36); y <= ground[x]; y++) {
+        pts[n++] = sx;
+        pts[n++] = Math.round(y - ay);
+      }
+    }
   for (let y = 0; y < f.h; y++)
     for (let x = 0; x < f.w; x++) {
       if (!f.d[(y * f.w + x) * 4 + 3]) continue;
       // a long thing seen from above stands on a ground line, not a row: each column's height from its own
       const g = ground ? ground[x] : ay;
-      const z = Math.max(0, g - y);
+      // (the ark's tall stern post cast a long thin streak far off to the
+      // right: its height is capped, the shadow ends nearer, fuller)
+      const z = Math.min(Math.max(0, g - y), under ? ZCAP : Infinity);
       const sx = (mirror ? f.w - 1 - x : x) - (mirror ? f.w - ax : ax);
       pts[n++] = Math.round(sx + SHADOW_X * z);
       pts[n++] = Math.round(SHADOW_Y * z + g - ay);
@@ -120,6 +139,21 @@ export function castShadows(frames: Px[], ax: number, ay: number, ground?: Array
       // grown by a pixel all round
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) mask[(py + dy) * cw + px + dx] = 1;
     }
+    // a thing standing on a ground line (the ark) casts one solid shadow:
+    // each column filled from its first shaded pixel to its last (light
+    // streaks were left between the shade under the hull and the cast one,
+    // "a line in the middle that shouldn't be there")
+    if (under)
+      for (let x = 0; x < cw; x++) {
+        let a = -1;
+        let b = -1;
+        for (let y = 0; y < ch; y++)
+          if (mask[y * cw + x]) {
+            if (a < 0) a = y;
+            b = y;
+          }
+        for (let y = a + 1; y < b; y++) mask[y * cw + x] = 1;
+      }
     const soft = boxBlur(boxBlur(mask, cw, ch, BLUR), cw, ch, BLUR);
     const img = new ImageData(cw, ch);
     for (let i = 0; i < cw * ch; i++) {
