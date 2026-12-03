@@ -1,0 +1,270 @@
+{
+  "chapter": {
+    "title": "The Tower of Babel",
+    "reference": "Genesis 11"
+  },
+  "missions": {
+    "m01": {
+      "title": "One Language",
+      "desc": "The whole earth speaks with one speech. On the plain of Shinar, men make brick.",
+      "steps": {
+        "kiln": "Go to the kiln keeper",
+        "take": "Take a burnt brick from the pile"
+      }
+    },
+    "m02": {
+      "title": "A Tower to Heaven",
+      "desc": "Let us build us a city and a tower, and let us make us a name.",
+      "steps": {
+        "master": "Bring the brick to the master builder",
+        "build": "Lay the courses of the tower"
+      }
+    },
+    "m03": {
+      "title": "Babel",
+      "desc": "The LORD came down to see the city and the tower.",
+      "steps": {
+        "talk": "Try to speak with the people ({n}/{total})"
+      }
+    }
+  },
+  "scripture": {
+    "language": {
+      "text": "And the whole earth was of one language, and of one speech.",
+      "ref": "Genesis 11:1"
+    },
+    "shinar": {
+      "text": "And it came to pass, as they journeyed from the east, that they found a plain in the land of Shinar; and they dwelt there.",
+      "ref": "Genesis 11:2"
+    },
+    "brick": {
+      "text": "And they said one to another, Go to, let us make brick, and burn them thoroughly. And they had brick for stone, and slime had they for morter.",
+      "ref": "Genesis 11:3"
+    },
+    "tower": {
+      "text": "And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.",
+      "ref": "Genesis 11:4"
+    },
+    "came-down": {
+      "text": "And the LORD came down to see the city and the tower, which the children of men builded.",
+      "ref": "Genesis 11:5"
+    },
+    "one-people": {
+      "text": "And the LORD said, Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do.",
+      "ref": "Genesis 11:6"
+    },
+    "confound": {
+      "text": "Go to, let us go down, and there confound their language, that they may not understand one another's speech.",
+      "ref": "Genesis 11:7"
+    },
+    "scattered": {
+      "text": "So the LORD scattered them abroad from thence upon the face of all the earth: and they left off to build the city.",
+      "ref": "Genesis 11:8"
+    },
+    "babel": {
+      "text": "Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth: and from thence did the LORD scatter them abroad upon the face of all the earth.",
+      "ref": "Genesis 11:9"
+    }
+  },
+  "dialogue": {
+    "make-brick": [
+      {
+        "s": "brickmaker",
+        "t": "There is no stone on this plain. Only clay, and more clay."
+      },
+      {
+        "s": "old-man",
+        "t": "Then we shall make stone. Mould the clay, and burn it hard in the fire."
+      },
+      {
+        "s": "woman-a",
+        "t": "And for mortar, the black slime from the pits. It holds like nothing else."
+      },
+      {
+        "s": "builder",
+        "t": "Brick for stone. I'll go and fetch one from the kiln."
+      }
+    ],
+    "keeper": [
+      {
+        "s": "keeper",
+        "t": "Burnt thoroughly, every one, as we agreed. Feel how they ring."
+      },
+      {
+        "s": "keeper",
+        "t": "Take one from the pile and carry it up to the master builder, by the tower."
+      },
+      {
+        "s": "builder",
+        "t": "Up the tower it goes."
+      }
+    ],
+    "master": [
+      {
+        "s": "master",
+        "t": "Ah, another brick. Good. Look up: we are only at the beginning."
+      },
+      {
+        "s": "master",
+        "t": "A city for us all, and a tower whose top reaches the sky."
+      }
+    ],
+    "lay": [
+      {
+        "s": "master",
+        "t": "Everyone will know our name. And no one will ever scatter us."
+      },
+      {
+        "s": "master",
+        "t": "Go on, lay the next courses. Brick on brick, true and straight: the higher we go, the narrower the walls."
+      },
+      {
+        "s": "builder",
+        "t": "Higher than anyone has ever built."
+      }
+    ],
+    "what": [
+      {
+        "s": "builder",
+        "t": "What was that light? Master! What happened?"
+      },
+      {
+        "s": "master",
+        "t": "Shalu! Ke'dor, ke'dor nami vash?"
+      },
+      {
+        "s": "builder",
+        "t": "What? I don't understand you."
+      }
+    ],
+    "not-understood": [
+      {
+        "s": "builder",
+        "t": "Not a word... Their speech is all strange. Do they understand me?"
+      }
+    ]
+  },
+  "npc": {
+    "all": {
+      "before": [
+        "Brick on brick, and the tower grows every day.",
+        "We will make us a name. All the earth will hear of this city.",
+        "We all speak one tongue: whatever we set out to do, we can do.",
+        "Mind the steps up there, they are still wet with slime."
+      ],
+      "confused": [
+        "Babbo tal ninu? Ninu ka!",
+        "Ozram eki, eki surr... Pellah!",
+        "Mi'tavva? Ka-ka dumon iri?",
+        "Hesh! Hesh varo, tolli an?",
+        "Ulumbe, sa ulumbe gorra!",
+        "Ne'ish va'kol? Tirrem, tirrem!",
+        "Abba tsu, abba tsu min...",
+        "Kolve? Ash nidru solvé!"
+      ]
+    },
+    "brickmaker": {
+      "before": [
+        "Clay, water, straw, the mould. Then the sun, then the fire.",
+        "A good brick rings when you knock it. A bad one only thuds."
+      ]
+    },
+    "old-man": {
+      "before": [
+        "We came from the east, after the flood. My father's father was on the ark.",
+        "In my day we lived in tents. Now look at us: a city."
+      ]
+    },
+    "keeper": {
+      "before": [
+        "Keep back from the mouth of the kiln, it bites.",
+        "Burnt thoroughly, every one. Not a soft brick leaves my kiln."
+      ]
+    },
+    "stoker": {
+      "before": [
+        "More reeds! The fire must never sleep.",
+        "My eyes sting from the smoke, but the bricks come out red and hard."
+      ]
+    },
+    "moulder": {
+      "before": [
+        "Fill the mould, press it, lift it. A thousand times a day.",
+        "Lay them in rows to dry. Don't step on them!"
+      ]
+    },
+    "slimer": {
+      "before": [
+        "The slime boils black and sticky. It holds the bricks like glue.",
+        "Don't touch the pot. Trust me."
+      ]
+    },
+    "master": {
+      "before": [
+        "Up and up! Every course a little narrower, every course a little higher.",
+        "Its top will reach unto heaven."
+      ]
+    },
+    "mason": {
+      "before": [
+        "Mortar, brick, press. Mortar, brick, press.",
+        "From the top you can see the whole plain of Shinar."
+      ]
+    },
+    "old-woman": {
+      "before": [
+        "My grandchildren will live in this city. And theirs after them.",
+        "Bring water to the moulders, child, they are thirsty."
+      ]
+    },
+    "child-a": {
+      "before": [
+        "When it is finished, I'm going to climb to the very top!",
+        "Can you touch the clouds from up there?"
+      ]
+    },
+    "child-b": {
+      "before": [
+        "I made a little brick too! Look!"
+      ]
+    },
+    "child-c": {
+      "before": [
+        "My father carries bricks all day. He's the strongest."
+      ]
+    },
+    "stout-woman": {
+      "before": [
+        "Bread for the builders! Who's hungry?",
+        "A city needs bread as much as it needs bricks."
+      ]
+    },
+    "young-man": {
+      "before": [
+        "One day they'll say: the men of this city built a tower to heaven.",
+        "Why go anywhere else? Everything we need is here."
+      ]
+    }
+  },
+  "items": {
+    "brick": "Burnt brick"
+  },
+  "toasts": {
+    "brick": "You took a burnt brick"
+  },
+  "stack": {
+    "title": "The Tower",
+    "help": "Press {key} to lay the brick when it is over the course below. Whatever hangs over the edge falls off.",
+    "helpTouch": "Tap to lay the brick when it is over the course below. Whatever hangs over the edge falls off.",
+    "count": "{n} / {total}",
+    "fell": "It fell! Start again from the bottom.",
+    "true": "True!",
+    "wider": "True! The course grows wider.",
+    "done": "Higher than ever..."
+  },
+  "complete": {
+    "chapter": "The Tower of Babel",
+    "body": "They wanted to make themselves a name and reach unto heaven, and the LORD scattered them over all the earth. From among the nations, He would call one man and make his name great: Abram.",
+    "next": "Next on the path: Abraham."
+  }
+}

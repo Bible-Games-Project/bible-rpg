@@ -358,6 +358,27 @@
     "narrator": "",
     "cherubim": "Cherubim",
     "cain": "Cain",
-    "abel": "Abel"
+    "abel": "Abel",
+    "builder": "A builder",
+    "brickmaker": "The brickmaker",
+    "old-man": "An old man",
+    "woman-a": "A woman",
+    "keeper": "The kiln keeper",
+    "stoker": "The stoker",
+    "woman-b": "A woman at the pits",
+    "child-a": "A child",
+    "moulder": "The moulder",
+    "slimer": "The pitch boiler",
+    "young-man": "A young man",
+    "master": "The master builder",
+    "mason": "The mason",
+    "old-woman": "An old woman",
+    "woman-c": "A weaver",
+    "child-b": "A little boy",
+    "stout-woman": "A stout woman",
+    "child-c": "A little girl",
+    "carrier-a": "A carrier",
+    "carrier-b": "A carrier",
+    "carrier-c": "A carrier"
   }
 }

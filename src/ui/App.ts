@@ -9,14 +9,16 @@ import { EdenScene, type EdenStartData } from '../game/EdenScene';
 import { CainScene } from '../game/cain/CainScene';
 import { buildCainPortraits } from '../game/cain/art';
 import { NoahScene } from '../game/noah/NoahScene';
+import { BabelScene } from '../game/babel/BabelScene';
 
 /** The scene that plays each chapter; its key is also its i18n namespace. */
-const CHAPTER_SCENES: Record<string, 'eden' | 'cain' | 'noah'> = { eden: 'eden', 'cain-abel': 'cain', noah: 'noah' };
+const CHAPTER_SCENES: Record<string, 'eden' | 'cain' | 'noah' | 'babel'> = { eden: 'eden', 'cain-abel': 'cain', noah: 'noah', babel: 'babel' };
 import { DialogueBox } from './DialogueBox';
 import { save } from '../core/save';
 import { EDEN_MISSION_IDS } from '../data/eden/missionOrder';
 import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
 import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
+import { BABEL_MISSION_IDS } from '../data/babel/missionOrder';
 import { h } from './dom';
 import { HUD } from './HUD';
 import { openLetterCatch } from './LetterCatch';
@@ -47,7 +49,7 @@ export class App {
   private pause: OverlayHandle | null = null;
   private playing = false;
   /** the scene of the chapter being played */
-  private sceneKey: 'eden' | 'cain' | 'noah' = 'eden';
+  private sceneKey: 'eden' | 'cain' | 'noah' | 'babel' = 'eden';
   /** the save id of the chapter being played */
   private chapterId = 'eden';
 
@@ -85,7 +87,7 @@ export class App {
       // stuck on "Loading…" (the maintainer, now and then): given up after
       // 20 s and asked again, up to three times
       loader: { timeout: 20000, maxRetries: 3 },
-      scene: [BootScene, EdenScene, CainScene, NoahScene],
+      scene: [BootScene, EdenScene, CainScene, NoahScene, BabelScene],
     });
     this.assetsReady = new Promise((resolve) =>
       this.game.events.once('assets-ready', () => {
@@ -109,11 +111,11 @@ export class App {
     this.showMenu();
   }
 
-  private chapterScene(): EdenScene | CainScene | NoahScene | null {
+  private chapterScene(): EdenScene | CainScene | NoahScene | BabelScene | null {
     const m = this.game.scene;
     const key = this.sceneKey;
     if (!m.isActive(key) && !m.isPaused(key)) return null;
-    return m.getScene(key) as EdenScene | CainScene | NoahScene;
+    return m.getScene(key) as EdenScene | CainScene | NoahScene | BabelScene;
   }
 
   // ---------------------------------------------------------------- screens
@@ -191,13 +193,13 @@ export class App {
    * game to jump to any mission of the chapter (the maintainer). */
   private setDevJump(): void {
     if (!devMode()) return this.hud.setDevJump(null);
-    const ids: readonly string[] = { eden: EDEN_MISSION_IDS, cain: CAIN_MISSION_IDS, noah: NOAH_MISSION_IDS }[this.sceneKey];
+    const ids: readonly string[] = { eden: EDEN_MISSION_IDS, cain: CAIN_MISSION_IDS, noah: NOAH_MISSION_IDS, babel: BABEL_MISSION_IDS }[this.sceneKey];
     const items = ids.map((id, i) => ({ id, label: `${i + 1}. ${t(`${this.sceneKey}.missions.${id.split('.')[1]}.title`)}` }));
     this.hud.setDevJump(items, (id) => this.devJump(id));
   }
 
   private devJump(missionId: string): void {
-    const who = { eden: 'adam', cain: 'cain', noah: 'noah' }[this.sceneKey];
+    const who = { eden: 'adam', cain: 'cain', noah: 'noah', babel: 'builder' }[this.sceneKey];
     save.jumpTo(this.chapterId, missionId, who);
     this.stopScene();
     this.resetHud();
