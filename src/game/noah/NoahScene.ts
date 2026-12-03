@@ -1054,12 +1054,15 @@ export class NoahScene extends Phaser.Scene {
           if (round !== this.boarding) return;
           const a = f.actor;
           if (f.flies) a.lift = 34;
-          const side = k ? 14 : -14;
+          // a little apart, by their size (the maintainer: the two came
+          // touching), and zigzagging the same way (crossing, they met)
+          const half = Math.max(20, a.sprite.displayWidth * 0.36);
+          const side = k ? half : -half;
           const speed = f.flies ? 170 : 95;
-          const path = f.flies ? route : weave([a.x, a.y], route, k ? 1 : -1);
+          const path = f.flies ? route : weave([a.x, a.y], route, i % 2 ? 1 : -1);
           await a.walkPath(path.map(([x, y]): Pt => [x + side, y + (k ? 6 : 0)]), speed);
           if (round !== this.boarding) return;
-          await this.board(a, speed, k ? 9 : -9);
+          await this.board(a, speed, k ? 12 : -12);
           if (round !== this.boarding) return;
           a.lift = 0;
           f.state = 'in';
