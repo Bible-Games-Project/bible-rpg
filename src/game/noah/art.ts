@@ -297,9 +297,12 @@ function weather(scene: Phaser.Scene): void {
   c.fillRect(1, 0, 1, 26);
   drop.refresh();
   // the water of the flood, and the crests drifting over it (src/game/noah/sea.ts)
-  scene.textures.addCanvas('noah-water', canvasOf(drawSea()));
-  scene.textures.addCanvas('noah-shade', canvasOf(drawSeaShade()));
-  scene.textures.addCanvas('noah-crests', canvasOf(drawSeaCrests()));
+  // (big: drawn once, not each time the chapter opens)
+  if (!scene.textures.exists('noah-water')) {
+    scene.textures.addCanvas('noah-water', canvasOf(drawSea()));
+    scene.textures.addCanvas('noah-shade', canvasOf(drawSeaShade()));
+    scene.textures.addCanvas('noah-crests', canvasOf(drawSeaCrests()));
+  }
   // a soft white glow, for the spirit of God and the light in the dark
   const glow = scene.textures.createCanvas('noah-glow', 128, 128)!;
   const gc = glow.getContext();

@@ -25,12 +25,16 @@ function wrapNoise(x: number, y: number, px: number, py: number, s: number): num
   return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
 }
 
-/** Swells: noise of a few sizes, all wrapping on the tile `S`. */
-function swell(x: number, y: number, S: number, s: number): number {
+/**
+ * Swells: noise of a few sizes, all wrapping on the tile `S`, `k` times as
+ * many of them as on a tile of the first size (so they keep their size).
+ */
+function swell(x: number, y: number, S: number, s: number, k = 1): number {
   let v = 0;
   let amp = 0.5;
   let total = 0;
-  for (const cells of [5, 10, 20]) {
+  for (const c of [5, 10, 20]) {
+    const cells = Math.round(c * k);
     // (three times as many cells down as across: the swells lie long)
     v += wrapNoise((x / S) * cells, (y / S) * cells * 3, cells, cells * 3, s + cells) * amp;
     total += amp;
@@ -62,22 +66,26 @@ function wavelet(p: Pixels, cx: number, cy: number, w: number, lit: RGB, dark: R
   }
 }
 
+// The tiles are big (the maintainer still saw the pattern of smaller ones):
+// the water's tile is wider than the screen, the troughs' another size.
+
 /** The water, a tile `S` px square (seamless). */
-export function drawSea(S = 320): Pixels {
+export function drawSea(S = 1024): Pixels {
+  const k = S / 320;
   const p = new Pixels(S, S);
   for (let y = 0; y < S; y++)
     for (let x = 0; x < S; x++) {
       // the open water, lighter on the swells (longer across than down);
       // its deeper troughs are another tile, drawSeaShade
-      const v = swell(x, y, S, 21);
+      const v = swell(x, y, S, 21, k);
       p.set(x, y, tone(BLUE, 0.5 + Math.max(0, v - 0.68) * 0.9, x, y, 0.3));
     }
   // little waves scattered over it, more on the lighter swells
   const r = seeded(77);
-  for (let n = 0; n < 400; n++) {
+  for (let n = 0; n < 400 * k * k; n++) {
     const x = Math.floor(r() * S);
     const y = Math.floor(r() * S);
-    const v = swell(x, y, S, 21);
+    const v = swell(x, y, S, 21, k);
     if (r() > 0.2 + v * 0.7) continue;
     const w = 4 + Math.floor(r() * r() * 10);
     wavelet(p, x, y, w, BLUE[v > 0.55 ? 5 : 4], BLUE[3], true);
@@ -89,11 +97,12 @@ export function drawSea(S = 320): Pixels {
  * The darker troughs, a tile of another size laid over the water (so the
  * light and the dark never meet the same way twice): transparent but for them.
  */
-export function drawSeaShade(S = 232): Pixels {
+export function drawSeaShade(S = 832): Pixels {
+  const k = S / 232;
   const p = new Pixels(S, S);
   for (let y = 0; y < S; y++)
     for (let x = 0; x < S; x++) {
-      const v = swell(x, y, S, 57);
+      const v = swell(x, y, S, 57, k);
       const t = (0.21 - v) * 6 + (hash2(x & 3, y & 3, 3) - 0.5) * 0.5;
       if (t > 0) p.set(x, y, BLUE[t > 1.1 ? 1 : 2]);
     }
@@ -101,10 +110,10 @@ export function drawSeaShade(S = 232): Pixels {
 }
 
 /** The crests and foam laid over the water: transparent but for them. */
-export function drawSeaCrests(S = 150): Pixels {
+export function drawSeaCrests(S = 410): Pixels {
   const p = new Pixels(S, S);
   const r = seeded(913);
-  for (let n = 0; n < 22; n++) {
+  for (let n = 0; n < 22 * (S / 150) ** 2; n++) {
     const x = Math.floor(r() * S);
     const y = Math.floor(r() * S);
     const w = 4 + Math.floor(r() * 7);
