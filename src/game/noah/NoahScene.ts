@@ -1121,15 +1121,18 @@ export class NoahScene extends Phaser.Scene {
       if (trail.length > 400) trail.shift();
     }
     let place = 0;
+    // how far back along his way each row walks (in trail points, 10 px):
+    // the rows of big animals further apart
+    let rowAt = 0;
     for (const f of this.followers) {
       if (f.state !== 'follow' || f.actor.scripted) continue;
       place++;
       const a = f.actor;
       const seed = seedOf(a.id);
       // rows of two, the pair of animals side by side
-      const row = Math.ceil(place / 2);
+      if (place % 2) rowAt += Math.max(6, Math.round(a.sprite.displayWidth * 0.085));
       const side = place % 2 ? -1 : 1;
-      const want = row * 6 + 1 + Math.round(seed * 2);
+      const want = rowAt + 1 + Math.round(seed * 2);
       const back = Math.min(trail.length - 1, want);
       const i = trail.length - 1 - back;
       let at: Pt = trail[i] ?? [leader.x, leader.y];
@@ -1150,7 +1153,14 @@ export class NoahScene extends Phaser.Scene {
       }
       dx /= dl;
       dy /= dl;
-      const wide = side * (24 + seed * 16) + Math.sin(this.time.now / (1700 + seed * 900) + seed * 6) * 7;
+      // the two of a pair apart by their size, across the way he goes (the
+      // maintainer: the deer and the sheep came glued together): by their
+      // width when he walks up or down, by their height when he walks across
+      const half =
+        f.kind === 'animal'
+          ? Math.max(30, Math.abs(dy) * a.sprite.displayWidth * 0.45 + Math.abs(dx) * a.sprite.displayHeight * 0.45 + 6) + seed * 8
+          : 24 + seed * 16;
+      const wide = side * half + Math.sin(this.time.now / (1700 + seed * 900) + seed * 6) * 7;
       const target: Pt = [at[0] - dy * wide, at[1] + dx * wide];
       const ox = target[0] - a.x;
       const oy = target[1] - a.y;
@@ -1167,7 +1177,7 @@ export class NoahScene extends Phaser.Scene {
         const ey = (a.y - b.y) * 1.7;
         const e = Math.hypot(ex, ey);
         // (a deer needs more room than a dove)
-        const room = Math.max(FOLLOW_ROOM, (a.sprite.displayWidth + b.sprite.displayWidth) * 0.36) + (b === leader ? 8 : 0);
+        const room = Math.max(FOLLOW_ROOM, (a.sprite.displayWidth + b.sprite.displayWidth) * 0.42) + (b === leader ? 8 : 0);
         if (e >= room) continue;
         if (e < 0.5) px += seed - 0.5;
         else {
