@@ -114,3 +114,65 @@ export function drawSeaCrests(S = 150): Pixels {
   }
   return p;
 }
+
+/**
+ * The ark afloat sits in the water like any ship (the maintainer: "it should
+ * be half sunk"): below a waterline its hull is seen through the sea (bluer
+ * and fainter the deeper), with foam where it meets the water and the wood
+ * just above darker with wet. The waterline runs along the hull's bottom,
+ * `draft` px up from it, and climbs the bow and the stern where they rise.
+ */
+export function sinkHull(p: Pixels, draft: number): void {
+  const bottom: number[] = [];
+  for (let x = 0; x < p.w; x++) {
+    let yb = -1;
+    for (let y = p.h - 1; y >= 0; y--)
+      if (p.data[(y * p.w + x) * 4 + 3] > 128) {
+        yb = y;
+        break;
+      }
+    bottom.push(yb);
+  }
+  // the keel's line, fitted on the middle of the hull (straight there)
+  let n = 0;
+  let sx = 0;
+  let sy = 0;
+  let sxx = 0;
+  let sxy = 0;
+  for (let x = Math.floor(p.w * 0.3); x < p.w * 0.7; x++) {
+    if (bottom[x] < 0) continue;
+    n++;
+    sx += x;
+    sy += bottom[x];
+    sxx += x * x;
+    sxy += x * bottom[x];
+  }
+  const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1);
+  const at = (sy - slope * sx) / (n || 1);
+  const deep = BLUE[1];
+  const foam: RGB = [214, 232, 242];
+  for (let x = 0; x < p.w; x++) {
+    if (bottom[x] < 0) continue;
+    const line = Math.round(Math.min(at + slope * x - draft, bottom[x] - draft * 0.3));
+    for (let y = Math.max(0, line - 6); y <= bottom[x]; y++) {
+      const i = (y * p.w + x) * 4;
+      if (p.data[i + 3] === 0) continue;
+      const d = y - line;
+      if (d < 0) {
+        // the wood wet just above the water
+        const k = 0.72 + 0.28 * (-d / 6);
+        for (let j = 0; j < 3; j++) p.data[i + j] *= k;
+      } else if (d < 2 + Math.floor(wrapNoise(x / 9, 0, 1e6, 1, 8) * 4) && hash2(x >> 1, d, 5) > 0.18) {
+        // (the foam a little thicker here and thinner there)
+        p.data[i] = foam[0];
+        p.data[i + 1] = foam[1];
+        p.data[i + 2] = foam[2];
+      } else {
+        // under the water: its colour, then less and less of it
+        const t = Math.min(1, (d - 2) / (draft * 1.1));
+        for (let j = 0; j < 3; j++) p.data[i + j] = p.data[i + j] * 0.4 + deep[j] * 0.6;
+        p.data[i + 3] = Math.round(p.data[i + 3] * (0.45 - 0.4 * t));
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ import { castShadows } from '../world/castShadow';
 import { loadCainArt } from '../cain/art';
 import { drawFire, drawShadow } from '../cain/drawings';
 import { drawOffering } from './offering';
-import { drawSea, drawSeaCrests, drawSeaShade } from './sea';
+import { drawSea, drawSeaCrests, drawSeaShade, sinkHull } from './sea';
 import { Pixels, ellipse, type RGB } from '../cain/pixels';
 import CAIN_GEN from '../../data/cain/generatedArt.json';
 import GEN from '../../data/noah/generatedArt.json';
@@ -227,7 +227,9 @@ function arkStages(scene: Phaser.Scene): void {
   }
   addSheet(scene, `noah-ark-${ARK_STAGES - 1}`, [whole], ax, g.ay - 4, { shadow: true, ground, under });
   // the same size as the whole ark, held by the same point
-  addSheet(scene, 'noah-ark-afloat', [pixelsOf(scene, 'noah-gen:ark-afloat')], ax, g.ay - 4);
+  const afloat = pixelsOf(scene, 'noah-gen:ark-afloat');
+  sinkHull(afloat, Math.round(afloat.h * 0.095));
+  addSheet(scene, 'noah-ark-afloat', [afloat], ax, g.ay - 4);
 }
 
 /**

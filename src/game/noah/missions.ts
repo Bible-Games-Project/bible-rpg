@@ -483,13 +483,15 @@ const MISSIONS: NoahMission[] = [
         void w.vanish(a, 2400);
         void w.vanish(b, 2400);
       }
+      // the ark lifted while the camera is away (it appeared all at once
+      // when the camera came to it: the maintainer)
+      w.setAfloat(true);
       await w.setWater(1, 6000);
       w.music('sorrow');
       // once the world is under the water, one line only (the maintainer: so
       // much narration with nothing to do was too long); the ark is lifted
       // up, the rain stops and the wind blows while it is read
       await w.cameraTo([ARK.x, ARK.y - 120], 3500);
-      w.setAfloat(true);
       w.setRain(false);
       w.setStorm(false);
       w.music('wonder');
