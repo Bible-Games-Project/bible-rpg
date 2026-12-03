@@ -203,8 +203,11 @@ export class CainWorld {
   private house(): void {
     const s = this.scene;
     const [hx, hy] = POINTS.hut;
-    this.place('cain-hut', hx, hy);
-    this.solid(hx, hy - 20, 190, 44);
+    // all of it but the top of its roof (only a strip at its base was solid:
+    // one walked up onto the thatch from behind)
+    const hut = this.place('cain-hut', hx, hy).getBounds();
+    const top = hut.y + hut.height * 0.25;
+    this.solid(hut.centerX, (top + hy - 2) / 2, hut.width * 0.86, hy - 2 - top);
     this.taken.push([hx, hy - 40]);
     // the log Adam sits on
     const [lx, ly] = POINTS.adamLog;

@@ -186,8 +186,7 @@ export class NoahWorld {
 
   private home(): void {
     const [hx, hy] = POINTS.house;
-    this.place('noah-house', hx, hy);
-    this.solid(hx - 10, hy - 40, 170, 70);
+    this.building(this.place('noah-house', hx, hy));
     this.taken.push([hx, hy - 40]);
     // the axe on the ground (the stacked logs looked false: the maintainer)
     const [wx, wy] = POINTS.woodpile;
@@ -307,7 +306,7 @@ export class NoahWorld {
       const img = this.place(key, x, y, y, undefined, !!h.flip);
       add(img);
       add(this.lastShadow);
-      this.cityBodies.push(this.solid(x, y - 30, Math.round(MANIFEST.sprites[key].frameWidth * ART * 0.86), 60));
+      this.cityBodies.push(this.building(img));
       this.taken.push([x, y - 30]);
       this.ruins.push(this.place('noah-rubble', x, y).setVisible(false));
       this.ruins.push(this.place('noah-rubble', x + 50, y - 20).setVisible(false));
@@ -341,7 +340,7 @@ export class NoahWorld {
     this.tent = this.place('noah-tent', tx, ty);
     this.tentParts.push(this.tent);
     if (this.lastShadow) this.tentParts.push(this.lastShadow);
-    this.tentParts.push(this.solid(tx, ty - 30, 110, 50));
+    this.tentParts.push(this.building(this.tent, 0.3));
     const [ax, ay] = POINTS.altar;
     this.altar = this.place('noah-altar', ax, ay);
     this.altarParts.push(this.altar);
@@ -553,6 +552,18 @@ export class NoahWorld {
       };
     }
     return img;
+  }
+
+  /**
+   * A house or tent blocks all of its drawing but the top of its roof (the
+   * maintainer: "they have no colliders" - only a strip at their base did,
+   * and one walked up onto the roof from behind).
+   */
+  private building(img: Phaser.GameObjects.Image, roof = 0.15): Phaser.GameObjects.Rectangle {
+    const b = img.getBounds();
+    const top = b.y + b.height * roof;
+    const bottom = img.y - 2;
+    return this.solid(b.centerX, (top + bottom) / 2, b.width * 0.88, bottom - top);
   }
 
   private solid(x: number, y: number, w: number, h: number): Phaser.GameObjects.Rectangle {
