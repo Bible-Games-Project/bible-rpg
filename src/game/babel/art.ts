@@ -188,7 +188,7 @@ function drawTower(): { p: Pixels; ax: number; ay: number } {
     if (ry === ch - 1 || rx === 15) return MORTAR;
     const n = hash2(bx, course, 3 + i);
     // lighter toward the top, darker at the foot; the left of the brick sunlit
-    let v = 0.42 + n * 0.22 - fy * 0.0 + (1 - fy) * 0.08 - (fy > 0.85 ? 0.06 : 0) + (rx < 2 ? 0.06 : 0) - (ry === 0 ? 0.04 : 0);
+    let v = 0.31 + n * 0.2 - fy * 0.0 + (1 - fy) * 0.08 - (fy > 0.85 ? 0.06 : 0) + (rx < 2 ? 0.06 : 0) - (ry === 0 ? 0.04 : 0);
     v += (vnoise(x * 0.05, y * 0.05, 7) - 0.5) * 0.16;
     // the top course: the edge in the sun
     if (y - top < 3) v += 0.14;
@@ -203,7 +203,7 @@ function drawTower(): { p: Pixels; ax: number; ay: number } {
     const ry = (top - y) % 9;
     const off = row % 2 ? 11 : 0;
     const rx = (x + off) % 22;
-    let v = 0.68 + hash2(Math.floor((x + off) / 22), row, 11 + i) * 0.14 + (vnoise(x * 0.03, y * 0.03, 13) - 0.5) * 0.14;
+    let v = 0.5 + hash2(Math.floor((x + off) / 22), row, 11 + i) * 0.14 + (vnoise(x * 0.03, y * 0.03, 13) - 0.5) * 0.14;
     if (ry === 0 || rx === 0) v -= 0.18;
     // the far edge a little darker, the near edge in the sun
     v -= ((top - y) / (top - back)) * 0.1;
@@ -215,7 +215,7 @@ function drawTower(): { p: Pixels; ax: number; ay: number } {
     if (d > half) return null;
     if (d > half - 5) return tone(STRAW, 0.34 + (d > half - 2 ? -0.08 : 0.06), x, y, 0.4);
     const k = (from - y) % 6;
-    return k < 2 ? tone(STRAW, 0.8 + hash2(x >> 3, y, 2) * 0.06, x, y, 0.4) : tone(STRAW, 0.46 - (k - 2) * 0.03, x, y, 0.4);
+    return k < 2 ? tone(STRAW, 0.6 + hash2(x >> 3, y, 2) * 0.06, x, y, 0.4) : tone(STRAW, 0.36 - (k - 2) * 0.03, x, y, 0.4);
   };
   for (let i = 0; i < TIERS.length; i++) {
     const t = TIERS[i];

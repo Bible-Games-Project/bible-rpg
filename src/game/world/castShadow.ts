@@ -17,6 +17,8 @@ const RGB = [14, 30, 24];
 /** the blur: two box passes of this radius (variance 4: the pipeline's gaussian of 2) */
 const BLUR = 2;
 const MARGIN = 8;
+/** the widest shadow sheet (WebGL's smallest common texture limit) */
+const MAX_WIDTH = 4096;
 /** the highest a thing on a ground line (the ark) casts from */
 const ZCAP = 230;
 /**
@@ -152,8 +154,12 @@ export function castShadows(frames: Px[], ax: number, ay: number, ground?: Array
   const cw = x1 - x0 + 2 * MARGIN + 1;
   const ch = y1 - y0 + 2 * MARGIN + 1;
   const c = document.createElement('canvas');
-  c.width = cw * shots.length;
-  c.height = ch;
+  // in rows, never wider than a texture every GPU takes: a right-facing walk
+  // strip in one row was 8–14 thousand pixels, too wide for WebGL on many
+  // devices, and the shadow drew as a black box under the person
+  const cols = Math.max(1, Math.min(shots.length, Math.floor(MAX_WIDTH / cw)));
+  c.width = cw * cols;
+  c.height = ch * Math.ceil(shots.length / cols);
   const ctx = c.getContext('2d')!;
   shots.forEach((s, k) => {
     const mask = new Float32Array(cw * ch);
@@ -186,7 +192,7 @@ export function castShadows(frames: Px[], ax: number, ay: number, ground?: Array
       img.data[i * 4 + 2] = RGB[2];
       img.data[i * 4 + 3] = Math.round(Math.min(1, soft[i] * 1.3) * ALPHA * 255);
     }
-    ctx.putImageData(img, k * cw, 0);
+    ctx.putImageData(img, (k % cols) * cw, Math.floor(k / cols) * ch);
   });
   return [c, { file: '', anchorX: left, anchorY: up, frameWidth: cw, frameHeight: ch, frames: frames.length }];
 }
