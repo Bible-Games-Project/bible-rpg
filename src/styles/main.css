@@ -3028,3 +3028,39 @@ select:focus-visible {
   shape-rendering: crispEdges;
   vertical-align: baseline;
 }
+
+/* Building the tower (Babel, mission 2; src/ui/BrickStack.ts) */
+.brick-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  background: #545749;
+  opacity: 0;
+  transition: opacity 0.4s;
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.brick-stack.in {
+  opacity: 1;
+}
+
+.stack-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.stack-count {
+  font-size: var(--fs-s);
+  font-weight: bold;
+  color: #f2a44e;
+  font-variant-numeric: tabular-nums;
+}
+
+#ui:has(.brick-stack) .touch-controls {
+  visibility: hidden;
+}
