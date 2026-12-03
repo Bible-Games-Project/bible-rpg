@@ -68,7 +68,7 @@ export function loadNoahArt(scene: Phaser.Scene): void {
   loadNoahPeople(scene);
 }
 
-function pixelsOf(scene: Phaser.Scene, texture: string): Pixels {
+export function pixelsOf(scene: Phaser.Scene, texture: string): Pixels {
   const img = scene.textures.get(texture).getSourceImage() as HTMLImageElement;
   const c = document.createElement('canvas');
   c.width = img.width;
@@ -80,7 +80,7 @@ function pixelsOf(scene: Phaser.Scene, texture: string): Pixels {
   return p;
 }
 
-function canvasOf(p: Pixels): HTMLCanvasElement {
+export function canvasOf(p: Pixels): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = p.w;
   c.height = p.h;
@@ -92,7 +92,7 @@ function canvasOf(p: Pixels): HTMLCanvasElement {
  * A texture from frames of one size side by side, with its manifest entry;
  * `shadow`: it casts its own shadow on the ground (like Eden's props).
  */
-function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number, ay: number, o: { scale?: number; icon?: boolean; shadow?: boolean; ground?: ArrayLike<number>; under?: [number, number]; contact?: [number, number] } = {}): void {
+export function addSheet(scene: Phaser.Scene, key: string, frames: Pixels[], ax: number, ay: number, o: { scale?: number; icon?: boolean; shadow?: boolean; ground?: ArrayLike<number>; under?: [number, number]; contact?: [number, number] } = {}): void {
   const w = frames[0].w;
   const h = frames[0].h;
   if (scene.textures.exists(key)) scene.textures.remove(key);

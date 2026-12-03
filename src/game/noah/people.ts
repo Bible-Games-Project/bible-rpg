@@ -20,9 +20,13 @@ import PORTRAITS from '../../data/noah/portraits.json';
 
 type Body = 'man-robe' | 'man-tunic' | 'woman';
 
-interface Person {
+export interface Person {
   /** as in tools/art/noah_people.mjs PEOPLE */
   body: Body;
+  /** whose hair, beard and extras they wear (another's overlay), if not their own */
+  look?: string;
+  /** stout: this much wider at the belly (0.3: 30%), the head and feet as they are */
+  wide?: number;
   cloth: string;
   hair: string;
   /** a scarf, a band, gold, an apron, a braid's tie */
@@ -64,8 +68,61 @@ const hairKey = (id: string) => `noah-hair:${id}`;
 
 /** Loads the body sheets and everyone's hair sheets (from the scene's preload). */
 export function loadNoahPeople(scene: Phaser.Scene): void {
+  loadPeople(scene, PEOPLE);
+}
+
+/** Loads the body sheets and the hair sheets a cast wears. */
+export function loadPeople(scene: Phaser.Scene, people: Record<string, Person>): void {
   for (const b of BODIES) for (const d of DIRS) if (!scene.textures.exists(bodyKey(b, d))) scene.load.image(bodyKey(b, d), assetUrl(`assets/noah/people/${b}-${d}.png`));
-  for (const id of Object.keys(PEOPLE)) if (!scene.textures.exists(hairKey(id))) scene.load.image(hairKey(id), assetUrl(`assets/noah/people/hair/${id}.png`));
+  for (const [id, p] of Object.entries(people)) {
+    const look = p.look ?? id;
+    if (!scene.textures.exists(hairKey(look))) scene.load.image(hairKey(look), assetUrl(`assets/noah/people/hair/${look}.png`));
+  }
+}
+
+/**
+ * Stout: every frame wider round the belly, about the feet's line (rows
+ * from the shoulders to the knees, most at the waist), the head as it is.
+ */
+function widen(src: HTMLCanvasElement, a: SheetAsset, k: number): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = src.width;
+  c.height = src.height;
+  const sctx = src.getContext('2d')!;
+  const s = sctx.getImageData(0, 0, src.width, src.height);
+  const ctx = c.getContext('2d')!;
+  const o = ctx.createImageData(c.width, c.height);
+  const fw = a.frameWidth;
+  const n = Math.floor(src.width / fw);
+  for (let f = 0; f < n; f++) {
+    const x0 = f * fw;
+    // the figure's top in this frame
+    let top = 0;
+    find: for (let y = 0; y < c.height; y++) for (let x = 0; x < fw; x++) if (s.data[(y * c.width + x0 + x) * 4 + 3]) {
+      top = y;
+      break find;
+    }
+    const foot = a.anchorY;
+    const tall = Math.max(1, foot - top);
+    for (let y = 0; y < c.height; y++) {
+      const t = (y - top) / tall;
+      // 0 over the head and neck, most at the waist, less down the legs
+      const bump = t < 0.2 ? 0 : t < 0.5 ? Math.sin(((t - 0.2) / 0.3) * Math.PI * 0.5) : t < 0.95 ? 1 - ((t - 0.5) / 0.45) * 0.75 : 0.25;
+      const f2 = 1 + k * Math.max(0, bump);
+      for (let x = 0; x < fw; x++) {
+        const sx = Math.round(a.anchorX + (x - a.anchorX) / f2);
+        if (sx < 0 || sx >= fw) continue;
+        const si = (y * c.width + x0 + sx) * 4;
+        const di = (y * c.width + x0 + x) * 4;
+        o.data[di] = s.data[si];
+        o.data[di + 1] = s.data[si + 1];
+        o.data[di + 2] = s.data[si + 2];
+        o.data[di + 3] = s.data[si + 3];
+      }
+    }
+  }
+  ctx.putImageData(o, 0, 0);
+  return c;
 }
 
 type V3 = [number, number, number];
@@ -116,9 +173,18 @@ let built = false;
 export function buildNoahPeople(scene: Phaser.Scene): void {
   if (built) return;
   built = true;
-  // one shadow per body and direction (the hair hardly changes it), from the first person in it
-  const shadows: Partial<Record<string, string>> = {};
-  for (const [id, p] of Object.entries(PEOPLE)) {
+  buildPeople(scene, PEOPLE);
+  // the talk portraits, one face each (generated with Adam's as the reference, tools/art/noah_portraits.mjs)
+  for (const [id, entry] of Object.entries(PORTRAITS as Record<string, PortraitAsset>)) MANIFEST.portraits[`noah-${id}`] ??= entry;
+}
+
+// one shadow per body and direction (the hair hardly changes it), from the first person in it
+const shadows: Partial<Record<string, string>> = {};
+
+/** A cast's sheets (charKey(id, 'robe', dir)), from the bodies and the hair they wear. */
+export function buildPeople(scene: Phaser.Scene, people: Record<string, Person>): void {
+  for (const [id, p] of Object.entries(people)) {
+    const look = p.look ?? id;
     const from = p.body === 'woman' ? 'eve' : 'adam';
     const set: Partial<Record<Direction, SheetAsset>> = {};
     DIRS.forEach((dir, row) => {
@@ -131,12 +197,12 @@ export function buildNoahPeople(scene: Phaser.Scene): void {
       const ctx = c.getContext('2d')!;
       ctx.drawImage(img, 0, 0);
       // the person's hair and the rest, the rows of their sheet in DIRS order
-      if (scene.textures.exists(hairKey(id))) ctx.drawImage(scene.textures.get(hairKey(id)).getSourceImage() as HTMLImageElement, 0, row * img.height, img.width, img.height, 0, 0, img.width, img.height);
+      if (scene.textures.exists(hairKey(look))) ctx.drawImage(scene.textures.get(hairKey(look)).getSourceImage() as HTMLImageElement, 0, row * img.height, img.width, img.height, 0, 0, img.width, img.height);
       const made = strideSheet(c, { ...a }, dir, SIDE_ARMS[`${from}-tunic`]);
       if (!made) return;
       const [canvas, strided, all] = made;
       const sk = `noah-body-shadow:${p.body}-${dir}`;
-      if (!shadows[sk]) {
+      if (!shadows[sk] && !scene.textures.exists(sk)) {
         const [strip, shadow] = castShadows(all, strided.anchorX, strided.anchorY);
         scene.textures.addSpriteSheet(sk, strip as unknown as HTMLImageElement, { frameWidth: shadow.frameWidth, frameHeight: shadow.frameHeight });
         shadows[sk] = sk;
@@ -144,7 +210,7 @@ export function buildNoahPeople(scene: Phaser.Scene): void {
       }
       const key = charKey(id, 'robe', dir);
       const asset: SheetAsset = { ...strided, shadow: SHADOWS[sk], scale: (strided.scale ?? 1) * (p.scale ?? 1) };
-      scene.textures.addSpriteSheet(key, paint(canvas, p) as unknown as HTMLImageElement, { frameWidth: asset.frameWidth, frameHeight: asset.frameHeight });
+      scene.textures.addSpriteSheet(key, paint(p.wide ? widen(canvas, asset, p.wide) : canvas, p) as unknown as HTMLImageElement, { frameWidth: asset.frameWidth, frameHeight: asset.frameHeight });
       const sh = scene.textures.get(sk).getSourceImage() as HTMLCanvasElement;
       scene.textures.addSpriteSheet(shadowKey(key), sh as unknown as HTMLImageElement, { frameWidth: asset.shadow!.frameWidth, frameHeight: asset.shadow!.frameHeight });
       const fr = (list: number[]) => scene.anims.generateFrameNumbers(key, { frames: list });
@@ -155,8 +221,6 @@ export function buildNoahPeople(scene: Phaser.Scene): void {
     });
     MANIFEST.characters[id] = { robe: set };
   }
-  // the talk portraits, one face each (generated with Adam's as the reference, tools/art/noah_portraits.mjs)
-  for (const [id, entry] of Object.entries(PORTRAITS as Record<string, PortraitAsset>)) MANIFEST.portraits[`noah-${id}`] ??= entry;
 }
 
 const SHADOWS: Record<string, NonNullable<SheetAsset['shadow']>> = {};
