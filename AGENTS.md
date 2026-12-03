@@ -746,8 +746,12 @@ $1 play at `WALK_FPS` 15 at the player's
   ground line are tucked under them (`TUCK`, `contact` in `castShadow.ts`)
   so there is no light seam at the walls' feet. m10's vines open the
   harvest match-three with `only: 'fruit-grapes'` (only grape lines count).
-  The flood seen from above is three tiles of different sizes (`sea.ts`:
-  water, troughs, crests) so no pattern repeats. The animal sheets are side
+  The flood seen from above is three big tiles of different sizes (`sea.ts`:
+  water 1024, troughs 832, crests 410 texels at tileScale 2; smaller ones
+  showed their pattern). The afloat ark is sunk in the water by `sinkHull`.
+  Buildings block their whole drawing but the roof top (`building` in
+  NoahWorld, the hut in CainWorld): a strip at the base let one walk onto
+  the roof. The animal sheets are side
   views with short steps: animals walking alone zigzag up long runs north
   (`weave`) and lion/goat legs play faster (`STRIDE`), or they slide. Ham was redrawn light-skinned (`noah-portraits-ham`);
   the maintainer asked to keep the old dark-skinned face and body for a
