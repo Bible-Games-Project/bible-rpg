@@ -756,6 +756,17 @@ $1 play at `WALK_FPS` 15 at the player's
   (`weave`) and lion/goat legs play faster (`STRIDE`), or they slide. Ham was redrawn light-skinned (`noah-portraits-ham`);
   the maintainer asked to keep the old dark-skinned face and body for a
   later character: `stranger` in `FACES`, `noah_people.mjs` and `PEOPLE`.
+- Babel (`src/game/babel/`, `src/data/babel/`, `babel.json`): a short
+  chapter (3 missions, `BabelRunner` like Noah's), opens by finishing Noah.
+  Only the maintainer's five colours (`babel/colors.ts`: #232323 #EE8A1E
+  #7A4F3C #708235 #8B8F82, ramps between them). People reuse Noah's bodies
+  and hair overlays (`BABEL_PEOPLE` in `babel/art.ts`, `look` = whose hair,
+  `wide` = stout), no talk portraits. m02 is the brick-stacking minigame
+  (`src/ui/BrickStack.ts`, side view, 14 courses; what overhangs is cut
+  off, a full miss restarts it, 3 true in a row widen it), m03 confounds
+  the speech (`phase`: every npc speaks gibberish, talk to 3) and scatters
+  them. Shadow sheets wrap into rows under 4096 px (`castShadow.ts`): a
+  one-row walk strip was too wide for WebGL and drew as a black box.
 - Phaser reuses a Scene object between games: field initialisers run once.
   Reset every list and state in `create` (stale destroyed actors gave a
   black screen on "Erase and start again").

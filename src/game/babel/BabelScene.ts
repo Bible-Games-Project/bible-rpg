@@ -427,7 +427,7 @@ export class BabelScene extends Phaser.Scene {
     const x = Array.isArray(at) ? at[0] : at.x;
     const y = Array.isArray(at) ? at[1] : at.y - 40;
     return new Promise((resolve) => {
-      cam.pan(x, y, settings.get().reduceMotion ? 1 : ms, 'Sine.easeInOut', false, (_c, p) => {
+      cam.pan(x, y, settings.get().reduceMotion ? 1 : ms, 'Sine.easeInOut', true, (_c, p) => {
         if (p === 1) resolve();
       });
     });
