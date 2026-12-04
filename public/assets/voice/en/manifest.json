@@ -1,7 +1,7 @@
 {
   "babel.keeper.0": {
     "text": "Burnt thoroughly, every one, as we agreed. Feel how they ring.",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -11,7 +11,7 @@
   },
   "babel.keeper.1": {
     "text": "Take one from the pile and carry it up to the master builder, by the tower.",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -21,7 +21,7 @@
   },
   "babel.keeper.2": {
     "text": "Up the tower it goes.",
-    "voice": "Lowy",
+    "voice": "Brian",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -71,7 +71,7 @@
   },
   "babel.make-brick.3": {
     "text": "Brick for stone. I'll go and fetch one from the kiln.",
-    "voice": "Lowy",
+    "voice": "Brian",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -91,7 +91,7 @@
   },
   "babel.not-understood.0": {
     "text": "Not a word... Their speech is all strange. Do they understand me?",
-    "voice": "Lowy",
+    "voice": "Brian",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -361,7 +361,7 @@
   },
   "babel.npc.keeper.before.0": {
     "text": "Keep back from the mouth of the kiln, it bites.",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -371,7 +371,7 @@
   },
   "babel.npc.keeper.before.1": {
     "text": "Burnt thoroughly, every one. Not a soft brick leaves my kiln.",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -381,7 +381,7 @@
   },
   "babel.npc.keeper.confused.0": {
     "text": "Burrak! Esh-ta burrak nol!",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -391,7 +391,7 @@
   },
   "babel.npc.keeper.confused.1": {
     "text": "Gamma vel, gamma vel tirro?",
-    "voice": "Joe Davis",
+    "voice": "Adam - Dark and Tough",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1011,7 +1011,7 @@
   },
   "babel.what.0": {
     "text": "What was that light? Master! What happened?",
-    "voice": "Lowy",
+    "voice": "Brian",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -1031,7 +1031,7 @@
   },
   "babel.what.2": {
     "text": "What? I don't understand you.",
-    "voice": "Lowy",
+    "voice": "Brian",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
