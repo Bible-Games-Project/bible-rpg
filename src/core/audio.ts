@@ -54,6 +54,7 @@ export const SFX = [
   'countGo',
   'fanHit',
   'letterCatch',
+  'brick',
 ] as const;
 
 export type Sfx = (typeof SFX)[number];
@@ -543,6 +544,13 @@ class AudioManager {
       case 'leafPick':
       case 'seed':
         this.noiseBurst(t, 0.3, 0.05 * v, 'highpass', 2500, 0.4);
+        break;
+      case 'brick':
+        // a burnt brick set down off true (Babel): a dry clay knock, and the
+        // overhang crumbling off (the maintainer: not the thunder it was)
+        this.tone(620, t, 0.07, 0.12 * v, 'triangle', undefined, 380);
+        this.noiseBurst(t, 0.06, 0.22 * v, 'bandpass', 1800, 1.2);
+        this.crackle(t + 0.05, 0.28, 0.1 * v, 90, 2400, 0.8, 4);
         break;
       case 'drop':
         this.noiseBurst(t, 0.12, 0.12 * v, 'lowpass', 600, 0.7);

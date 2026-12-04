@@ -28,6 +28,7 @@ import { devLibraryScreen } from './DevLibrary';
 import { funScreen, mainMenuScreen, moreGamesScreen, storyMapScreen } from './screens';
 import { openSettings } from './SettingsPanel';
 import { TouchControls } from './TouchControls';
+import { preloadPortraits } from './PortraitAnimator';
 import { closeMinigames } from './minigames';
 import { pixelRatio } from '../game/display';
 import { applyOrientation, onViewChange, usingMouse, viewSize } from './orientation';
@@ -37,6 +38,19 @@ import { applyOrientation, onViewChange, usingMouse, viewSize } from './orientat
  * the Phaser game underneath them, and the in-game interface (HUD, dialogue,
  * pause menu, chapter cards).
  */
+/** how long the load may sit without progress before it is restarted */
+const STALL_MS = 8000;
+const RESUME_KEY = 'bgp-resume-chapter';
+
+function readResume(): { id: string; mode: 'continue' | 'new'; tries: number; at: number } | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(RESUME_KEY) ?? 'null');
+    return v && typeof v.id === 'string' && (v.mode === 'continue' || v.mode === 'new') ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export class App {
   readonly game: Phaser.Game;
   private hud: HUD;
@@ -92,6 +106,8 @@ export class App {
     this.assetsReady = new Promise((resolve) =>
       this.game.events.once('assets-ready', () => {
         this.assetsDone = true;
+        // the faces after the game's own files, not racing them for the network
+        preloadPortraits();
         resolve();
       }),
     );
@@ -109,6 +125,9 @@ export class App {
 
   start(): void {
     this.showMenu();
+    // back from a reload made by a stuck load (reloadInto)
+    const resume = readResume();
+    if (resume && Date.now() - resume.at < 60000) void this.startChapter(resume.id, resume.mode);
   }
 
   private chapterScene(): EdenScene | CainScene | NoahScene | BabelScene | null {
@@ -165,12 +184,35 @@ export class App {
     if (!key) return;
     const loading = h('div', { class: 'loading', role: 'status' }, t('app.loading'));
     this.setScreen(loading);
-    // how far it has got, so a slow network does not look stuck
+    // how far it has got, so a slow network does not look stuck; and a
+    // watchdog, as it sometimes sat at "Loading… 0%" for good (the
+    // maintainer): no progress for a while restarts the loader, and if that
+    // does not help either the page reloads straight into this chapter
+    let last = -1;
+    let since = performance.now();
+    let stalls = 0;
     const shown = window.setInterval(() => {
-      if (!this.assetsDone) loading.textContent = `${t('app.loading')} ${Math.round(this.loadProgress * 100)}%`;
+      if (this.assetsDone) return;
+      loading.textContent = `${t('app.loading')} ${Math.round(this.loadProgress * 100)}%`;
+      const now = performance.now();
+      if (this.loadProgress !== last) {
+        last = this.loadProgress;
+        since = now;
+        return;
+      }
+      if (now - since < STALL_MS) return;
+      since = now;
+      stalls++;
+      if (stalls <= 2) this.restartLoading();
+      else this.reloadInto(id, mode);
     }, 250);
     await this.assetsReady;
     window.clearInterval(shown);
+    try {
+      sessionStorage.removeItem(RESUME_KEY);
+    } catch {
+      /* storage off: nothing was kept */
+    }
     if (key === 'cain') await buildCainPortraits();
     this.sceneKey = key;
     this.chapterId = id;
@@ -187,6 +229,30 @@ export class App {
     const data: EdenStartData = { mode };
     this.game.scene.start(key, data);
     this.setDevJump();
+  }
+
+  /** The loader started over: files already in keep their place, the
+   * missing ones are asked for again; the game loop woken in case the page
+   * put it to sleep. */
+  private restartLoading(): void {
+    const g = this.game;
+    if (!g.isBooted) return;
+    if (!g.loop.running) g.loop.wake();
+    (g.scene.getScene('boot') as BootScene | null)?.restartLoad();
+  }
+
+  /** Last resort for a load that never moves: the page reloaded, and start()
+   * opens this chapter again by itself (twice at most in a row). */
+  private reloadInto(id: string, mode: 'continue' | 'new'): void {
+    const prev = readResume();
+    const tries = prev && prev.id === id ? prev.tries + 1 : 1;
+    if (tries > 2) return void this.restartLoading();
+    try {
+      sessionStorage.setItem(RESUME_KEY, JSON.stringify({ id, mode, tries, at: Date.now() }));
+    } catch {
+      return void this.restartLoading();
+    }
+    location.reload();
   }
 
   /** Tester only (the preview, never the published app): a dropdown in the

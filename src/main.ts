@@ -4,7 +4,6 @@ import { settings } from './core/settings';
 import { App } from './ui/App';
 import { applyOrientation, onViewChange, viewSize } from './ui/orientation';
 import { setOverlayHost } from './ui/overlays';
-import { preloadPortraits } from './ui/PortraitAnimator';
 import { voices } from './core/voices';
 
 /**
@@ -35,7 +34,6 @@ onViewChange(applyUiScale);
 
 const host = document.getElementById('ui')!;
 setOverlayHost(host);
-preloadPortraits();
 // the list of recorded voice lines, so the first dialogue knows them
 voices.preload();
 settings.on('change', () => voices.preload());

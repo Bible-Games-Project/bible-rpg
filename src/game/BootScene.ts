@@ -40,6 +40,21 @@ export class BootScene extends Phaser.Scene {
     this.load.on('progress', (p: number) => this.game.events.emit('load-progress', p));
   }
 
+  /** A load that stopped moving (App's watchdog), asked for again: the
+   * requests still hanging dropped, the files not in yet queued afresh. */
+  restartLoad(): void {
+    const load = this.load;
+    if (!load.isLoading()) return;
+    load.inflight.each((file) => {
+      file.xhrLoader?.abort();
+      return true;
+    });
+    load.reset();
+    load.off('progress');
+    this.preload();
+    load.start();
+  }
+
   private loadShadow(textureKey: string, s: ShadowAsset): void {
     this.load.spritesheet(shadowKey(textureKey), assetUrl(s.file), { frameWidth: s.frameWidth, frameHeight: s.frameHeight });
   }

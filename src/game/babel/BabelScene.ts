@@ -303,7 +303,8 @@ export class BabelScene extends Phaser.Scene {
         at: () => [actor.x, actor.y - 30],
         radius: 76,
         prompt: () => t('prompt.talk', { name: t(CHARACTERS[actor.charId!].nameKey) }),
-        enabled: () => actor.visible && !actor.scripted && this.phase !== 'none' && pool(actor.charId!).length > 0,
+        // (not the one the mission sends you to: E talks to them for the mission)
+        enabled: () => actor.visible && !actor.scripted && this.phase !== 'none' && this.objectiveTarget !== actor && pool(actor.charId!).length > 0,
         onUse: async () => {
           const who = actor.charId!;
           const list = pool(who);

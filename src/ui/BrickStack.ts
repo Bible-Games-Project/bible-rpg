@@ -35,7 +35,9 @@ const TRUE_PX = 3;
 /** how many true in a row widen the course again, and by how much */
 const STREAK = 3;
 const GROW = 8;
-const GOAL = 14;
+const GOAL = 30;
+/** courses that come down with a brick laid beside the tower */
+const DROP = 6;
 /** where the tower's top is drawn at first (screen y) */
 const GY0 = H - 78;
 
@@ -76,6 +78,14 @@ interface Dust {
 }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+/** two #rrggbb colours mixed, k from 0 (a) to 1 (b) */
+const mix = (a: string, b: string, k: number): string => {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const c = (sh: number) => Math.round(((pa >> sh) & 255) * (1 - k) + ((pb >> sh) & 255) * k);
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
+};
+
 const hash = (a: number, b: number) => {
   const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
   return s - Math.floor(s);
@@ -145,7 +155,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
         w: below.w,
         seed: 7 + n * 13 + Math.floor(Math.random() * 1000),
         dir: fromLeft ? 1 : -1,
-        speed: Math.min(205, 110 + n * 7),
+        speed: Math.min(190, 105 + n * 3),
       };
     };
 
@@ -193,7 +203,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
         const cutR = moving.x + moving.w > r ? { x: r, w: moving.x + moving.w - r } : null;
         for (const c of [cutL, cutR]) if (c && c.w > 0) chunks.push({ x: c.x, y, w: c.w, vx: (c === cutL ? -1 : 1) * (20 + Math.random() * 30), vy: -20, rot: 0, vr: (c === cutL ? -1 : 1) * (1 + Math.random() * 2), seed: moving.seed, x0: moving.x });
         laid.push({ x: l, w: r - l, seed: moving.seed });
-        audio.play('land');
+        audio.play('brick');
       }
       for (let i = 0; i < 10; i++) dust.push({ x: (l + r) / 2 + (Math.random() - 0.5) * (r - l), y, vx: (Math.random() - 0.5) * 40, vy: 10 + Math.random() * 20, life: 0.6 + Math.random() * 0.4 });
       showCount();
@@ -240,11 +250,18 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       const want = Math.max(0, (laid.length + 1) * CH - (GY0 - H * 0.42));
       cam += (want - cam) * Math.min(1, dt * (mode === 'fall' ? 2.5 : 4));
       if (mode === 'fall' && modeT > 1.5) {
+        // only the top courses come down (the maintainer wanted it longer:
+        // starting again from the bottom of thirty would be too much)
+        const keep = Math.max(0, laid.length - DROP);
         chunks.push(
-          ...laid.map((c, i) => ({ x: c.x, y: i * CH, w: c.w, vx: (Math.random() - 0.5) * 80, vy: 30 + Math.random() * 40, rot: 0, vr: (Math.random() - 0.5) * 4, seed: c.seed, x0: c.x })),
+          ...laid.slice(keep).map((c, i) => ({ x: c.x, y: (keep + i) * CH, w: c.w, vx: (Math.random() - 0.5) * 80, vy: 30 + Math.random() * 40, rot: 0, vr: (Math.random() - 0.5) * 4, seed: c.seed, x0: c.x })),
         );
         if (laid.length) audio.play('drop');
-        start();
+        laid = laid.slice(0, keep);
+        streak = 0;
+        mode = 'play';
+        showCount();
+        next();
       }
       if (mode === 'done' && modeT > 4.2) finish();
     };
@@ -303,17 +320,18 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     const draw = () => {
       // the sky of the afternoon over Shinar: grey above, the orange low
       const g = ctx.createLinearGradient(0, 0, 0, H);
-      const lift = clamp(cam / 600, 0, 1);
-      g.addColorStop(0, lift > 0.5 ? '#3b3d36' : '#545749');
-      g.addColorStop(0.55, '#8B8F82');
-      g.addColorStop(1, '#d8a26a');
+      const lift = clamp(cam / (goal * CH), 0, 1);
+      g.addColorStop(0, mix('#545749', '#2c2e2a', lift));
+      g.addColorStop(0.55, mix('#8B8F82', '#5f6259', lift));
+      g.addColorStop(1, mix('#d8a26a', '#9a8a70', lift));
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       // clouds drifting, further ones slower
       for (let i = 0; i < 7; i++) {
         const k = 0.25 + (i % 3) * 0.15;
         const cx = ((hash(i, 4) * W * 1.6 + time * (6 + i * 2)) % (W + 160)) - 80;
-        const cy = 30 + hash(i, 9) * 160 + cam * k - 120 * k;
+        // the clouds go by as the tower climbs through them
+        const cy = ((hash(i, 9) * (H + 120) + cam * k * 1.6) % (H + 120)) - 60;
         ctx.fillStyle = i % 2 ? 'rgba(203,204,196,0.45)' : 'rgba(181,183,173,0.35)';
         ctx.fillRect(Math.round(cx), Math.round(cy), 40 + Math.round(hash(i, 2) * 50), 5);
         ctx.fillRect(Math.round(cx + 10), Math.round(cy - 4), 22 + Math.round(hash(i, 3) * 20), 4);
@@ -351,8 +369,8 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       // the stair up the middle of the face
       for (let k = 0; k < 4; k++) {
         const y0 = Math.round(sy(-k * 44));
-        ctx.fillStyle = 'rgba(242,164,78,0.35)';
-        for (let s = 0; s < 44; s += 4) ctx.fillRect(Math.round(centre() - 10), y0 + s, 20, 1);
+        ctx.fillStyle = 'rgba(242,164,78,0.22)';
+        for (let s = 0; s < 44; s += 8) ctx.fillRect(Math.round(centre() - 10), y0 + s, 20, 3);
       }
       // the courses laid this time
       laid.forEach((c, i) => course(c.x, i * CH, c.w, c.seed, c.x));
