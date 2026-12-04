@@ -66,6 +66,8 @@ export type Ambience = 'none' | 'garden' | 'evening' | 'outside' | 'rain';
  * synthesised one it replaces. */
 const RIVER_LEVEL = 0.35;
 const NOISE_RIVER_LEVEL = 0.05;
+/** Level of a fire (setFireLevel) right beside it. */
+const FIRE_LEVEL = 0.35;
 /** Footsteps on a surface without recordings borrow the grass ones, tuned. */
 const BORROWED_STEP_PITCH: Record<Surface, number> = { grass: 1, dirt: 0.92, water: 0.85 };
 
@@ -117,6 +119,11 @@ class AudioManager {
   private waterNodes: AudioNode[] = [];
   private waterScale = NOISE_RIVER_LEVEL;
   private waterLevel = 0;
+  /** a fire burning near the listener (Babel's kilns): its roar and crackling, and how close it is */
+  private fireNodes: AudioNode[] = [];
+  private fireGain: GainNode | null = null;
+  private fireLevel = 0;
+  private fireTimer: number | null = null;
 
   constructor() {
     const unlock = () => {
@@ -307,7 +314,7 @@ class AudioManager {
    * A crunch, crinkling leaves or falling grit are made of such clicks,
    * which a smooth burst of noise only hints at.
    */
-  private crackle(t: number, dur: number, peak: number, density: number, freq: number, q = 0.7, fade = 3): void {
+  private crackle(t: number, dur: number, peak: number, density: number, freq: number, q = 0.7, fade = 3, dest?: AudioNode): void {
     const ctx = this.ctx!;
     const rate = ctx.sampleRate;
     const len = Math.max(1, Math.floor(dur * rate));
@@ -330,7 +337,7 @@ class AudioManager {
     f.Q.value = q;
     const g = ctx.createGain();
     g.gain.value = peak;
-    src.connect(f).connect(g).connect(this.sfx);
+    src.connect(f).connect(g).connect(dest ?? this.sfx);
     src.start(t);
   }
 
@@ -933,6 +940,83 @@ class AudioManager {
     this.waterLevel = Math.max(0, Math.min(1, level));
     if (!this.ctx || !this.waterGain) return;
     this.waterGain.gain.setTargetAtTime(this.waterLevel * this.waterScale, this.ctx.currentTime, 0.4);
+  }
+
+  /**
+   * 0..1, how close the listener is to a fire (the maintainer: passing by
+   * the kilns' fire should sound like fire): a low roar that flickers and
+   * crackling over it, louder nearer. Started when first needed, stopped
+   * at 0. Synthesized: Freesound's recordings are out of reach from the
+   * build server.
+   */
+  setFireLevel(level: number): void {
+    const was = this.fireLevel;
+    this.fireLevel = Math.max(0, Math.min(1, level));
+    if (!this.ctx) return;
+    if (this.fireLevel > 0 && !this.fireGain) this.startFire();
+    if (!this.fireGain) return;
+    if (this.fireLevel === was) return;
+    this.fireGain.gain.setTargetAtTime(this.fireLevel * FIRE_LEVEL, this.ctx.currentTime, 0.35);
+    if (this.fireLevel === 0) {
+      const nodes = this.fireNodes;
+      this.fireNodes = [];
+      this.fireGain = null;
+      if (this.fireTimer !== null) window.clearTimeout(this.fireTimer);
+      this.fireTimer = null;
+      window.setTimeout(() => {
+        for (const n of nodes) {
+          try {
+            (n as AudioScheduledSourceNode).stop?.();
+          } catch {
+            /* never started */
+          }
+          n.disconnect();
+        }
+      }, 1500);
+    }
+  }
+
+  private startFire(): void {
+    const ctx = this.ctx!;
+    const out = ctx.createGain();
+    out.gain.value = 0;
+    out.connect(this.sfx);
+    const nodes: AudioNode[] = [out];
+    // the roar (low) and the breath of the flames (higher), each wavering
+    for (const [type, freq, level, rate] of [
+      ['lowpass', 220, 0.5, 0.9],
+      ['bandpass', 900, 0.16, 2.3],
+    ] as const) {
+      const src = ctx.createBufferSource();
+      src.buffer = this.noise;
+      src.loop = true;
+      const fl = ctx.createBiquadFilter();
+      fl.type = type;
+      fl.frequency.value = freq;
+      fl.Q.value = 0.6;
+      const g = ctx.createGain();
+      g.gain.value = level;
+      const lfo = ctx.createOscillator();
+      const lg = ctx.createGain();
+      lfo.frequency.value = rate;
+      lg.gain.value = level * 0.45;
+      lfo.connect(lg).connect(g.gain);
+      src.connect(fl).connect(g).connect(out);
+      src.start(0, Math.random() * this.noise.duration);
+      lfo.start();
+      nodes.push(src, fl, g, lfo, lg);
+    }
+    this.fireNodes = nodes;
+    this.fireGain = out;
+    // the crackling: little snaps now and then, a louder pop more rarely
+    const snap = () => {
+      if (!this.ctx || this.fireGain !== out) return;
+      const t = this.ctx.currentTime + 0.02;
+      const pop = Math.random() < 0.12;
+      this.crackle(t, pop ? 0.09 : 0.05 + Math.random() * 0.12, pop ? 1.1 : 0.35 + Math.random() * 0.35, pop ? 700 : 120 + Math.random() * 260, pop ? 1300 + Math.random() * 900 : 2200 + Math.random() * 2600, 0.7, 4, out);
+      this.fireTimer = window.setTimeout(snap, 40 + Math.random() * (Math.random() < 0.3 ? 420 : 160));
+    };
+    snap();
   }
 
   private scheduleBirds(): void {

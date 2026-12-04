@@ -161,6 +161,11 @@ export class BabelWorld {
     this.place('babel-pile-3', SLIME.x - 120, SLIME.y + 70);
   }
 
+  /** Where the kilns' fires burn now (none while they are cold). */
+  fireSpots(): { x: number; y: number }[] {
+    return this.fires.filter((f) => f.visible);
+  }
+
   /** The kilns burning and smoking (the building goes on), or gone cold. */
   setWorking(on: boolean): void {
     for (const f of this.fires) f.setVisible(on);

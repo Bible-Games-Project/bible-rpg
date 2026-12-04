@@ -48,6 +48,10 @@ export type BabelPhase = 'before' | 'confused' | 'none';
  * LORD coming down to see it, the speech confounded and the people
  * scattered. The player is one of the builders, any one of them.
  */
+/** Within this of a kiln's fire it is heard at its loudest, beyond the other not at all (world px). */
+const FIRE_NEAR = 70;
+const FIRE_FAR = 380;
+
 export class BabelScene extends Phaser.Scene {
   world!: BabelWorld;
   builder!: Actor;
@@ -171,6 +175,7 @@ export class BabelScene extends Phaser.Scene {
     input.remove(this.layer);
     this.scale.off('resize', this.applyZoom, this);
     audio.setAmbience('none');
+    audio.setFireLevel(0);
     audio.setMood('none');
     this.runner?.stop();
     this.working = false;
@@ -718,6 +723,7 @@ export class BabelScene extends Phaser.Scene {
       p.stop();
     }
     this.updateCrowd(time);
+    this.updateFire();
     this.talk.update(p, (id) => this.castOf(id));
     for (const a of [this.builder, this.god, ...Object.values(this.crowd), ...this.carriers]) if (!a.scripted) a.refresh();
     const cam = this.cameras.main;
@@ -728,6 +734,16 @@ export class BabelScene extends Phaser.Scene {
     if (this.godLit && this.god.visible) this.holy.update(time, this.god.x, this.god.y - this.god.lift, this.god.sprite.displayHeight, this.god.moving);
     this.updateInteractPrompt();
     this.updateObjectiveIndicator(time);
+  }
+
+  /** The kilns' fire heard from nearby (the maintainer), louder nearer, from the player (or the camera in a scene). */
+  private updateFire(): void {
+    const cam = this.cameras.main;
+    const [x, y] = this.control ? [this.builder.x, this.builder.y] : [cam.midPoint.x, cam.midPoint.y];
+    let d = Infinity;
+    for (const f of this.world.fireSpots()) d = Math.min(d, Math.hypot(f.x - x, (f.y - y) * 1.3));
+    const k = Phaser.Math.Clamp(1 - (d - FIRE_NEAR) / (FIRE_FAR - FIRE_NEAR), 0, 1);
+    audio.setFireLevel(Math.round(k * k * 50) / 50);
   }
 
   /**
