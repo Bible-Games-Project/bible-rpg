@@ -6,17 +6,17 @@
   "mouth": [
    {
     "file": "assets/babel/faces/builder-mouth-0.png",
-    "x": 42,
-    "y": 51,
+    "x": 40,
+    "y": 52,
     "w": 16,
-    "h": 14
+    "h": 13
    },
    {
     "file": "assets/babel/faces/builder-mouth-1.png",
-    "x": 42,
-    "y": 51,
+    "x": 40,
+    "y": 52,
     "w": 16,
-    "h": 14
+    "h": 13
    }
   ],
   "eyes": [
@@ -43,14 +43,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/brickmaker-mouth-0.png",
-    "x": 38,
+    "x": 40,
     "y": 54,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/babel/faces/brickmaker-mouth-1.png",
-    "x": 38,
+    "x": 40,
     "y": 54,
     "w": 16,
     "h": 13
@@ -80,14 +80,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/old-man-mouth-0.png",
-    "x": 40,
+    "x": 41,
     "y": 52,
     "w": 14,
     "h": 13
    },
    {
     "file": "assets/babel/faces/old-man-mouth-1.png",
-    "x": 40,
+    "x": 41,
     "y": 52,
     "w": 14,
     "h": 13
@@ -117,14 +117,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/keeper-mouth-0.png",
-    "x": 42,
+    "x": 40,
     "y": 48,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/babel/faces/keeper-mouth-1.png",
-    "x": 42,
+    "x": 40,
     "y": 48,
     "w": 16,
     "h": 13
@@ -156,14 +156,14 @@
     "file": "assets/babel/faces/stoker-mouth-0.png",
     "x": 39,
     "y": 53,
-    "w": 16,
+    "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/stoker-mouth-1.png",
     "x": 39,
     "y": 53,
-    "w": 16,
+    "w": 17,
     "h": 13
    }
   ],
@@ -191,17 +191,17 @@
   "mouth": [
    {
     "file": "assets/babel/faces/moulder-mouth-0.png",
-    "x": 42,
-    "y": 49,
-    "w": 16,
-    "h": 14
+    "x": 39,
+    "y": 50,
+    "w": 17,
+    "h": 13
    },
    {
     "file": "assets/babel/faces/moulder-mouth-1.png",
-    "x": 42,
-    "y": 49,
-    "w": 16,
-    "h": 14
+    "x": 39,
+    "y": 50,
+    "w": 17,
+    "h": 13
    }
   ],
   "eyes": [
@@ -265,16 +265,16 @@
   "mouth": [
    {
     "file": "assets/babel/faces/young-man-mouth-0.png",
-    "x": 39,
+    "x": 38,
     "y": 50,
-    "w": 16,
+    "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/young-man-mouth-1.png",
-    "x": 39,
+    "x": 38,
     "y": 50,
-    "w": 16,
+    "w": 17,
     "h": 13
    }
   ],
@@ -302,14 +302,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/master-mouth-0.png",
-    "x": 41,
+    "x": 39,
     "y": 45,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/babel/faces/master-mouth-1.png",
-    "x": 41,
+    "x": 39,
     "y": 45,
     "w": 16,
     "h": 13
@@ -378,14 +378,14 @@
     "file": "assets/babel/faces/carrier-a-mouth-0.png",
     "x": 39,
     "y": 48,
-    "w": 16,
+    "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/carrier-a-mouth-1.png",
     "x": 39,
     "y": 48,
-    "w": 16,
+    "w": 17,
     "h": 13
    }
   ],
@@ -415,14 +415,14 @@
     "file": "assets/babel/faces/carrier-b-mouth-0.png",
     "x": 39,
     "y": 47,
-    "w": 16,
+    "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/carrier-b-mouth-1.png",
     "x": 39,
     "y": 47,
-    "w": 16,
+    "w": 17,
     "h": 13
    }
   ],
@@ -487,14 +487,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/child-c-mouth-0.png",
-    "x": 37,
+    "x": 39,
     "y": 53,
     "w": 17,
     "h": 14
    },
    {
     "file": "assets/babel/faces/child-c-mouth-1.png",
-    "x": 37,
+    "x": 39,
     "y": 53,
     "w": 17,
     "h": 14
@@ -524,16 +524,16 @@
   "mouth": [
    {
     "file": "assets/babel/faces/child-b-mouth-0.png",
-    "x": 40,
+    "x": 39,
     "y": 58,
-    "w": 16,
+    "w": 17,
     "h": 14
    },
    {
     "file": "assets/babel/faces/child-b-mouth-1.png",
-    "x": 40,
+    "x": 39,
     "y": 58,
-    "w": 16,
+    "w": 17,
     "h": 14
    }
   ],
@@ -709,16 +709,16 @@
   "mouth": [
    {
     "file": "assets/babel/faces/stout-woman-mouth-0.png",
-    "x": 37,
+    "x": 38,
     "y": 50,
-    "w": 17,
+    "w": 16,
     "h": 13
    },
    {
     "file": "assets/babel/faces/stout-woman-mouth-1.png",
-    "x": 37,
+    "x": 38,
     "y": 50,
-    "w": 17,
+    "w": 16,
     "h": 13
    }
   ],
@@ -746,14 +746,14 @@
   "mouth": [
    {
     "file": "assets/babel/faces/carrier-c-mouth-0.png",
-    "x": 41,
+    "x": 39,
     "y": 49,
     "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/carrier-c-mouth-1.png",
-    "x": 41,
+    "x": 39,
     "y": 49,
     "w": 17,
     "h": 13
