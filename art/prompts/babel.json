@@ -1,0 +1,37 @@
+{
+ "chapter": "babel",
+ "style": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference images (the meadow scene and Adam): small soft pixel blocks, gentle painterly shading with light from the upper left, natural colours, smooth flat areas with little texture noise, and NO dark outlines: shapes are separated only by colour and light. Top-down three-quarter view like the reference scene. Each subject stands alone, with NO cast shadow, ground patch, grass or scenery under or around it. The references show the style and scale only: draw new subjects, do not copy or edit the references. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the subjects, with no glow or texture on it. Leave wide clear magenta space between separate subjects; subjects never touch or overlap. No text, letters, numbers, labels, borders or frames.",
+ "portraitStyle": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference portrait of Adam: the same small soft pixel blocks, gentle painterly shading with light from the upper left, warm natural colours, smooth flat areas with little texture noise, and NO dark outlines. Every portrait matches the reference EXACTLY in framing and scale: head and shoulders, facing the viewer, centered in its place, the head the same size as Adam’s, the bust cut straight at the bottom, the same big friendly eyes with white and dark-brown iris and the same simple mouth. The reference shows the style only: each person is a different, new face (different face shape, nose, brows, age, hair and expression); do not copy Adam’s face. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the portraits, with no shadow, glow or texture on it. Leave wide clear magenta space between portraits; they never touch. No text, letters, numbers, labels, borders or frames.",
+ "jobs": [
+  {
+   "id": "babel-portraits-men",
+   "title": "The builders of Babel: talk portraits (men)",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of eight separate dialogue portraits in two rows of four, for a family Bible game: the brick-makers and builders of the Tower of Babel, a few generations after the Flood. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) a hopeful YOUNG BUILDER in his twenties, an open friendly face, thick dark-brown hair to the jaw with a straight fringe, a thin short dark beard along the jaw, a bright orange tunic. 2) a sturdy broad BRICKMAKER, a square face, dark-brown hair under an olive-green cloth headband, a full short black beard, strong forearms, a reddish-brown tunic dusted with clay. 3) a very OLD MAN, a long thin wrinkled face, long straight white hair to the shoulders, a long white beard to the chest, kind tired eyes, a plain grey robe. 4) a stout KILN KEEPER, a wide round face, bald on top with grey hair at the sides, a short grey beard, ruddy cheeks warmed by the fire, a light grey leather apron over a brown tunic. Bottom row, left to right: 5) a lean STOKER, a narrow face smudged with soot, short black hair, a pointed black beard, squinting from the smoke, a charcoal-grey tunic. 6) a cheerful MOULDER, a young clean-shaven man with big ears and a long face, short light-brown hair with a fringe, a speck of clay on one cheek, a pale grey tunic. 7) a PITCH BOILER, a sharp-featured man, black hair combed back, a thin black moustache only, a black tunic stained with tar. 8) an eager YOUNG MAN, a broad face, messy wavy brown hair, a short brown beard, a proud chin, an ochre-orange tunic."
+  },
+  {
+   "id": "babel-portraits-more",
+   "title": "The master builder, a mason, carriers and the children of Babel: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of seven separate dialogue portraits, four in the top row and three in the bottom row, for a family Bible game: the people building the Tower of Babel, a few generations after the Flood. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) the MASTER BUILDER, a proud commanding man in his forties, a broad strong face, short black hair, a neatly trimmed short black beard, confident raised brows, a rich bright-orange robe with a brown sash over one shoulder. 2) a MASON, a calm steady man, a long face, dark-brown hair tied back, a short dark-brown beard, a grey-green tunic, a little mortar on his hands. 3) a CARRIER with dark brown skin, a strong round face, short tightly curled black hair, a short thick black beard, a grey tunic. 4) an older thin CARRIER, hollow cheeks, thinning grey hair, grey stubble, a tired but friendly look, a dark olive-green tunic. Bottom row, left to right (CHILDREN, about eight years old, round young faces, no beards, the heads the same size as the adults'): 5) a lively BOY, messy dark-brown hair falling over his brow, freckles of clay dust, a green tunic. 6) a small BOY, fair skin, a mop of curly copper-red hair, wide curious eyes, a brown tunic. 7) a little GIRL, black hair pulled up in a round top bun, rosy cheeks, a light grey dress."
+  },
+  {
+   "id": "babel-portraits-women",
+   "title": "The women of Babel: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of six separate dialogue portraits in two rows of three, for a family Bible game: the women of the city of Babel, a few generations after the Flood, all in modest dresses covering the shoulders. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) a young WOMAN, an oval face, black hair in a neat high bun, calm dark eyes, an olive-green dress. 2) a CLAY WORKER, a woman with darker brown skin, a strong kind face, her hair wrapped in an olive-green headscarf, a rust-orange dress. 3) an OLD WOMAN, a gentle wrinkled face, silver-white hair in one long braid over her shoulder, a warm smile, a dark brown dress. Bottom row, left to right: 4) a WEAVER, a young woman, fair warm skin, auburn-brown hair in two long braids, a soft smile, an orange dress. 5) a plump jolly BAKER WOMAN, a round full face with dimples, her hair under a bright orange headscarf, an olive-green dress. 6) a CARRIER woman, a lean determined face, black hair in two long braids, a brown dress."
+  }
+ ]
+}

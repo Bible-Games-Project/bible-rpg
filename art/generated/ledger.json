@@ -2669,5 +2669,71 @@
    "total_tokens": 2047
   },
   "at": "20261202-145717"
+ },
+ {
+  "job": "babel-portraits-men",
+  "chapter": "babel",
+  "file": "art/generated/babel-portraits-men/20261204-112718-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0203,
+  "usage": {
+   "input_tokens": 2183,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 647
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2341
+  },
+  "at": "20261204-112718"
+ },
+ {
+  "job": "babel-portraits-more",
+  "chapter": "babel",
+  "file": "art/generated/babel-portraits-more/20261204-112732-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0199,
+  "usage": {
+   "input_tokens": 2108,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 572
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2266
+  },
+  "at": "20261204-112732"
+ },
+ {
+  "job": "babel-portraits-women",
+  "chapter": "babel",
+  "file": "art/generated/babel-portraits-women/20261204-112744-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0195,
+  "usage": {
+   "input_tokens": 2038,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 502
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2196
+  },
+  "at": "20261204-112744"
  }
 ]
