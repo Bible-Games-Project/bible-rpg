@@ -13,8 +13,9 @@ import { minigameOpened } from './minigames';
  * top of the tower, from one side and then the other; a press lays it. What
  * overhangs the course below is cut off and falls, so the courses narrow as
  * the tower climbs, unless they are laid true: three true ones in a row
- * widen it again. A course laid beside the tower falls whole, and the
- * building starts again from the tower's top. At the last course the
+ * widen it again. A course laid beside the tower falls whole, and all that
+ * was built comes down with it: the building starts again from the start,
+ * and the verse with it (the maintainer). At the last course the
  * building stops: light comes down from above (Genesis 11:5), and their
  * speech is confounded (11:7).
  *
@@ -44,8 +45,6 @@ const GROW = 8;
 const GOAL = 45;
 /** courses still to lay when the verse's last part is read */
 const LAST_PART = 8;
-/** courses that come down with a brick laid beside the tower */
-const DROP = 6;
 /** where the tower's top is drawn at first (screen y) */
 const GY0 = H - 78;
 
@@ -175,10 +174,13 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     let read = 0;
     let reading = false;
     let said: { stop(): void } | null = null;
+    /** a new reading of the verse after a fall (what was being read is dropped) */
+    let reading0 = 0;
     const verseDone = () => read >= parts.length && !reading;
     const readNext = () => {
       if (reading || read >= reached || closed) return;
       const i = read++;
+      const mine = reading0;
       reading = true;
       verse.hidden = false;
       verseText.replaceChildren(...parts.slice(0, i + 1).map((p, k) => h('span', { class: k === i ? 'now' : '' }, p + ' ')));
@@ -187,12 +189,13 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       void voices
         .prepare(`babel.stack.verse.${i}`, parts[i])
         .then((buf) => {
-          const v = buf && !closed ? audio.speak(buf) : null;
+          const v = buf && !closed && mine === reading0 ? audio.speak(buf) : null;
           said = v;
           return v ? v.ended.then(() => new Promise<void>((r) => window.setTimeout(r, 500))) : quiet();
         })
         .catch(quiet)
         .then(() => {
+          if (mine !== reading0) return;
           said = null;
           reading = false;
           readNext();
@@ -321,18 +324,18 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       const want = Math.max(0, (laid.length + 1) * CH - (GY0 - H * 0.42));
       cam += (want - cam) * Math.min(1, dt * (mode === 'fall' ? 2.5 : 4));
       if (mode === 'fall' && modeT > 1.5) {
-        // only the top courses come down (the maintainer wanted it longer:
-        // starting again from the bottom of thirty would be too much)
-        const keep = Math.max(0, laid.length - DROP);
-        chunks.push(
-          ...laid.slice(keep).map((c, i) => ({ x: c.x, y: (keep + i) * CH, w: c.w, vx: (Math.random() - 0.5) * 80, vy: 30 + Math.random() * 40, rot: 0, vr: (Math.random() - 0.5) * 4, seed: c.seed, x0: c.x })),
-        );
+        // everything built comes down, and it starts again from the start
+        chunks.push(...laid.map((c, i) => ({ x: c.x, y: i * CH, w: c.w, vx: (Math.random() - 0.5) * 80, vy: 30 + Math.random() * 40, rot: 0, vr: (Math.random() - 0.5) * 4, seed: c.seed, x0: c.x })));
         if (laid.length) audio.play('drop');
-        laid = laid.slice(0, keep);
-        streak = 0;
-        mode = 'play';
-        showCount();
-        next();
+        // and the verse is read again from its beginning
+        reading0++;
+        said?.stop();
+        said = null;
+        reading = false;
+        read = 0;
+        reached = 0;
+        verse.hidden = true;
+        start();
       }
       // past the last course, the building stops when the verse has been said
       if (mode === 'play' && laid.length >= goal && verseDone()) {
