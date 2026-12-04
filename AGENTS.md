@@ -607,7 +607,7 @@ $1 play at `WALK_FPS` 15 at the player's
   with ten ElevenLabs sound effects by `tools/audio/build_cain_sfx.mjs`.
 - Characters speak their lines (the maintainer's request; English first, all
   languages later). `tools/audio/build_voices.mjs` (Node: the build server has no
-  Python or ffmpeg; `npm i @ffmpeg-installer/linux-x64` in /tmp and pass
+  Python or ffmpeg; `npm i @ffmpeg-installer/linux-x64` (`linux-arm64` on the arm build server) in /tmp and pass
   `FFMPEG=` its binary) voices each line, Eden and Cain (`cain.<id>.<i>`,
   `cain.scripture.<id>`, `cain.npc.<who>.<phase>.<i>`; Cain is David Boles and
   Abel is Adam, the maintainer's choice; Noah's chapter `noah.<id>.<i>`,
@@ -719,7 +719,7 @@ $1 play at `WALK_FPS` 15 at the player's
   mission steps at the same person. Its talk portraits are generated
   (`noah-portraits-men/-women` in `art/prompts/noah.json`, Adam's portrait
   as reference; the maintainer rejected Adam recoloured with beards) and cut
-  by `tools/art/noah_portraits.mjs`, whose `FACES` table holds each face's
+  by `tools/art/noah_portraits.mjs` (Babel: `babel_portraits.mjs`, as `babel-<id>`; both call the shared cutter `tools/art/portrait_cut.mjs`), whose `FACES` table holds each face's
   measured eye and mouth spots for the blink and talk patches (the mouth:
   the row of the line between the lips, its middle and full width; the
   talk patch opens on that line, the maintainer saw holes under the lips). The spirit
@@ -919,3 +919,5 @@ $1 play at `WALK_FPS` 15 at the player's
   for new chapters before a batch).
   Comments: `tools/shorts/comments.mjs list` gives the new ones as JSON (YouTube is asked by id, the rest by URL); the agent writes the replies itself (no AI service) and posts them with
   `reply FILE`, which records each answered or skipped comment in `comments-state.json` (commit it).
+- Loading never hangs: `App.startChapter` watches the progress; 8 s without any restarts the boot loader (`BootScene.restartLoad`, aborting stuck requests), twice, then reloads the page into the same chapter (`bgp-resume-chapter` in sessionStorage). `scene.start` does nothing to a scene still LOADING.
+- ElevenLabs: key 2 (`ELEVENLABS_API_KEY_2`, Starter, 40k credits a month, renews the 22nd) had ~700 left after Babel (December 2026); key 1 works too but cannot read its own balance. eleven_v4 bills about half a credit per character.
