@@ -59,16 +59,16 @@
   "eyes": [
    {
     "file": "assets/babel/faces/brickmaker-eyes-0.png",
-    "x": 31,
+    "x": 32,
     "y": 32,
-    "w": 32,
+    "w": 31,
     "h": 7
    },
    {
     "file": "assets/babel/faces/brickmaker-eyes-1.png",
-    "x": 31,
+    "x": 32,
     "y": 32,
-    "w": 32,
+    "w": 31,
     "h": 7
    }
   ]

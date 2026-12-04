@@ -17,7 +17,7 @@ const SHEETS = {
 /** Eyes (centres) and mouth (middle of its closing line, width[, reach]), measured on the cut portraits. */
 const FACES = {
   'builder': { eyes: [[39, 37], [61, 37]], mouth: [48, 55, 12] },
-  'brickmaker': { eyes: [[35, 36], [57, 36]], mouth: [48, 55, 12, 0], recolor: rehue(37, 100, 24, 1.3) },
+  'brickmaker': { eyes: [[38, 36], [58, 36]], mouth: [48, 55, 12, 0], recolor: rehue(37, 100, 24, 1.3) },
   'old-man': { eyes: [[39, 34], [55, 34]], mouth: [48, 55, 10, 0] },
   'keeper': { eyes: [[39, 32], [60, 32]], mouth: [48, 51, 12, 0] },
   'stoker': { eyes: [[35, 36], [58, 36]], mouth: [47.5, 56, 13, 0] },
