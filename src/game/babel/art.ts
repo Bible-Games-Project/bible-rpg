@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { MANIFEST, assetUrl, shadowKey, type PortraitAsset } from '../manifest';
+import { MANIFEST, assetUrl, charKey, shadowKey, type PortraitAsset } from '../manifest';
+import { frameOf } from '../world/stride';
 import { loadCainArt } from '../cain/art';
 import { drawFire, drawShadow } from '../cain/drawings';
 import { Pixels, ellipse, hash2, hex, seeded, tone, vnoise, type RGB } from '../cain/pixels';
@@ -477,6 +478,103 @@ function drawBrick(): Pixels {
   for (let x = 1; x < 19; x++) p.set(x, 5, tone(STRAW, 0.42, x, 5));
   p.outline(INK);
   return p;
+}
+
+/**
+ * Someone sitting to rest (the maintainer: some of the people resting),
+ * seen from the front on a low bench of bricks: their own front idle frames
+ * with the thighs, coming toward us, left out (the body down to the hips,
+ * a little lap, then the shins hanging to the ground), two frames,
+ * breathing. Returns the key and the seat's height over the feet in world
+ * px; null for someone it cannot be made for.
+ */
+export function sitSheet(scene: Phaser.Scene, id: string): { key: string; seat: number } | null {
+  const key = `babel-sit:${id}`;
+  const src = charKey(id, 'robe', 'down');
+  const a = MANIFEST.characters[id]?.robe?.down;
+  if (!a || !scene.textures.exists(src)) return null;
+  const scale = a.scale ?? 1;
+  if (scene.textures.exists(key)) return { key, seat: SEATS[key] * scale };
+  const img = scene.textures.get(src).getSourceImage() as HTMLCanvasElement;
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const cx = c.getContext('2d')!;
+  cx.drawImage(img, 0, 0);
+  const sheet = cx.getImageData(0, 0, c.width, c.height);
+  const W = a.frameWidth;
+  const H = a.frameHeight;
+  const frames = [0, 1].map((f) => frameOf(sheet, a.idle?.[f] ?? f, W));
+  // the figure's top and feet in the first frame
+  let top = H;
+  let feet = 0;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++)
+      if (frames[0].d[(y * W + x) * 4 + 3] > 40) {
+        top = Math.min(top, y);
+        feet = Math.max(feet, y);
+      }
+  const tall = feet - top;
+  const hip = Math.round(top + SIT.hip * tall);
+  const knee = Math.round(top + SIT.knee * tall);
+  const cut = knee - hip - SIT.lap;
+  const tex = scene.textures.createCanvas(key, W * 2, H)!;
+  const ctx = tex.getContext();
+  frames.forEach((p, f) => {
+    const out = new Uint8ClampedArray(W * H * 4);
+    // from the knees down as they were; above them everything comes down by the thighs left out
+    for (let y = 0; y < H; y++) {
+      const from = y >= hip + SIT.lap + cut ? y : y - cut;
+      if (from < 0) continue;
+      out.set(p.d.subarray(from * W * 4, (from + 1) * W * 4), y * W * 4);
+    }
+    ctx.putImageData(new ImageData(out, W, H), f * W, 0);
+  });
+  for (let f = 0; f < 2; f++) tex.add(f, 0, f * W, 0, W, H);
+  tex.refresh();
+  if (!scene.anims.exists(`${key}:idle`)) scene.anims.create({ key: `${key}:idle`, frames: scene.anims.generateFrameNumbers(key, { frames: [0, 1] }), frameRate: 1.4, repeat: -1 });
+  MANIFEST.sprites[key] = { file: '', frameWidth: W, frameHeight: H, frames: 2, anchorX: a.anchorX, anchorY: a.anchorY, scale };
+  // the seat: up to the lap
+  SEATS[key] = a.anchorY - (hip + cut + SIT.lap - 1);
+  return { key, seat: SEATS[key] * scale };
+}
+/** where the hips and knees are down a standing figure (share of its height), and the rows of lap kept between */
+const SIT = { hip: 0.5, knee: 0.74, lap: 3 };
+/** each sitting sheet's seat height over the feet (texture px) */
+const SEATS: Record<string, number> = {};
+
+/** A low bench of bricks (where someone rests, seen from the front), its seat `high` world px over the ground: courses of bricks, their joints staggered, and the top in the sun. */
+export function seatSheet(scene: Phaser.Scene, high: number): string {
+  const key = `babel-seat-${Math.round(high)}`;
+  if (scene.textures.exists(key)) return key;
+  const bw = 18;
+  const w = bw * 3 + 4;
+  const top = 5;
+  const tall = Math.max(8, Math.round(high / ART));
+  const courses = Math.max(1, Math.round((tall - top) / 7));
+  const bh = (tall - top) / courses;
+  const h = tall + 3;
+  const p = new Pixels(w, h);
+  const foot = h - 2;
+  for (let y = foot - tall; y <= foot; y++)
+    for (let x = 1; x < w - 1; x++) {
+      const up = y - (foot - tall);
+      if (up < top) {
+        // the top, seen a little from above
+        p.set(x, y, tone(STRAW, up === top - 1 ? 0.3 : 0.82 + hash2(x >> 3, up, 5) * 0.06, x, y, 0.4));
+        continue;
+      }
+      const r = Math.floor((foot - y) / bh);
+      const yIn = (foot - y) % bh;
+      const shift = r % 2 ? bw / 2 : 0;
+      const k = Math.floor((x + shift) / bw);
+      const edge = (x + shift) % bw === 0 || yIn < 1;
+      const v = edge ? 0.24 : 0.52 + hash2(k, r, 7) * 0.14;
+      p.set(x, y, tone(STRAW, v, x, y, 0.5));
+    }
+  p.outline(INK);
+  addSheet(scene, key, [p], Math.round(w / 2), foot, { shadow: true });
+  return key;
 }
 
 // --------------------------------------------------------------- shared

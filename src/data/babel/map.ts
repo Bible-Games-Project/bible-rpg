@@ -102,6 +102,19 @@ export const CROWD: { id: string; at: Pt; face?: Pt | 'down' | 'up' | 'left' | '
   { id: 'child-c', at: [830, 2200], face: 'left', group: 'tents' },
 ];
 
+/**
+ * Some are busy at nothing (the maintainer: one sitting resting, another
+ * walking about): who sits on a few bricks where they stand, and who walks
+ * to and fro within a box of open ground (x0, y0, x1, y1) round theirs.
+ */
+export const RESTING = ['old-woman', 'moulder'];
+export const WANDERING: Record<string, [number, number, number, number]> = {
+  'child-a': [450, 1290, 610, 1345],
+  'child-b': [1600, 2040, 1820, 2110],
+  'child-c': [700, 2185, 980, 2245],
+  'young-man': [2075, 1400, 2200, 1450],
+};
+
 /** Those carrying bricks from the kilns to the tower and back, all day. */
 export const CARRY_ROUTE: Pt[] = [
   [930, 1480],

@@ -6,13 +6,13 @@ import { settings } from '../../core/settings';
 import { voices } from '../../core/voices';
 import type { FlagValue } from '../../core/save';
 import { CHARACTERS } from '../../data/characters';
-import { BOUNDS, CARRIERS, CARRY_ROUTE, CROWD, POINTS, TOWER, WORLD_H, WORLD_W, ZONES } from '../../data/babel/map';
+import { BOUNDS, CARRIERS, CARRY_ROUTE, CROWD, POINTS, RESTING, TOWER, WANDERING, WORLD_H, WORLD_W, ZONES } from '../../data/babel/map';
 import type { Pt } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
 import { ART_RESOLUTION, pixelRatio } from '../display';
-import { textureScale } from '../manifest';
+import { MANIFEST, textureScale } from '../manifest';
 import { Actor, DEPTH_OVERLAY, PLAYER_WALK, type Facing } from '../world/Actor';
 import { Atmosphere } from '../world/Atmosphere';
 import { GodLight } from '../world/GodLight';
@@ -20,7 +20,7 @@ import { ObjectiveMarkers } from '../world/ObjectiveMarkers';
 import { Conversation, type Talker } from '../world/talk';
 import type { InteractSpec, ObjectiveOptions, ObjectiveTarget } from '../WorldApi';
 import { setShadowLight } from '../world/shadows';
-import { buildBabelArt, loadBabelArt } from './art';
+import { ART, buildBabelArt, loadBabelArt, seatSheet, sitSheet } from './art';
 import { BABEL_BACKGROUND } from './colors';
 import { BabelRunner } from './missions';
 import { BabelWorld } from './BabelWorld';
@@ -76,6 +76,8 @@ export class BabelScene extends Phaser.Scene {
   private layer!: InputLayer;
   private runner!: BabelRunner;
   private chatting: Actor | null = null;
+  /** those sitting to rest (map.ts RESTING), and the bricks they sit on */
+  private resting = new Map<Actor, Phaser.GameObjects.Image>();
   private idleNext: Record<string, number> = {};
   /** the carriers go to and fro while the building goes on */
   private working = false;
@@ -108,6 +110,7 @@ export class BabelScene extends Phaser.Scene {
     this.phase = 'before';
     this.working = false;
     this.chatting = null;
+    this.resting = new Map();
     input.setAttack(false);
     setShadowLight(false, 1);
     buildBabelArt(this);
@@ -531,12 +534,15 @@ export class BabelScene extends Phaser.Scene {
   placeCrowd(on: boolean): void {
     for (const [a, h] of this.homes) {
       a.hold(null);
+      this.stopWalk(a);
       if (!on) {
+        this.rest(a, false);
         this.hide(a);
         continue;
       }
       this.show(a, h.at, typeof h.face === 'string' ? h.face : 'down');
       if (Array.isArray(h.face)) a.face({ x: h.face[0], y: h.face[1] });
+      this.rest(a, RESTING.includes(a.charId!));
     }
     for (const a of this.carriers) {
       a.hold(null);
@@ -544,13 +550,62 @@ export class BabelScene extends Phaser.Scene {
     }
   }
 
-  /** The carriers going to and fro with bricks, from the kilns to the tower. */
+  /** A walk of theirs left off where it is (a mission begins, they scatter). */
+  private stopWalk(a: Actor): void {
+    if (!this.tweens.getTweensOf(a.feet).length) return;
+    this.tweens.killTweensOf(a.feet);
+    a.moving = false;
+    a.scripted = false;
+    a.setPosition(a.x, a.y).setVisible(a.visible);
+  }
+
+  /** Sitting to rest on a bench of bricks where they stand (facing us), or up again. */
+  private rest(a: Actor, on: boolean): void {
+    const seat = this.resting.get(a);
+    if (!on) {
+      if (!seat) return;
+      seat.destroy();
+      this.resting.delete(a);
+      a.seated = null;
+      a.refresh(true);
+      return;
+    }
+    const sit = sitSheet(this, a.charId!);
+    if (!sit) return;
+    a.face('down');
+    a.seated = sit.key;
+    a.refresh(true);
+    const key = seatSheet(this, sit.seat);
+    const m = MANIFEST.sprites[key];
+    const img = seat ?? this.add.image(0, 0, key).setOrigin(m.anchorX / m.frameWidth, (m.anchorY + 1) / m.frameHeight).setScale(ART);
+    img.setPosition(a.x, a.y + 1).setDepth(a.y - 1);
+    this.resting.set(a, img);
+  }
+
+  /** The carriers going to and fro with bricks, from the kilns to the tower; some others walking about. */
   setWorking(on: boolean): void {
     this.world.setWorking(on);
     this.working = on;
     const id = ++this.loopId;
     if (!on) return;
     this.carriers.forEach((a, i) => void this.carry(a, i, id));
+    for (const a of this.homes.keys()) if (WANDERING[a.charId!]) void this.wander(a, WANDERING[a.charId!], id);
+  }
+
+  /** Walking to and fro about where they stand, now and then (map.ts WANDERING); never while talked to, nor in a scene. */
+  private async wander(a: Actor, box: [number, number, number, number], id: number): Promise<void> {
+    const live = () => this.working && this.loopId === id && a.visible && this.phase !== 'none' && this.scene.isActive();
+    const child = a.charId!.startsWith('child');
+    await this.wait(600 + Math.random() * 2400);
+    while (live()) {
+      while ((this.chatting === a || !this.control) && live()) await this.wait(300);
+      if (!live()) return;
+      const to: Pt = [Phaser.Math.Between(box[0], box[2]), Phaser.Math.Between(box[1], box[3])];
+      if (Math.hypot(to[0] - a.x, to[1] - a.y) > 40) await a.walkTo(to[0], to[1], child ? 72 : 58);
+      if (!live()) return;
+      // a while standing, looking about
+      await this.wait((child ? 1200 : 2400) + Math.random() * (child ? 2600 : 4200));
+    }
   }
 
   private async carry(a: Actor, i: number, id: number): Promise<void> {
@@ -589,6 +644,10 @@ export class BabelScene extends Phaser.Scene {
   async scatter(): Promise<void> {
     this.setWorking(false);
     const all = [...Object.values(this.crowd), ...this.carriers].filter((a) => a.visible);
+    for (const a of all) {
+      this.stopWalk(a);
+      this.rest(a, false);
+    }
     await Promise.all(
       all.map(async (a, i) => {
         await this.wait(i * 160 + Math.random() * 300);
@@ -672,14 +731,14 @@ export class BabelScene extends Phaser.Scene {
   }
 
   /**
-   * The people are not statues: in each group now and then one says
-   * something and another answers (before), or they look at each other
-   * lost, and call out (once the speech is confounded).
+   * The people are not statues: in each group now and then one turns to
+   * another, and they look at each other (no bubbles over their heads: the
+   * maintainer only wants those from someone talking with the player).
    */
   private updateCrowd(time: number): void {
     if (!this.control || this.phase === 'none') return;
     const groups = new Map<string, Actor[]>();
-    for (const [a, h] of this.homes) if (a.visible && !a.scripted && this.chatting !== a) groups.set(h.group, [...(groups.get(h.group) ?? []), a]);
+    for (const [a, h] of this.homes) if (a.visible && !a.scripted && !this.resting.has(a) && this.chatting !== a) groups.set(h.group, [...(groups.get(h.group) ?? []), a]);
     for (const [g, list] of groups) {
       if (list.length < 2) continue;
       if ((this.idleNext[g] ??= time + 800 + Math.random() * 2600) > time) continue;
@@ -692,11 +751,9 @@ export class BabelScene extends Phaser.Scene {
       }
       a.face(b);
       const confused = this.phase === 'confused';
-      a.emote(confused ? (Math.random() < 0.5 ? 'question' : 'exclaim') : 'dots', 1300);
       this.time.delayedCall(1500, () => {
         if (!this.control || !b.visible || b.scripted || this.chatting === b) return;
         b.face(a);
-        b.emote(confused ? (Math.random() < 0.6 ? 'question' : 'drop') : Math.random() < 0.8 ? 'dots' : 'exclaim', 1200);
         if (confused && Math.random() < 0.5) this.time.delayedCall(1300, () => a.visible && !a.scripted && a.face(a.facing === 'left' ? 'right' : 'left'));
       });
     }

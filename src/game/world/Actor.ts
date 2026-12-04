@@ -98,6 +98,8 @@ export class Actor {
   outfit?: string;
   sheet?: string;
   scripted = false;
+  /** a sheet of them sitting (its own key, with an `:idle` animation) in place of their standing ones, or null */
+  seated: string | null = null;
   hidden = false;
   private emoteSprite: Phaser.GameObjects.Image | null = null;
   private emoteLift = 6;
@@ -502,6 +504,7 @@ export class Actor {
   }
 
   private textureFor(facing: Facing): string {
+    if (this.seated) return this.seated;
     if (this.charId) {
       const dir: Direction = facing === 'left' ? 'right' : facing;
       const outfits = MANIFEST.characters[this.charId] ?? {};
@@ -519,7 +522,7 @@ export class Actor {
     let ay = 1;
     if (this.charId) {
       const parts = tex.split(':');
-      const a = MANIFEST.characters[parts[1]]?.[parts[2]]?.[parts[3] as Direction];
+      const a = parts[0] === 'char' ? MANIFEST.characters[parts[1]]?.[parts[2]]?.[parts[3] as Direction] : MANIFEST.sprites[tex];
       if (a) {
         ax = a.anchorX / a.frameWidth;
         ay = (a.anchorY + 1) / a.frameHeight;
