@@ -8,7 +8,7 @@
       "title": "One Language",
       "desc": "The whole earth speaks with one speech. On the plain of Shinar, men make brick.",
       "steps": {
-        "kiln": "Go to the kiln keeper",
+        "kiln": "Go to Puzur, the kiln keeper",
         "take": "Take a burnt brick from the pile"
       }
     },
@@ -16,7 +16,7 @@
       "title": "A Tower to Heaven",
       "desc": "Let us build us a city and a tower, and let us make us a name.",
       "steps": {
-        "master": "Bring the brick to the master builder",
+        "master": "Bring the brick to Ennum, the master builder",
         "build": "Lay the courses of the tower"
       }
     },

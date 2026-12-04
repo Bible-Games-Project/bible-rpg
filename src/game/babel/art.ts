@@ -25,21 +25,22 @@ export const ART = 0.694444;
 type CainGen = keyof typeof CAIN_GEN;
 type NoahGen = keyof typeof NOAH_GEN;
 
-/** The people of the plain: varied (the maintainer: stout, old, women, children). */
+/** The people of the plain: varied (the maintainer: stout, old, women, children;
+ * no green on their heads, it reads as grass; the master builder bearded). */
 export const BABEL_PEOPLE: Record<string, Person> = {
   // the player: one of them, any one
   builder: { body: 'man-tunic', look: 'japheth', hair: '#33271f', cloth: '#EE8A1E', accent: '#7A4F3C', skin: [0.95, 0.91, 0.88] },
-  brickmaker: { body: 'man-tunic', look: 'farmer', hair: '#3a2a22', cloth: '#7A4F3C', accent: '#708235', skin: [0.86, 0.81, 0.78], wide: 0.32 },
+  brickmaker: { body: 'man-tunic', look: 'farmer', hair: '#3a2a22', cloth: '#7A4F3C', accent: '#c97424', skin: [0.86, 0.81, 0.78], wide: 0.32 },
   'old-man': { body: 'man-robe', look: 'noah', hair: '#cbccc4', cloth: '#8B8F82', skin: [0.96, 0.92, 0.9] },
   'woman-a': { body: 'woman', look: 'shem-wife', hair: '#232323', cloth: '#708235', skin: [0.92, 0.88, 0.86] },
   keeper: { body: 'man-tunic', look: 'baker', hair: '#8B8F82', cloth: '#614132', accent: '#a0a397', skin: [0.9, 0.85, 0.82], wide: 0.38 },
   stoker: { body: 'man-tunic', look: 'wicked-c', hair: '#1a1a1a', cloth: '#414339', skin: [0.8, 0.76, 0.74] },
-  'woman-b': { body: 'woman', look: 'ham-wife', hair: '#1a1a1a', cloth: '#a2622c', accent: '#708235', skin: [0.78, 0.73, 0.7] },
+  'woman-b': { body: 'woman', look: 'ham-wife', hair: '#1a1a1a', cloth: '#a2622c', accent: '#8B8F82', skin: [0.78, 0.73, 0.7] },
   'child-a': { body: 'man-tunic', look: 'thief', hair: '#3a2a22', cloth: '#708235', skin: [0.9, 0.86, 0.84], scale: 0.64 },
   moulder: { body: 'man-tunic', look: 'mocker', hair: '#614132', cloth: '#8B8F82', accent: '#7A4F3C', skin: [0.98, 0.94, 0.91] },
   slimer: { body: 'man-tunic', look: 'wicked', hair: '#1a1a1a', cloth: '#232323', skin: [0.92, 0.88, 0.85] },
   'young-man': { body: 'man-tunic', look: 'ham', hair: '#4a3328', cloth: '#c97424', skin: [1, 0.97, 0.95] },
-  master: { body: 'man-robe', look: 'wicked-b', hair: '#232323', cloth: '#EE8A1E', accent: '#7A4F3C', skin: [0.86, 0.82, 0.8], wide: 0.34 },
+  master: { body: 'man-robe', look: 'stranger', hair: '#232323', cloth: '#EE8A1E', accent: '#7A4F3C', skin: [0.86, 0.82, 0.8], wide: 0.34 },
   mason: { body: 'man-tunic', look: 'shem', hair: '#33271f', cloth: '#7a7e70', skin: [0.95, 0.91, 0.88] },
   'old-woman': { body: 'woman', look: 'noah-wife', hair: '#b5b7ad', cloth: '#614132', accent: '#8B8F82', skin: [0.95, 0.92, 0.9] },
   'woman-c': { body: 'woman', look: 'japheth-wife', hair: '#7A4F3C', cloth: '#c97424', accent: '#f6c286', skin: [1.02, 1, 0.98] },

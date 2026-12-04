@@ -240,6 +240,40 @@ export function shaped(p, m, shape) {
  * Cuts every sheet's people (SHEETS: job -> ids in reading order, null to
  * skip) with their FACES (eyes, mouth), into public/<out>/ and the json.
  */
+const hsl = (r, g, b) => {
+  r /= 255;
+  g /= 255;
+  b /= 255;
+  const mx = Math.max(r, g, b);
+  const mn = Math.min(r, g, b);
+  const l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn;
+  const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) * 60 : mx === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+  return [h, s, l];
+};
+const rgb = (h, s, l) => {
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  return [0, 8, 4].map((n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))));
+};
+
+/** A face's cloth of one hue given another (the maintainer: green headbands
+ * read as grass on the sprites): every pixel of hue between lo and hi, with
+ * some colour, turned to the hue `to`, its saturation times `sat`. */
+export function rehue(lo, hi, to, sat = 1) {
+  return (png) => {
+    const d = png.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (!d[i + 3]) continue;
+      const [h, s, l] = hsl(d[i], d[i + 1], d[i + 2]);
+      if (h < lo || h > hi || s < 0.12) continue;
+      [d[i], d[i + 1], d[i + 2]] = rgb(to, Math.min(1, s * sat), l);
+    }
+  };
+}
+
 export function cutPortraits({ sheets, faces, out: OUT, json, debug = false }) {
   const SHEETS = sheets, FACES = faces, DEBUG = debug;
   const out = {};
@@ -257,6 +291,7 @@ export function cutPortraits({ sheets, faces, out: OUT, json, debug = false }) {
     names.forEach((id, n) => {
       if (!id) return;
       const p = frame(img, found[n]);
+      FACES[id].recolor?.(p);
       const save = (png, name) => {
         const file = `${OUT}/${name}.png`;
         fs.writeFileSync(path.join(ROOT, 'public', file), PNG.sync.write(png));
