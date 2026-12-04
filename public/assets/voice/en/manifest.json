@@ -1,4 +1,1004 @@
 {
+  "babel.keeper.0": {
+    "text": "Burnt thoroughly, every one, as we agreed. Feel how they ring.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.keeper.1": {
+    "text": "Take one from the pile and carry it up to the master builder, by the tower.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.keeper.2": {
+    "text": "Up the tower it goes.",
+    "voice": "Lowy",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.lay.0": {
+    "text": "Up you go: lay the courses, true and straight.",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.make-brick.0": {
+    "text": "There is no stone on this plain. Only clay, and more clay.",
+    "voice": "James - Husky",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.make-brick.1": {
+    "text": "Then we shall make stone. Mould the clay, and burn it hard in the fire.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.make-brick.2": {
+    "text": "And for mortar, the black slime from the pits. It holds like nothing else.",
+    "voice": "Amelia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.make-brick.3": {
+    "text": "Brick for stone. I'll go and fetch one from the kiln.",
+    "voice": "Lowy",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.master.0": {
+    "text": "Another brick! Good. Look up: we are only at the beginning.",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.not-understood.0": {
+    "text": "Not a word... Their speech is all strange. Do they understand me?",
+    "voice": "Lowy",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.brickmaker.before.0": {
+    "text": "Clay, water, straw, the mould. Then the sun, then the fire.",
+    "voice": "James - Husky",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.brickmaker.before.1": {
+    "text": "A good brick rings when you knock it. A bad one only thuds.",
+    "voice": "James - Husky",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.brickmaker.confused.0": {
+    "text": "Tuvo madrak, ish tuvo!",
+    "voice": "James - Husky",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.brickmaker.confused.1": {
+    "text": "Kelem? Kelem ba-sorrin?",
+    "voice": "James - Husky",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-a.before.0": {
+    "text": "Kiln to tower, tower to kiln. My back knows the way.",
+    "voice": "Jon Paul",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-a.before.1": {
+    "text": "Hot bricks! Mind your hands.",
+    "voice": "Jon Paul",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-a.confused.0": {
+    "text": "Grosh! Grosh ta-meen!",
+    "voice": "Jon Paul",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-a.confused.1": {
+    "text": "Vallu? Ek vallu sorr?",
+    "voice": "Jon Paul",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-b.before.0": {
+    "text": "Ten bricks a load, a hundred loads a day.",
+    "voice": "Ken",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-b.before.1": {
+    "text": "The higher it goes, the longer the stairs.",
+    "voice": "Ken",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-b.confused.0": {
+    "text": "Ommet dara, ommet!",
+    "voice": "Ken",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-b.confused.1": {
+    "text": "Pesk il nau? Pesk!",
+    "voice": "Ken",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-c.before.0": {
+    "text": "Make way! Bricks for the master builder!",
+    "voice": "Talia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-c.before.1": {
+    "text": "When I am old, I will tell them I carried the first courses.",
+    "voice": "Talia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-c.confused.0": {
+    "text": "Hadda! Hadda bruum ko!",
+    "voice": "Talia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.carrier-c.confused.1": {
+    "text": "Neffi sal, neffi...",
+    "voice": "Talia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-a.before.0": {
+    "text": "When it is finished, I'm going to climb to the very top!",
+    "voice": "Ryan Quin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-a.before.1": {
+    "text": "Can you touch the clouds from up there?",
+    "voice": "Ryan Quin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-a.confused.0": {
+    "text": "Pippa! Pippa-wa doo?",
+    "voice": "Ryan Quin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-a.confused.1": {
+    "text": "Nunu bah! Nunu!",
+    "voice": "Ryan Quin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-b.before.0": {
+    "text": "I made a little brick too! Look!",
+    "voice": "Tilly",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-b.confused.0": {
+    "text": "Bibi doo! Bibi!",
+    "voice": "Tilly",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-b.confused.1": {
+    "text": "Ompa? Ompa-la!",
+    "voice": "Tilly",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-c.before.0": {
+    "text": "My father carries bricks all day. He's the strongest.",
+    "voice": "Austin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-c.confused.0": {
+    "text": "Tatta zum! Tatta!",
+    "voice": "Austin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.child-c.confused.1": {
+    "text": "Weeka, weeka noo?",
+    "voice": "Austin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.keeper.before.0": {
+    "text": "Keep back from the mouth of the kiln, it bites.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.keeper.before.1": {
+    "text": "Burnt thoroughly, every one. Not a soft brick leaves my kiln.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.keeper.confused.0": {
+    "text": "Burrak! Esh-ta burrak nol!",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.keeper.confused.1": {
+    "text": "Gamma vel, gamma vel tirro?",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.mason.before.0": {
+    "text": "Mortar, brick, press. Mortar, brick, press.",
+    "voice": "Jon - Warm & Grounded",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.mason.before.1": {
+    "text": "From the top you can see the whole plain of Shinar.",
+    "voice": "Jon - Warm & Grounded",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.mason.confused.0": {
+    "text": "Tobb, tobb, renni sal.",
+    "voice": "Jon - Warm & Grounded",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.mason.confused.1": {
+    "text": "Hova kil? Hova!",
+    "voice": "Jon - Warm & Grounded",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.master.before.0": {
+    "text": "Up and up! Every course a little narrower, every course a little higher.",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.master.before.1": {
+    "text": "Its top will reach unto heaven.",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.master.confused.0": {
+    "text": "Ennavor! Kesh ennavor tumal!",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.master.confused.1": {
+    "text": "Shalu! Ke'dor, ke'dor nami vash?",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.moulder.before.0": {
+    "text": "Fill the mould, press it, lift it. A thousand times a day.",
+    "voice": "Dylan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.moulder.before.1": {
+    "text": "Lay them in rows to dry. Don't step on them!",
+    "voice": "Dylan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.moulder.confused.0": {
+    "text": "Hekk, hekk, sarrapo!",
+    "voice": "Dylan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.moulder.confused.1": {
+    "text": "Dibbo nam? Ka dibbo!",
+    "voice": "Dylan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-man.before.0": {
+    "text": "We came from the east, after the flood. My father's father was on the ark.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-man.before.1": {
+    "text": "In my day we lived in tents. Now look at us: a city.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-man.confused.0": {
+    "text": "Hammu... hammu reshet olva.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-man.confused.1": {
+    "text": "Oy, dannah! Dannah ki-mor?",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-woman.before.0": {
+    "text": "My grandchildren will live in this city. And theirs after them.",
+    "voice": "Maria Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-woman.before.1": {
+    "text": "Bring water to the moulders, child, they are thirsty.",
+    "voice": "Maria Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-woman.confused.0": {
+    "text": "Ai-ya, mirro neshka...",
+    "voice": "Maria Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.old-woman.confused.1": {
+    "text": "Bello tan? Bello tan sumi?",
+    "voice": "Maria Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.slimer.before.0": {
+    "text": "The slime boils black and sticky. It holds the bricks like glue.",
+    "voice": "Asher",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.slimer.before.1": {
+    "text": "Don't touch the pot. Trust me.",
+    "voice": "Asher",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.slimer.confused.0": {
+    "text": "Shoggah vir, shoggah!",
+    "voice": "Asher",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.slimer.confused.1": {
+    "text": "Ulla-ma kerrit, ulla!",
+    "voice": "Asher",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stoker.before.0": {
+    "text": "More reeds! The fire must never sleep.",
+    "voice": "Chuck Miller",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stoker.before.1": {
+    "text": "My eyes sting from the smoke, but the bricks come out red and hard.",
+    "voice": "Chuck Miller",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stoker.confused.0": {
+    "text": "Fesh! Fesh-ka, holo dem!",
+    "voice": "Chuck Miller",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stoker.confused.1": {
+    "text": "Uzzum? Iri uzzum pa!",
+    "voice": "Chuck Miller",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stout-woman.before.0": {
+    "text": "Bread for the builders! Who's hungry?",
+    "voice": "Deedee",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stout-woman.before.1": {
+    "text": "A city needs bread as much as it needs bricks.",
+    "voice": "Deedee",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stout-woman.confused.0": {
+    "text": "Lekko pan! Lekko pan hirra!",
+    "voice": "Deedee",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.stout-woman.confused.1": {
+    "text": "Mmm, sabba? Sabba nool!",
+    "voice": "Deedee",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-a.before.0": {
+    "text": "The slime from the pits holds better than any mud.",
+    "voice": "Amelia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-a.before.1": {
+    "text": "My husband lays bricks up on the second terrace.",
+    "voice": "Amelia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-a.confused.0": {
+    "text": "Selli ma? Selli ma voruun?",
+    "voice": "Amelia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-a.confused.1": {
+    "text": "Ana tishki, ana tishki!",
+    "voice": "Amelia",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-b.before.0": {
+    "text": "Clay from the pit, water from the river. That is all a brick needs.",
+    "voice": "Natasha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-b.before.1": {
+    "text": "Keep the little ones away from the edge of the pit.",
+    "voice": "Natasha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-b.confused.0": {
+    "text": "Lirra no, lirra kasse...",
+    "voice": "Natasha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-b.confused.1": {
+    "text": "Mevo? Mevo tal anni?",
+    "voice": "Natasha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-c.before.0": {
+    "text": "Every family on the plain has a hand in this tower.",
+    "voice": "Katie",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-c.before.1": {
+    "text": "At night you can see the kilns glowing from here.",
+    "voice": "Katie",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-c.confused.0": {
+    "text": "Kassa voro! Ni kassa?",
+    "voice": "Katie",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.woman-c.confused.1": {
+    "text": "Teme lunn, teme lunn ora.",
+    "voice": "Katie",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.young-man.before.0": {
+    "text": "One day they'll say: the men of this city built a tower to heaven.",
+    "voice": "Brandon",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.young-man.before.1": {
+    "text": "Why go anywhere else? Everything we need is here.",
+    "voice": "Brandon",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.young-man.confused.0": {
+    "text": "Zehro! Zehro andu kelv!",
+    "voice": "Brandon",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.npc.young-man.confused.1": {
+    "text": "Paq? Paq mi tollah?",
+    "voice": "Brandon",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.babel": {
+    "text": "Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth: and from thence did the LORD scatter them abroad upon the face of all the earth.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.brick": {
+    "text": "And they said one to another, Go to, let us make brick, and burn them thoroughly. And they had brick for stone, and slime had they for morter.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.came-down": {
+    "text": "And the LORD came down to see the city and the tower, which the children of men builded.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.confound": {
+    "text": "Go to, let us go down, and there confound their language, that they may not understand one another's speech.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.language": {
+    "text": "And the whole earth was of one language, and of one speech.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.one-people": {
+    "text": "And the LORD said, Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.scattered": {
+    "text": "So the LORD scattered them abroad from thence upon the face of all the earth: and they left off to build the city.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.shinar": {
+    "text": "And it came to pass, as they journeyed from the east, that they found a plain in the land of Shinar; and they dwelt there.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.scripture.tower": {
+    "text": "And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.what.0": {
+    "text": "What was that light? Master! What happened?",
+    "voice": "Lowy",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.what.1": {
+    "text": "Shalu! Ke'dor, ke'dor nami vash?",
+    "voice": "Michael C. Vincent",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.what.2": {
+    "text": "What? I don't understand you.",
+    "voice": "Lowy",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
   "cain.chase.escaped": {
     "text": "Abel got home to his father and mother. You are a good person: you did not want to kill Abel, and that is good. But it did not happen that way. Play it again as the Bible tells it.",
     "voice": "Spuds Oxley",
@@ -749,16 +1749,6 @@
       "speed": 1
     }
   },
-  "noah.drowning.1": {
-    "text": "Noah! Open the door!",
-    "voice": "Cole",
-    "model": "eleven_v4",
-    "settings": {
-      "stability": 0.3,
-      "similarity_boost": 0.75,
-      "speed": 1
-    }
-  },
   "noah.gather-food.0": {
     "text": "Now the food, for us and for every beast. Help me carry it.",
     "voice": "The Pharaoh - Wisdom Bearer",
@@ -791,16 +1781,6 @@
   },
   "noah.go-forth.0": {
     "text": "Go out of the ark, you, your wife, your sons and their wives.",
-    "voice": "W. Storytime Oxley",
-    "model": "eleven_v4",
-    "settings": {
-      "stability": 0.3,
-      "similarity_boost": 0.75,
-      "speed": 1
-    }
-  },
-  "noah.go-forth.1": {
-    "text": "Bring out every living thing with you, that they may fill the earth.",
     "voice": "W. Storytime Oxley",
     "model": "eleven_v4",
     "settings": {
@@ -902,16 +1882,6 @@
   "noah.mock.1": {
     "text": "Where's the sea, old man?",
     "voice": "Gabriel Ripley",
-    "model": "eleven_v4",
-    "settings": {
-      "stability": 0.3,
-      "similarity_boost": 0.75,
-      "speed": 1
-    }
-  },
-  "noah.mock.2": {
-    "text": "Turn from your ways. The LORD sees everything.",
-    "voice": "The Pharaoh - Wisdom Bearer",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,

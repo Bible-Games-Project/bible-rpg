@@ -60,6 +60,28 @@ const VOICES = {
   debtor: ['Grampa Werthers', 'MKlLqCItoCkvdhrxgtLv', SETTINGS],
   farmer: ['Wyatt', 'YXpFCvM1S3JbWEJhoskW', SETTINGS],
   mocker: ['Gabriel Ripley', 'o2zd9K5QOO7ppTb04Lx0', SETTINGS],
+  // Babel (Genesis 11): one voice each, as their portraits (age, sex), children in young voices
+  builder: ['Lowy', '24EI9FmmGvJruwUi7TJM', SETTINGS],
+  'young-man': ['Brandon', 'Rn9Yq7uum9irZ6RwppDN', SETTINGS],
+  brickmaker: ['James - Husky', 'EkK5I93UQWFDigLMpZcX', SETTINGS],
+  'old-man': ['Michael Moody', 'PerZoH0r6nxBZXCoIPpv', SETTINGS],
+  keeper: ['Joe Davis', 'ch0vU2DwfJVmFG2iZy89', SETTINGS],
+  stoker: ['Chuck Miller', 'HIGUfNOdjuWQwwapnTRW', SETTINGS],
+  moulder: ['Dylan', 'NuIlfu52nTXRM2NXDrjS', SETTINGS],
+  slimer: ['Asher', 'tMvyQtpCVQ0DkixuYm6J', SETTINGS],
+  master: ['Michael C. Vincent', 'uju3wxzG5OhpWcoi3SMy', SETTINGS],
+  mason: ['Jon - Warm & Grounded', 'MFZUKuGQUsGJPQjTS4wC', SETTINGS],
+  'carrier-a': ['Jon Paul', 'rdDUoCO1RjwdMmNjmhHV', SETTINGS],
+  'carrier-b': ['Ken', '4Odg5CazY0W3U8utl3QW', SETTINGS],
+  'woman-a': ['Amelia', 'pGAwIQNN9UjOkKxjAyGQ', SETTINGS],
+  'woman-b': ['Natasha', 'h2sm0NbeIZXHBzJOMYcQ', SETTINGS],
+  'old-woman': ['Maria Moody', 'wGcFBfKz5yUQqhqr0mVy', SETTINGS],
+  'woman-c': ['Katie', 'UrdIUsVuyr5QSUJdS5hu', SETTINGS],
+  'stout-woman': ['Deedee', 'CF4EVEbKxu8itiyg2VLk', SETTINGS],
+  'carrier-c': ['Talia', 'ZLR2VL7jAuie9sowsXqg', SETTINGS],
+  'child-a': ['Ryan Quin', 'tJHJUEHzOkMoPmJJ5jo2', SETTINGS],
+  'child-c': ['Austin', 'Xb3zeLrTi6F4ziIcXdwk', SETTINGS],
+  'child-b': ['Tilly', 'MkTSSXNgnBULS6ek4pon', SETTINGS],
 };
 // reads the gold scripture cards, the creation verse and the short narrations
 const NARRATOR = ['Spuds Oxley', 'NOpBlnGInO9m6vDvFkFC', SETTINGS];
@@ -94,6 +116,11 @@ function lines() {
   for (const [id, v] of Object.entries(noah.scripture)) out[`noah.scripture.${id}`] = ['narrator', v.text];
   for (const [id, list] of Object.entries(noah.dialogue)) list.forEach((l, i) => said(`noah.${id}.${i}`, l.s, l.t));
   for (const [who, phases] of Object.entries(noah.npc)) for (const [phase, list] of Object.entries(phases)) list.forEach((t, i) => said(`noah.npc.${who}.${phase}.${i}`, who, t));
+  // Babel (keys as BabelScene gives them)
+  const babel = read('babel.json');
+  for (const [id, v] of Object.entries(babel.scripture)) out[`babel.scripture.${id}`] = ['narrator', v.text];
+  for (const [id, list] of Object.entries(babel.dialogue)) list.forEach((l, i) => said(`babel.${id}.${i}`, l.s, l.t));
+  for (const [who, phases] of Object.entries(babel.npc)) for (const [phase, list] of Object.entries(phases)) list.forEach((t, i) => said(`babel.npc.${who}.${phase}.${i}`, who, t));
   return out;
 }
 
