@@ -155,14 +155,14 @@
    {
     "file": "assets/babel/faces/stoker-mouth-0.png",
     "x": 39,
-    "y": 53,
+    "y": 50,
     "w": 17,
     "h": 13
    },
    {
     "file": "assets/babel/faces/stoker-mouth-1.png",
     "x": 39,
-    "y": 53,
+    "y": 50,
     "w": 17,
     "h": 13
    }
@@ -229,14 +229,14 @@
    {
     "file": "assets/babel/faces/slimer-mouth-0.png",
     "x": 40,
-    "y": 53,
+    "y": 50,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/babel/faces/slimer-mouth-1.png",
     "x": 40,
-    "y": 53,
+    "y": 50,
     "w": 16,
     "h": 13
    }
