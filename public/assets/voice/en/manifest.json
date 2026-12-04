@@ -1,7 +1,7 @@
 {
   "babel.keeper.0": {
     "text": "Burnt thoroughly, every one, as we agreed. Feel how they ring.",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -11,7 +11,7 @@
   },
   "babel.keeper.1": {
     "text": "Take one from the pile and carry it up to the master builder, by the tower.",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -51,7 +51,7 @@
   },
   "babel.make-brick.1": {
     "text": "Then we shall make stone. Mould the clay, and burn it hard in the fire.",
-    "voice": "Michael Moody",
+    "voice": "Frank Sullivan - Warm & Authentic",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -361,7 +361,7 @@
   },
   "babel.npc.keeper.before.0": {
     "text": "Keep back from the mouth of the kiln, it bites.",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -371,7 +371,7 @@
   },
   "babel.npc.keeper.before.1": {
     "text": "Burnt thoroughly, every one. Not a soft brick leaves my kiln.",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -381,7 +381,7 @@
   },
   "babel.npc.keeper.confused.0": {
     "text": "Burrak! Esh-ta burrak nol!",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -391,7 +391,7 @@
   },
   "babel.npc.keeper.confused.1": {
     "text": "Gamma vel, gamma vel tirro?",
-    "voice": "Adam - Dark and Tough",
+    "voice": "Joseph Ortman - Deep & Raspy",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -521,7 +521,7 @@
   },
   "babel.npc.old-man.before.0": {
     "text": "We came from the east, after the flood. My father's father was on the ark.",
-    "voice": "Michael Moody",
+    "voice": "Frank Sullivan - Warm & Authentic",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -531,7 +531,7 @@
   },
   "babel.npc.old-man.before.1": {
     "text": "In my day we lived in tents. Now look at us: a city.",
-    "voice": "Michael Moody",
+    "voice": "Frank Sullivan - Warm & Authentic",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -541,7 +541,7 @@
   },
   "babel.npc.old-man.confused.0": {
     "text": "Hammu... hammu reshet olva.",
-    "voice": "Michael Moody",
+    "voice": "Frank Sullivan - Warm & Authentic",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
@@ -551,7 +551,7 @@
   },
   "babel.npc.old-man.confused.1": {
     "text": "Oy, dannah! Dannah ki-mor?",
-    "voice": "Michael Moody",
+    "voice": "Frank Sullivan - Warm & Authentic",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,

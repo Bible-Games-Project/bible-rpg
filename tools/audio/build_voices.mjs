@@ -61,12 +61,13 @@ const VOICES = {
   farmer: ['Wyatt', 'YXpFCvM1S3JbWEJhoskW', SETTINGS],
   mocker: ['Gabriel Ripley', 'o2zd9K5QOO7ppTb04Lx0', SETTINGS],
   // Babel (Genesis 11): one voice each, as their portraits (age, sex), children in young voices
-  // (the maintainer: Lowy did not fit the builder; Joe Davis echoed for the kiln keeper)
+  // (the maintainer: Lowy did not fit the builder; Joe Davis echoed for the kiln keeper, and Michael Moody for
+  // the old man; Adam - Dark and Tough, IRHApOXLvnW57QJPQH2P, is kept for Jesus: not for anyone else)
   builder: ['Brian', 'UGTtbzgh3HObxRjWaSpr', SETTINGS],
   'young-man': ['Brandon', 'Rn9Yq7uum9irZ6RwppDN', SETTINGS],
   brickmaker: ['James - Husky', 'EkK5I93UQWFDigLMpZcX', SETTINGS],
-  'old-man': ['Michael Moody', 'PerZoH0r6nxBZXCoIPpv', SETTINGS],
-  keeper: ['Adam - Dark and Tough', 'IRHApOXLvnW57QJPQH2P', SETTINGS],
+  'old-man': ['Frank Sullivan - Warm & Authentic', 'bRlp5mUWs01wX4H4oW4X', SETTINGS],
+  keeper: ['Joseph Ortman - Deep & Raspy', 'TTyZrDYo6LQowrH8mixJ', SETTINGS],
   stoker: ['Chuck Miller', 'HIGUfNOdjuWQwwapnTRW', SETTINGS],
   moulder: ['Dylan', 'NuIlfu52nTXRM2NXDrjS', SETTINGS],
   slimer: ['Asher', 'tMvyQtpCVQ0DkixuYm6J', SETTINGS],
