@@ -1,0 +1,779 @@
+{
+ "builder": {
+  "file": "assets/babel/faces/builder.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/builder-mouth-0.png",
+    "x": 42,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/builder-mouth-1.png",
+    "x": 42,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/builder-eyes-0.png",
+    "x": 33,
+    "y": 33,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/builder-eyes-1.png",
+    "x": 33,
+    "y": 33,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ },
+ "brickmaker": {
+  "file": "assets/babel/faces/brickmaker.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/brickmaker-mouth-0.png",
+    "x": 38,
+    "y": 54,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/brickmaker-mouth-1.png",
+    "x": 38,
+    "y": 54,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/brickmaker-eyes-0.png",
+    "x": 31,
+    "y": 32,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/brickmaker-eyes-1.png",
+    "x": 31,
+    "y": 32,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ },
+ "old-man": {
+  "file": "assets/babel/faces/old-man.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/old-man-mouth-0.png",
+    "x": 40,
+    "y": 52,
+    "w": 14,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/old-man-mouth-1.png",
+    "x": 40,
+    "y": 52,
+    "w": 14,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/old-man-eyes-0.png",
+    "x": 33,
+    "y": 31,
+    "w": 29,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/old-man-eyes-1.png",
+    "x": 33,
+    "y": 31,
+    "w": 29,
+    "h": 7
+   }
+  ]
+ },
+ "keeper": {
+  "file": "assets/babel/faces/keeper.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/keeper-mouth-0.png",
+    "x": 42,
+    "y": 48,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/keeper-mouth-1.png",
+    "x": 42,
+    "y": 48,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/keeper-eyes-0.png",
+    "x": 33,
+    "y": 28,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/keeper-eyes-1.png",
+    "x": 33,
+    "y": 28,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "stoker": {
+  "file": "assets/babel/faces/stoker.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/stoker-mouth-0.png",
+    "x": 39,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/stoker-mouth-1.png",
+    "x": 39,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/stoker-eyes-0.png",
+    "x": 31,
+    "y": 32,
+    "w": 32,
+    "h": 6
+   },
+   {
+    "file": "assets/babel/faces/stoker-eyes-1.png",
+    "x": 31,
+    "y": 32,
+    "w": 32,
+    "h": 6
+   }
+  ]
+ },
+ "moulder": {
+  "file": "assets/babel/faces/moulder.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/moulder-mouth-0.png",
+    "x": 42,
+    "y": 49,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/moulder-mouth-1.png",
+    "x": 42,
+    "y": 49,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/moulder-eyes-0.png",
+    "x": 34,
+    "y": 31,
+    "w": 29,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/moulder-eyes-1.png",
+    "x": 34,
+    "y": 31,
+    "w": 29,
+    "h": 7
+   }
+  ]
+ },
+ "slimer": {
+  "file": "assets/babel/faces/slimer.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/slimer-mouth-0.png",
+    "x": 40,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/slimer-mouth-1.png",
+    "x": 40,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/slimer-eyes-0.png",
+    "x": 32,
+    "y": 30,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/slimer-eyes-1.png",
+    "x": 32,
+    "y": 30,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "young-man": {
+  "file": "assets/babel/faces/young-man.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/young-man-mouth-0.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/young-man-mouth-1.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/young-man-eyes-0.png",
+    "x": 32,
+    "y": 32,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/young-man-eyes-1.png",
+    "x": 32,
+    "y": 32,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "master": {
+  "file": "assets/babel/faces/master.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/master-mouth-0.png",
+    "x": 41,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/master-mouth-1.png",
+    "x": 41,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/master-eyes-0.png",
+    "x": 33,
+    "y": 27,
+    "w": 29,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/master-eyes-1.png",
+    "x": 33,
+    "y": 27,
+    "w": 29,
+    "h": 7
+   }
+  ]
+ },
+ "mason": {
+  "file": "assets/babel/faces/mason.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/mason-mouth-0.png",
+    "x": 40,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/mason-mouth-1.png",
+    "x": 40,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/mason-eyes-0.png",
+    "x": 33,
+    "y": 27,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/mason-eyes-1.png",
+    "x": 33,
+    "y": 27,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "carrier-a": {
+  "file": "assets/babel/faces/carrier-a.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/carrier-a-mouth-0.png",
+    "x": 39,
+    "y": 48,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/carrier-a-mouth-1.png",
+    "x": 39,
+    "y": 48,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/carrier-a-eyes-0.png",
+    "x": 29,
+    "y": 30,
+    "w": 36,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/carrier-a-eyes-1.png",
+    "x": 29,
+    "y": 30,
+    "w": 36,
+    "h": 8
+   }
+  ]
+ },
+ "carrier-b": {
+  "file": "assets/babel/faces/carrier-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/carrier-b-mouth-0.png",
+    "x": 39,
+    "y": 47,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/carrier-b-mouth-1.png",
+    "x": 39,
+    "y": 47,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/carrier-b-eyes-0.png",
+    "x": 32,
+    "y": 30,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/carrier-b-eyes-1.png",
+    "x": 32,
+    "y": 30,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "child-a": {
+  "file": "assets/babel/faces/child-a.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/child-a-mouth-0.png",
+    "x": 40,
+    "y": 53,
+    "w": 17,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/child-a-mouth-1.png",
+    "x": 40,
+    "y": 53,
+    "w": 17,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/child-a-eyes-0.png",
+    "x": 31,
+    "y": 37,
+    "w": 34,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/child-a-eyes-1.png",
+    "x": 31,
+    "y": 37,
+    "w": 34,
+    "h": 8
+   }
+  ]
+ },
+ "child-c": {
+  "file": "assets/babel/faces/child-c.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/child-c-mouth-0.png",
+    "x": 37,
+    "y": 53,
+    "w": 17,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/child-c-mouth-1.png",
+    "x": 37,
+    "y": 53,
+    "w": 17,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/child-c-eyes-0.png",
+    "x": 30,
+    "y": 38,
+    "w": 32,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/child-c-eyes-1.png",
+    "x": 30,
+    "y": 38,
+    "w": 32,
+    "h": 8
+   }
+  ]
+ },
+ "child-b": {
+  "file": "assets/babel/faces/child-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/child-b-mouth-0.png",
+    "x": 40,
+    "y": 58,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/child-b-mouth-1.png",
+    "x": 40,
+    "y": 58,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/child-b-eyes-0.png",
+    "x": 32,
+    "y": 44,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/child-b-eyes-1.png",
+    "x": 32,
+    "y": 44,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "woman-a": {
+  "file": "assets/babel/faces/woman-a.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/woman-a-mouth-0.png",
+    "x": 39,
+    "y": 55,
+    "w": 17,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/woman-a-mouth-1.png",
+    "x": 39,
+    "y": 55,
+    "w": 17,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/woman-a-eyes-0.png",
+    "x": 33,
+    "y": 41,
+    "w": 30,
+    "h": 6
+   },
+   {
+    "file": "assets/babel/faces/woman-a-eyes-1.png",
+    "x": 33,
+    "y": 41,
+    "w": 30,
+    "h": 6
+   }
+  ]
+ },
+ "woman-b": {
+  "file": "assets/babel/faces/woman-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/woman-b-mouth-0.png",
+    "x": 38,
+    "y": 53,
+    "w": 17,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/woman-b-mouth-1.png",
+    "x": 38,
+    "y": 53,
+    "w": 17,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/woman-b-eyes-0.png",
+    "x": 30,
+    "y": 35,
+    "w": 33,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/woman-b-eyes-1.png",
+    "x": 30,
+    "y": 35,
+    "w": 33,
+    "h": 8
+   }
+  ]
+ },
+ "old-woman": {
+  "file": "assets/babel/faces/old-woman.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/old-woman-mouth-0.png",
+    "x": 39,
+    "y": 52,
+    "w": 17,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/old-woman-mouth-1.png",
+    "x": 39,
+    "y": 52,
+    "w": 17,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/old-woman-eyes-0.png",
+    "x": 32,
+    "y": 34,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/babel/faces/old-woman-eyes-1.png",
+    "x": 32,
+    "y": 34,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "woman-c": {
+  "file": "assets/babel/faces/woman-c.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/woman-c-mouth-0.png",
+    "x": 39,
+    "y": 49,
+    "w": 17,
+    "h": 14
+   },
+   {
+    "file": "assets/babel/faces/woman-c-mouth-1.png",
+    "x": 39,
+    "y": 49,
+    "w": 17,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/woman-c-eyes-0.png",
+    "x": 31,
+    "y": 32,
+    "w": 33,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/woman-c-eyes-1.png",
+    "x": 31,
+    "y": 32,
+    "w": 33,
+    "h": 7
+   }
+  ]
+ },
+ "stout-woman": {
+  "file": "assets/babel/faces/stout-woman.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/stout-woman-mouth-0.png",
+    "x": 37,
+    "y": 50,
+    "w": 17,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/stout-woman-mouth-1.png",
+    "x": 37,
+    "y": 50,
+    "w": 17,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/stout-woman-eyes-0.png",
+    "x": 29,
+    "y": 34,
+    "w": 32,
+    "h": 6
+   },
+   {
+    "file": "assets/babel/faces/stout-woman-eyes-1.png",
+    "x": 29,
+    "y": 34,
+    "w": 32,
+    "h": 6
+   }
+  ]
+ },
+ "carrier-c": {
+  "file": "assets/babel/faces/carrier-c.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/babel/faces/carrier-c-mouth-0.png",
+    "x": 41,
+    "y": 49,
+    "w": 17,
+    "h": 13
+   },
+   {
+    "file": "assets/babel/faces/carrier-c-mouth-1.png",
+    "x": 41,
+    "y": 49,
+    "w": 17,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/babel/faces/carrier-c-eyes-0.png",
+    "x": 34,
+    "y": 32,
+    "w": 29,
+    "h": 7
+   },
+   {
+    "file": "assets/babel/faces/carrier-c-eyes-1.png",
+    "x": 34,
+    "y": 32,
+    "w": 29,
+    "h": 7
+   }
+  ]
+ }
+}

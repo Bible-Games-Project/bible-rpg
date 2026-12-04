@@ -217,7 +217,7 @@ export class BabelScene extends Phaser.Scene {
   }
 
   private line(speaker: string, text: string, ref?: string, voice?: string): Line {
-    return { speaker, text, ref, voice, portrait: speaker === 'god' ? 'god' : undefined };
+    return { speaker, text, ref, voice, portrait: CHARACTERS[speaker]?.portrait ?? undefined };
   }
 
   scripture(id: string): Promise<void> {

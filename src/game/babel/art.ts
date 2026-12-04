@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
-import { MANIFEST, assetUrl, shadowKey } from '../manifest';
+import { MANIFEST, assetUrl, shadowKey, type PortraitAsset } from '../manifest';
 import { loadCainArt } from '../cain/art';
 import { drawFire, drawShadow } from '../cain/drawings';
 import { Pixels, ellipse, hash2, hex, seeded, tone, vnoise, type RGB } from '../cain/pixels';
 import CAIN_GEN from '../../data/cain/generatedArt.json';
 import NOAH_GEN from '../../data/noah/generatedArt.json';
+import PORTRAITS from '../../data/babel/portraits.json';
 import { groundLine } from '../world/groundLine';
 import { addSheet, canvasOf, pixelsOf, type TreeArt } from '../noah/art';
 import { buildPeople, loadPeople, type Person } from '../noah/people';
@@ -565,5 +566,7 @@ export function buildBabelArt(scene: Phaser.Scene): void {
   pc.fillRect(0, 0, 64, 64);
   puff.refresh();
   buildPeople(scene, BABEL_PEOPLE);
+  // the talk portraits, one face each, as their sprites (tools/art/babel_portraits.mjs)
+  for (const [id, entry] of Object.entries(PORTRAITS as Record<string, PortraitAsset>)) MANIFEST.portraits[`babel-${id}`] ??= entry;
   void canvasOf;
 }
