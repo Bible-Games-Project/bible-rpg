@@ -346,7 +346,15 @@
     "fell": "It fell, and the top courses came down with it!",
     "true": "True!",
     "wider": "True! The course grows wider.",
-    "done": "Higher than ever..."
+    "done": "Higher than ever...",
+    "verse": [
+      "And they said, Go to, let us build us a city and a tower,",
+      "whose top may reach unto heaven;",
+      "and let us make us a name,",
+      "lest we be scattered abroad upon the face of the whole earth."
+    ],
+    "ref": "Genesis 11:4",
+    "more": "Keep building..."
   },
   "complete": {
     "chapter": "The Tower of Babel",

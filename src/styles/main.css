@@ -3061,6 +3061,37 @@ select:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* Genesis 11:4 read while the tower climbs, a part at a time */
+.stack-verse {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px));
+  padding: 8px 16px 6px;
+  border-radius: 8px;
+  border: 2px solid var(--gold);
+  background: rgba(10, 14, 22, 0.72);
+  text-align: center;
+  pointer-events: none;
+}
+
+.stack-verse-text {
+  font-size: var(--fs-s);
+  line-height: 1.35;
+  color: rgba(255, 244, 220, 0.55);
+}
+
+.stack-verse-text .now {
+  color: #fff4dc;
+}
+
+.stack-verse-ref {
+  margin-top: 2px;
+  font-size: calc(var(--fs-s) * 0.85);
+  color: var(--gold);
+}
+
 #ui:has(.brick-stack) .touch-controls {
   visibility: hidden;
 }

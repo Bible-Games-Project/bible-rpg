@@ -1,6 +1,7 @@
 import { audio } from '../core/audio';
 import { input, KEY_LABELS, type InputLayer } from '../core/input';
-import { t } from '../core/i18n';
+import { t, tList } from '../core/i18n';
+import { voices } from '../core/voices';
 import { h } from './dom';
 import { touchPadOn } from './HUD';
 import { uiHost } from './overlays';
@@ -14,7 +15,12 @@ import { minigameOpened } from './minigames';
  * the tower climbs, unless they are laid true: three true ones in a row
  * widen it again. A course laid beside the tower falls whole, and the
  * building starts again from the tower's top. At the last course the
- * building stops: light comes down from above (Genesis 11:5).
+ * building stops: light comes down from above (Genesis 11:5), and their
+ * speech is confounded (11:7).
+ *
+ * Genesis 11:4 is read while they build, a part at a time as the tower
+ * climbs (the maintainer): the building goes on past the last course until
+ * the verse has been said.
  */
 
 export interface BrickStackOptions {
@@ -35,7 +41,9 @@ const TRUE_PX = 3;
 /** how many true in a row widen the course again, and by how much */
 const STREAK = 3;
 const GROW = 8;
-const GOAL = 30;
+const GOAL = 45;
+/** courses still to lay when the verse's last part is read */
+const LAST_PART = 8;
 /** courses that come down with a brick laid beside the tower */
 const DROP = 6;
 /** where the tower's top is drawn at first (screen y) */
@@ -76,6 +84,25 @@ interface Dust {
   vy: number;
   life: number;
 }
+
+/** a confounded word: speech no one understands any more (Genesis 11:7) */
+interface Word {
+  x: number;
+  /** world y */
+  y: number;
+  vx: number;
+  vy: number;
+  t: number;
+  life: number;
+  text: string;
+}
+const SOUNDS = ['ba', 'ru', 'kel', 'ŋa', 'ʃi', 'zo', 'ma', 'ʔu', 'tla', 'xe', 'dû', 'ħi', 'qo', 'ψα', 'λε', 'до', 'жи', 'ö', 'nak', 'ür', 'ẓe', 'gal'];
+const babble = () => {
+  let w = '';
+  const n = 2 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) w += SOUNDS[Math.floor(Math.random() * SOUNDS.length)] + (i < n - 1 && Math.random() < 0.3 ? '-' : '');
+  return w + ['?', '!', '?!', '...', ''][Math.floor(Math.random() * 5)];
+};
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** two #rrggbb colours mixed, k from 0 (a) to 1 (b) */
@@ -126,6 +153,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     let moving: Course & { dir: number; speed: number } = { x: 0, w: BASE_W, seed: 1, dir: 1, speed: 110 };
     let chunks: Chunk[] = [];
     let dust: Dust[] = [];
+    let words: Word[] = [];
     let streak = 0;
     let cam = 0;
     let time = 0;
@@ -134,6 +162,46 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     let modeT = 0;
     let flash = 0;
     let bannerT = 0;
+    let shake = 0;
+
+    // Genesis 11:4 a part at a time as the tower climbs, never twice
+    const parts = tList('babel.stack.verse');
+    const at = parts.map((_, i) => (i === 0 ? 0 : Math.round((i * (goal - LAST_PART)) / (parts.length - 1))));
+    const verseText = h('div', { class: 'stack-verse-text' });
+    const verse = h('div', { class: 'stack-verse', hidden: true }, verseText, h('div', { class: 'stack-verse-ref' }, t('babel.stack.ref')));
+    el.append(verse);
+    /** parts reached, read (or being read), and the one being read now */
+    let reached = 0;
+    let read = 0;
+    let reading = false;
+    let said: { stop(): void } | null = null;
+    const verseDone = () => read >= parts.length && !reading;
+    const readNext = () => {
+      if (reading || read >= reached || closed) return;
+      const i = read++;
+      reading = true;
+      verse.hidden = false;
+      verseText.replaceChildren(...parts.slice(0, i + 1).map((p, k) => h('span', { class: k === i ? 'now' : '' }, p + ' ')));
+      // without a voice, as long as it takes to read it
+      const quiet = () => new Promise<void>((r) => window.setTimeout(r, 1400 + parts[i].length * 55));
+      void voices
+        .prepare(`babel.stack.verse.${i}`, parts[i])
+        .then((buf) => {
+          const v = buf && !closed ? audio.speak(buf) : null;
+          said = v;
+          return v ? v.ended.then(() => new Promise<void>((r) => window.setTimeout(r, 500))) : quiet();
+        })
+        .catch(quiet)
+        .then(() => {
+          said = null;
+          reading = false;
+          readNext();
+        });
+    };
+    const climbed = () => {
+      while (reached < parts.length && laid.length >= at[reached]) reached++;
+      readNext();
+    };
 
     const centre = () => W / 2;
     const top = (): Course => laid[laid.length - 1] ?? { x: centre() - BASE_W / 2, w: BASE_W, seed: 0 };
@@ -143,7 +211,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       banner.classList.toggle('big', big);
       bannerT = ms / 1000;
     };
-    const showCount = () => (count.textContent = t('babel.stack.count', { n: laid.length, total: goal }));
+    const showCount = () => (count.textContent = t('babel.stack.count', { n: Math.min(laid.length, goal), total: goal }));
 
     const next = () => {
       const below = top();
@@ -165,6 +233,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       mode = 'play';
       showCount();
       next();
+      climbed();
     };
 
     const press = () => {
@@ -207,13 +276,15 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       }
       for (let i = 0; i < 10; i++) dust.push({ x: (l + r) / 2 + (Math.random() - 0.5) * (r - l), y, vx: (Math.random() - 0.5) * 40, vy: 10 + Math.random() * 20, life: 0.6 + Math.random() * 0.4 });
       showCount();
-      if (laid.length >= goal) {
+      climbed();
+      if (laid.length >= goal && verseDone()) {
         mode = 'done';
         modeT = 0;
         audio.play('holy');
         say(t('babel.stack.done'), 2600, true);
         return;
       }
+      if (laid.length === goal) say(t('babel.stack.more'), 1600);
       next();
     };
 
@@ -263,7 +334,50 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
         showCount();
         next();
       }
-      if (mode === 'done' && modeT > 4.2) finish();
+      // past the last course, the building stops when the verse has been said
+      if (mode === 'play' && laid.length >= goal && verseDone()) {
+        mode = 'done';
+        modeT = 0;
+        audio.play('holy');
+        say(t('babel.stack.done'), 2600, true);
+      }
+      if (mode === 'done') confound(dt);
+      shake = Math.max(0, shake - dt * 2.5);
+      for (const w of words) {
+        w.x += w.vx * dt;
+        w.y += w.vy * dt;
+        w.t += dt;
+      }
+      words = words.filter((w) => w.t < w.life);
+      if (mode === 'done' && modeT > 7.6) finish();
+    };
+
+    /** the end: the light, then their speech confounded (Genesis 11:5–7) */
+    let quake = false;
+    let spawn = 0;
+    const confound = (dt: number) => {
+      if (modeT > 1.8 && !quake) {
+        quake = true;
+        audio.play('thunder');
+        shake = 1;
+        // the top courses shaken off: they left off building
+        const keep = Math.max(0, laid.length - 3);
+        chunks.push(...laid.slice(keep).map((c, i) => ({ x: c.x, y: (keep + i) * CH, w: c.w, vx: (Math.random() - 0.5) * 90, vy: 40 + Math.random() * 40, rot: 0, vr: (Math.random() - 0.5) * 4, seed: c.seed, x0: c.x })));
+        laid = laid.slice(0, keep);
+      }
+      if (modeT < 1.8 || modeT > 5.4) return;
+      spawn -= dt;
+      if (spawn > 0) return;
+      spawn = 0.09 + Math.random() * 0.08;
+      // from the builders on the top, from the tower's tiers and from the plain
+      const topY = laid.length * CH;
+      const c = top();
+      const where = Math.random();
+      const x = where < 0.4 ? c.x + Math.random() * c.w : Math.random() * W;
+      const y = where < 0.4 ? topY + 14 : GY0 + cam - H * (0.2 + Math.random() * 0.7);
+      const away = x < centre() ? -1 : 1;
+      words.push({ x, y, vx: away * (10 + Math.random() * 30), vy: 8 + Math.random() * 14, t: 0, life: 1.6 + Math.random() * 0.8, text: babble() });
+      if (modeT > 2.6 && Math.random() < 0.3) shake = Math.max(shake, 0.35);
     };
 
     // ------------------------------------------------------------- draw
@@ -318,6 +432,8 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     };
 
     const draw = () => {
+      ctx.save();
+      if (shake > 0) ctx.translate(Math.round((Math.random() - 0.5) * 6 * shake), Math.round((Math.random() - 0.5) * 4 * shake));
       // the sky of the afternoon over Shinar: grey above, the orange low
       const g = ctx.createLinearGradient(0, 0, 0, H);
       const lift = clamp(cam / (goal * CH), 0, 1);
@@ -437,12 +553,36 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
           ctx.lineTo(centre() + Math.sin(a) * H * 1.4, Math.cos(a) * H * 1.4);
           ctx.stroke();
         }
-        const white = clamp((modeT - 2.4) / 1.6, 0, 1);
+        drawWords();
+        const white = clamp((modeT - 5.6) / 1.6, 0, 1);
         if (white > 0) {
           ctx.fillStyle = `rgba(255,250,236,${white})`;
-          ctx.fillRect(0, 0, W, H);
+          ctx.fillRect(-8, -8, W + 16, H + 16);
         }
       }
+      ctx.restore();
+    };
+
+    /** speech bubbles of words no one understands, scattering */
+    const drawWords = () => {
+      ctx.font = 'bold 9px monospace';
+      ctx.textBaseline = 'middle';
+      for (const w of words) {
+        const a = clamp(Math.min(w.t / 0.15, (w.life - w.t) / 0.4), 0, 1);
+        const tw = Math.ceil(ctx.measureText(w.text).width);
+        const x = Math.round(w.x - tw / 2 - 4);
+        const y = Math.round(sy(w.y));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = PAL.ink;
+        ctx.fillRect(x - 1, y - 7, tw + 10, 14);
+        ctx.fillRect(x + 4, y + 7, 4, 3);
+        ctx.fillStyle = '#fff4dc';
+        ctx.fillRect(x, y - 6, tw + 8, 12);
+        ctx.fillRect(x + 5, y + 6, 2, 2);
+        ctx.fillStyle = PAL.ink;
+        ctx.fillText(w.text, x + 4, y + 1);
+      }
+      ctx.globalAlpha = 1;
     };
 
     // -------------------------------------------------------------- input
@@ -478,6 +618,7 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     const close = () => {
       if (closed) return;
       closed = true;
+      said?.stop();
       unregister();
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKey, true);

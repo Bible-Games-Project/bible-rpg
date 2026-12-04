@@ -143,7 +143,6 @@ const MISSIONS: BabelMission[] = [
       w.cutscene(true);
       master.face(w.builder);
       await w.say('master');
-      await w.scripture('tower');
       await w.say('lay');
       w.objective(step('m02', 'build'), null);
       await openBrickStack({ cancel: (stop) => w.events.once('shutdown', stop) });
