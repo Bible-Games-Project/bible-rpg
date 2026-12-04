@@ -121,6 +121,8 @@ function lines() {
   for (const [id, v] of Object.entries(babel.scripture)) out[`babel.scripture.${id}`] = ['narrator', v.text];
   for (const [id, list] of Object.entries(babel.dialogue)) list.forEach((l, i) => said(`babel.${id}.${i}`, l.s, l.t));
   for (const [who, phases] of Object.entries(babel.npc)) for (const [phase, list] of Object.entries(phases)) list.forEach((t, i) => said(`babel.npc.${who}.${phase}.${i}`, who, t));
+  // Genesis 11:4 read a part at a time in the tower game (src/ui/BrickStack.ts)
+  babel.stack.verse.forEach((v, i) => (out[`babel.stack.verse.${i}`] = ['narrator', v]));
   return out;
 }
 

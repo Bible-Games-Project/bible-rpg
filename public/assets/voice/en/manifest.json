@@ -969,6 +969,46 @@
       "speed": 1
     }
   },
+  "babel.stack.verse.0": {
+    "text": "And they said, Go to, let us build us a city and a tower,",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.stack.verse.1": {
+    "text": "whose top may reach unto heaven;",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.stack.verse.2": {
+    "text": "and let us make us a name,",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "babel.stack.verse.3": {
+    "text": "lest we be scattered abroad upon the face of the whole earth.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
   "babel.what.0": {
     "text": "What was that light? Master! What happened?",
     "voice": "Lowy",
