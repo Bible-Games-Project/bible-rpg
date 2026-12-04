@@ -125,4 +125,6 @@ export const CLEAR: Zone[] = [
   { x: SLIME.x, y: SLIME.y, r: 190 },
   { x: 1190, y: 1830, r: 170 },
   { x: 570, y: 1720, r: 260 },
+  // the kilns' pile of burnt bricks in view (a tree hid it, the maintainer)
+  { x: 930, y: 1540, r: 120 },
 ];

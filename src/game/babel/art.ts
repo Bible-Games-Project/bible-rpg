@@ -363,10 +363,14 @@ function drawKiln(): { p: Pixels; ax: number; ay: number; mouth: [number, number
   // the dome
   ellipse(p, cx, foot - 52, 66, 72, (x, y, nx, ny) => {
     if (y > foot) return null;
-    const row = Math.floor(y / 6);
-    const off = row % 2 ? 6 : 0;
-    if (y % 6 === 5 || (x + off) % 12 === 11) return MORTAR;
-    const light = 0.55 - nx * 0.22 - ny * 0.14 + hash2((x + off) >> 3, row, 5) * 0.14;
+    // big bricks, soft two-pixel joints (thin dark mortar lines shimmered as
+    // the view moved and made the maintainer dizzy, as on the tower)
+    const row = Math.floor((foot - y) / 10);
+    const ry = (foot - y) % 10;
+    const off = row % 2 ? 10 : 0;
+    const rx = (x + off) % 20;
+    let light = 0.55 - nx * 0.22 - ny * 0.14 + hash2(Math.floor((x + off) / 20), row, 5) * 0.1;
+    if (ry >= 8 || rx >= 18) light -= 0.12;
     return tone(STRAW, light, x, y, 0.6);
   });
   // soot round the top, where the smoke goes out

@@ -35,8 +35,8 @@ const VIEW_MIN_WIDTH = 640;
 const MIN_ZOOM = 0.5;
 const HAND_HEIGHT = 41;
 const ARMS_HEIGHT = 45;
-/** a brick in both arms */
-export const BRICK: [string, 'arms', [number, number]] = ['babel-brick', 'arms', [0.5, 0.6]];
+/** a brick in one hand (the maintainer: not held in the middle from the front) */
+export const BRICK: [string, 'hand', [number, number]] = ['babel-brick', 'hand', [0.5, 0.35]];
 
 const ITEM_ICONS: Record<string, string> = { brick: 'babel-brick' };
 
