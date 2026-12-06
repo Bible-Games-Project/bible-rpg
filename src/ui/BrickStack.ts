@@ -123,13 +123,12 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
     const canvas = h('canvas', { class: 'stack-canvas' }) as HTMLCanvasElement;
     const ctx = canvas.getContext('2d')!;
     const help = t(touchPadOn() ? 'babel.stack.helpTouch' : 'babel.stack.help', { key: KEY_LABELS.interact });
-    const count = h('div', { class: 'stack-count' });
     const banner = h('div', { class: 'contest-banner', hidden: true });
     const el = h(
       'div',
       { class: 'brick-stack' },
       canvas,
-      h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, t('babel.stack.title')), h('div', { class: 'contest-help' }, help), count),
+      h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, t('babel.stack.title')), h('div', { class: 'contest-help' }, help)),
       banner,
     );
     uiHost().append(el);
@@ -214,7 +213,6 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       banner.classList.toggle('big', big);
       bannerT = ms / 1000;
     };
-    const showCount = () => (count.textContent = t('babel.stack.count', { n: Math.min(laid.length, goal), total: goal }));
 
     const next = () => {
       const below = top();
@@ -234,7 +232,6 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
       laid = [];
       streak = 0;
       mode = 'play';
-      showCount();
       next();
       climbed();
     };
@@ -278,7 +275,6 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
         audio.play('brick');
       }
       for (let i = 0; i < 10; i++) dust.push({ x: (l + r) / 2 + (Math.random() - 0.5) * (r - l), y, vx: (Math.random() - 0.5) * 40, vy: 10 + Math.random() * 20, life: 0.6 + Math.random() * 0.4 });
-      showCount();
       climbed();
       if (laid.length >= goal && verseDone()) {
         mode = 'done';
@@ -490,6 +486,36 @@ export function openBrickStack(opts: BrickStackOptions = {}): Promise<void> {
         const y0 = Math.round(sy(-k * 44));
         ctx.fillStyle = 'rgba(242,164,78,0.22)';
         for (let s = 0; s < 44; s += 8) ctx.fillRect(Math.round(centre() - 10), y0 + s, 20, 3);
+      }
+      // the goal (the maintainer: a line to reach, not a count of courses):
+      // a band of golden light across the sky where the tower is to be
+      // finished, its dashes running and glinting; whole and brighter once reached
+      const gy = Math.round(sy(goal * CH));
+      if (gy > -20 && gy < H + 20) {
+        const done = laid.length >= goal;
+        const pulse = 0.75 + 0.25 * Math.sin(time * 4);
+        const glow = ctx.createLinearGradient(0, gy - 22, 0, gy + 22);
+        glow.addColorStop(0, 'rgba(246,194,134,0)');
+        glow.addColorStop(0.5, `rgba(242,164,78,${(done ? 0.8 : 0.5) * pulse})`);
+        glow.addColorStop(1, 'rgba(246,194,134,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, gy - 22, W, 44);
+        ctx.fillStyle = `rgba(255,214,140,${0.95 * pulse})`;
+        const dash = 10;
+        const step = dash + 6;
+        const off = done ? 0 : (time * 14) % step;
+        for (let x = off - step; x < W; x += step) ctx.fillRect(Math.round(x), gy - 1, done ? step : dash, 2);
+        // glints coming and going along it
+        for (let i = 0; i < 7; i++) {
+          const k = (time * 0.4 + hash(i, 7)) % 1;
+          const tw = Math.sin(k * Math.PI);
+          if (tw < 0.2) continue;
+          const x = Math.round(hash(i, 8) * W);
+          const r = Math.round(1 + tw * 3);
+          ctx.fillStyle = `rgba(255,250,236,${tw})`;
+          ctx.fillRect(x, gy - r, 1, r * 2);
+          ctx.fillRect(x - r, gy, r * 2, 1);
+        }
       }
       // the courses laid this time
       laid.forEach((c, i) => course(c.x, i * CH, c.w, c.seed, c.x));

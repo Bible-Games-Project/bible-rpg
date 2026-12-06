@@ -3054,13 +3054,6 @@ select:focus-visible {
   display: block;
 }
 
-.stack-count {
-  font-size: var(--fs-s);
-  font-weight: bold;
-  color: #f2a44e;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Genesis 11:4 read while the tower climbs, a part at a time */
 .stack-verse {
   position: absolute;

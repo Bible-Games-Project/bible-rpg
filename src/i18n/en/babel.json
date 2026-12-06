@@ -342,7 +342,6 @@
     "title": "The Tower",
     "help": "Press {key} to lay the brick when it is over the course below. Whatever hangs over the edge falls off.",
     "helpTouch": "Tap to lay the brick when it is over the course below. Whatever hangs over the edge falls off.",
-    "count": "{n} / {total}",
     "fell": "It fell, and the whole tower came down with it! Start again.",
     "true": "True!",
     "wider": "True! The course grows wider.",
