@@ -389,7 +389,7 @@ function drawKiln(): { p: Pixels; ax: number; ay: number; mouth: [number, number
       const edge = Math.abs(dx) > mw / 2 - 4 || (dy < 0 && Math.hypot(dx, dy) > mw / 2 - 4);
       p.set(x, y, edge ? tone(STRAW, 0.3, x, y) : [26, 18, 14]);
     }
-  p.outline(INK);
+  // no ink outline: the maintainer did not like the black contour round the kilns
   return { p, ax: cx, ay: foot, mouth: [cx, foot - 2] };
 }
 
