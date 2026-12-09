@@ -3,7 +3,8 @@
  * leaves sway, the sky breathes and faint wisps drift across it, the sun
  * pulses and turns its rays, motes of light float, the river glints, the
  * serpent flicks its tongue and its eye moves and shines, leaves fall from
- * the tree and fade, Jesus' hair moves a little in the wind and Adam blinks.
+ * the tree and fade, the apple over Adam's hand swings a little, Jesus' hair
+ * moves a little in the wind and Adam blinks.
  * The first time the menu shows the picture settles in (it zooms out to its
  * place). The title has no effect at all, it stays as painted, and nothing
  * plays over it (the maintainer's ask): it is drawn still, in its place, from
@@ -114,7 +115,15 @@ void main() {
   off.y += m.g * sin(t * 0.3 + px.x * 0.015) * 1.0;
   // where nothing moves, the painting's own pixels, sharp
   vec2 q = px + off;
-  q = mix(floor(q) + 0.5, q, clamp((m.r + m.g) * 30.0 + soft, 0.0, 1.0));
+  // the apple of the temptation (over Adam's hand) swings a little on its
+  // stem: the picture around it turns about the stem's top, all of it inside
+  // the apple, less and less just outside it
+  vec2 ad = (px - vec2(476.0, 330.0)) / vec2(36.0, 37.0);
+  float aw = 1.0 - smoothstep(0.86, 1.0, length(ad));
+  float ang = aw * (sin(t * 1.15) * 0.03 + sin(t * 2.7 + 1.3) * 0.008);
+  vec2 rel = q - vec2(476.5, 292.0);
+  q = vec2(476.5, 292.0) + vec2(cos(ang) * rel.x + sin(ang) * rel.y, -sin(ang) * rel.x + cos(ang) * rel.y);
+  q = mix(floor(q) + 0.5, q, clamp((m.r + m.g + aw) * 30.0 + soft, 0.0, 1.0));
   vec3 c = texture2D(base, q / size).rgb;
   vec2 fq = (q - fillRect.xy) / fillRect.zw;
   if (fq.x >= 0.0 && fq.y >= 0.0 && fq.x <= 1.0 && fq.y <= 1.0) {
