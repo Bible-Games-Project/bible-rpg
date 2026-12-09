@@ -3,9 +3,9 @@
  * leaves sway, the sky breathes and faint wisps drift across it, the sun
  * pulses and turns its rays, motes of light float, the river glints, the
  * serpent flicks its tongue and its eye moves and shines, leaves fall from
- * the tree and fade, Jesus' hair moves a little in the wind, Adam blinks, and
- * a shine runs across the title now and then. The first time the menu shows
- * the picture settles in with parallax (it zooms out while the title rises);
+ * the tree and fade, Jesus' hair moves a little in the wind and Adam blinks.
+ * The first time the menu shows the picture settles in with parallax (it
+ * zooms out while the title rises) and a shine runs once across the title;
  * after that the picture and the title stay still (the maintainer's ask).
  *
  * The cover is one painting, drawn here as it is (pixel-sharp where nothing
@@ -416,13 +416,15 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
   let nextLeaf = 0.6;
   let nextFlick = 1.5;
   let flickT = -1;
-  let nextShine = 3;
+  // the title shines once, as the entrance ends (the maintainer's ask)
+  let nextShine = Infinity;
   let shineT = -1;
   let look = 0;
   let lookTo = 0;
   let nextLook = 2;
 
   const intro = ready() && introWanted;
+  if (intro) nextShine = 0.2;
   img.after(glCanvas, fx);
   img.style.visibility = 'hidden';
   img.style.opacity = '';
@@ -600,7 +602,7 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
         const D = 1.4;
         if (shineT > D) {
           shineT = -1;
-          nextShine = 6 + Math.random() * 4;
+          nextShine = Infinity;
         } else {
           const w = shine.width;
           const x = -w * 0.3 + (shineT / D) * w * 1.6;
