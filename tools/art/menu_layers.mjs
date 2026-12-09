@@ -1,10 +1,11 @@
 // Splits the home cover (public/assets/ui/menu-background.webp) into the
 // layers the animated menu draws (src/ui/menuFx.ts):
-//   menu/base.webp   the cover without its title and the serpent's tongue
-//                    (the holes filled from around them)
+//   menu/fill.webp   what lies behind the title and the serpent's tongue
+//                    (filled from around them), only where they were: the
+//                    menu draws the cover itself and this patch over it
 //   menu/title.webp  the "Eden to Heaven" logo alone, for the parallax
 //   menu/tongue.webp the serpent's tongue, flicked in and out
-//   menu/mask.png    at half size: R = leaves that sway in the wind,
+//   menu/mask.png    at half size: R = leaves (and Jesus' hair) that sway in the wind,
 //                    G = sky (clouds drift and breathe), B = the river (glints)
 //   menu/layers.json where the cut pieces sit on the cover
 // The cover is one painted picture, so the logo is cut along its dark outline
@@ -205,11 +206,6 @@ const res = await page.evaluate(async () => {
         }
     }
   }
-  const baseC = cv(W, H).getContext('2d');
-  const bd = src.getImageData(0, 0, W, H);
-  for (let p = 0; p < W * H; p++)
-    if (hole[p]) for (let j = 0; j < 3; j++) bd.data[p * 4 + j] = Math.round(levels[0].c[p * 3 + j]);
-  baseC.putImageData(bd, 0, 0);
 
   // ---- the cut pieces, their edges softened by one pixel
   const cut = (mask, x0, y0, x1, y1, soft) => {
@@ -235,6 +231,24 @@ const res = await page.evaluate(async () => {
   };
   const title = cut(logo, lx0 - 1, ly0 - 1, lx1 + 1, ly1 + 1, true);
   const tong = cut(tongueCut, T.x0, T.y0, T.x1, T.y1, false);
+
+  // ---- the patch: the filled holes, opaque only where the title and the
+  // tongue were (the ring around them keeps the painting's own pixels)
+  const F = { x0: Math.min(lx0, T.x0) - 2, y0: Math.min(ly0, T.y0) - 2, x1: Math.max(lx1, T.x1) + 2, y1: Math.max(ly1, T.y1) + 2 };
+  const tongA = dilate(tongueCut, 1, T.x0, T.y0, T.x1, T.y1);
+  const fw = F.x1 - F.x0 + 1, fh = F.y1 - F.y0 + 1;
+  const fill = cv(fw, fh).getContext('2d');
+  const fd = fill.createImageData(fw, fh);
+  for (let y = 0; y < fh; y++)
+    for (let x = 0; x < fw; x++) {
+      const X = F.x0 + x, Y = F.y0 + y, p = Y * W + X, o = (y * fw + x) * 4;
+      let n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) n += logo[p + dy * W + dx] || 0;
+      const a = Math.max(logo[p] ? 1 : n / 9, tongA[p] ? 1 : 0);
+      for (let j = 0; j < 3; j++) fd.data[o + j] = Math.round(levels[0].c[p * 3 + j]);
+      fd.data[o + 3] = Math.round(a * 255);
+    }
+  fill.putImageData(fd, 0, 0);
 
   // ---- the mask, at half size
   const MW = Math.ceil(W / 2), MH = Math.ceil(H / 2);
@@ -269,6 +283,9 @@ const res = await page.evaluate(async () => {
       }
       // the bush at the bottom left, in front of Adam's legs
       if (y > 640 && x < 560 && green) leaf[o] = 0.7 * Math.min(1, (y - 640) / 40) * Math.min(1, (560 - x) / 40);
+      // Jesus' hair, gently: still at the crown, more at its ends, not the face
+      if (x > 1205 && x < 1290 && y > 268 && y < 372 && l < 150 && r > gg && gg >= b && gg >= 0.45 * r)
+        leaf[o] = 0.55 * Math.min(1, Math.max(0, (y - 285) / 55)) * Math.min(1, Math.max(0, (1284 - x) / 18));
       // sky: blue, or bright clouds, above the hills; not Jesus, nor the cross
       const blue = b > r + 18 && b > 140 && gg > 110;
       const cloud = l > 185 && b > 140 && Math.max(r, gg, b) - Math.min(r, gg, b) < 90;
@@ -314,15 +331,15 @@ const res = await page.evaluate(async () => {
   mk.putImageData(md, 0, 0);
 
   return {
-    base: baseC.canvas.toDataURL('image/webp', 0.9),
+    fill: fill.canvas.toDataURL('image/webp', 0.92),
     title: title.toDataURL('image/webp', 0.92),
     tongue: tong.toDataURL('image/png'),
     mask: mk.canvas.toDataURL('image/png'),
-    layers: { size: [W, H], title: [lx0 - 1, ly0 - 1], tongue: [T.x0, T.y0] },
+    layers: { size: [W, H], title: [lx0 - 1, ly0 - 1], tongue: [T.x0, T.y0], fill: [F.x0, F.y0] },
   };
 });
 const save = (name, url) => fs.writeFileSync(path.join(OUT, name), Buffer.from(url.split(',')[1], 'base64'));
-save('base.webp', res.base);
+save('fill.webp', res.fill);
 save('title.webp', res.title);
 save('tongue.png', res.tongue);
 save('mask.png', res.mask);

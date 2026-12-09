@@ -3,15 +3,17 @@
  * leaves sway, the sky breathes and faint wisps drift across it, the sun
  * pulses and turns its rays, motes of light float, the river glints, the
  * serpent flicks its tongue and its eye moves and shines, leaves fall from
- * the tree and fade, and the title floats over the picture with parallax
- * (it follows the pointer; on touch screens it drifts by itself) and a shine
- * runs across it now and then.
+ * the tree and fade, Jesus' hair moves a little in the wind, Adam blinks, and
+ * a shine runs across the title now and then. The first time the menu shows
+ * the picture settles in with parallax (it zooms out while the title rises);
+ * after that the picture and the title stay still (the maintainer's ask).
  *
- * The cover is one painting; tools/art/menu_layers.mjs splits it into the
- * layers drawn here (public/assets/ui/menu/): the picture without its title
- * and tongue, the title, the tongue, and a mask (R leaves, G sky, B river).
- * The picture is drawn with WebGL (the sway and the sky are a shader), the
- * rest on a 2D canvas over it, both in the <img>'s box with its cover fit.
+ * The cover is one painting, drawn here as it is (pixel-sharp where nothing
+ * moves); tools/art/menu_layers.mjs makes the extra layers in
+ * public/assets/ui/menu/: the title, the tongue, what lies behind them
+ * (fill.webp, used while they move), and a mask (R leaves and hair, G sky,
+ * B river). The picture is drawn with WebGL (the sway and the sky are a
+ * shader), the rest on a 2D canvas over it, in the <img>'s box and cover fit.
  * If anything fails (no WebGL, an image not loaded) the plain <img> stays.
  * If the maintainer replaces the cover, run the tool again and re-measure
  * the points below (in cover pixels).
@@ -27,6 +29,19 @@ const EYE = { x: 446.5, y: 237.5 };
 const MOUTH = { x: 476, y: 267 };
 /** the tree's crown, where leaves fall from */
 const CROWN = { x0: 40, y0: 30, x1: 780, y1: 300 };
+/** Adam's right eye (the one we see whole), with its dark rim: the lid closes over it */
+const ADAM_LID: [number, number][] = [
+  [335, 408.5],
+  [343, 400],
+  [348, 397.4],
+  [351, 398.5],
+  [351.5, 412.8],
+  [336.5, 412.8],
+];
+/** the entrance: how long the picture takes to settle */
+const INTRO = 2.4;
+/** the entrance plays once per visit, the first time the menu shows */
+let introDone = false;
 
 function still(): boolean {
   return document.documentElement.dataset.reduceMotion === 'true' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -60,8 +75,13 @@ precision mediump float;
 #endif
 uniform sampler2D base;
 uniform sampler2D mask;
+uniform sampler2D fill;
 uniform float t;
 uniform vec2 size;
+uniform vec4 fillRect;   // where fill.webp sits on the cover: x, y, w, h
+uniform vec4 tongueRect; // the painted tongue, always replaced (it is drawn flicking)
+uniform float hole;      // 1 while the title moves: its painted copy is hidden
+uniform float soft;      // 1 while the whole picture moves (the entrance)
 varying vec2 uv;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -78,17 +98,33 @@ void main() {
   vec2 px = uv * size;
   vec4 m = texture2D(mask, uv);
   vec2 off = vec2(0.0);
-  // leaves: a breeze that comes and goes, small quick flutters on top
   float gust = 0.55 + 0.45 * sin(t * 0.37) * sin(t * 0.23 + 1.0);
-  off.x += m.r * gust * (sin(t * 1.7 + px.y * 0.045 + px.x * 0.012) * 1.5 + sin(t * 3.3 + px.y * 0.13 + px.x * 0.07) * 0.5);
-  off.y += m.r * gust * sin(t * 2.3 + px.x * 0.06) * 0.7;
+  if (px.x < 1100.0) {
+    // leaves: a breeze that comes and goes, small quick flutters on top
+    off.x += m.r * gust * (sin(t * 1.7 + px.y * 0.045 + px.x * 0.012) * 1.5 + sin(t * 3.3 + px.y * 0.13 + px.x * 0.07) * 0.5);
+    off.y += m.r * gust * sin(t * 2.3 + px.x * 0.06) * 0.7;
+  } else {
+    // Jesus' hair: slow, and only at its ends
+    off.x += m.r * gust * (sin(t * 0.9 + px.y * 0.035) * 1.4 + sin(t * 1.9 + px.y * 0.09) * 0.4);
+    off.y += m.r * gust * sin(t * 0.7 + px.x * 0.05) * 0.4;
+  }
   // the sky breathes, slowly
   off.x += m.g * (sin(t * 0.25 + px.y * 0.02) * 2.2 + sin(t * 0.6 + px.x * 0.01 + px.y * 0.05) * 0.8);
   off.y += m.g * sin(t * 0.3 + px.x * 0.015) * 1.0;
-  vec3 c = texture2D(base, (px + off) / size).rgb;
+  // where nothing moves, the painting's own pixels, sharp
+  vec2 q = px + off;
+  q = mix(floor(q) + 0.5, q, clamp((m.r + m.g) * 30.0 + soft, 0.0, 1.0));
+  vec3 c = texture2D(base, q / size).rgb;
+  vec2 fq = (q - fillRect.xy) / fillRect.zw;
+  if (fq.x >= 0.0 && fq.y >= 0.0 && fq.x <= 1.0 && fq.y <= 1.0) {
+    vec2 tq = q - tongueRect.xy;
+    float use = (tq.x >= 0.0 && tq.y >= 0.0 && tq.x <= tongueRect.z && tq.y <= tongueRect.w) ? 1.0 : hole;
+    vec4 f = texture2D(fill, fq);
+    c = mix(c, f.rgb, f.a * use);
+  }
   // faint wisps drifting across the sky, in blocks like the painting's pixels
-  vec2 q = floor(px / 3.0) * 3.0;
-  float n = fbm(q * vec2(0.0055, 0.013) + vec2(t * 0.02, 0.0));
+  vec2 b = floor(px / 3.0) * 3.0;
+  float n = fbm(b * vec2(0.0055, 0.013) + vec2(t * 0.02, 0.0));
   c = mix(c, vec3(1.0, 0.985, 0.95), smoothstep(0.56, 0.82, n) * m.g * 0.32);
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -114,29 +150,80 @@ interface Mote {
   size: number;
 }
 
-/** Small pixel leaves, in the tree's greens and one autumn yellow. */
+/**
+ * Falling leaves: a small leaf drawn as a shape (pointed tip, rounded body,
+ * a vein and a bit of stem), its edges made hard and outlined, then blown up
+ * to the painting's pixel size. Mostly the tree's greens, one autumn yellow.
+ */
 function leafSprites(): HTMLCanvasElement[] {
-  const SHAPE = ['..###..', '.#####.', '#######', '.#####.', '..#.#..'];
   const LEAF = [
-    ['#5f9a2e', '#3f7a22'],
-    ['#7fb43a', '#55902c'],
-    ['#4c8a34', '#2f6424'],
-    ['#c9b23a', '#9a8a2a'],
+    { light: [122, 170, 60], mid: [80, 135, 45], line: [40, 80, 30], vein: [160, 200, 90] },
+    { light: [104, 158, 52], mid: [66, 118, 40], line: [34, 70, 26], vein: [146, 190, 80] },
+    { light: [138, 182, 70], mid: [96, 148, 50], line: [46, 88, 32], vein: [176, 212, 104] },
+    { light: [214, 184, 70], mid: [176, 140, 46], line: [104, 76, 26], vein: [236, 212, 120] },
   ];
-  const P = 4;
-  return LEAF.map(([fill, vein]) => {
+  const W = 16;
+  const H = 12;
+  const P = 3;
+  return LEAF.map(({ light, mid, line, vein }) => {
     const c = document.createElement('canvas');
-    c.width = SHAPE[0].length * P;
-    c.height = SHAPE.length * P;
-    const x = c.getContext('2d')!;
-    SHAPE.forEach((row, j) =>
-      [...row].forEach((ch, i) => {
-        if (ch !== '#') return;
-        x.fillStyle = j === 2 && i > 0 && i < 6 ? vein : fill;
-        x.fillRect(i * P, j * P, P, P);
-      }),
-    );
-    return c;
+    c.width = W;
+    c.height = H;
+    const x = c.getContext('2d', { willReadFrequently: true })!;
+    const rgb = (v: number[]) => `rgb(${v[0]},${v[1]},${v[2]})`;
+    // drawn along its length, tilted a little
+    x.translate(8.5, 6);
+    x.rotate(-0.42);
+    const body = () => {
+      x.beginPath();
+      x.moveTo(-5.5, 0);
+      x.bezierCurveTo(-3.5, -4.6, 3, -4.2, 6.8, 0);
+      x.bezierCurveTo(3, 4.2, -3.5, 4.6, -5.5, 0);
+      x.closePath();
+    };
+    body();
+    x.fillStyle = rgb(light);
+    x.fill();
+    // the shaded half, and the vein
+    x.save();
+    body();
+    x.clip();
+    x.fillStyle = rgb(mid);
+    x.fillRect(-7, 0.3, 15, 6);
+    x.restore();
+    x.strokeStyle = rgb(vein);
+    x.lineWidth = 0.9;
+    x.beginPath();
+    x.moveTo(-4.2, 0);
+    x.quadraticCurveTo(0.5, -0.5, 5, 0);
+    x.stroke();
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const d = x.getImageData(0, 0, W, H);
+    const px = d.data;
+    for (let p = 0; p < W * H; p++) px[p * 4 + 3] = px[p * 4 + 3] > 110 ? 255 : 0;
+    const on = (i: number, j: number) => i >= 0 && j >= 0 && i < W && j < H && px[(j * W + i) * 4 + 3] > 0;
+    const set = (i: number, j: number, v: number[]) => {
+      const o = (j * W + i) * 4;
+      px[o] = v[0];
+      px[o + 1] = v[1];
+      px[o + 2] = v[2];
+      px[o + 3] = 255;
+    };
+    const edge: [number, number][] = [];
+    for (let j = 0; j < H; j++)
+      for (let i = 0; i < W; i++) if (on(i, j) && (!on(i - 1, j) || !on(i + 1, j) || !on(i, j - 1) || !on(i, j + 1))) edge.push([i, j]);
+    for (const [i, j] of edge) set(i, j, line);
+    // the stem, out of the base
+    set(3, 9, line);
+    set(2, 10, line);
+    x.putImageData(d, 0, 0);
+    const big = document.createElement('canvas');
+    big.width = W * P;
+    big.height = H * P;
+    const b = big.getContext('2d')!;
+    b.imageSmoothingEnabled = false;
+    b.drawImage(c, 0, 0, W * P, H * P);
+    return big;
   });
 }
 
@@ -170,16 +257,39 @@ function raySprite(): HTMLCanvasElement {
  */
 export function animateCover(img: HTMLImageElement): void {
   if (still()) return;
-  void start(img).catch((e) => {
-    console.warn("menuFx", e);
+  const intro = !introDone;
+  introDone = true;
+  // the entrance starts from dark: keep the still cover hidden until it is
+  // ready (and bring it back if it never is)
+  const show = () => {
+    img.style.transition = 'opacity 0.5s';
+    img.style.opacity = '';
+  };
+  let shown = false;
+  if (intro) img.style.opacity = '0';
+  const giveUp = intro ? window.setTimeout(() => ((shown = true), show()), 3000) : 0;
+  void start(img, intro, () => {
+    window.clearTimeout(giveUp);
+    return !shown;
+  }).catch((e) => {
+    console.warn('menuFx', e);
     // leave the still cover
+    window.clearTimeout(giveUp);
+    show();
   });
 }
 
-async function start(img: HTMLImageElement): Promise<void> {
-  const [layers, base, title, tongue, mask] = await Promise.all([
-    fetch(`${DIR}layers.json`).then((r) => r.json() as Promise<{ size: [number, number]; title: [number, number]; tongue: [number, number] }>),
-    load(`${DIR}base.webp`),
+/**
+ * `ready` is asked once everything has loaded: false if it came too late
+ * for the entrance (the still cover is back), so it is skipped.
+ */
+async function start(img: HTMLImageElement, introWanted: boolean, ready: () => boolean): Promise<void> {
+  const [layers, base, fill, title, tongue, mask] = await Promise.all([
+    fetch(`${DIR}layers.json`).then(
+      (r) => r.json() as Promise<{ size: [number, number]; title: [number, number]; tongue: [number, number]; fill: [number, number] }>,
+    ),
+    load(img.currentSrc || img.src),
+    load(`${DIR}fill.webp`),
     load(`${DIR}title.webp`),
     load(`${DIR}tongue.png`),
     load(`${DIR}mask.png`),
@@ -195,7 +305,7 @@ async function start(img: HTMLImageElement): Promise<void> {
   }
   const gl = glCanvas.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
   const ctx = fx.getContext('2d');
-  if (!gl || !ctx) return;
+  if (!gl || !ctx) throw new Error('no canvas');
 
   // ---- WebGL: the picture, swaying
   const shader = (type: number, src: string) => {
@@ -209,7 +319,7 @@ async function start(img: HTMLImageElement): Promise<void> {
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
   gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) ?? 'link');
   gl.useProgram(prog);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -225,13 +335,20 @@ async function start(img: HTMLImageElement): Promise<void> {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+    const f = im === fill ? gl.RGBA : gl.RGB;
+    gl.texImage2D(gl.TEXTURE_2D, 0, f, f, gl.UNSIGNED_BYTE, im);
   };
   texture(0, base);
   texture(1, mask);
+  texture(2, fill);
   const u = (n: string) => gl.getUniformLocation(prog, n);
   gl.uniform1i(u('base'), 0);
   gl.uniform1i(u('mask'), 1);
+  gl.uniform1i(u('fill'), 2);
+  gl.uniform4f(u('fillRect'), layers.fill[0], layers.fill[1], fill.width, fill.height);
+  gl.uniform4f(u('tongueRect'), layers.tongue[0], layers.tongue[1], tongue.width, tongue.height);
+  const uHole = u('hole');
+  const uSoft = u('soft');
   gl.uniform2f(u('size'), IW, IH);
   gl.uniform2f(u('isize'), IW, IH);
   const uView = u('view');
@@ -256,6 +373,21 @@ async function start(img: HTMLImageElement): Promise<void> {
   shine.width = title.width;
   shine.height = title.height;
   const shineCtx = shine.getContext('2d')!;
+  // Adam's eyelid: the skin just under his eye, stretched over it
+  // Adam's eyelid: the colour of the skin just under his eye
+  const skin = [0, 0, 0];
+  {
+    const k = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    k.drawImage(base, 339, 414, 10, 4, 0, 0, 10, 4);
+    const d = k.getImageData(0, 0, 10, 4).data;
+    for (let p = 0; p < 40; p++) for (let j = 0; j < 3; j++) skin[j] += d[p * 4 + j] / 40;
+  }
+  const lid = (shade: number) => `rgb(${skin.map((v, j) => Math.round(v * shade * [1, 0.97, 0.9][j])).join(',')})`;
+  const lidTop = lid(0.93);
+  const lidBottom = lid(1.02);
+  let nextBlink = 2.5;
+  let blinkT = -1;
+  let blinks = 1;
   // glints on the river: points of the mask's blue
   const glints: { x: number; y: number; phase: number; speed: number }[] = [];
   {
@@ -290,26 +422,15 @@ async function start(img: HTMLImageElement): Promise<void> {
   let lookTo = 0;
   let nextLook = 2;
 
-  // ---- parallax: the pointer on screens that have one, a drift otherwise
-  const hover = !!window.matchMedia?.('(hover: hover)').matches;
-  const aim = { x: 0, y: 0 };
-  const par = { x: 0, y: 0 };
-  const onMove = (e: PointerEvent) => {
-    aim.x = (e.clientX / window.innerWidth) * 2 - 1;
-    aim.y = (e.clientY / window.innerHeight) * 2 - 1;
-  };
-  if (hover) window.addEventListener('pointermove', onMove, { passive: true });
-
+  const intro = ready() && introWanted;
   img.after(glCanvas, fx);
   img.style.visibility = 'hidden';
+  img.style.opacity = '';
 
   let last = performance.now();
   const t0 = last;
   const frame = (now: number) => {
-    if (!img.isConnected) {
-      window.removeEventListener('pointermove', onMove);
-      return;
-    }
+    if (!img.isConnected) return;
     requestAnimationFrame(frame);
     if (document.hidden) return;
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -336,25 +457,23 @@ async function start(img: HTMLImageElement): Promise<void> {
     const ox = (cw - IW * s) * (pos[0] ?? 0.5);
     const oy = (ch - IH * s) * (pos[1] ?? 0.5);
 
-    // parallax, eased
-    if (!hover) {
-      aim.x = Math.sin(t * 0.21) * 0.6;
-      aim.y = Math.sin(t * 0.29 + 1) * 0.4;
-    }
-    const k = 1 - Math.exp(-dt * 3);
-    par.x += (aim.x - par.x) * k;
-    par.y += (aim.y - par.y) * k;
+    // the entrance: the picture zooms out to its place, the title rises to
+    // its own a little slower (the parallax), out of the dark; then all still
+    const k = intro ? Math.min(1, t / INTRO) : 1;
+    const e = 1 - Math.pow(1 - k, 3);
+    const moving = k < 1;
     const reach = Math.min(cw, ch) / 100;
-    // the picture: a little bigger than its box so its edges never show
-    const Z = 1.025;
+    const Z = 1 + 0.06 * (1 - e);
     const bs = s * Z;
-    const bx = ox - (IW * bs - IW * s) / 2 - par.x * reach * 0.6;
-    const by = oy - (IH * bs - IH * s) / 2 - par.y * reach * 0.4;
+    const bx = ox - (IW * bs - IW * s) / 2;
+    const by = oy - (IH * bs - IH * s) * 0.4;
 
     gl!.viewport(0, 0, W, H);
     gl!.uniform2f(uView, cw, ch);
     gl!.uniform4f(uMap, bx, by, bs, 0);
     gl!.uniform1f(uT, t);
+    gl!.uniform1f(uHole, moving ? 1 : 0);
+    gl!.uniform1f(uSoft, moving ? 1 : 0);
     gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
 
     const c = ctx!;
@@ -411,6 +530,26 @@ async function start(img: HTMLImageElement): Promise<void> {
     }
     look += (lookTo - look) * (1 - Math.exp(-dt * 8));
     drawEye(c, t, look);
+    // Adam blinks now and then, sometimes twice
+    nextBlink -= dt;
+    if (nextBlink <= 0 && blinkT < 0) {
+      blinkT = 0;
+      blinks = Math.random() < 0.25 ? 2 : 1;
+    }
+    if (blinkT >= 0) {
+      blinkT += dt;
+      const B = 0.16;
+      const n = Math.floor(blinkT / B);
+      if (n >= blinks) {
+        blinkT = -1;
+        nextBlink = 3 + Math.random() * 3;
+      } else {
+        const ph = (blinkT % B) / B;
+        // down fast, a moment shut, up a little slower
+        const shut = ph < 0.3 ? ph / 0.3 : ph < 0.55 ? 1 : 1 - (ph - 0.55) / 0.45;
+        drawLid(c, lidTop, lidBottom, shut);
+      }
+    }
     nextFlick -= dt;
     if (nextFlick <= 0 && flickT < 0) flickT = 0;
     if (flickT >= 0) {
@@ -433,41 +572,52 @@ async function start(img: HTMLImageElement): Promise<void> {
       }
     }
 
-    // the title, floating over the picture: its shadow stays nearer the ground
-    const ts = s;
-    const float = Math.sin(t * 0.9) * reach * 0.35;
-    const tx = ox + par.x * reach * 1.1;
-    const ty = oy + par.y * reach * 0.8 + float;
-    c.setTransform(ts * dpr, 0, 0, ts * dpr, tx * dpr, ty * dpr);
-    c.imageSmoothingEnabled = true;
-    c.globalAlpha = 0.42;
-    c.drawImage(shadow, layers.title[0] - PAD - par.x * 4, layers.title[1] - PAD + 10 - par.y * 3 - float / ts);
-    c.globalAlpha = 1;
-    nextShine -= dt;
-    if (nextShine <= 0 && shineT < 0) shineT = 0;
-    if (shineT >= 0) {
-      shineT += dt;
-      const D = 1.4;
-      if (shineT > D) {
-        shineT = -1;
-        nextShine = 6 + Math.random() * 4;
-        c.drawImage(title, layers.title[0], layers.title[1]);
-      } else {
-        const w = shine.width;
-        const x = -w * 0.3 + (shineT / D) * w * 1.6;
-        shineCtx.globalCompositeOperation = 'source-over';
-        shineCtx.clearRect(0, 0, w, shine.height);
-        shineCtx.drawImage(title, 0, 0);
-        shineCtx.globalCompositeOperation = 'source-atop';
-        const g = shineCtx.createLinearGradient(x - 70, 0, x + 70, shine.height * 0.35);
-        g.addColorStop(0, 'rgba(255,250,225,0)');
-        g.addColorStop(0.5, 'rgba(255,250,225,0.42)');
-        g.addColorStop(1, 'rgba(255,250,225,0)');
-        shineCtx.fillStyle = g;
-        shineCtx.fillRect(0, 0, w, shine.height);
-        c.drawImage(shine, layers.title[0], layers.title[1]);
+    // the title: while the picture settles it is a layer of its own, rising
+    // into place over a soft shadow; once still, the painted one shows
+    const [lx, ly] = layers.title;
+    const tcx = lx + title.width / 2;
+    const tcy = ly + title.height / 2;
+    if (moving) {
+      const ts = s * (0.94 + 0.06 * e);
+      const lift = reach * 6 * (1 - e);
+      const tx = ox + tcx * s - tcx * ts;
+      const ty = oy + tcy * s - tcy * ts + lift;
+      c.setTransform(ts * dpr, 0, 0, ts * dpr, tx * dpr, ty * dpr);
+      c.imageSmoothingEnabled = true;
+      c.globalAlpha = 0.42 * (1 - e);
+      c.drawImage(shadow, lx - PAD, ly - PAD + 10 + lift / ts);
+      c.globalAlpha = Math.min(1, t / 0.9);
+      c.drawImage(title, lx, ly);
+      c.globalAlpha = 1;
+    } else {
+      // a shine runs across it now and then
+      c.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, oy * dpr);
+      c.imageSmoothingEnabled = true;
+      nextShine -= dt;
+      if (nextShine <= 0 && shineT < 0) shineT = 0;
+      if (shineT >= 0) {
+        shineT += dt;
+        const D = 1.4;
+        if (shineT > D) {
+          shineT = -1;
+          nextShine = 6 + Math.random() * 4;
+        } else {
+          const w = shine.width;
+          const x = -w * 0.3 + (shineT / D) * w * 1.6;
+          shineCtx.globalCompositeOperation = 'source-over';
+          shineCtx.clearRect(0, 0, w, shine.height);
+          shineCtx.drawImage(title, 0, 0);
+          shineCtx.globalCompositeOperation = 'source-in';
+          const g = shineCtx.createLinearGradient(x - 70, 0, x + 70, shine.height * 0.35);
+          g.addColorStop(0, 'rgba(255,250,225,0)');
+          g.addColorStop(0.5, 'rgba(255,250,225,0.42)');
+          g.addColorStop(1, 'rgba(255,250,225,0)');
+          shineCtx.fillStyle = g;
+          shineCtx.fillRect(0, 0, w, shine.height);
+          c.drawImage(shine, lx, ly);
+        }
       }
-    } else c.drawImage(title, layers.title[0], layers.title[1]);
+    }
 
     // leaves falling from the tree, turning, fading as they go
     c.setTransform(bs * dpr, 0, 0, bs * dpr, bx * dpr, by * dpr);
@@ -507,7 +657,41 @@ async function start(img: HTMLImageElement): Promise<void> {
       c.restore();
     }
     c.globalAlpha = 1;
+
+    // out of the dark, at the start of the entrance
+    if (intro && t < 1.2) {
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = `rgba(0,0,0,${1 - t / 1.2})`;
+      c.fillRect(0, 0, W, H);
+    }
   }
+}
+
+/** Adam's eyelid over his eye, `shut` 0 (open) to 1 (closed). */
+function drawLid(c: CanvasRenderingContext2D, top: string, bottom: string, shut: number) {
+  if (shut <= 0) return;
+  // it comes down from the top of the eye
+  const y0 = 397;
+  const y = y0 + 16 * shut;
+  c.save();
+  c.beginPath();
+  ADAM_LID.forEach(([x, v], i) => (i ? c.lineTo(x, v) : c.moveTo(x, v)));
+  c.closePath();
+  c.clip();
+  const g = c.createLinearGradient(0, y0, 0, 413);
+  g.addColorStop(0, top);
+  g.addColorStop(1, bottom);
+  c.fillStyle = g;
+  c.fillRect(334, y0, 18, y - y0);
+  // the lashes along its edge, curved once it is shut
+  const k = Math.max(0, (shut - 0.6) / 0.4);
+  c.strokeStyle = 'rgba(46,22,12,0.95)';
+  c.lineWidth = 1.25;
+  c.beginPath();
+  c.moveTo(335, Math.min(y, 408.6));
+  c.quadraticCurveTo(343, Math.min(y - 1, 408) + k * 4, 351.5, Math.min(y, 408) - k);
+  c.stroke();
+  c.restore();
 }
 
 /**
