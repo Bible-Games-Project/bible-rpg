@@ -3,6 +3,7 @@ import { save } from '../core/save';
 import { CHAPTERS, MAP_ART, MAP_HEIGHT, chaptersOf, newTestamentOpen, previousChapter, type ChapterDef, type Testament } from '../data/chapters';
 import { MORE_GAMES } from '../data/moreGames';
 import { animateMap } from './mapMotion';
+import { animateCover } from './menuFx';
 import { EDEN_MISSION_IDS } from '../data/eden/missionOrder';
 import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
 import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
@@ -51,6 +52,7 @@ export function mainMenuScreen(a: MenuActions): HTMLElement {
   );
   wireButtonSounds(el);
   arrowNav(el.querySelector('nav')!);
+  animateCover(el.querySelector<HTMLImageElement>('img.menu-bg')!);
   requestAnimationFrame(() => play.focus({ preventScroll: true }));
   return el;
 }

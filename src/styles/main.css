@@ -275,6 +275,11 @@ body {
   image-rendering: pixelated;
 }
 
+/* the cover brought to life (src/ui/menuFx.ts), in the same box as the <img> */
+.menu-fx {
+  pointer-events: none;
+}
+
 /* tall screens: the cover keeps its logo whole at the top, over a blurred copy */
 .menu-bg-fill {
   display: none;

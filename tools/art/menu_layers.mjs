@@ -115,6 +115,18 @@ const res = await page.evaluate(async () => {
       }
     for (const p of add) logo[p] = 1;
   }
+  // and the tips of its right leaves, light green against the hills
+  for (let it = 0; it < 14; it++) {
+    const add = [];
+    for (let y = Y0 + 1; y < 430; y++)
+      for (let x = 1040; x < X1; x++) {
+        const p = y * W + x;
+        if (logo[p] || !(logo[p - 1] || logo[p + 1] || logo[p - W] || logo[p + W])) continue;
+        const i = p * 4;
+        if (d[i + 1] > d[i + 2] + 45 && d[i + 1] > 120) add.push(p);
+      }
+    for (const p of add) logo[p] = 1;
+  }
   let lx0 = W, ly0 = H, lx1 = 0, ly1 = 0;
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++)
@@ -253,17 +265,17 @@ const res = await page.evaluate(async () => {
         const s = Math.min(1, Math.max(0, (nearSnake(x, y) - 22) / 14));
         // more sway away from the trunk, at the crown's top and tips
         const reach = Math.min(1, 0.45 + Math.hypot(x - 150, y - 330) / 600);
-        leaf[o] = s * reach;
+        leaf[o] = s * reach * Math.min(1, (330 - y) / 50) * Math.min(1, (830 - x) / 50);
       }
       // the bush at the bottom left, in front of Adam's legs
-      if (y > 640 && x < 560 && green) leaf[o] = 0.7;
+      if (y > 640 && x < 560 && green) leaf[o] = 0.7 * Math.min(1, (y - 640) / 40) * Math.min(1, (560 - x) / 40);
       // sky: blue, or bright clouds, above the hills; not Jesus, nor the cross
       const blue = b > r + 18 && b > 140 && gg > 110;
       const cloud = l > 185 && b > 140 && Math.max(r, gg, b) - Math.min(r, gg, b) < 90;
       const top = x < 1000 ? 400 : 330;
       const jesus = x > 1110 && x < 1360 && y > 250;
       const cross = x > 1495 && x < 1640 && y > 150;
-      if (y < top && (blue || cloud) && !jesus && !cross && !(x < 830 && y < 330 && !blue && !cloud)) sky[o] = 1;
+      if (y < top && (blue || cloud) && !jesus && !cross) sky[o] = 1;
       // the river
       if (x > 560 && x < 880 && y > 715 && y < 815 && b > 170 && gg > 150 && r < 170) water[o] = 1;
     }
@@ -290,7 +302,7 @@ const res = await page.evaluate(async () => {
     return o;
   };
   const skyB = blur(sky, 5);
-  const leafB = blur(leaf, 1);
+  const leafB = blur(leaf, 2);
   const mk = cv(MW, MH).getContext('2d');
   const md = mk.createImageData(MW, MH);
   for (let p = 0; p < MW * MH; p++) {
