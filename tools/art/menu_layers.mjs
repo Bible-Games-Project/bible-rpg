@@ -149,7 +149,7 @@ const res = await page.evaluate(async () => {
   // ---- base: fill the holes (push-pull: average down, blend back up)
   const hole = new Uint8Array(W * H);
   const lh = dilate(logo, 3, lx0, ly0, lx1, ly1);
-  const th = dilate(tongue, 2, T.x0, T.y0, T.x1, T.y1);
+  const th = dilate(tongueCut, 3, T.x0, T.y0, T.x1, T.y1);
   for (let p = 0; p < W * H; p++) hole[p] = lh[p] || th[p];
   const levels = [];
   {

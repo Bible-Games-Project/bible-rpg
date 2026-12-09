@@ -123,7 +123,7 @@ function leafSprites(): HTMLCanvasElement[] {
     ['#4c8a34', '#2f6424'],
     ['#c9b23a', '#9a8a2a'],
   ];
-  const P = 3;
+  const P = 4;
   return LEAF.map(([fill, vein]) => {
     const c = document.createElement('canvas');
     c.width = SHAPE[0].length * P;
@@ -420,7 +420,7 @@ async function start(img: HTMLImageElement): Promise<void> {
       const n = Math.floor(flickT / F);
       if (n >= 3) {
         flickT = -1;
-        nextFlick = 2.5 + Math.random() * 4;
+        nextFlick = 1.5 + Math.random() * 3;
       } else {
         const ph = (flickT % F) / F;
         const out = Math.sin(ph * Math.PI);
