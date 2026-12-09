@@ -4,9 +4,10 @@
  * pulses and turns its rays, motes of light float, the river glints, the
  * serpent flicks its tongue and its eye moves and shines, leaves fall from
  * the tree and fade, Jesus' hair moves a little in the wind and Adam blinks.
- * The first time the menu shows the picture settles in with parallax (it
- * zooms out while the title rises) and a shine runs once across the title;
- * after that the picture and the title stay still (the maintainer's ask).
+ * The first time the menu shows the picture settles in (it zooms out to its
+ * place). The title has no effect at all, it stays as painted, and nothing
+ * plays over it (the maintainer's ask): it is drawn still, in its place, from
+ * the first frame, and the sun's light is kept off it.
  *
  * The cover is one painting, drawn here as it is (pixel-sharp where nothing
  * moves); tools/art/menu_layers.mjs makes the extra layers in
@@ -358,21 +359,6 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
   // ---- what the 2D layer needs
   const rays = raySprite();
   const leaves = leafSprites();
-  // the title's soft shadow, made once
-  const PAD = 30;
-  const shadow = document.createElement('canvas');
-  shadow.width = title.width + PAD * 2;
-  shadow.height = title.height + PAD * 2;
-  {
-    const s = shadow.getContext('2d')!;
-    s.filter = 'blur(9px) brightness(0)';
-    s.drawImage(title, PAD, PAD);
-  }
-  // the title's shine: drawn on a canvas of its own, then over the cover
-  const shine = document.createElement('canvas');
-  shine.width = title.width;
-  shine.height = title.height;
-  const shineCtx = shine.getContext('2d')!;
   // Adam's eyelid: the skin just under his eye, stretched over it
   // Adam's eyelid: the colour of the skin just under his eye
   const skin = [0, 0, 0];
@@ -416,15 +402,11 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
   let nextLeaf = 0.6;
   let nextFlick = 1.5;
   let flickT = -1;
-  // the title shines once, as the entrance ends (the maintainer's ask)
-  let nextShine = Infinity;
-  let shineT = -1;
   let look = 0;
   let lookTo = 0;
   let nextLook = 2;
 
   const intro = ready() && introWanted;
-  if (intro) nextShine = 0.2;
   img.after(glCanvas, fx);
   img.style.visibility = 'hidden';
   img.style.opacity = '';
@@ -464,7 +446,6 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
     const k = intro ? Math.min(1, t / INTRO) : 1;
     const e = 1 - Math.pow(1 - k, 3);
     const moving = k < 1;
-    const reach = Math.min(cw, ch) / 100;
     const Z = 1 + 0.06 * (1 - e);
     const bs = s * Z;
     const bx = ox - (IW * bs - IW * s) / 2;
@@ -522,6 +503,12 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
       c.fillRect(Math.round(g.x), Math.round(g.y) - 1, 1, 3);
     }
     c.globalAlpha = 1;
+    // none of that light on the title: the painted one shows through, as it is
+    const [lx, ly] = layers.title;
+    c.globalCompositeOperation = 'destination-out';
+    c.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, oy * dpr);
+    c.drawImage(title, lx, ly);
+    c.setTransform(bs * dpr, 0, 0, bs * dpr, bx * dpr, by * dpr);
     c.globalCompositeOperation = 'source-over';
 
     // the serpent: its eye looks about, and it flicks its tongue
@@ -574,51 +561,12 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
       }
     }
 
-    // the title: while the picture settles it is a layer of its own, rising
-    // into place over a soft shadow; once still, the painted one shows
-    const [lx, ly] = layers.title;
-    const tcx = lx + title.width / 2;
-    const tcy = ly + title.height / 2;
+    // the title stays still in its place while the picture settles behind it
+    // (its painted copy is hidden then); once still, the painted one shows
     if (moving) {
-      const ts = s * (0.94 + 0.06 * e);
-      const lift = reach * 6 * (1 - e);
-      const tx = ox + tcx * s - tcx * ts;
-      const ty = oy + tcy * s - tcy * ts + lift;
-      c.setTransform(ts * dpr, 0, 0, ts * dpr, tx * dpr, ty * dpr);
-      c.imageSmoothingEnabled = true;
-      c.globalAlpha = 0.42 * (1 - e);
-      c.drawImage(shadow, lx - PAD, ly - PAD + 10 + lift / ts);
-      c.globalAlpha = Math.min(1, t / 0.9);
-      c.drawImage(title, lx, ly);
-      c.globalAlpha = 1;
-    } else {
-      // a shine runs across it now and then
       c.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, oy * dpr);
-      c.imageSmoothingEnabled = true;
-      nextShine -= dt;
-      if (nextShine <= 0 && shineT < 0) shineT = 0;
-      if (shineT >= 0) {
-        shineT += dt;
-        const D = 1.4;
-        if (shineT > D) {
-          shineT = -1;
-          nextShine = Infinity;
-        } else {
-          const w = shine.width;
-          const x = -w * 0.3 + (shineT / D) * w * 1.6;
-          shineCtx.globalCompositeOperation = 'source-over';
-          shineCtx.clearRect(0, 0, w, shine.height);
-          shineCtx.drawImage(title, 0, 0);
-          shineCtx.globalCompositeOperation = 'source-in';
-          const g = shineCtx.createLinearGradient(x - 70, 0, x + 70, shine.height * 0.35);
-          g.addColorStop(0, 'rgba(255,250,225,0)');
-          g.addColorStop(0.5, 'rgba(255,250,225,0.42)');
-          g.addColorStop(1, 'rgba(255,250,225,0)');
-          shineCtx.fillStyle = g;
-          shineCtx.fillRect(0, 0, w, shine.height);
-          c.drawImage(shine, lx, ly);
-        }
-      }
+      c.imageSmoothingEnabled = false;
+      c.drawImage(title, lx, ly);
     }
 
     // leaves falling from the tree, turning, fading as they go
