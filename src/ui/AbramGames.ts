@@ -218,11 +218,17 @@ export function openJourneyMap(opts: JourneyOptions): Promise<void> {
 
     const draw = (now: number) => {
       const k = clamp((now - t0 - 600) / ms, 0, 1);
+      // the whole map sits in the top three quarters, clear of the narration box and the menu
+      ctx.fillStyle = famine ? '#d9b46a' : '#cdbb78';
+      ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(60, 6);
+      ctx.scale(0.75, 0.75);
       land();
       label(t('abraham.map.sea'), 120, 70, 11, '#e8f2f6');
-      label(t('abraham.map.egypt'), 92, 248);
+      label(t('abraham.map.egypt'), 60, 200);
       label(t('abraham.map.canaan'), 404, 150);
-      label(t('abraham.map.haran'), 440, 12, 10);
+      label(t('abraham.map.haran'), 446, 46, 10);
       // the way: dashes behind the caravan
       ctx.strokeStyle = '#7a2a18';
       ctx.lineWidth = 2;
@@ -257,6 +263,7 @@ export function openJourneyMap(opts: JourneyOptions): Promise<void> {
       ctx.fillRect(Math.round(x) - 17, Math.round(y) - 6 + bob, 3, 9);
       ctx.fillStyle = '#e07a1e';
       ctx.fillRect(Math.round(x) + 13, Math.round(y) - 6 - bob, 3, 9);
+      ctx.restore();
       return k;
     };
 
@@ -351,7 +358,7 @@ export interface DisguiseOptions {
 }
 
 type Slot = 'up' | 'left' | 'right' | 'down';
-const SLOTS: Record<Slot, [number, number]> = { up: [232, 52], left: [160, 132], right: [304, 132], down: [232, 222] };
+const SLOTS: Record<Slot, [number, number]> = { up: [232, 46], left: [160, 112], right: [304, 112], down: [232, 182] };
 const SLOT_KEYS: Record<string, Slot> = { arrowup: 'up', w: 'up', arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowdown: 'down', s: 'down' };
 const ARROWS: Record<Slot, string> = { up: '↑', left: '←', right: '→', down: '↓' };
 /** what gives them away as husband and wife */
@@ -570,13 +577,13 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         ctx.fillRect(x - 12, 196, 24, 6);
       }
       // Abram, anxious, to one side; the prince to the other, watching
-      face('abram', 66, 150, 0.8);
-      face('sarai', 232, 136, 1.15, '#e8b830');
+      face('abram', 70, 124, 0.75);
+      face('sarai', 232, 112, 0.95, '#e8b830');
       const looking = prince === 'look';
-      face('prince', 412, 140, 0.9, looking ? '#d23a2a' : '#c9a24a');
+      face('prince', 404, 122, 0.8, looking ? '#d23a2a' : '#c9a24a');
       // the prince's eye
-      const ex = 412;
-      const ey = 76;
+      const ex = 404;
+      const ey = 62;
       ctx.fillStyle = '#232323';
       ctx.beginPath();
       ctx.ellipse(ex, ey, 17, prince === 'away' ? 2 : prince === 'turn' ? 6 : 10, 0, 0, Math.PI * 2);
@@ -628,19 +635,19 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         }
       }
       // suspicion, and the time held out
-      const bx = 140;
-      const by = 252;
-      const bw = 200;
+      // (both bars stand upright at the sides: the narration box covers the bottom)
+      const bh = 128;
       ctx.fillStyle = '#232323';
-      ctx.fillRect(bx - 2, by - 2, bw + 4, 12);
-      ctx.fillStyle = '#5a4a3a';
-      ctx.fillRect(bx, by, bw, 8);
+      ctx.fillRect(8, 60, 8, bh + 2);
       ctx.fillStyle = suspicion > 0.7 ? '#e0402a' : '#e8a030';
-      ctx.fillRect(bx, by, Math.round(bw * suspicion), 8);
-      ctx.font = `bold 10px ${FONT}`;
-      ctx.textAlign = 'right';
+      ctx.fillRect(9, 61 + Math.round(bh * (1 - suspicion)), 6, Math.round(bh * suspicion));
+      ctx.font = `bold 9px ${FONT}`;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,245,215,0.85)';
+      const sw = ctx.measureText(t('abraham.disguise.suspicion')).width;
+      ctx.fillRect(4, 44, sw + 6, 12);
       ctx.fillStyle = '#232323';
-      ctx.fillText(t('abraham.disguise.suspicion'), bx - 6, by + 8);
+      ctx.fillText(t('abraham.disguise.suspicion'), 7, 53);
       const k = clamp(time / goal, 0, 1);
       ctx.fillStyle = '#232323';
       ctx.fillRect(W - 16, 60, 8, 130);

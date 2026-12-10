@@ -32,6 +32,8 @@ export interface AbrahamStartData {
 const RUN = 1.6;
 const VIEW_HEIGHT = 1000;
 const VIEW_MIN_WIDTH = 640;
+/** the night canvas is this many times smaller than the view */
+const NIGHT_RES = 4;
 const MIN_ZOOM = 0.5;
 const HAND_HEIGHT = 41;
 const ARMS_HEIGHT = 45;
@@ -106,9 +108,11 @@ export class AbrahamScene extends Phaser.Scene {
   private runner!: AbrahamRunner;
   private chatting: Actor | null = null;
   /** the night over the land: a dark layer with lights cut out of it */
-  private night!: Phaser.GameObjects.RenderTexture;
+  private night!: Phaser.GameObjects.Image;
+  /** the night is painted on a small canvas (a quarter of the view) and scaled up:
+   * a render texture's erase left the lights out in WebGL */
+  private nightTex!: Phaser.Textures.CanvasTexture;
   private nightLevel = 0;
-  private brush!: Phaser.GameObjects.Image;
   /** extra lights (world points and radii), e.g. the torch of 15:17 */
   readonly glows = new Set<{ x: number; y: number; r: number }>();
   /** the famine's dry, warm light over the land (12:10) */
@@ -171,8 +175,10 @@ export class AbrahamScene extends Phaser.Scene {
     this.atmosphere = new Atmosphere(this, settings.get().reduceMotion, { w: WORLD_W, h: WORLD_H });
     this.atmosphere.setTime('day');
     this.tint = this.add.rectangle(0, 0, 10, 10, 0xe8a040).setOrigin(0).setScrollFactor(0).setDepth(DEPTH_OVERLAY - 12).setBlendMode(Phaser.BlendModes.MULTIPLY).setAlpha(0).setVisible(false);
-    this.night = this.add.renderTexture(0, 0, 16, 16).setScrollFactor(0).setDepth(DEPTH_OVERLAY - 10).setVisible(false);
-    this.brush = this.make.image({ x: 0, y: 0, key: 'abram-light' }, false);
+    if (this.textures.exists('abram-night')) this.textures.remove('abram-night');
+    this.nightTex = this.textures.createCanvas('abram-night', 16, 16)!;
+    this.nightTex.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    this.night = this.add.image(0, 0, 'abram-night').setScrollFactor(0).setDepth(DEPTH_OVERLAY - 10).setVisible(false);
     const cam = this.cameras.main;
     cam.setBounds(0, 0, WORLD_W, WORLD_H);
     cam.setRoundPixels(false);
@@ -235,8 +241,8 @@ export class AbrahamScene extends Phaser.Scene {
     // the night and the tint cover the view (scroll factor 0, scaled by the zoom about the centre)
     const w = Math.ceil(this.scale.width / z) + 8;
     const h = Math.ceil(this.scale.height / z) + 8;
-    this.night.resize(w, h);
-    this.night.setOrigin(0.5).setPosition(this.scale.width / 2, this.scale.height / 2);
+    this.nightTex.setSize(Math.ceil(w / NIGHT_RES), Math.ceil(h / NIGHT_RES));
+    this.night.setTexture('abram-night').setDisplaySize(w, h).setOrigin(0.5).setPosition(this.scale.width / 2, this.scale.height / 2);
     this.tint.setSize(w, h).setOrigin(0.5).setPosition(this.scale.width / 2, this.scale.height / 2);
   }
 
@@ -254,7 +260,7 @@ export class AbrahamScene extends Phaser.Scene {
   }
 
   setPlayer(): void {
-    ui().hud.setCharacter(t(CHARACTERS.abram.nameKey), CHARACTERS.abram.portrait);
+    ui().hud.setCharacter(t(CHARACTERS.abram.nameKey), null);
   }
 
   switchCharacter(): void {}
@@ -695,14 +701,28 @@ export class AbrahamScene extends Phaser.Scene {
   private updateNight(): void {
     if (!this.night.visible) return;
     const cam = this.cameras.main;
-    const rt = this.night;
-    const left = cam.scrollX + (cam.width - rt.width) / 2;
-    const top = cam.scrollY + (cam.height - rt.height) / 2;
-    rt.clear();
-    rt.fill(0x0a1030, Math.min(0.92, this.nightLevel * 0.82));
+    const tex = this.nightTex;
+    const ctx = tex.getContext();
+    const W = tex.width;
+    const H = tex.height;
+    const left = cam.scrollX + (cam.width - W * NIGHT_RES) / 2;
+    const top = cam.scrollY + (cam.height - H * NIGHT_RES) / 2;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(10,16,48,${Math.min(0.92, this.nightLevel * 0.82)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'destination-out';
     const cut = (x: number, y: number, r: number, a = 1) => {
-      this.brush.setScale((r * 2) / 256).setAlpha(a);
-      rt.erase(this.brush, x - left, y - top);
+      const cx = (x - left) / NIGHT_RES;
+      const cy = (y - top) / NIGHT_RES;
+      const rr = r / NIGHT_RES;
+      if (cx < -rr || cy < -rr || cx > W + rr || cy > H + rr) return;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      g.addColorStop(0, `rgba(0,0,0,${a})`);
+      g.addColorStop(0.45, `rgba(0,0,0,${a * 0.75})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2);
     };
     // a little light round Abram, so he is seen
     cut(this.abram.x, this.abram.y - 30, 120, 0.55);
@@ -710,6 +730,8 @@ export class AbrahamScene extends Phaser.Scene {
     for (const l of this.glows) cut(l.x, l.y, l.r);
     for (const s of this.stars) cut(s.x, s.y - (s.landed ? 4 : 0), 70, 0.8);
     if (this.god.visible) cut(this.god.x, this.god.y - 50, 200);
+    ctx.globalCompositeOperation = 'source-over';
+    tex.refresh();
   }
 
   // ----------------------------------------------------------------- beasts
