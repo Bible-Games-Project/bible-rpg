@@ -1,0 +1,45 @@
+{
+ "chapter": "abraham",
+ "style": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference images (the meadow scene and Adam): small soft pixel blocks, gentle painterly shading with light from the upper left, natural colours, smooth flat areas with little texture noise, and NO dark outlines: shapes are separated only by colour and light. Top-down three-quarter view like the reference scene. Each subject stands alone, with NO cast shadow, ground patch, grass or scenery under or around it. The references show the style and scale only: draw new subjects, do not copy or edit the references. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the subjects, with no glow or texture on it. Leave wide clear magenta space between separate subjects; subjects never touch or overlap. No text, letters, numbers, labels, borders or frames.",
+ "portraitStyle": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference portrait of Adam: the same small soft pixel blocks, gentle painterly shading with light from the upper left, warm natural colours, smooth flat areas with little texture noise, and NO dark outlines. Every portrait matches the reference EXACTLY in framing and scale: head and shoulders, facing the viewer, centered in its place, the head the same size as Adam’s, the bust cut straight at the bottom, the same big friendly eyes with white and dark-brown iris and the same simple mouth. The reference shows the style only: each person is a different, new face (different face shape, nose, brows, age, hair and expression); do not copy Adam’s face. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the portraits, with no shadow, glow or texture on it. Leave wide clear magenta space between portraits; they never touch. No text, letters, numbers, labels, borders or frames.",
+ "jobs": [
+  {
+   "id": "abraham-portraits-a",
+   "title": "Abram, Sarai, Lot and Pharaoh's Egypt: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of eight separate dialogue portraits in two rows of four, for a family Bible game about Abram (Genesis 12-15), about 2000 BC. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) ABRAM, a strong, kind, trusting man of about seventy-five but vigorous, a long weathered face, a long full grey-and-white beard to the chest, grey hair under a cream head cloth falling to the shoulders, held by a brown cord, a warm brown robe with a cream mantle. 2) SARAI, his wife, a very beautiful woman of graceful middle age (looks about forty), an oval face, large dark eyes, long wavy dark-brown hair falling over one shoulder under a light orange veil pushed back, a thin golden band on her brow, a deep teal-green dress. 3) LOT, his nephew, a man in his forties, a handsome broad face, short wavy dark-brown hair, a short dark beard, an eager look, an orange-ochre robe. 4) PHARAOH, king of Egypt, a proud clean-shaven man with darker brown skin, kohl-lined eyes, a striped gold-and-blue royal head cloth (nemes) with a gold cobra on the brow, a broad jewelled collar over a white linen garment. Bottom row, left to right: 5) a PRINCE OF PHARAOH, a smooth clean-shaven Egyptian courtier with brown skin, kohl-lined eyes, a short black wig, a white linen garment with a blue and gold collar, a smug smile. 6) an EGYPTIAN GUARD, a stern clean-shaven man with brown skin, a short black wig, a plain white linen garment with a leather strap across the chest. 7) an EGYPTIAN WOMAN, a market woman with brown skin, kohl-lined eyes, a black straight bob wig with a blue band, a white linen dress, curious raised brows. 8) MELCHIZEDEK, king of Salem and priest of God most high, a dignified very old man with a calm holy face, a long pure-white beard, white hair, a simple golden circlet on his brow, a white robe with a deep blue mantle."
+  },
+  {
+   "id": "abraham-portraits-b",
+   "title": "Herdsmen, servants and kings: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of seven separate dialogue portraits, four in the top row and three in the bottom row, for a family Bible game about Abram (Genesis 12-15), about 2000 BC. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) ABRAM'S HERDSMAN, a wiry shepherd, a lean face, black curly hair under a red-brown head cloth, a short black beard, a frown, a brown tunic. 2) LOT'S HERDSMAN, a stocky shepherd, a round red face, bushy brown hair and a thick brown beard, a cheeky scowl, an olive-green tunic. 3) a FUGITIVE, a young man who escaped from battle, dusty and out of breath, messy black hair, a thin black beard, wide worried eyes, a torn grey tunic. 4) ELIEZER, Abram's trusted steward, a calm grey-haired man in his fifties, a neat short grey beard, a wise face, a cream tunic with a brown sash. Bottom row, left to right: 5) a young SERVANT of Abram trained for battle, a brave cheerful face, short black hair, no beard, a tan tunic with a leather belt. 6) the KING OF SODOM, a plump rich man with a smug face, an oiled curly black beard, a tall red cap, heavy gold earrings, a purple-red robe. 7) a SOLDIER of the eastern kings, a hard face, a pointed bronze helmet, a black square beard, a dark-red tunic with a leather breastplate."
+  },
+  {
+   "id": "abraham-props",
+   "title": "Abram's chapter: tents, Egypt, palms, the firepot",
+   "size": "1536x1024",
+   "references": [
+    "art/reference/v2/style-scene.webp"
+   ],
+   "prompt": "A sheet of sprites for a land of the Bible about 2000 BC (Canaan and Egypt), in two rows with wide clear space between every item, all seen from the top-down three-quarter view of the reference scene. Top row, left to right: 1) a big nomad tent of dark brown goat-hair cloth with cream and brown stripes, a wide low ridge on poles, its front flap open showing a dark inside, ropes to pegs; 2) a tall DATE PALM tree with a slim curving ringed trunk and a crown of long green fronds with orange dates; 3) the front of an EGYPTIAN PALACE: a wide flat-roofed building of pale sandstone with four thick painted columns with lotus capitals, a shaded porch, blue and red painted bands along the top, steps up to the door; 4) a small EGYPTIAN HOUSE of whitewashed mud brick with a flat roof, a small dark door and a tiny window, a palm-leaf awning. Bottom row, left to right: 5) a SMOKING FIREPOT: a round clay oven pot, glowing orange inside, with grey smoke curling up; 6) a basket with round loaves of BREAD and a clay jug of WINE beside it; 7) a pile of tied cloth SACKS and bundles of goods; 8) a small stone ALTAR of rough unhewn field stones piled up; 9) a clump of tall papyrus reeds."
+  },
+  {
+   "id": "abraham-animals",
+   "title": "Abram's animals: camel, ox, donkey, heifer, ram, birds of prey",
+   "size": "1536x1024",
+   "references": [
+    "art/reference/v2/style-scene.webp"
+   ],
+   "prompt": "A sheet of animal sprites, all seen from the side as in a side-scrolling game but in the soft top-down three-quarter style of the reference scene, standing on the ground, ALL FACING RIGHT, in two rows with wide clear space between every animal, all at the same scale (a camel as tall as a man). Top row, left to right: 1) a CAMEL, one hump, sandy tan fur, a long neck, standing; 2) an OX, a big strong brown ox with short horns; 3) a grey DONKEY with long ears and a dark stripe on its back; 4) a young HEIFER, a slim light brown cow without horns. Bottom row, left to right: 5) a RAM, a white woolly sheep with big curled horns; 6) a big dark brown VULTURE flying, seen from the side, wings spread wide; 7) a dark brown VULTURE standing, wings folded, a bare pinkish head; 8) a small grey-brown TURTLEDOVE standing; 9) a young PIGEON, grey with a green-purple sheen on its neck, standing."
+  }
+ ]
+}

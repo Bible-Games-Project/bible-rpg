@@ -2735,5 +2735,93 @@
    "total_tokens": 2196
   },
   "at": "20261204-112744"
+ },
+ {
+  "job": "abraham-portraits-a",
+  "chapter": "abraham",
+  "file": "art/generated/abraham-portraits-a/20261210-133200-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0206,
+  "usage": {
+   "input_tokens": 2250,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 714
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2408
+  },
+  "at": "20261210-133200"
+ },
+ {
+  "job": "abraham-portraits-b",
+  "chapter": "abraham",
+  "file": "art/generated/abraham-portraits-b/20261210-133213-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0199,
+  "usage": {
+   "input_tokens": 2119,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 583
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2277
+  },
+  "at": "20261210-133213"
+ },
+ {
+  "job": "abraham-props",
+  "chapter": "abraham",
+  "file": "art/generated/abraham-props/20261210-133240-medium.png",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "cost": 0.0557,
+  "usage": {
+   "input_tokens": 2001,
+   "input_tokens_details": {
+    "image_tokens": 1508,
+    "text_tokens": 493
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3373
+  },
+  "at": "20261210-133240"
+ },
+ {
+  "job": "abraham-animals",
+  "chapter": "abraham",
+  "file": "art/generated/abraham-animals/20261210-133305-medium.png",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "cost": 0.0553,
+  "usage": {
+   "input_tokens": 1931,
+   "input_tokens_details": {
+    "image_tokens": 1508,
+    "text_tokens": 423
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3303
+  },
+  "at": "20261210-133305"
  }
 ]

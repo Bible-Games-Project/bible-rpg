@@ -98,6 +98,15 @@ export const PEOPLE = {
   debtor: { body: 'man-tunic', hair: { tex: 'wavy', vol: 1, len: 2, fringe: 0, thin: true } },
   farmer: { body: 'man-tunic', hair: { tex: 'wavy', vol: 1.5, len: 3, fringe: 0 }, beard: 'full', extra: 'band' },
   mocker: { body: 'man-tunic', hair: { tex: 'wavy', vol: 1.5, len: 2, fringe: 3 } },
+  // Abram's chapter (Genesis 12–15): src/game/abraham/art.ts ABRAM_PEOPLE
+  abram: { body: 'man-robe', hair: { tex: 'wavy', vol: 1, len: 10, fringe: 0 }, beard: 'long', extra: 'scarf' },
+  sarai: { body: 'woman', hair: { tex: 'wavy', vol: 1.5, len: 15, fringe: 0, part: true }, extra: 'band' },
+  lot: { body: 'man-robe', hair: { tex: 'wavy', vol: 1.5, len: 4, fringe: 1 }, beard: 'short' },
+  pharaoh: { body: 'man-robe', hair: { tex: 'straight', vol: 0.5, len: 1, fringe: -1 }, extra: 'scarf' },
+  egyptian: { body: 'man-tunic', hair: { tex: 'straight', vol: 1.5, len: 4, fringe: 2 } },
+  'egyptian-woman': { body: 'woman', hair: { tex: 'straight', vol: 1.5, len: 5, fringe: 2 }, extra: 'band' },
+  melchizedek: { body: 'man-robe', hair: { tex: 'straight', vol: 1.5, len: 14, fringe: -1, part: true }, beard: 'long', extra: 'band' },
+  soldier: { body: 'man-tunic', hair: { tex: 'curly', vol: 1, len: 1, fringe: 0 }, beard: 'full', extra: 'band' },
 };
 
 const lumOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
