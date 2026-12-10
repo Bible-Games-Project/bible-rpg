@@ -1,0 +1,557 @@
+{
+ "abram": {
+  "file": "assets/abraham/faces/abram.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/abram-mouth-0.png",
+    "x": 39,
+    "y": 47,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/abram-mouth-1.png",
+    "x": 39,
+    "y": 47,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/abram-eyes-0.png",
+    "x": 33,
+    "y": 30,
+    "w": 30,
+    "h": 6
+   },
+   {
+    "file": "assets/abraham/faces/abram-eyes-1.png",
+    "x": 33,
+    "y": 30,
+    "w": 30,
+    "h": 6
+   }
+  ]
+ },
+ "sarai": {
+  "file": "assets/abraham/faces/sarai.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/sarai-mouth-0.png",
+    "x": 43,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/abraham/faces/sarai-mouth-1.png",
+    "x": 43,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/sarai-eyes-0.png",
+    "x": 37,
+    "y": 31,
+    "w": 26,
+    "h": 7
+   },
+   {
+    "file": "assets/abraham/faces/sarai-eyes-1.png",
+    "x": 37,
+    "y": 31,
+    "w": 26,
+    "h": 7
+   }
+  ]
+ },
+ "lot": {
+  "file": "assets/abraham/faces/lot.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/lot-mouth-0.png",
+    "x": 37,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/lot-mouth-1.png",
+    "x": 37,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/lot-eyes-0.png",
+    "x": 30,
+    "y": 30,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/abraham/faces/lot-eyes-1.png",
+    "x": 30,
+    "y": 30,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ },
+ "pharaoh": {
+  "file": "assets/abraham/faces/pharaoh.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/pharaoh-mouth-0.png",
+    "x": 36,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/pharaoh-mouth-1.png",
+    "x": 36,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/pharaoh-eyes-0.png",
+    "x": 29,
+    "y": 30,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/pharaoh-eyes-1.png",
+    "x": 29,
+    "y": 30,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "prince": {
+  "file": "assets/abraham/faces/prince.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/prince-mouth-0.png",
+    "x": 39,
+    "y": 46,
+    "w": 16,
+    "h": 15
+   },
+   {
+    "file": "assets/abraham/faces/prince-mouth-1.png",
+    "x": 39,
+    "y": 46,
+    "w": 16,
+    "h": 15
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/prince-eyes-0.png",
+    "x": 33,
+    "y": 27,
+    "w": 30,
+    "h": 6
+   },
+   {
+    "file": "assets/abraham/faces/prince-eyes-1.png",
+    "x": 33,
+    "y": 27,
+    "w": 30,
+    "h": 6
+   }
+  ]
+ },
+ "guard": {
+  "file": "assets/abraham/faces/guard.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/guard-mouth-0.png",
+    "x": 40,
+    "y": 46,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/abraham/faces/guard-mouth-1.png",
+    "x": 40,
+    "y": 46,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/guard-eyes-0.png",
+    "x": 33,
+    "y": 27,
+    "w": 30,
+    "h": 6
+   },
+   {
+    "file": "assets/abraham/faces/guard-eyes-1.png",
+    "x": 33,
+    "y": 27,
+    "w": 30,
+    "h": 6
+   }
+  ]
+ },
+ "egyptian-woman": {
+  "file": "assets/abraham/faces/egyptian-woman.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/egyptian-woman-mouth-0.png",
+    "x": 39,
+    "y": 46,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/egyptian-woman-mouth-1.png",
+    "x": 39,
+    "y": 46,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/egyptian-woman-eyes-0.png",
+    "x": 33,
+    "y": 27,
+    "w": 29,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/egyptian-woman-eyes-1.png",
+    "x": 33,
+    "y": 27,
+    "w": 29,
+    "h": 8
+   }
+  ]
+ },
+ "melchizedek": {
+  "file": "assets/abraham/faces/melchizedek.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/melchizedek-mouth-0.png",
+    "x": 35,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/melchizedek-mouth-1.png",
+    "x": 35,
+    "y": 45,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/melchizedek-eyes-0.png",
+    "x": 32,
+    "y": 27,
+    "w": 27,
+    "h": 6
+   },
+   {
+    "file": "assets/abraham/faces/melchizedek-eyes-1.png",
+    "x": 32,
+    "y": 27,
+    "w": 27,
+    "h": 6
+   }
+  ]
+ },
+ "herdsman-a": {
+  "file": "assets/abraham/faces/herdsman-a.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/herdsman-a-mouth-0.png",
+    "x": 42,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/herdsman-a-mouth-1.png",
+    "x": 42,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/herdsman-a-eyes-0.png",
+    "x": 34,
+    "y": 31,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/herdsman-a-eyes-1.png",
+    "x": 34,
+    "y": 31,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "herdsman-b": {
+  "file": "assets/abraham/faces/herdsman-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/herdsman-b-mouth-0.png",
+    "x": 40,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/herdsman-b-mouth-1.png",
+    "x": 40,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/herdsman-b-eyes-0.png",
+    "x": 34,
+    "y": 31,
+    "w": 29,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/herdsman-b-eyes-1.png",
+    "x": 34,
+    "y": 31,
+    "w": 29,
+    "h": 8
+   }
+  ]
+ },
+ "fugitive": {
+  "file": "assets/abraham/faces/fugitive.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/fugitive-mouth-0.png",
+    "x": 38,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/fugitive-mouth-1.png",
+    "x": 38,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/fugitive-eyes-0.png",
+    "x": 33,
+    "y": 32,
+    "w": 29,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/fugitive-eyes-1.png",
+    "x": 33,
+    "y": 32,
+    "w": 29,
+    "h": 8
+   }
+  ]
+ },
+ "eliezer": {
+  "file": "assets/abraham/faces/eliezer.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/eliezer-mouth-0.png",
+    "x": 38,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/eliezer-mouth-1.png",
+    "x": 38,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/eliezer-eyes-0.png",
+    "x": 32,
+    "y": 31,
+    "w": 29,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/eliezer-eyes-1.png",
+    "x": 32,
+    "y": 31,
+    "w": 29,
+    "h": 8
+   }
+  ]
+ },
+ "servant": {
+  "file": "assets/abraham/faces/servant.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/servant-mouth-0.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/abraham/faces/servant-mouth-1.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/servant-eyes-0.png",
+    "x": 32,
+    "y": 32,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/abraham/faces/servant-eyes-1.png",
+    "x": 32,
+    "y": 32,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "sodom-king": {
+  "file": "assets/abraham/faces/sodom-king.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/sodom-king-mouth-0.png",
+    "x": 40,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/sodom-king-mouth-1.png",
+    "x": 40,
+    "y": 53,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/sodom-king-eyes-0.png",
+    "x": 33,
+    "y": 35,
+    "w": 29,
+    "h": 7
+   },
+   {
+    "file": "assets/abraham/faces/sodom-king-eyes-1.png",
+    "x": 33,
+    "y": 35,
+    "w": 29,
+    "h": 7
+   }
+  ]
+ },
+ "soldier": {
+  "file": "assets/abraham/faces/soldier.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/abraham/faces/soldier-mouth-0.png",
+    "x": 39,
+    "y": 55,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/abraham/faces/soldier-mouth-1.png",
+    "x": 39,
+    "y": 55,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/abraham/faces/soldier-eyes-0.png",
+    "x": 33,
+    "y": 38,
+    "w": 28,
+    "h": 7
+   },
+   {
+    "file": "assets/abraham/faces/soldier-eyes-1.png",
+    "x": 33,
+    "y": 38,
+    "w": 28,
+    "h": 7
+   }
+  ]
+ }
+}
