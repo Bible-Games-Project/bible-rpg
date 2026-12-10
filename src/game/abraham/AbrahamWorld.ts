@@ -364,6 +364,12 @@ export class AbrahamWorld {
     return img;
   }
 
+  /** An animated sprite standing at its base point (a vulture, the torch), no shadow. */
+  sprite(key: string, x: number, y: number, depth = y): Phaser.GameObjects.Sprite {
+    const a = MANIFEST.sprites[key];
+    return sized(this.scene.add.sprite(x, y, key).setOrigin(a ? a.anchorX / a.frameWidth : 0.5, a ? (a.anchorY + 1) / a.frameHeight : 1).setDepth(depth));
+  }
+
   /** A house or tent blocks all of its drawing but the top of its roof. */
   private building(img: Phaser.GameObjects.Image, roof = 0.15): Phaser.GameObjects.Rectangle {
     const b = img.getBounds();

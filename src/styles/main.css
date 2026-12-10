@@ -3093,3 +3093,80 @@ select:focus-visible {
 #ui:has(.brick-stack) .touch-controls {
   visibility: hidden;
 }
+
+/* The Abram chapter's overlays (src/ui/AbramGames.ts): the map, the sister game, a choice */
+.abram-game {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  background: #1a140c;
+  opacity: 0;
+  transition: opacity 0.4s;
+  touch-action: none;
+  user-select: none;
+}
+
+.abram-game.in {
+  opacity: 1;
+}
+
+.abram-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+
+#ui:has(.abram-game) .touch-controls {
+  visibility: hidden;
+}
+
+.abram-choice {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 43;
+  width: min(calc(360px * var(--ui-scale)), calc(100% - 32px));
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.abram-choice.in {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.abram-choice-q {
+  text-align: center;
+  font-weight: bold;
+  color: var(--g-100);
+  font-size: var(--fs-m);
+}
+
+.abram-choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.abram-choice-btn.sel {
+  outline: 2px solid var(--gold);
+}
+
+.abram-choice-key {
+  min-width: 1.4em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--gold);
+  text-align: center;
+}
