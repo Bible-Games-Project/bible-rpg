@@ -1,0 +1,507 @@
+{
+  "chapter": {
+    "title": "Abram",
+    "reference": "Genesis 12–15"
+  },
+  "missions": {
+    "m01": {
+      "title": "Get Thee Out",
+      "desc": "The LORD calls Abram to a land He will show him.",
+      "steps": {
+        "hill": "Go up the hill by Bethel",
+        "stones": "Gather stones for an altar ({n}/{total})",
+        "altar": "Build the altar",
+        "walk": "Call upon the name of the LORD"
+      }
+    },
+    "m02": {
+      "title": "Down to Egypt",
+      "desc": "A famine drives Abram into Egypt.",
+      "steps": {
+        "city": "Walk into Egypt"
+      }
+    },
+    "m03": {
+      "title": "My Sister",
+      "desc": "Pharaoh's princes see Sarai.",
+      "steps": {}
+    },
+    "m04": {
+      "title": "Great Plagues",
+      "desc": "The LORD plagues Pharaoh's house because of Sarai.",
+      "steps": {
+        "wait": "Pharaoh's gifts…",
+        "pharaoh": "Go to Pharaoh",
+        "follow": "Follow Pharaoh's men out of Egypt"
+      }
+    },
+    "m05": {
+      "title": "Lot Chooses",
+      "desc": "The land cannot bear them both.",
+      "steps": {
+        "strife": "Hear the herdsmen",
+        "lot": "Talk to Lot",
+        "walk": "Walk to the oaks of Mamre",
+        "altar": "Build an altar at Mamre"
+      }
+    },
+    "m06": {
+      "title": "Three Hundred and Eighteen",
+      "desc": "Lot is taken captive. Abram goes after him.",
+      "steps": {
+        "rout": "Scatter the camp in the dark ({n}/{total})",
+        "free": "Free Lot",
+        "melchizedek": "Meet Melchizedek, king of Salem",
+        "tithe": "Give him a tenth of all",
+        "king": "Answer the king of Sodom"
+      }
+    },
+    "m07": {
+      "title": "Tell the Stars",
+      "desc": "Fear not, Abram: I am thy shield.",
+      "steps": {
+        "stars": "Catch the stars ({n}/{total})"
+      }
+    },
+    "m08": {
+      "title": "Between the Pieces",
+      "desc": "The LORD makes a covenant with Abram.",
+      "steps": {
+        "catch": "Catch the animals ({n}/{total})",
+        "bring": "Bring them to the place",
+        "vultures": "Drive off the birds ({n}/{total})"
+      }
+    }
+  },
+  "scripture": {
+    "call": {
+      "text": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee.",
+      "ref": "Genesis 12:1"
+    },
+    "altar": {
+      "text": "And there he builded an altar unto the LORD, and called upon the name of the LORD.",
+      "ref": "Genesis 12:8"
+    },
+    "famine": {
+      "text": "And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land.",
+      "ref": "Genesis 12:10"
+    },
+    "sojourn": {
+      "text": "And Abram went down into Egypt to sojourn there.",
+      "ref": "Genesis 12:10"
+    },
+    "beheld": {
+      "text": "The Egyptians beheld the woman that she was very fair.",
+      "ref": "Genesis 12:14"
+    },
+    "commended": {
+      "text": "The princes also of Pharaoh saw her, and commended her before Pharaoh: and the woman was taken into Pharaoh's house.",
+      "ref": "Genesis 12:15"
+    },
+    "gifts": {
+      "text": "And he entreated Abram well for her sake: and he had sheep, and oxen, and he asses, and menservants, and maidservants, and she asses, and camels.",
+      "ref": "Genesis 12:16"
+    },
+    "plagues": {
+      "text": "And the LORD plagued Pharaoh and his house with great plagues because of Sarai Abram's wife.",
+      "ref": "Genesis 12:17"
+    },
+    "sent": {
+      "text": "And Pharaoh commanded his men concerning him: and they sent him away, and his wife, and all that he had.",
+      "ref": "Genesis 12:20"
+    },
+    "rich": {
+      "text": "And Abram was very rich in cattle, in silver, and in gold.",
+      "ref": "Genesis 13:2"
+    },
+    "strife": {
+      "text": "And the land was not able to bear them, that they might dwell together: for their substance was great.",
+      "ref": "Genesis 13:6"
+    },
+    "jordan": {
+      "text": "And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, even as the garden of the LORD.",
+      "ref": "Genesis 13:10"
+    },
+    "parted": {
+      "text": "And they separated themselves the one from the other.",
+      "ref": "Genesis 13:11"
+    },
+    "mamre": {
+      "text": "Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD.",
+      "ref": "Genesis 13:18"
+    },
+    "armed": {
+      "text": "And when Abram heard that his brother was taken captive, he armed his trained servants, born in his own house, three hundred and eighteen.",
+      "ref": "Genesis 14:14"
+    },
+    "night": {
+      "text": "And he divided himself against them, he and his servants, by night, and smote them.",
+      "ref": "Genesis 14:15"
+    },
+    "melchizedek": {
+      "text": "And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God.",
+      "ref": "Genesis 14:18"
+    },
+    "tithes": {
+      "text": "And he gave him tithes of all.",
+      "ref": "Genesis 14:20"
+    },
+    "believed": {
+      "text": "And he believed in the LORD; and he counted it to him for righteousness.",
+      "ref": "Genesis 15:6"
+    },
+    "divided": {
+      "text": "And he took unto him all these, and divided them in the midst, and laid each piece one against another: but the birds divided he not.",
+      "ref": "Genesis 15:10"
+    },
+    "sleep": {
+      "text": "And when the sun was going down, a deep sleep fell upon Abram; and, lo, an horror of great darkness fell upon him.",
+      "ref": "Genesis 15:12"
+    },
+    "furnace": {
+      "text": "Behold a smoking furnace, and a burning lamp that passed between those pieces.",
+      "ref": "Genesis 15:17"
+    },
+    "covenant": {
+      "text": "In the same day the LORD made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt unto the great river, the river Euphrates.",
+      "ref": "Genesis 15:18"
+    }
+  },
+  "dialogue": {
+    "intro": [
+      {
+        "s": "narrator",
+        "t": "Abram, of the line of Shem son of Noah, lived in Haran with Sarai his wife and Lot, his brother's son."
+      }
+    ],
+    "promise": [
+      {
+        "s": "god",
+        "t": "Unto thy seed will I give this land.",
+        "ref": "Genesis 12:7"
+      }
+    ],
+    "go-down": [
+      {
+        "s": "sarai",
+        "t": "There is no bread left in the land."
+      },
+      {
+        "s": "abram",
+        "t": "Then we go down to Egypt, until the famine passes.",
+        "ref": "Genesis 12:10"
+      }
+    ],
+    "fair": [
+      {
+        "s": "abram",
+        "t": "Sarai, you are a fair woman to look upon.",
+        "ref": "Genesis 12:11"
+      },
+      {
+        "s": "abram",
+        "t": "When the Egyptians see you, they will kill me and keep you alive.",
+        "ref": "Genesis 12:12"
+      },
+      {
+        "s": "abram",
+        "t": "Say you are my sister, so it goes well with me.",
+        "ref": "Genesis 12:13"
+      },
+      {
+        "s": "sarai",
+        "t": "…As you say."
+      }
+    ],
+    "who-is-she": [
+      {
+        "s": "prince",
+        "t": "Stranger! Who is this woman with you?"
+      }
+    ],
+    "afraid": [
+      {
+        "s": "abram",
+        "t": "(If I say \"wife\", they will kill me and keep her.)",
+        "ref": "Genesis 12:12"
+      }
+    ],
+    "sister": [
+      {
+        "s": "abram",
+        "t": "She is my sister."
+      }
+    ],
+    "commend": [
+      {
+        "s": "prince",
+        "t": "Your sister? Pharaoh must see her!"
+      }
+    ],
+    "pharaoh-asks": [
+      {
+        "s": "pharaoh",
+        "t": "So this is the woman my princes praise."
+      },
+      {
+        "s": "pharaoh",
+        "t": "And you, shepherd. She is your sister?"
+      },
+      {
+        "s": "abram",
+        "t": "M-my sister, O Pharaoh."
+      }
+    ],
+    "taken": [
+      {
+        "s": "pharaoh",
+        "t": "Then she comes into my house."
+      },
+      {
+        "s": "sarai",
+        "t": "Abram…"
+      }
+    ],
+    "rebuke": [
+      {
+        "s": "pharaoh",
+        "t": "What is this that you have done to me? Why did you not tell me she was your wife?",
+        "ref": "Genesis 12:18"
+      },
+      {
+        "s": "pharaoh",
+        "t": "Why did you say, She is my sister? Now behold your wife: take her, and go your way.",
+        "ref": "Genesis 12:19"
+      }
+    ],
+    "together": [
+      {
+        "s": "sarai",
+        "t": "You came for me."
+      },
+      {
+        "s": "abram",
+        "t": "The LORD did. Come, let us go."
+      }
+    ],
+    "border": [
+      {
+        "s": "guard",
+        "t": "Here Egypt ends. Go, and do not come back."
+      },
+      {
+        "s": "lot",
+        "t": "Uncle, look at all these flocks!"
+      }
+    ],
+    "herdsman-a": [
+      {
+        "s": "herdsman-a",
+        "t": "This well is Lot's! Your sheep drink it dry!",
+        "ref": "Genesis 13:7"
+      }
+    ],
+    "herdsman-b": [
+      {
+        "s": "herdsman-b",
+        "t": "There is no grass left for Abram's flocks, master!",
+        "ref": "Genesis 13:7"
+      }
+    ],
+    "separate": [
+      {
+        "s": "abram",
+        "t": "Let there be no strife between me and you, for we are brethren.",
+        "ref": "Genesis 13:8"
+      },
+      {
+        "s": "abram",
+        "t": "Is not the whole land before you? Take the left, and I go right. Or take the right, and I go left.",
+        "ref": "Genesis 13:9"
+      }
+    ],
+    "lot-chooses": [
+      {
+        "s": "lot",
+        "t": "I choose the plain of Jordan. Toward Sodom.",
+        "ref": "Genesis 13:11–12"
+      }
+    ],
+    "lift-eyes": [
+      {
+        "s": "god",
+        "t": "Lift up now thine eyes: all the land which thou seest, to thee will I give it, and to thy seed for ever.",
+        "ref": "Genesis 13:14–15"
+      },
+      {
+        "s": "god",
+        "t": "And I will make thy seed as the dust of the earth.",
+        "ref": "Genesis 13:16"
+      },
+      {
+        "s": "god",
+        "t": "Arise, walk through the land; for I will give it unto thee.",
+        "ref": "Genesis 13:17"
+      }
+    ],
+    "escaped": [
+      {
+        "s": "fugitive",
+        "t": "Abram! The kings came against Sodom!",
+        "ref": "Genesis 14:11"
+      },
+      {
+        "s": "fugitive",
+        "t": "They took all the goods, and Lot too. They go north, to Dan!",
+        "ref": "Genesis 14:12–14"
+      },
+      {
+        "s": "abram",
+        "t": "Arm the men of my house. We go after them."
+      }
+    ],
+    "freed": [
+      {
+        "s": "lot",
+        "t": "Uncle Abram! You came all this way for me?"
+      },
+      {
+        "s": "abram",
+        "t": "You are my brother. Come home.",
+        "ref": "Genesis 14:16"
+      }
+    ],
+    "blessing": [
+      {
+        "s": "melchizedek",
+        "t": "Blessed be Abram of the most high God, possessor of heaven and earth.",
+        "ref": "Genesis 14:19"
+      },
+      {
+        "s": "melchizedek",
+        "t": "And blessed be the most high God, which hath delivered thine enemies into thy hand.",
+        "ref": "Genesis 14:20"
+      }
+    ],
+    "sodom": [
+      {
+        "s": "sodom-king",
+        "t": "Give me the persons, and take the goods for yourself.",
+        "ref": "Genesis 14:21"
+      },
+      {
+        "s": "abram",
+        "t": "I will not take from a thread even to a shoelatchet, lest you should say, I have made Abram rich.",
+        "ref": "Genesis 14:23"
+      }
+    ],
+    "shield": [
+      {
+        "s": "god",
+        "t": "Fear not, Abram: I am thy shield, and thy exceeding great reward.",
+        "ref": "Genesis 15:1"
+      },
+      {
+        "s": "abram",
+        "t": "Lord GOD, what will you give me? I go childless.",
+        "ref": "Genesis 15:2"
+      },
+      {
+        "s": "god",
+        "t": "He that shall come forth out of thine own bowels shall be thine heir.",
+        "ref": "Genesis 15:4"
+      }
+    ],
+    "count": [
+      {
+        "s": "god",
+        "t": "Look now toward heaven, and tell the stars, if thou be able to number them.",
+        "ref": "Genesis 15:5"
+      },
+      {
+        "s": "god",
+        "t": "So shall thy seed be.",
+        "ref": "Genesis 15:5"
+      }
+    ],
+    "take-me": [
+      {
+        "s": "god",
+        "t": "I am the LORD that brought thee out of Ur of the Chaldees, to give thee this land.",
+        "ref": "Genesis 15:7"
+      },
+      {
+        "s": "abram",
+        "t": "Lord GOD, whereby shall I know that I shall inherit it?",
+        "ref": "Genesis 15:8"
+      },
+      {
+        "s": "god",
+        "t": "Take me an heifer, a she goat, a ram, a turtledove, and a young pigeon.",
+        "ref": "Genesis 15:9"
+      }
+    ],
+    "prophecy": [
+      {
+        "s": "god",
+        "t": "Thy seed shall be a stranger in a land that is not theirs, and shall serve them; and afterward shall they come out with great substance.",
+        "ref": "Genesis 15:13–14"
+      },
+      {
+        "s": "god",
+        "t": "And thou shalt go to thy fathers in peace; in the fourth generation they shall come hither again.",
+        "ref": "Genesis 15:15–16"
+      }
+    ]
+  },
+  "npc": {
+    "egyptian-woman": [
+      "You are not from here, are you? Everyone is talking about your sister.",
+      "In Egypt the river feeds us, even when the sky does not."
+    ],
+    "sarai": [
+      "The LORD has been good to us, Abram.",
+      "So many stars… and still no child in our tent."
+    ],
+    "eliezer": [
+      "The flocks are well, master.",
+      "I am Eliezer of Damascus, steward of your house."
+    ]
+  },
+  "items": {
+    "stone": "Stone"
+  },
+  "prompts": {
+    "altar": "Build the altar",
+    "free": "Free Lot",
+    "tithe": "Give a tenth"
+  },
+  "toasts": {
+    "armed": "318 men of his house",
+    "stars": "So shall thy seed be!"
+  },
+  "choice": {
+    "who": "What does Abram say?",
+    "sister": "She is my sister.",
+    "wife": "She is my wife."
+  },
+  "map": {
+    "sea": "The Great Sea",
+    "egypt": "Egypt",
+    "canaan": "Canaan",
+    "haran": "Haran"
+  },
+  "disguise": {
+    "title": "My Sister",
+    "help": "Hide every sign of husband and wife before the prince looks: ← ↑ → ↓",
+    "helpTouch": "Tap every sign of husband and wife before the prince looks",
+    "suspicion": "Suspicion",
+    "caught": "He suspects! Again…",
+    "won": "They believe it!"
+  },
+  "complete": {
+    "chapter": "Abram",
+    "body": "Abram left his land at the word of the LORD. He believed God, and the LORD made a covenant with him: his seed would be as the stars of heaven.",
+    "next": "Next on the path: Lot."
+  }
+}

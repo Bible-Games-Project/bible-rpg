@@ -33,7 +33,7 @@ export const CHAPTERS: ChapterDef[] = [
   { id: 'cain-abel', testament: 'ot', reference: 'Genesis 4', playable: true, pos: { x: 430, y: 492 } },
   { id: 'noah', testament: 'ot', reference: 'Genesis 6–9', playable: true, pos: { x: 595, y: 392 } },
   { id: 'babel', testament: 'ot', reference: 'Genesis 11', playable: true, pos: { x: 760, y: 382 } },
-  { id: 'abraham', testament: 'ot', reference: 'Genesis 12–15', playable: false, pos: { x: 880, y: 462 } },
+  { id: 'abraham', testament: 'ot', reference: 'Genesis 12–15', playable: true, pos: { x: 880, y: 462 } },
   { id: 'lot', testament: 'ot', reference: 'Genesis 18–19', playable: false, pos: { x: 1110, y: 392 } },
   { id: 'isaac', testament: 'ot', reference: 'Genesis 24', playable: false, pos: { x: 1238, y: 458 } },
   { id: 'jacob', testament: 'ot', reference: 'Genesis 27–33', playable: false, pos: { x: 1525, y: 445 } },

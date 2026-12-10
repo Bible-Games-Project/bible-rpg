@@ -65,6 +65,9 @@ class SaveStore {
       // Babel opens by finishing Noah, the same way.
       if (!this.data.chapters.noah?.completed) this.data.unlocked = this.data.unlocked.filter((id) => id !== 'babel');
       else if (!this.data.unlocked.includes('babel')) this.data.unlocked.push('babel');
+      // Abram opens by finishing Babel.
+      if (!this.data.chapters.babel?.completed) this.data.unlocked = this.data.unlocked.filter((id) => id !== 'abraham');
+      else if (!this.data.unlocked.includes('abraham')) this.data.unlocked.push('abraham');
     } else {
       // Keep the unreadable save aside instead of silently erasing it.
       storage.write(`${KEY}.unreadable-${Date.now()}`, raw);

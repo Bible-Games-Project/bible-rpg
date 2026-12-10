@@ -8,9 +8,10 @@ import { EDEN_MISSION_IDS } from '../data/eden/missionOrder';
 import { CAIN_MISSION_IDS } from '../data/cain/missionOrder';
 import { NOAH_MISSION_IDS } from '../data/noah/missionOrder';
 import { BABEL_MISSION_IDS } from '../data/babel/missionOrder';
+import { ABRAHAM_MISSION_IDS } from '../data/abraham/missionOrder';
 
 /** How many missions each playable chapter has. */
-const MISSION_COUNT: Record<string, number> = { eden: EDEN_MISSION_IDS.length, 'cain-abel': CAIN_MISSION_IDS.length, noah: NOAH_MISSION_IDS.length, babel: BABEL_MISSION_IDS.length };
+const MISSION_COUNT: Record<string, number> = { eden: EDEN_MISSION_IDS.length, 'cain-abel': CAIN_MISSION_IDS.length, noah: NOAH_MISSION_IDS.length, babel: BABEL_MISSION_IDS.length, abraham: ABRAHAM_MISSION_IDS.length };
 import { h, arrowNav } from './dom';
 import { wireButtonSounds, confirmDialog } from './overlays';
 
