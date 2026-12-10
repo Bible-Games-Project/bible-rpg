@@ -259,12 +259,15 @@ const MISSIONS: AbrahamMission[] = [
       sarai.face(w.abram);
       w.abram.face(sarai);
       await w.say('fair');
+      // Sarai and Lot keep at his heels into the city
+      w.follow([sarai, w.cast.lot].filter((a) => a.visible));
       w.cutscene(false);
       const prince = w.cast.prince;
       w.objective(step('m02', 'city'), prince);
       await w.until(() => w.near([prince.x, prince.y], 150));
       w.cutscene(true);
-      prince.face(w.abram);
+      w.follow([]);
+      prince.face(sarai);
       prince.emote('exclaim');
       await w.say('who-is-she');
       // what does Abram say? (12:13)
@@ -791,6 +794,8 @@ const MISSIONS: AbrahamMission[] = [
       await w.nightTo(0.6, 2000);
       await w.scripture('sleep');
       await w.nightTo(0.97, 1600);
+      // asleep to one side, clear of the way between the pieces
+      w.show(w.abram, [POINTS.covenant[0] - 130, POINTS.covenant[1] + 20], 'right');
       await w.say('prophecy');
       // the smoking furnace and the burning lamp pass between the pieces (15:17)
       w.setTime('dusk', 0.97);

@@ -709,7 +709,7 @@ export class AbrahamScene extends Phaser.Scene {
     const top = cam.scrollY + (cam.height - H * NIGHT_RES) / 2;
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = `rgba(10,16,48,${Math.min(0.92, this.nightLevel * 0.82)})`;
+    ctx.fillStyle = `rgba(10,16,48,${Math.min(0.92, this.nightLevel * 0.88)})`;
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'destination-out';
     const cut = (x: number, y: number, r: number, a = 1) => {
