@@ -8,6 +8,17 @@ Repository: `Bible-Games-Project/bible-rpg`, branch `main`. All the paths
 below are inside it. The finished videos can be watched at
 `https://bgp-bible-rpg.pages.dev/shorts/<id>.mp4`.
 
+## 0. The format since December 2026 (overrides 1–3 and 6 where they differ)
+
+The maintainer approved this with noah-raven, and every new short follows it:
+
+- **Hook:** a curiosity gap that does not give the answer away, e.g. `"hook": "Noah's FIRST bird wasn't the dove"` with `"kicker": ""` (no written "Did you know?"). It is also the thumbnail. The voice still opens with "Did you know…".
+- **Topics:** curious, not easy and not well known, and never a fact an earlier short already used.
+- **The narrator** is on screen only during the hook.
+- **The closing question** (`ask`, the last sentence of the narration) is spoken and shown in a box from the scene's `askAt`, over gameplay about the question, with no narrator. Minigames may be staged frame by frame (see noah-raven.js).
+- **Length:** about 15–19 s, then a ~3 s end card with ONE call to action.
+- **The end card:** the short's `cta` from `channel.json` `ctas`, taken in turn: wishlist → discord → donate → pray → games. Each has its own picture, made by `tools/shorts/endcards.mjs`, and its button position (`top`). `tools/shorts/cta-preview.mjs` draws them all into public/shorts/cta-preview.jpg. The post texts and links follow the cta.
+
 ## 1. The format
 
 - Vertical 1080×1920 at 30 fps, about **20 seconds** long (20–22 s).
