@@ -861,6 +861,8 @@ export function openFloodFlight(opts: FlightOptions): Promise<void> {
       window.setTimeout(() => el.remove(), 450);
     };
 
+    // read-only, for the shorts' recorder (tools/shorts/scenes/noah-raven.js), which steers the bird
+    (el as HTMLElement & { peek?: () => object }).peek = () => ({ bx, by, vy, state, gates, gap: T.gap, length: T.length, flap, close });
     opts.cancel?.(close);
     const unregister = minigameOpened(close);
     ready();

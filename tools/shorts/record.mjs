@@ -139,6 +139,12 @@ const length = await page.evaluate(
     // a scene with `askAt` asks the closing question over the game; else (the first test) the end card asks it
     SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: cta.sub, endCall: cta.screen, endAsk: scene.askAt == null ? short.ask : null, endAskSub: 'Tell us in the comments!', askSub: 'Tell us in the comments!', narr }, words);
     scene.setup(S, X);
+    // a mission's own timers still pending (noah.m05's line at 0.7 s) throw an
+    // empty error once its runner is stopped: they do nothing in a short
+    for (const e of [...S.time._active, ...S.time._pendingInsertion]) {
+      const cb = e.callback;
+      if (cb) e.callback = function (...a) { try { return cb.apply(this, a); } catch (err) { if (err?.message) throw err; } };
+    }
     window.BASE = S.cameras.main.zoom;
     // tweens (walks, appear, fades) keep their own real-time clock: make each
     // recorded frame advance them by exactly one frame, like the rest of the game
