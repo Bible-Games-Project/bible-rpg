@@ -43,7 +43,7 @@
       S.abram.sprite.setAngle(on ? -90 : 0);
     };
     X.sleep(true);
-    S.setTime('dusk', 0.72);
+    S.setTime('dusk', 0.45);
     // the fire pot and the torch (15:17), waiting above the pieces, unseen
     X.px = 2440;
     X.pot = S.world.place('abram-firepot', X.px - 14, 1560).setAlpha(0);
@@ -84,15 +84,16 @@
     }
   },
   camera: [
-    [0, 2410, 1640, 1.25],
-    [4.6, 2420, 1660, 1.3],
+    [0, 2380, 1720, 1.7],
+    [4.6, 2390, 1715, 1.75],
     [4.6, 2380, 1660, 1.6, 'cut'],
     [7.2, 2360, 1670, 1.7],
     [9.4, 2340, 1680, 1.75],
     [9.4, 2440, 1600, 1.6, 'cut'],
     [15.1, 2440, 1700, 1.6],
-    [15.1, 2410, 1660, 1.35, 'cut'],
-    [20.8, 2410, 1680, 1.3],
+    [15.1, 2420, 1760, 1.6, 'cut'],
+    [18.0, 2420, 1830, 1.65],
+    [20.8, 2420, 1830, 1.65],
   ],
   cues: [
     // by day: Abram among the animals he has cut in two (15:10)
@@ -103,7 +104,7 @@
     [7.6, (S) => S.setTime('dusk', S.nightLevel)],
     [8.1, (S, X) => { X.sleep(true); SHORT.labels[0].d.remove(); }],
     [9.6, (S, X) => { SHORT.label(X.at(X.pot, 46), 'Fire pot', 10.9); SHORT.label(X.at(X.torch, 70), 'Torch', 12.4); }],
-    [15.1, () => SHORT.labels.forEach((l) => l.d.remove())],
+    [13.9, () => SHORT.labels.forEach((l) => l.d.remove())],
     [17.3, (S, X) => S.fx('holy', [X.px, 1890])],
   ],
 })
