@@ -23,6 +23,9 @@
   #short-root .end.high{justify-content:flex-start;background:var(--bg) center/cover}
   #short-root .end.high .s{position:absolute;left:0;right:0;top:59.5%;margin:0;font-size:24px;text-shadow:0 3px 0 #1a1208,0 0 10px rgba(0,0,0,.8)}
   #short-root .end.high .c{position:absolute;left:50%;top:64%;margin:0;font-size:24px;white-space:nowrap}
+  #short-root .askq{position:absolute;left:6%;right:6%;top:11%;text-align:center;padding:18px 16px 18px;background:rgba(22,16,8,.86);border:3px solid #e8c467;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+  #short-root .askq b{display:block;font-size:38px;line-height:1.12;font-weight:700}
+  #short-root .askq small{display:block;font-size:24px;color:#ffd84a;margin-top:12px}
   #short-root .end .q{position:absolute;left:6%;right:6%;top:8%;padding:18px 16px 18px;background:rgba(22,16,8,.86);border:3px solid #e8c467;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
   #short-root .end .q b{display:block;font-size:38px;line-height:1.12;font-weight:700;color:#fff}
   #short-root .end .q small{display:block;font-size:24px;color:#ffd84a;margin-top:12px}
@@ -54,8 +57,8 @@
       document.head.append(st);
       const root = document.createElement('div');
       root.id = 'short-root';
-      root.innerHTML = `<div class="hook"><small>${cfg.kicker || 'Did you know?'}</small><b>${cfg.hook || cfg.question}</b></div><div class="ref">${cfg.reference}</div><div class="cap"></div><div class="labels"></div>
-        <div class="end${cfg.endAsk ? ' high' : ''}" style="--bg:url('${cfg.endBg}')">${cfg.endAsk ? `<div class="q"><b>${cfg.endAsk}</b><small>${cfg.endAskSub}</small></div>` : ''}${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}<div class="s">${cfg.endSub}</div><div class="c">${cfg.endCall}</div></div>`;
+      root.innerHTML = `<div class="hook"><small>${cfg.kicker || 'Did you know?'}</small><b>${cfg.hook || cfg.question}</b></div><div class="ref">${cfg.reference}</div><div class="cap"></div>${cfg.ask && cfg.askAt != null ? `<div class="askq"><b>${cfg.ask}</b><small>${cfg.askSub}</small></div>` : ''}<div class="labels"></div>
+        <div class="end${cfg.endAsk || cfg.askAt != null ? ' high' : ''}" style="--bg:url('${cfg.endBg}')">${cfg.endAsk ? `<div class="q"><b>${cfg.endAsk}</b><small>${cfg.endAskSub}</small></div>` : ''}${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}<div class="s">${cfg.endSub}</div><div class="c">${cfg.endCall}</div></div>`;
       if (cfg.narr) {
         const n = document.createElement('div');
         n.className = 'narr';
@@ -82,6 +85,12 @@
       const ho = ease((t - c.hookEnd) / 0.35);
       hook.style.opacity = String(hi * (1 - ho));
       this.el('.ref').style.opacity = String(ease((t - c.hookEnd - 0.2) / 0.4) * (1 - ease((t - c.endAt) / 0.4)));
+      // the closing question over the scene, while the narrator asks it
+      const aq = this.el('.askq');
+      if (aq) {
+        aq.style.opacity = String(ease((t - c.askAt) / 0.3) * (1 - ease((t - c.endAt) / 0.35)));
+        aq.style.transform = `scale(${0.7 + 0.3 * pop((t - c.askAt) / 0.45)})`;
+      }
       // captions
       let html = '';
       for (let i = 0; i < this.groups.length; i++) {
@@ -96,6 +105,7 @@
       }
       if (t < c.hookEnd) html = ''; // the hook says it
       if (c.endAsk && t >= c.endAt - 0.1) html = ''; // the end card writes the question
+      if (c.askAt != null && t >= c.askAt - 0.05) html = ''; // the question box writes it
       if (html !== this.cap) this.el('.cap').innerHTML = this.cap = html;
       // name labels over who they belong to
       const cam = S.cameras.main;
@@ -135,9 +145,9 @@
       const end = this.el('.end');
       end.style.opacity = String(e);
       const zoom = (1.08 - 0.08 * ease((t - c.endAt) / 2.5)) * 100;
-      end.style.backgroundSize = c.endAsk ? `auto ${zoom}%` : `100% 100%, auto ${zoom}%`;
-      const call = `scale(${0.6 + 0.4 * pop((t - c.endAt - (c.endAsk ? 1.2 : 0.4)) / 0.5)})`;
-      end.querySelector('.c').style.transform = c.endAsk ? `translateX(-50%) ${call}` : call;
+      end.style.backgroundSize = c.endAsk || c.askAt != null ? `auto ${zoom}%` : `100% 100%, auto ${zoom}%`;
+      const call = `scale(${0.6 + 0.4 * pop((t - c.endAt - (c.endAsk ? 1.2 : c.askAt != null ? 0.3 : 0.4)) / 0.5)})`;
+      end.querySelector('.c').style.transform = c.endAsk || c.askAt != null ? `translateX(-50%) ${call}` : call;
       const q = end.querySelector('.q');
       if (q) q.style.transform = `scale(${0.6 + 0.4 * pop((t - c.endAt - 0.2) / 0.5)})`;
       this.el('.labels').style.opacity = String(1 - e);

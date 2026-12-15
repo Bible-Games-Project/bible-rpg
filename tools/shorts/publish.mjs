@@ -48,7 +48,10 @@ function texts(short) {
   const story = STORIES[short.id.split('-')[0]] ?? { tag: 'AdamAndEve', words: ['Adam and Eve', 'Garden of Eden'] };
   // the closing question, asked in the text too, to invite comments (the maintainer, Dec 2026)
   const ask = short.ask ? `${short.ask} Tell us in the comments 👇\n` : '';
-  const wish = `🎮 ${game}: a Bible adventure game, coming soon. Add it to your wishlist!`;
+  // the call to action: the short's `cta` (channel.json `ctas`: wishlist, discord, donate, pray, games, in turn)
+  const cta = ch.ctas?.find((c) => c.id === short.cta);
+  const wish = `🎮 ${game}: a Bible adventure game, coming soon. ${cta ? cta.text : 'Add it to your wishlist!'}`;
+  const link = cta ? cta.link : ch.wishlist;
   let ytTitle = `${q} ${emoji} | Bible Story #Shorts`;
   if (len(ytTitle) > 70) ytTitle = `${q} ${emoji} #Shorts`;
   if (len(ytTitle) > 70) throw new Error(`${short.id}: the YouTube title is over 70 characters`);
@@ -59,14 +62,14 @@ function texts(short) {
   return {
     youtube: {
       title: ytTitle,
-      description: `${q} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
+      description: `${q} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}${cta?.link ? ` ${cta.link}` : ''}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
       tags: [...new Set([...ch.tags, ...story.words, ...(short.names ?? [])])],
       category: ch.categoryId,
     },
-    instagram: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, 'Link in bio.'),
-    facebook: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, ch.wishlist),
-    tiktok: social(`#BibleTok #ChristianTikTok #BibleStories #${story.tag} #DidYouKnow #EdenToHeaven`, 'Link in bio.'),
-    pinterest: { title: pinTitle, description: pinDesc, link: ch.wishlist },
+    instagram: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link && 'Link in bio.'),
+    facebook: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link),
+    tiktok: social(`#BibleTok #ChristianTikTok #BibleStories #${story.tag} #DidYouKnow #EdenToHeaven`, link && 'Link in bio.'),
+    pinterest: { title: pinTitle, description: pinDesc, link: link ?? ch.wishlist },
   };
 }
 
@@ -170,7 +173,7 @@ function uploadForm(id, t, platforms, at) {
   form.set('privacy_level', 'PUBLIC_TO_EVERYONE');
   form.set('pinterest_title', t.pinterest.title);
   form.set('pinterest_description', t.pinterest.description);
-  if (ch.wishlist) form.set('pinterest_link', ch.wishlist);
+  if (t.pinterest.link) form.set('pinterest_link', t.pinterest.link);
   if (ch.pinterestBoard) form.set('pinterest_board_id', ch.pinterestBoard);
   form.set('scheduled_date', at.toISOString());
   form.set('timezone', ch.timezone);

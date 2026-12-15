@@ -1,18 +1,19 @@
 // "Did you know Noah sent a raven before the dove?" (Genesis 8:6–11), the
 // 15-second test with a closing question (the maintainer, Dec 2026): the ark
 // afloat (mission 5), the raven out of the window and over the waters, then
-// the dove back to the window with the olive leaf; the end card asks the
-// question. The birds fly exact paths in `frame` (the game's tweens ran slow
+// the dove back to the window with the olive leaf; then the narrator comes back
+// and asks the question over the ark (the end card follows, with its CTA). The birds fly exact paths in `frame` (the game's tweens ran slow
 // in the recorder) and are drawn bigger, so they read on a phone.
 // Word times: art/shorts/noah-raven/words.json.
 ({
   mission: 'noah.m05',
   active: 'noah',
   voiceAt: 0.4,
-  narrator: [[0, 4.0]],
+  narrator: [[0, 4.0], [10.85, 15.1]],
   hookEnd: 4.0,
-  endAt: 10.9,
-  length: 16.0,
+  askAt: 10.95,
+  endAt: 15.2,
+  length: 18.0,
   chimes: [2.4, 8.3, 10.4],
   setup(S, X) {
     document.querySelector('.flood-flight')?.remove();
@@ -75,8 +76,9 @@
     [4.0, (S) => S.raven.x - 60, 870, 1.5, 'cut'],
     [7.7, (S) => S.raven.x - 60, 870, 1.5],
     [7.7, 2110, 836, 1.7, 'cut'],
-    [10.9, 2150, 836, 1.75],
-    [16.0, 2150, 836, 1.75],
+    [10.6, 2150, 836, 1.75],
+    [11.6, 2190, 822, 1.8],
+    [18.0, 2190, 822, 1.8],
   ],
   cues: [
     [4.0, (S) => { S.hide(S.dove); SHORT.labels[1].d.remove(); }],

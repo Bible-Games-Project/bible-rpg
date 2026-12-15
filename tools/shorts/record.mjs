@@ -27,6 +27,7 @@ const short = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/shorts/shorts.js
 const sceneSrc = fs.readFileSync(path.join(ROOT, `tools/shorts/scenes/${id}.js`), 'utf8');
 const words = JSON.parse(fs.readFileSync(path.join(ROOT, `art/shorts/${id}/words.json`), 'utf8'));
 const out = `/tmp/shorts/${id}/frames`;
+const CTAS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/shorts/channel.json'), 'utf8')).ctas;
 const scene0 = new Function(`return (\n${sceneSrc}\n)`)();
 
 // the narrator: his portrait layers in the short's pose (narrator.mjs) and
@@ -120,7 +121,7 @@ await page.evaluate(async (fonts) => {
 const overlay = fs.readFileSync(path.join(ROOT, 'tools/shorts/overlay.js'), 'utf8');
 await page.evaluate(overlay);
 const length = await page.evaluate(
-  (sceneSrc, short, words, narr, chapter) => {
+  (sceneSrc, short, words, narr, chapter, ctas) => {
     const S = bibleRpg.game.scene.getScene(chapter);
     window.S = S;
     S.halt();
@@ -133,7 +134,10 @@ const length = await page.evaluate(
     const scene = new Function(`return (\n${sceneSrc}\n)`)();
     window.SC = scene;
     window.X = {};
-    SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: 'A Bible adventure game · coming soon', endCall: 'Add it to your wishlist · link in bio', endAsk: short.ask, endAskSub: 'Tell us in the comments!', narr }, words);
+    // the end card's call to action: the short's `cta` (channel.json `ctas`, taken in turn), else the wishlist
+    const cta = ctas.find((c) => c.id === short.cta) ?? ctas[0];
+    // a scene with `askAt` asks the closing question over the game; else (the first test) the end card asks it
+    SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: cta.sub, endCall: cta.screen, endAsk: scene.askAt == null ? short.ask : null, endAskSub: 'Tell us in the comments!', askSub: 'Tell us in the comments!', narr }, words);
     scene.setup(S, X);
     window.BASE = S.cameras.main.zoom;
     // tweens (walks, appear, fades) keep their own real-time clock: make each
@@ -150,6 +154,7 @@ const length = await page.evaluate(
   words,
   narr,
   chapter,
+  CTAS,
 );
 // the game layer must be visible: show its ancestors again
 await page.evaluate(() => {

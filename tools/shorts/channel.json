@@ -11,5 +11,42 @@
   "facebookPage": "101337102374541",
   "pinterestBoard": "883057508124639017",
   "categoryId": "27",
-  "tags": ["Bible", "Bible stories", "Bible facts", "Bible game", "Christian game", "Genesis", "Did you know", "Sunday school", "Eden to Heaven"]
+  "tags": ["Bible", "Bible stories", "Bible facts", "Bible game", "Christian game", "Genesis", "Did you know", "Sunday school", "Eden to Heaven"],
+  "ctas": [
+    {
+      "id": "wishlist",
+      "sub": "A Bible adventure game · coming soon",
+      "screen": "Add it to your Steam wishlist · link in bio",
+      "text": "Add it to your wishlist on Steam!",
+      "link": "https://store.steampowered.com/app/5646620/Eden_to_Heaven/"
+    },
+    {
+      "id": "discord",
+      "sub": "A Bible adventure game · coming soon",
+      "screen": "Join our Discord community · link in bio",
+      "text": "Join our community on Discord!",
+      "link": "https://discord.gg/fY465r2kDx"
+    },
+    {
+      "id": "donate",
+      "sub": "We make Bible games for everyone",
+      "screen": "Help us make more · link in bio",
+      "text": "Help us make more Bible games!",
+      "link": "https://www.biblegamesproject.com/donate"
+    },
+    {
+      "id": "pray",
+      "sub": "A Bible adventure game · coming soon",
+      "screen": "Please pray for this project",
+      "text": "Please pray for this project and for everyone who plays it.",
+      "link": null
+    },
+    {
+      "id": "games",
+      "sub": "Bible games for all ages",
+      "screen": "Play our other Bible games · link in bio",
+      "text": "Play our other Bible games!",
+      "link": "https://www.biblegamesproject.com/"
+    }
+  ]
 }

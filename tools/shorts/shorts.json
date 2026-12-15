@@ -269,6 +269,7 @@
     "narration": "Did you know Noah sent a raven before the dove? It flew to and fro until the waters dried up. The dove brought back an olive leaf. Why do you think the raven didn't come back, but the dove did?",
     "ask": "Why didn't the raven come back, but the dove did?",
     "narrator": "quiet",
+    "cta": "wishlist",
     "names": ["Noah"]
   }
 ]
