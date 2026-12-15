@@ -84,7 +84,7 @@
       const hi = 1;
       const ho = ease((t - c.hookEnd) / 0.35);
       hook.style.opacity = String(hi * (1 - ho));
-      this.el('.ref').style.opacity = String(ease((t - c.hookEnd - 0.2) / 0.4) * (1 - ease((t - c.endAt) / 0.4)));
+      this.el('.ref').style.opacity = String(ease((t - c.hookEnd - 0.2) / 0.4) * (1 - ease((t - (c.askAt ?? c.endAt)) / 0.3)));
       // the closing question over the scene, while the narrator asks it
       const aq = this.el('.askq');
       if (aq) {
