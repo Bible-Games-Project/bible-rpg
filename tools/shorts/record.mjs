@@ -137,7 +137,7 @@ const length = await page.evaluate(
     // the end card's call to action: the short's `cta` (channel.json `ctas`, taken in turn), else the wishlist
     const cta = ctas.find((c) => c.id === short.cta) ?? ctas[0];
     // a scene with `askAt` asks the closing question over the game; else (the first test) the end card asks it
-    SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: cta.sub ?? '', endCall: cta.screen, endAsk: scene.askAt == null ? short.ask : null, endAskSub: 'Tell us in the comments!', askSub: 'Tell us in the comments!', narr }, words);
+    SHORT.init({ ...short, ...scene, endBg: cta.bg ?? '/shorts/end-card.jpg', endTop: cta.top, endGold: cta.gold, endTitle: '', endSub: cta.sub ?? '', endCall: cta.screen, endAsk: scene.askAt == null ? short.ask : null, endAskSub: 'Tell us in the comments!', askSub: 'Tell us in the comments!', narr }, words);
     scene.setup(S, X);
     // a mission's own timers still pending (noah.m05's line at 0.7 s) throw an
     // empty error once its runner is stopped: they do nothing in a short
