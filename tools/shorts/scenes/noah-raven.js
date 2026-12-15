@@ -11,12 +11,12 @@
   mission: 'noah.m05',
   active: 'noah',
   voiceAt: 0.4,
-  narrator: [[0, 4.6]],
-  hookEnd: 4.6,
-  askAt: 11.85,
-  endAt: 16.1,
-  length: 19.0,
-  chimes: [3.8, 8.9, 11.1],
+  narrator: [[0, 5.4]],
+  hookEnd: 5.4,
+  askAt: 12.6,
+  endAt: 16.7,
+  length: 19.5,
+  chimes: [4.8, 9.9, 11.8],
   setup(S, X) {
     for (const f of document.querySelectorAll('.flood-flight')) f.peek ? f.peek().close() : f.remove();
     const K = 2.4;
@@ -56,7 +56,7 @@
     // (named only when the narrator says "raven"), the dove waiting at it
     S.show(S.raven, X.raven1[0], 'left');
     S.show(S.dove, [2262, 852], 'left');
-    SHORT.label(X.over(S.raven), 'Raven', 3.8);
+    SHORT.label(X.over(S.raven), 'Raven', 4.8);
     SHORT.label(X.over(S.dove), 'Dove', -1);
 
     // the raven's flight from the minigame, on the recorder's clock: its
@@ -104,13 +104,13 @@
     };
   },
   frame(S, X, t) {
-    if (t < 4.6) {
-      X.fly(S.raven, X.raven1, 0.3, 4.6, t);
+    if (t < 5.4) {
+      X.fly(S.raven, X.raven1, 0.3, 5.4, t);
       S.dove.lift = 46 + Math.sin(t * 5 + 1) * 3;
-    } else if (t < 8.2) X.fly(S.raven, X.raven2, 4.6, 8.2, t);
-    else if (t < 11.85) {
-      X.fly(S.dove, X.dove, 8.2, 11.0, t);
-      if (t > 11.0) S.dove.face('left');
+    } else if (t < 9.1) X.fly(S.raven, X.raven2, 5.4, 9.1, t);
+    else if (t < 12.6) {
+      X.fly(S.dove, X.dove, 9.1, 11.7, t);
+      if (t > 11.7) S.dove.face('left');
       const sp = S.dove.sprite;
       const dir = sp.flipX ? -1 : 1;
       X.leaf?.setPosition(sp.x + dir * X.beak[0] * sp.displayWidth, sp.y + X.beak[1] * sp.displayHeight).setFlipX(dir < 0).setDepth(sp.depth + 1);
@@ -131,25 +131,25 @@
   },
   camera: [
     [0, 2165, 822, 1.8],
-    [4.6, 2150, 822, 1.8],
-    [4.6, (S) => S.raven.x - 60, 870, 1.5, 'cut'],
-    [8.2, (S) => S.raven.x - 60, 870, 1.5],
-    [8.2, 2110, 836, 1.7, 'cut'],
-    [11.85, 2150, 836, 1.75],
-    [19.0, 2150, 836, 1.75],
+    [5.4, 2150, 822, 1.8],
+    [5.4, (S) => S.raven.x - 60, 870, 1.5, 'cut'],
+    [9.1, (S) => S.raven.x - 60, 870, 1.5],
+    [9.1, 2110, 836, 1.7, 'cut'],
+    [12.6, 2150, 836, 1.75],
+    [19.5, 2150, 836, 1.75],
   ],
   cues: [
-    [4.6, (S) => { S.hide(S.dove); SHORT.labels[1].d.remove(); }],
-    [8.2, (S, X) => {
+    [5.4, (S) => { S.hide(S.dove); SHORT.labels[1].d.remove(); }],
+    [9.1, (S, X) => {
       S.hide(S.raven);
       // the olive leaf in her beak (drawn here: the held sprite didn't show on the bird)
       X.leaf = S.add.image(0, 0, 'noah-olive').setOrigin(0.5);
       X.leaf.setScale((S.dove.sprite.displayWidth * 0.36) / X.leaf.width);
       S.show(S.dove, X.dove[0], 'right');
       SHORT.labels[0].d.remove();
-      SHORT.label(X.over(S.dove), 'Dove', 8.5);
+      SHORT.label(X.over(S.dove), 'Dove', 9.4);
     }],
-    [11.1, (S) => S.fx('sparkle', [2212, 800])],
-    [11.85, (S, X) => { SHORT.labels.forEach((l) => l.d.remove()); X.openFlight(); }],
+    [11.8, (S) => S.fx('sparkle', [2212, 800])],
+    [12.6, (S, X) => { SHORT.labels.forEach((l) => l.d.remove()); X.openFlight(); }],
   ],
 })

@@ -23,7 +23,7 @@
   #short-root .end .c{font-size:22px;margin-top:34px;padding:10px 20px;border:3px solid #e8c467;border-radius:12px;background:rgba(22,16,8,.8);color:#f6e7b8}
   #short-root .end.high{justify-content:flex-start;background:var(--bg) center/cover}
   #short-root .end.high .s{position:absolute;left:0;right:0;top:59.5%;margin:0;font-size:24px;text-shadow:0 3px 0 #1a1208,0 0 10px rgba(0,0,0,.8)}
-  #short-root .end.high .c{position:absolute;left:50%;top:64%;margin:0;font-size:24px;white-space:nowrap}
+  #short-root .end.high .c{position:absolute;left:50%;top:59.6%;margin:0;font-size:26px;padding:7px 18px;white-space:nowrap}
   #short-root .askq{position:absolute;left:6%;right:6%;top:11%;text-align:center;padding:18px 16px 18px;background:rgba(22,16,8,.86);border:3px solid #e8c467;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
   #short-root .askq b{display:block;font-size:38px;line-height:1.12;font-weight:700}
   #short-root .askq small{display:block;font-size:24px;color:#ffd84a;margin-top:12px}
@@ -59,7 +59,7 @@
       const root = document.createElement('div');
       root.id = 'short-root';
       root.innerHTML = `<div class="hook${cfg.kicker === '' ? ' bare' : ''}">${cfg.kicker === '' ? '' : `<small>${cfg.kicker || 'Did you know?'}</small>`}<b>${cfg.hook || cfg.question}</b></div><div class="ref">${cfg.reference}</div><div class="cap"></div>${cfg.ask && cfg.askAt != null ? `<div class="askq"><b>${cfg.ask}</b><small>${cfg.askSub}</small></div>` : ''}<div class="labels"></div>
-        <div class="end${cfg.endAsk || cfg.askAt != null ? ' high' : ''}" style="--bg:url('${cfg.endBg}')">${cfg.endAsk ? `<div class="q"><b>${cfg.endAsk}</b><small>${cfg.endAskSub}</small></div>` : ''}${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}<div class="s">${cfg.endSub}</div><div class="c">${cfg.endCall}</div></div>`;
+        <div class="end${cfg.endAsk || cfg.askAt != null ? ' high' : ''}" style="--bg:url('${cfg.endBg}')">${cfg.endAsk ? `<div class="q"><b>${cfg.endAsk}</b><small>${cfg.endAskSub}</small></div>` : ''}${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}${cfg.endSub ? `<div class="s">${cfg.endSub}</div>` : ''}<div class="c">${cfg.endCall}</div></div>`;
       if (cfg.narr) {
         const n = document.createElement('div');
         n.className = 'narr';

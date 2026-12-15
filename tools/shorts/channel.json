@@ -15,36 +15,31 @@
   "ctas": [
     {
       "id": "wishlist",
-      "sub": "A Bible adventure game · coming soon",
-      "screen": "Add it to your Steam wishlist · link in bio",
+      "screen": "Wishlist it on Steam",
       "text": "Add it to your wishlist on Steam!",
       "link": "https://store.steampowered.com/app/5646620/Eden_to_Heaven/"
     },
     {
       "id": "discord",
-      "sub": "A Bible adventure game · coming soon",
-      "screen": "Join our Discord community · link in bio",
+      "screen": "Join us on Discord",
       "text": "Join our community on Discord!",
       "link": "https://discord.gg/fY465r2kDx"
     },
     {
       "id": "donate",
-      "sub": "We make Bible games for everyone",
-      "screen": "Help us make more · link in bio",
+      "screen": "Support our Bible games",
       "text": "Help us make more Bible games!",
       "link": "https://www.biblegamesproject.com/donate"
     },
     {
       "id": "pray",
-      "sub": "A Bible adventure game · coming soon",
-      "screen": "Please pray for this project",
+      "screen": "Please pray for us",
       "text": "Please pray for this project and for everyone who plays it.",
       "link": null
     },
     {
       "id": "games",
-      "sub": "Bible games for all ages",
-      "screen": "Play our other Bible games · link in bio",
+      "screen": "Play our other games",
       "text": "Play our other Bible games!",
       "link": "https://www.biblegamesproject.com/"
     }
