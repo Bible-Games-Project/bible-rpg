@@ -25,7 +25,7 @@
       "id": "discord",
       "screen": "Join us on Discord",
       "bg": "/shorts/end-discord.jpg",
-      "top": 63.5,
+      "top": 65.5,
       "text": "Join our community on Discord!",
       "link": "https://discord.gg/fY465r2kDx"
     },
@@ -33,7 +33,7 @@
       "id": "donate",
       "screen": "♥ Donate · link in bio",
       "bg": "/shorts/end-donate.jpg",
-      "top": 61,
+      "top": 59.4,
       "gold": true,
       "text": "Help us make more Bible games!",
       "link": "https://www.biblegamesproject.com/donate"
@@ -42,15 +42,15 @@
       "id": "pray",
       "screen": "Please pray for us 🙏",
       "bg": "/shorts/end-pray.jpg",
-      "top": 62,
+      "top": 63.5,
       "text": "Please pray for this project and for everyone who plays it.",
       "link": null
     },
     {
       "id": "games",
-      "screen": "Play them · link in bio",
+      "screen": "Play our games · link in bio",
       "bg": "/shorts/end-games.jpg",
-      "top": 61.5,
+      "top": 68.6,
       "text": "Play our other Bible games!",
       "link": "https://www.biblegamesproject.com/"
     }

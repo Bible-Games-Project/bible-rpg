@@ -19,6 +19,7 @@ const TOOLS = process.env.HEADLESS_TOOLS || '/tmp/tools';
 const req = createRequire(path.join(TOOLS, 'package.json'));
 const puppeteer = req('puppeteer-core');
 const ART = `file://${ROOT}/art/shorts/endcards`;
+const ASSETS = `file://${ROOT}/public/assets`;
 const FONT = `file://${ROOT}/src/assets/fonts/pixelify-sans-latin`;
 
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
@@ -51,67 +52,83 @@ h1{position:absolute;left:24px;right:24px;text-align:center;font-weight:600;font
 `;
 
 const CARDS = {
-  // a lively channel, drawn (the maintainer: not a screenshot of ours, which is still quiet)
+  // a lively server, drawn (the maintainer: not a screenshot of ours, which is
+  // still quiet, and little text): our flame as the server's icon, the game's
+  // people round it as members, each with a reaction
   discord: () => {
-    const msgs = [
-      ['Hannah', '#f47fff', 'Just played the Noah chapter. The raven got me thinking!', '🕊️ 14'],
-      ['David M', '#57f287', 'Same! I never noticed the raven went out before the dove.', ''],
-      ['Grace', '#fee75c', 'Praying for everyone here today 🙏', '🙏 23'],
-      ['Lucas', '#5ab0ff', 'When does Eden to Heaven come out??', '❤️ 9'],
-    ];
+    const who = ['noah/faces/noah-wife', 'babel/faces/child-a', 'abraham/faces/abram', 'noah/faces/shem', 'babel/faces/old-woman', 'abraham/faces/sarai', 'noah/faces/japheth-wife', 'babel/faces/young-man', 'abraham/faces/lot', 'babel/faces/woman-b'];
+    const emo = ['🙏', '❤️', '👋', '😄', '🕊️', '🎮', '🙌', '❤️', '😂', '👋'];
+    const cx = 270, cy = 300;
+    const avs = who.map((f, i) => {
+      const a = -Math.PI / 2 + (i / who.length) * Math.PI * 2 + 0.3;
+      const x = cx + Math.cos(a) * 200, y = cy + Math.sin(a) * 168;
+      return `<div class="av" style="left:${x - 34}px;top:${y - 34}px"><img src="${ASSETS}/${f}.png"><i></i><em style="${i % 2 ? 'left' : 'right'}:-14px">${emo[i]}</em></div>`;
+    }).join('');
     return `<style>${base}
-body{background:radial-gradient(120% 70% at 50% 0%,#5865f2 0%,#3c45a5 38%,#1e1f22 80%)}
-.win{position:absolute;left:26px;right:26px;top:180px;height:405px;background:#313338;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);font-family:'Noto Sans','DejaVu Sans',sans-serif}
-.bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#2b2d31;border-bottom:1px solid #1f2023;font-weight:700;font-size:17px;color:#f2f3f5}
-.bar i{font-style:normal;color:#80848e;font-size:22px}
-.bar small{margin-left:auto;color:#23a55a;font-size:13px;font-weight:600}
-.m{display:flex;gap:12px;padding:11px 16px 2px}
-.av{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1e1f22;font-size:18px}
-.n{font-weight:700;font-size:16px}.n span{color:#949ba4;font-weight:400;font-size:12px;margin-left:6px}
-.t{color:#dbdee1;font-size:16.5px;line-height:1.3;margin-top:1px}
-.r{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:8px;background:#3b3e6e;border:1px solid #5865f2;color:#dee0fc;font-size:14px}
-.in{position:absolute;left:14px;right:14px;bottom:12px;height:38px;border-radius:9px;background:#383a40;color:#80848e;font-size:14px;display:flex;align-items:center;padding:0 14px}
+body{background:radial-gradient(90% 55% at 50% 32%,#7983f5 0%,#5865f2 35%,#3b43a8 70%,#23264f 100%)}
+.ring{position:absolute;left:${cx - 210}px;top:${cy - 178}px;width:420px;height:356px;border-radius:50%;border:3px dashed rgba(255,255,255,.22)}
+.icon{position:absolute;left:${cx - 78}px;top:${cy - 92}px;width:156px;height:156px;border-radius:40px;background:#1e1f22;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.4)}
+.icon img{width:104px;height:104px}
+.name{position:absolute;left:0;right:0;top:${cy + 212}px;text-align:center;font-size:24px;font-weight:600;text-shadow:0 3px 0 #23264f}
+.av{position:absolute;width:68px;height:68px}
+.av img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 20%;image-rendering:pixelated;background:#f2d8a7;border:4px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,.35)}
+.av i{position:absolute;right:0;bottom:2px;width:18px;height:18px;border-radius:50%;background:#23a55a;border:3px solid #fff}
+.av em{position:absolute;top:-14px;font-style:normal;font-size:24px;background:#fff;border-radius:16px;padding:1px 6px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 </style>
-<div class="brand"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
-<h1 style="top:132px;font-size:36px">Come chat with us!</h1>
-<div class="win"><div class="bar"><i>#</i>general<small>● live</small></div>
-${msgs.map(([n, c, t, r], i) => `<div class="m"><div class="av" style="background:${c}">${n[0]}</div><div><div class="n" style="color:${c}">${n}<span>Today at ${17 + Math.floor((i * 7 + 12) / 60)}:${String((i * 7 + 12) % 60).padStart(2, '0')}</span></div><div class="t">${t}</div>${r ? `<div class="r">${r}</div>` : ''}</div></div>`).join('')}
-<div class="in">Message #general</div></div>`;
+<div class="ring"></div>${avs}
+<div class="icon"><img src="${ART}/logo-flame-64.webp"></div>
+<div class="name">Bible Games Project</div>
+<h1 style="top:548px;font-size:40px">Come say hi! 👋</h1>`;
   },
-  donate: (s) => `<style>${base}
-body{background:linear-gradient(180deg,#2a1a0c 0%,#3d2711 45%,#1b120a 100%)}
-.bg{position:absolute;inset:0;background:url('${ART}/eden-to-heaven-cover-960.webp') center 30%/cover;opacity:.22;filter:blur(2px)}
-.stats{position:absolute;left:24px;right:24px;top:240px;display:flex;flex-direction:column;gap:12px}
-.st{display:flex;align-items:center;gap:16px;padding:14px 20px}
-.st b{font-size:46px;font-weight:600;color:#ffd84a;min-width:180px;text-align:right}
-.st span{font-size:22px;color:#f6e7b8;line-height:1.1}
-</style><div class="bg"></div>
-<div class="brand"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
-<h1 style="top:136px;font-size:36px">Help us make more Bible games</h1>
+  // the games so far fanned out behind the next one, still a mystery, and the
+  // site's three figures: help us make the next one
+  donate: (s) => {
+    const fan = [['exodus-survivors-cover-960', -150, 150, -16], ['true-christ-cover-2026-960', -78, 128, -7], ['didactic-jesus-cover-512', 78, 128, 7], ['eden-to-heaven-cover-960', 150, 150, 16]];
+    return `<style>${base}
+body{background:linear-gradient(180deg,#3a2410 0%,#5a3814 42%,#24170b 100%)}
+.glow{position:absolute;left:20px;top:20px;width:500px;height:500px;background:url('${ASSETS}/fx/holy-burst.png') center/contain no-repeat;opacity:.95}
+.cv{position:absolute;width:138px;height:138px;border-radius:14px;border:4px solid #e8c467;box-shadow:0 8px 16px rgba(0,0,0,.45);background-size:cover;background-position:center}
+.next{position:absolute;left:180px;top:118px;width:180px;height:180px;border-radius:18px;border:5px solid #ffe9a0;background:linear-gradient(160deg,#6b4a1c,#2a1a0c);box-shadow:0 0 40px 10px rgba(255,216,74,.55),0 10px 20px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.next b{font-size:104px;line-height:.9;color:#ffd84a;text-shadow:0 5px 0 #2a1a0c}
+.next small{font-size:17px;color:#f6e7b8;letter-spacing:1px}
+.stats{position:absolute;left:22px;right:22px;top:442px;display:flex;gap:10px}
+.st{flex:1;text-align:center;padding:8px 4px 9px}
+.st b{display:block;font-size:31px;font-weight:600;color:#ffd84a;line-height:1.1}
+.st span{font-size:16px;color:#f6e7b8}
+</style><div class="glow"></div>
+<div class="brand" style="top:70px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
+${fan.map(([f, dx, y, r]) => `<div class="cv" style="left:${270 + dx - 69}px;top:${y}px;transform:rotate(${r}deg);background-image:url('${ART}/${f}.webp')"></div>`).join('')}
+<div class="next"><b>?</b><small>NEXT GAME</small></div>
+<h1 style="top:352px;font-size:38px">Help us make<br>the next one</h1>
 <div class="stats">
-<div class="st panel"><b>${s.players}</b><span>players<br>reached</span></div>
-<div class="st panel"><b>${s.contributors}</b><span>contributors</span></div>
-<div class="st panel"><b>${s.games}</b><span>games<br>released</span></div>
-</div>`,
+<div class="st panel"><b>${s.players}</b><span>👥 players</span></div>
+<div class="st panel"><b>${s.contributors}</b><span>❤️ supporters</span></div>
+<div class="st panel"><b>${s.games}</b><span>🎮 games</span></div>
+</div>`;
+  },
+  // the two of us on top, and under us a prayer in light (little text)
   pray: () => `<style>${base}
-body{background:linear-gradient(180deg,#1d2a44 0%,#3a3350 50%,#1b1626 100%)}
-.ph{position:absolute;left:22px;right:22px;top:135px;height:280px;border-radius:16px;border:3px solid #e8c467;background:url('${ART}/pau-and-joan-sabe-1280.webp') 62% 22%/150% auto;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.tx{position:absolute;left:24px;right:24px;top:432px;text-align:center}
-.tx b{display:block;font-size:30px;font-weight:600;line-height:1.15;text-shadow:0 3px 0 #120e1a}
-.tx p{font-size:20px;color:#f6e7b8;margin-top:10px;line-height:1.25}
+body{background:linear-gradient(180deg,#1d2a44 0%,#3a3350 55%,#1b1626 100%)}
+.ph{position:absolute;left:22px;right:22px;top:112px;height:300px;border-radius:16px;border:3px solid #e8c467;background:url('${ART}/pau-and-joan-sabe-1280.webp') 58% 30%/165% auto;box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:hidden}
+.tag{position:absolute;left:12px;bottom:12px;background:rgba(22,16,8,.86);border:2px solid #e8c467;border-radius:10px;padding:4px 12px;font-size:21px;color:#f6e7b8}
+.glow{position:absolute;left:95px;top:365px;width:350px;height:350px;background:url('${ASSETS}/fx/holy-burst.png') center/contain no-repeat}
+.hands{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:104px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.d{position:absolute;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 </style>
-<div class="brand"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
-<div class="ph"></div>
-<div class="tx"><b>We are Pau and Joan, two brothers making Bible games</b><p>Would you pray for us, and for everyone who plays them?</p></div>`,
+<div class="brand" style="top:66px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
+<div class="ph"><div class="tag">Pau &amp; Joan</div></div>
+<div class="glow"></div>
+<div class="hands">🙏</div>
+<div class="d" style="left:120px;top:448px">🕊️</div><div class="d" style="left:378px;top:470px;transform:scaleX(-1)">🕊️</div>`,
+  // our games, big: two by three (the maintainer: bigger, even if some are left out)
   games: () => {
-    const g = ['didactic-jesus-cover-512', 'true-christ-cover-2026-960', 'exodus-survivors-cover-960', 'the-lost-sheep-cover-512', 'eden-to-heaven-cover-960', 'bible-unlocked-cover-748', 'testalume-cover-960', 'bibledoo-cover-960', 'bible-trivia-run-cover-960'];
+    const g = ['true-christ-cover-2026-960', 'exodus-survivors-cover-960', 'didactic-jesus-cover-512', 'the-lost-sheep-cover-512', 'bibledoo-cover-960', 'bible-trivia-run-cover-960'];
     return `<style>${base}
 body{background:linear-gradient(180deg,#14233a 0%,#24345a 50%,#101826 100%)}
-.grid{position:absolute;left:70px;right:70px;top:178px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.grid img{width:100%;aspect-ratio:1;border-radius:12px;border:3px solid #e8c467;box-shadow:0 5px 0 rgba(0,0,0,.35);object-fit:cover;display:block}
+.grid{position:absolute;left:96px;right:96px;top:112px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid img{width:100%;aspect-ratio:1;border-radius:16px;border:4px solid #e8c467;box-shadow:0 6px 0 rgba(0,0,0,.35);object-fit:cover;display:block}
 </style>
-<div class="brand"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
-<h1 style="top:128px;font-size:34px">Play our Bible games</h1>
+<div class="brand" style="top:64px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
 <div class="grid">${g.map((f) => `<img src="${ART}/${f}.webp">`).join('')}</div>`;
   },
 };
