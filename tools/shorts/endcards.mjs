@@ -120,15 +120,15 @@ body{background:linear-gradient(180deg,#1d2a44 0%,#3a3350 55%,#1b1626 100%)}
 <div class="glow"></div>
 <div class="hands">🙏</div>
 <div class="d" style="left:120px;top:448px">🕊️</div><div class="d" style="left:378px;top:470px;transform:scaleX(-1)">🕊️</div>`,
-  // our games, big: two by three (the maintainer: bigger, even if some are left out)
+  // our games, big: two by four (the maintainer: bigger, even if one is left out)
   games: () => {
-    const g = ['true-christ-cover-2026-960', 'exodus-survivors-cover-960', 'didactic-jesus-cover-512', 'the-lost-sheep-cover-512', 'bibledoo-cover-960', 'bible-trivia-run-cover-960'];
+    const g = ['true-christ-cover-2026-960', 'exodus-survivors-cover-960', 'didactic-jesus-cover-512', 'the-lost-sheep-cover-512', 'eden-to-heaven-cover-960', 'bible-unlocked-cover-748', 'bibledoo-cover-960', 'bible-trivia-run-cover-960'];
     return `<style>${base}
 body{background:linear-gradient(180deg,#14233a 0%,#24345a 50%,#101826 100%)}
-.grid{position:absolute;left:96px;right:96px;top:112px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid{position:absolute;left:127px;right:127px;top:98px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .grid img{width:100%;aspect-ratio:1;border-radius:16px;border:4px solid #e8c467;box-shadow:0 6px 0 rgba(0,0,0,.35);object-fit:cover;display:block}
 </style>
-<div class="brand" style="top:64px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
+<div class="brand" style="top:56px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
 <div class="grid">${g.map((f) => `<img src="${ART}/${f}.webp">`).join('')}</div>`;
   },
 };
