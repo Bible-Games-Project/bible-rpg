@@ -19,7 +19,7 @@ const root = new URL('../../', import.meta.url).pathname;
 const scene = new Function(`return (\n${readFileSync(`${root}tools/shorts/scenes/${id}.js`, 'utf8')}\n)`)();
 const shorts = JSON.parse(readFileSync(`${root}tools/shorts/shorts.json`, 'utf8'));
 const short = shorts.find((s) => s.id === id);
-const FF = process.env.FFMPEG ?? '/tmp/tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg';
+const FF = process.env.FFMPEG ?? `/tmp/tools/node_modules/@ffmpeg-installer/linux-${process.arch}/ffmpeg`;
 const work = `/tmp/shorts/${id}`;
 const len = scene.length;
 

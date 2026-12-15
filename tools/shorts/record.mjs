@@ -13,7 +13,11 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..',
 const TOOLS = process.env.HEADLESS_TOOLS || '/tmp/tools';
 const req = createRequire(path.join(TOOLS, 'package.json'));
 const puppeteer = req('puppeteer-core');
-const chromium = (await import(req.resolve('@sparticuz/chromium'))).default;
+// $CHROME: a Chromium of the machine (the arm64 console has /usr/bin/chromium;
+// @sparticuz/chromium is x86-64 only)
+const chromium = process.env.CHROME
+  ? { executablePath: async () => process.env.CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server'] }
+  : (await import(req.resolve('@sparticuz/chromium'))).default;
 
 const args = process.argv.slice(2);
 const id = args[0];
@@ -27,7 +31,7 @@ const scene0 = new Function(`return (\n${sceneSrc}\n)`)();
 
 // the narrator: his portrait layers in the short's pose (narrator.mjs) and
 // how open his mouth is at each frame, from the voice's loudness around it
-const FF = process.env.FFMPEG ?? path.join(TOOLS, 'node_modules/@ffmpeg-installer/linux-x64/ffmpeg');
+const FF = process.env.FFMPEG ?? path.join(TOOLS, `node_modules/@ffmpeg-installer/linux-${process.arch}/ffmpeg`);
 let narr = null;
 if (scene0.narrator) {
   const who = short.narrator ?? 'quiet';
@@ -85,11 +89,11 @@ const GAME = 'http://localhost:4173/?debug';
 const mission = scene0.mission;
 const chapter = mission.split('.')[0]; // the Phaser scene's key
 const saveId = { cain: 'cain-abel' }[chapter] ?? chapter; // the chapter's id in the save and the menus
-const active = scene0.active ?? (chapter === 'cain' ? 'cain' : 'adam');
+const active = scene0.active ?? ({ cain: 'cain', noah: 'noah', babel: 'builder', abraham: 'abram' }[chapter] ?? 'adam');
 await page.goto(GAME, { waitUntil: 'networkidle0' });
 await page.evaluate((m, id, who) => {
   const now = Date.now();
-  localStorage.setItem('bible-rpg.save.v1', JSON.stringify({ version: 1, chapters: { [id]: { currentMission: m, completedMissions: [], flags: {}, inventory: {}, activeCharacter: who, completed: false, startedAt: now, updatedAt: now } }, unlocked: ['eden', 'cain-abel'], updatedAt: now }));
+  localStorage.setItem('bible-rpg.save.v1', JSON.stringify({ version: 1, chapters: { [id]: { currentMission: m, completedMissions: [], flags: {}, inventory: {}, activeCharacter: who, completed: false, startedAt: now, updatedAt: now } }, unlocked: ['eden', 'cain-abel', 'noah', 'babel', 'abraham'], updatedAt: now }));
 }, mission, saveId, active);
 await page.goto(GAME, { waitUntil: 'networkidle0' });
 await sleep(800);
@@ -129,7 +133,7 @@ const length = await page.evaluate(
     const scene = new Function(`return (\n${sceneSrc}\n)`)();
     window.SC = scene;
     window.X = {};
-    SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: 'A Bible adventure game · coming soon', endCall: 'Add it to your wishlist · link in bio', narr }, words);
+    SHORT.init({ ...short, ...scene, endBg: '/shorts/end-card.jpg', endTitle: '', endSub: 'A Bible adventure game · coming soon', endCall: 'Add it to your wishlist · link in bio', endAsk: short.ask, endAskSub: 'Tell us in the comments!', narr }, words);
     scene.setup(S, X);
     window.BASE = S.cameras.main.zoom;
     // tweens (walks, appear, fades) keep their own real-time clock: make each
@@ -165,6 +169,7 @@ for (let f = 0; f <= total; f++) {
   await page.evaluate((t) => {
     // the cues due by now, then one step of the game, then the camera and overlay
     for (const c of SC.cues) if (c[0] <= t && !c.done) { c.done = true; c[1](S, X); }
+    SC.frame?.(S, X, t); // a scene's own per-frame moves (exact, unlike the game's tweens)
     SHORT_CAMERA(S, SC.camera, t, BASE);
     window.CLOCK += 1000 / 30;
     bibleRpg.game.step(window.CLOCK, 1000 / 30);

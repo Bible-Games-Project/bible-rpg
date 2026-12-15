@@ -20,6 +20,12 @@
   #short-root .end .t{font-size:58px;font-weight:700;color:#ffe08a;text-shadow:0 5px 0 #3a2508,0 0 20px rgba(0,0,0,.6)}
   #short-root .end .s{font-size:26px;margin-top:14px;text-shadow:0 3px 0 #1a1208}
   #short-root .end .c{font-size:22px;margin-top:34px;padding:10px 20px;border:3px solid #e8c467;border-radius:12px;background:rgba(22,16,8,.8);color:#f6e7b8}
+  #short-root .end.high{justify-content:flex-start;background:var(--bg) center/cover}
+  #short-root .end.high .s{position:absolute;left:0;right:0;top:59.5%;margin:0;font-size:24px;text-shadow:0 3px 0 #1a1208,0 0 10px rgba(0,0,0,.8)}
+  #short-root .end.high .c{position:absolute;left:50%;top:64%;margin:0;font-size:24px;white-space:nowrap}
+  #short-root .end .q{position:absolute;left:6%;right:6%;top:8%;padding:18px 16px 18px;background:rgba(22,16,8,.86);border:3px solid #e8c467;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+  #short-root .end .q b{display:block;font-size:38px;line-height:1.12;font-weight:700;color:#fff}
+  #short-root .end .q small{display:block;font-size:24px;color:#ffd84a;margin-top:12px}
   #short-root .narr{position:absolute;left:8%;bottom:0;width:84%;filter:drop-shadow(0 0 12px rgba(0,0,0,.5))}
   #short-root .narr img{position:absolute;left:0;top:0;width:100%}
   #short-root .narr img.base{position:relative;display:block}
@@ -48,8 +54,8 @@
       document.head.append(st);
       const root = document.createElement('div');
       root.id = 'short-root';
-      root.innerHTML = `<div class="hook"><small>${cfg.kicker || 'Did you know?'}</small><b>${cfg.question}</b></div><div class="ref">${cfg.reference}</div><div class="cap"></div><div class="labels"></div>
-        <div class="end" style="--bg:url('${cfg.endBg}')">${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}<div class="s">${cfg.endSub}</div><div class="c">${cfg.endCall}</div></div>`;
+      root.innerHTML = `<div class="hook"><small>${cfg.kicker || 'Did you know?'}</small><b>${cfg.hook || cfg.question}</b></div><div class="ref">${cfg.reference}</div><div class="cap"></div><div class="labels"></div>
+        <div class="end${cfg.endAsk ? ' high' : ''}" style="--bg:url('${cfg.endBg}')">${cfg.endAsk ? `<div class="q"><b>${cfg.endAsk}</b><small>${cfg.endAskSub}</small></div>` : ''}${cfg.endTitle ? `<div class="t">${cfg.endTitle}</div>` : ""}<div class="s">${cfg.endSub}</div><div class="c">${cfg.endCall}</div></div>`;
       if (cfg.narr) {
         const n = document.createElement('div');
         n.className = 'narr';
@@ -89,6 +95,7 @@
         }
       }
       if (t < c.hookEnd) html = ''; // the hook says it
+      if (c.endAsk && t >= c.endAt - 0.1) html = ''; // the end card writes the question
       if (html !== this.cap) this.el('.cap').innerHTML = this.cap = html;
       // name labels over who they belong to
       const cam = S.cameras.main;
@@ -127,18 +134,24 @@
       const e = ease((t - c.endAt) / 0.5);
       const end = this.el('.end');
       end.style.opacity = String(e);
-      end.style.backgroundSize = `100% 100%, auto ${(1.08 - 0.08 * ease((t - c.endAt) / 2.5)) * 100}%`;
-      end.querySelector('.c').style.transform = `scale(${0.6 + 0.4 * pop((t - c.endAt - 0.4) / 0.5)})`;
+      const zoom = (1.08 - 0.08 * ease((t - c.endAt) / 2.5)) * 100;
+      end.style.backgroundSize = c.endAsk ? `auto ${zoom}%` : `100% 100%, auto ${zoom}%`;
+      const call = `scale(${0.6 + 0.4 * pop((t - c.endAt - (c.endAsk ? 1.2 : 0.4)) / 0.5)})`;
+      end.querySelector('.c').style.transform = c.endAsk ? `translateX(-50%) ${call}` : call;
+      const q = end.querySelector('.q');
+      if (q) q.style.transform = `scale(${0.6 + 0.4 * pop((t - c.endAt - 0.2) / 0.5)})`;
       this.el('.labels').style.opacity = String(1 - e);
     },
   };
 
-  /** Camera keys [t, x, y, zoom × the play zoom, 'cut'?]: eased between keys, a cut jumps. */
+  /** Camera keys [t, x, y, zoom × the play zoom, 'cut'?]: eased between keys, a cut jumps; x and y may be functions (S) => number to follow an actor. */
   window.SHORT_CAMERA = (S, keys, t, base) => {
     let i = 0;
     while (i < keys.length - 1 && keys[i + 1][0] <= t) i++;
-    const a = keys[i];
-    const b = keys[i + 1];
+    // a key's x or y can be a function of the scene (S) => number: the camera follows it
+    const at = (k) => k && [k[0], ...k.slice(1, 3).map((v) => (typeof v === 'function' ? v(S) : v)), k[3], k[4]];
+    const a = at(keys[i]);
+    const b = at(keys[i + 1]);
     let x = a[1], y = a[2], z = a[3];
     if (b && b[4] !== 'cut' && t > a[0]) {
       const k = ease((t - a[0]) / (b[0] - a[0]));
