@@ -62,7 +62,7 @@ function texts(short) {
   return {
     youtube: {
       title: ytTitle,
-      description: `${q} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}${cta?.link ? ` ${cta.link}` : ''}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
+      description: `${q}${/[.?!…]$/.test(q) ? "" : "."} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}${cta?.link ? ` ${cta.link}` : ''}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
       tags: [...new Set([...ch.tags, ...story.words, ...(short.names ?? [])])],
       category: ch.categoryId,
     },
