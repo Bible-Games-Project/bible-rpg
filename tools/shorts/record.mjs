@@ -16,7 +16,7 @@ const puppeteer = req('puppeteer-core');
 // $CHROME: a Chromium of the machine (the arm64 console has /usr/bin/chromium;
 // @sparticuz/chromium is x86-64 only)
 const chromium = process.env.CHROME
-  ? { executablePath: async () => process.env.CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server'] }
+  ? { executablePath: async () => process.env.CHROME, args: (process.env.CHROME_ARGS ?? '--no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --no-proxy-server').split(' ') }
   : (await import(req.resolve('@sparticuz/chromium'))).default;
 
 const args = process.argv.slice(2);
@@ -82,6 +82,7 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+page.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text().slice(0, 200)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const GAME = 'http://localhost:4173/?debug';
 
