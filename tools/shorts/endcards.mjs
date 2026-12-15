@@ -106,20 +106,24 @@ ${fan.map(([f, dx, y, r]) => `<div class="cv" style="left:${270 + dx - 69}px;top
 <div class="st panel"><b>${s.games}</b><span>🎮 games</span></div>
 </div>`;
   },
-  // the two of us on top, and under us a prayer in light (little text)
+  // the two of us on top, saying who we are (the maintainer: people don't
+  // know who Pau and Joan are), and under us a prayer in light
   pray: () => `<style>${base}
 body{background:linear-gradient(180deg,#1d2a44 0%,#3a3350 55%,#1b1626 100%)}
-.ph{position:absolute;left:22px;right:22px;top:112px;height:300px;border-radius:16px;border:3px solid #e8c467;background:url('${ART}/pau-and-joan-sabe-1280.webp') 58% 30%/165% auto;box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:hidden}
+.ph{position:absolute;left:22px;right:22px;top:108px;height:270px;border-radius:16px;border:3px solid #e8c467;background:url('${ART}/pau-and-joan-sabe-1280.webp') 58% 30%/165% auto;box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:hidden}
 .tag{position:absolute;left:12px;bottom:12px;background:rgba(22,16,8,.86);border:2px solid #e8c467;border-radius:10px;padding:4px 12px;font-size:21px;color:#f6e7b8}
-.glow{position:absolute;left:95px;top:365px;width:350px;height:350px;background:url('${ASSETS}/fx/holy-burst.png') center/contain no-repeat}
-.hands{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:104px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.sub{position:absolute;left:24px;right:24px;top:450px;text-align:center;font-size:25px;color:#f6e7b8;text-shadow:0 3px 0 #1a1208}
+.glow{position:absolute;left:145px;top:425px;width:250px;height:250px;background:url('${ASSETS}/fx/holy-burst.png') center/contain no-repeat}
+.hands{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:76px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .d{position:absolute;font-size:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 </style>
 <div class="brand" style="top:66px"><img src="${ART}/logo-flame-64.webp">Bible Games Project</div>
-<div class="ph"><div class="tag">Pau &amp; Joan</div></div>
+<div class="ph"></div>
+<h1 style="top:392px;font-size:40px">Hi! We're Pau &amp; Joan</h1>
+<div class="sub">Two brothers making Bible games</div>
 <div class="glow"></div>
 <div class="hands">🙏</div>
-<div class="d" style="left:120px;top:448px">🕊️</div><div class="d" style="left:378px;top:470px;transform:scaleX(-1)">🕊️</div>`,
+<div class="d" style="left:150px;top:515px">🕊️</div><div class="d" style="left:356px;top:530px;transform:scaleX(-1)">🕊️</div>`,
   // our games, big: two by four (the maintainer: bigger, even if one is left out)
   games: () => {
     const g = ['true-christ-cover-2026-960', 'exodus-survivors-cover-960', 'didactic-jesus-cover-512', 'the-lost-sheep-cover-512', 'eden-to-heaven-cover-960', 'bible-unlocked-cover-748', 'bibledoo-cover-960', 'bible-trivia-run-cover-960'];

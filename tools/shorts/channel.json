@@ -40,10 +40,10 @@
     },
     {
       "id": "pray",
-      "screen": "Please pray for us 🙏",
+      "screen": "Will you pray for us? 🙏",
       "bg": "/shorts/end-pray.jpg",
-      "top": 63.5,
-      "text": "Please pray for this project and for everyone who plays it.",
+      "top": 66.5,
+      "text": "We're Pau and Joan, two brothers making Bible games. Will you pray for us and for everyone who plays them?",
       "link": null
     },
     {
