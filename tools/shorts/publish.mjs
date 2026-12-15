@@ -39,19 +39,27 @@ function texts(short) {
   const book = ref.split(/\s/)[0];
   const game = ch.game;
   // what people search for: the story's own name (Adam and Eve, Cain and Abel)
-  const story = short.id.startsWith('cain') ? { tag: 'CainAndAbel', words: ['Cain and Abel', 'Cain and Abel story'] } : { tag: 'AdamAndEve', words: ['Adam and Eve', 'Garden of Eden'] };
+  const STORIES = {
+    cain: { tag: 'CainAndAbel', words: ['Cain and Abel', 'Cain and Abel story'] },
+    noah: { tag: 'NoahsArk', words: ["Noah's Ark", 'Noah and the flood'] },
+    babel: { tag: 'TowerOfBabel', words: ['Tower of Babel', 'Babel'] },
+    abraham: { tag: 'Abraham', words: ['Abraham', 'Abram and Sarai'] },
+  };
+  const story = STORIES[short.id.split('-')[0]] ?? { tag: 'AdamAndEve', words: ['Adam and Eve', 'Garden of Eden'] };
+  // the closing question, asked in the text too, to invite comments (the maintainer, Dec 2026)
+  const ask = short.ask ? `${short.ask} Tell us in the comments 👇\n` : '';
   const wish = `🎮 ${game}: a Bible adventure game, coming soon. Add it to your wishlist!`;
   let ytTitle = `${q} ${emoji} | Bible Story #Shorts`;
   if (len(ytTitle) > 70) ytTitle = `${q} ${emoji} #Shorts`;
   if (len(ytTitle) > 70) throw new Error(`${short.id}: the YouTube title is over 70 characters`);
-  const social = (tags, link) => `${short.title}\n📖 ${ref}\n${wish}${link ? ` ${link}` : ''}\n\n${tags}`;
+  const social = (tags, link) => `${short.title}\n${ask}📖 ${ref}\n${wish}${link ? ` ${link}` : ''}\n\n${tags}`;
   const pinTitle = `Bible Story: ${q}`;
   const pinDesc = `${short.narration}\n\n📖 ${ref} · Bible story, Bible facts, Sunday school, Christian game, ${[...(short.names ?? []), book].join(', ')}, ${game}.`;
   if (len(pinTitle) > 100 || len(pinDesc) > 500) throw new Error(`${short.id}: the Pinterest title or description is too long`);
   return {
     youtube: {
       title: ytTitle,
-      description: `${q} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n📖 ${ref}\n\n${wish}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
+      description: `${q} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
       tags: [...new Set([...ch.tags, ...story.words, ...(short.names ?? [])])],
       category: ch.categoryId,
     },
