@@ -58,6 +58,7 @@ export const LOT_CLEAR: Zone[] = [
   { x: 2200, y: 1620, r: 150 },
   { x: 2930, y: 1990, r: 110 },
   { x: 2330, y: 1560, r: 70 },
+  { x: 2400, y: 2170, r: 150 },
 ];
 
 /** Gerar's houses (20:1) and Zoar's (19:22). */

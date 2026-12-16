@@ -35,22 +35,30 @@ export class LotLand {
     this.add('altar', 'abram-altar', P.summit, [70, 24]);
     this.add('thicket', 'lot-thicket', P.thicket, [60, 18]);
     this.add('salt', 'lot-salt', [2780, 2080], [22, 12]);
+    // Abraham's tents in the south country (20:1; 21:34)
+    this.add('campTentA', 'abram-tent', [2320, 2150], [110, 30]);
+    this.add('campTentB', 'abram-tent', [2480, 2170], [110, 30], true);
     for (const h of [...GERAR_HOUSES, ...ZOAR_HOUSES]) {
       const img = world.place(h.key, h.at[0], h.at[1], h.at[1], h.flip);
       const b = img.getBounds();
       const top = b.y + b.height * 0.25;
       world.solid(b.centerX, (top + img.y - 2) / 2, b.width * 0.88, img.y - 2 - top);
     }
-    for (const id of ['hagarWell', 'tamarisk', 'altar', 'thicket', 'salt']) this.set(id, false);
+    for (const id of ['hagarWell', 'tamarisk', 'altar', 'thicket', 'salt', 'campTents']) this.set(id, false);
   }
 
-  private add(id: string, key: string, at: [number, number], block: [number, number] | null): void {
-    const img = this.world.place(key, at[0], at[1]);
+  private add(id: string, key: string, at: [number, number], block: [number, number] | null, flip = false): void {
+    const img = this.world.place(key, at[0], at[1], at[1], flip);
     this.things[id] = { img, block: block ? this.world.solid(at[0], at[1] - block[1] / 2, block[0], block[1]) : null };
   }
 
   /** A thing standing or not (the well God showed Hagar, the tamarisk, the altar…). */
   set(id: string, on: boolean): void {
+    if (id === 'campTents') {
+      this.set('campTentA', on);
+      this.set('campTentB', on);
+      return;
+    }
     const th = this.things[id];
     if (!th) return;
     th.img.setVisible(on).setAlpha(1).setScale(MANIFEST.sprites[th.img.texture.key]?.scale ?? th.img.scaleX);
