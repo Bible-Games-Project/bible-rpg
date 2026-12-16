@@ -30,7 +30,7 @@ const L = (key: string, p?: Record<string, string | number>) => t(`lot.${key}`, 
 const cancel = (w: LotScene) => (stop: () => void) => w.events.once('shutdown', stop);
 
 /** Abraham's camp in the south, between Gerar and Beersheba (20:1; 21:33–34) */
-const CAMP: Pt = [2390, 2210];
+const CAMP: Pt = [2260, 2210];
 
 interface LotMission {
   id: string;
@@ -139,6 +139,7 @@ function stage(w: LotScene, n: number, place: boolean): void {
   for (const f of w.world.fires) f.setVisible(false);
   const land = w.land;
   land.setSodomBurning(false);
+  land.setSodomRuined(n >= 7);
   land.set('hagarWell', n >= 9);
   land.set('tamarisk', n >= 10);
   land.set('salt', n >= 7);
@@ -150,7 +151,7 @@ function stage(w: LotScene, n: number, place: boolean): void {
   const home: Pt = south ? CAMP : P.home;
   // the household about the tents
   if (n !== 5 && n !== 6) {
-    w.show(cast.eliezer, south ? near(CAMP, 120, 40) : near(P.herd, -60, -30), 'left');
+    w.show(cast.eliezer, south ? near(CAMP, 160, 10) : near(P.herd, -60, -30), 'left');
     w.chatter(cast.eliezer, 'eliezer');
     flocks(w, south ? near(CAMP, 260, 60) : P.herd, 7);
   }
@@ -181,8 +182,8 @@ function stage(w: LotScene, n: number, place: boolean): void {
     w.show(w.abram, near(P.gerar, -200, 60), 'right');
     w.show(cast.sarai, near(P.gerar, -240, 80), 'right');
   } else if (n === 10) {
-    w.show(w.abram, near(CAMP, 20, 60), 'down');
-  } else w.show(w.abram, near(home, 20, 60), 'down');
+    w.show(w.abram, near(CAMP, 40, 95), 'down');
+  } else w.show(w.abram, south ? near(CAMP, 40, 95) : near(home, 20, 60), 'down');
   w.cameraSnap();
 }
 
@@ -746,6 +747,7 @@ const MISSIONS: LotMission[] = [
       w.setPlayer('abram', 'abraham');
       w.show(w.abram, P.lookout, 'down');
       w.land.setSodomBurning(true);
+      w.land.setSodomRuined(true);
       w.music('sorrow');
       w.cameraTo([2700, 2200], 1);
       await w.fade(0, 1200);
@@ -907,7 +909,8 @@ const MISSIONS: LotMission[] = [
         lx = w.abram.x;
         ly = w.abram.y;
         // the bottle empties as they walk; only out in the wilderness it runs dry
-        water = Math.max(dist(w.abram, P.wilderness) < 260 ? 0 : 8, water - moved * 0.11);
+        const out = dist(w.abram, P.wilderness) < 260;
+        water = Math.max(out ? 0 : 8, water - moved * 0.11 - (out ? 0.5 : 0));
         if (Math.round(water / 5) !== Math.round(shown / 5)) {
           shown = water;
           meter();

@@ -36,8 +36,8 @@ export class LotLand {
     this.add('thicket', 'lot-thicket', P.thicket, [60, 18]);
     this.add('salt', 'lot-salt', [2780, 2080], [22, 12]);
     // Abraham's tents in the south country (20:1; 21:34)
-    this.add('campTentA', 'abram-tent', [2320, 2150], [110, 30]);
-    this.add('campTentB', 'abram-tent', [2480, 2170], [110, 30], true);
+    this.add('campTentA', 'abram-tent', [2150, 2130], [110, 30]);
+    this.add('campTentB', 'abram-tent', [2340, 2160], [110, 30]);
     for (const h of [...GERAR_HOUSES, ...ZOAR_HOUSES]) {
       const img = world.place(h.key, h.at[0], h.at[1], h.at[1], h.flip);
       const b = img.getBounds();
@@ -77,6 +77,17 @@ export class LotLand {
     const s = img.scaleX;
     img.setScale(s * 0.2).setAlpha(0);
     this.scene.tweens.add({ targets: img, scale: s, alpha: 1, duration: ms, ease: 'Back.easeOut' });
+  }
+
+  /** Sodom after the fire: its wall and houses blackened (19:25, 28). */
+  setSodomRuined(on: boolean): void {
+    const keys = new Set(['abram-town-wall', 'abram-house-mud', 'abram-house-small']);
+    for (const o of this.scene.children.list) {
+      if (!(o instanceof Phaser.GameObjects.Image) || !keys.has(o.texture.key)) continue;
+      if (o.x < 2400 || o.x > 3000 || o.y < 2280 || o.y > 2600) continue;
+      if (on) o.setTint(0x4a423e);
+      else o.clearTint();
+    }
   }
 
   /** Sodom and the plain burning, then smoking like a furnace (19:24–28). */
