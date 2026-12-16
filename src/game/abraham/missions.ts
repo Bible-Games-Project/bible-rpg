@@ -921,7 +921,7 @@ export class AbrahamRunner {
     save.commitMission(CHAPTER, m.id, next, w.getState());
     audio.play('missionComplete');
     if (!next) {
-      save.completeChapter(CHAPTER, []);
+      save.completeChapter(CHAPTER, ['lot']);
       await w.chapterComplete();
       return;
     }

@@ -10,7 +10,7 @@ import PORTRAITS from '../../data/abraham/portraits.json';
 import { groundLine } from '../world/groundLine';
 import { addSheet, pixelsOf, type TreeArt } from '../noah/art';
 import { buildPeople, loadPeople, type Person } from '../noah/people';
-import { abramPixels, type AbramOptions } from './colors';
+import { abramPixels, useAbramPalette, type AbramOptions, type AbramPalette } from './colors';
 
 /**
  * Abram's chapter's textures: the props and animals generated for it
@@ -309,12 +309,22 @@ export function abramTiles(scene: Phaser.Scene, extruded: string): string {
 
 export const COVENANT_KINDS = ['heifer', 'goat', 'ram', 'turtledove', 'pigeon'] as const;
 
-let built = false;
+let built: AbramPalette | null = null;
+let peopleBuilt = false;
 
-/** Everything the chapter draws, once per game. */
-export function buildAbramArt(scene: Phaser.Scene): void {
-  if (built) return;
-  built = true;
+/** What was drawn in another palette (the other Abraham chapter's), dropped to be drawn again. */
+function purge(scene: Phaser.Scene): void {
+  for (const key of scene.textures.getTextureKeys()) if ((key.startsWith('abram-') || key.startsWith('shadow:abram-')) && key !== 'abram-night') scene.textures.remove(key);
+  for (const a of scene.anims.toJSON().anims) if (a.key.startsWith('abram-')) scene.anims.remove(a.key);
+  for (const id of Object.keys(TREES)) delete TREES[id];
+}
+
+/** Everything the chapter draws, once per game (again if the other chapter's palette is wanted). */
+export function buildAbramArt(scene: Phaser.Scene, palette: AbramPalette = 'abram'): void {
+  if (built === palette) return;
+  if (built) purge(scene);
+  built = palette;
+  useAbramPalette(palette);
   for (const [id, name] of Object.entries(TREE_ART)) genTree(scene, id, name);
   noahProp(scene, 'town-wall', { walls: true, sink: 3, straight: true });
   noahProp(scene, 'house-mud', { sink: 2 });
@@ -350,7 +360,8 @@ export function buildAbramArt(scene: Phaser.Scene): void {
   puff(scene, 'abram-dust', '236,216,150');
   // the sheep and goats of the flocks (Eden's, in these colours)
   for (const k of ['animal-sheep', 'animal-goat']) abramSprite(scene, k);
-  buildPeople(scene, ABRAM_PEOPLE);
+  if (!peopleBuilt) buildPeople(scene, ABRAM_PEOPLE);
+  peopleBuilt = true;
   // the talk portraits (tools/art/abraham_portraits.mjs)
   for (const [id, entry] of Object.entries(PORTRAITS as Record<string, PortraitAsset>)) MANIFEST.portraits[`abraham-${id}`] ??= entry;
 }

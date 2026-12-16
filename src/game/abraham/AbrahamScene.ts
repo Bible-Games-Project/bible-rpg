@@ -21,7 +21,7 @@ import { Conversation, type Talker } from '../world/talk';
 import type { InteractSpec, ObjectiveOptions, ObjectiveTarget, TimeOfDay } from '../WorldApi';
 import { setShadowLight } from '../world/shadows';
 import { ABRAM_PEOPLE, abramSprite, buildAbramArt, loadAbramArt } from './art';
-import { ABRAM_BACKGROUND } from './colors';
+import { abramBackground, type AbramPalette } from './colors';
 import { AbrahamRunner } from './missions';
 import { AbrahamWorld } from './AbrahamWorld';
 
@@ -42,6 +42,17 @@ const ITEM_ICONS: Record<string, string> = { stone: 'rock-small' };
 
 /** the people the scene keeps (ABRAM_PEOPLE but the player) */
 const CAST = Object.keys(ABRAM_PEOPLE).filter((id) => id !== 'abram' && !id.startsWith('soldier'));
+
+/** What a chapter told in this land sets (the call of Abram's, or Abraham's after it). */
+export interface AbramChapterSpec {
+  /** the scene key and the i18n namespace of its lines */
+  ns: string;
+  /** the people besides the player (and the soldiers), by id */
+  cast: string[];
+  palette: AbramPalette;
+  /** speakers who are someone of the cast under another name (Abraham is Abram) */
+  aliases?: Record<string, string>;
+}
 /** the eastern kings' soldiers at Dan (14:15) */
 export const SOLDIERS = 12;
 
@@ -105,7 +116,7 @@ export class AbrahamScene extends Phaser.Scene {
   private inventory: Record<string, number> = {};
   private flags: Record<string, FlagValue> = {};
   private layer!: InputLayer;
-  private runner!: AbrahamRunner;
+  private runner!: { start(): Promise<void>; stop(): void };
   private chatting: Actor | null = null;
   /** the night over the land: a dark layer with lights cut out of it */
   private night!: Phaser.GameObjects.Image;
@@ -122,13 +133,29 @@ export class AbrahamScene extends Phaser.Scene {
   /** a hook called every frame by a mission (its in-world game) */
   tick: ((dt: number) => void) | null = null;
 
-  constructor() {
-    super('abraham');
+  protected readonly spec: AbramChapterSpec;
+  /** the player's feet against the walls and the trees */
+  private playerWalls: Phaser.Physics.Arcade.Collider | null = null;
+
+  constructor(spec: AbramChapterSpec = { ns: 'abraham', cast: CAST, palette: 'abram' }) {
+    super(spec.ns);
+    this.spec = spec;
   }
 
   preload(): void {
     loadAbramArt(this);
   }
+
+  /** The chapter's own art, after Abram's (a subclass's). */
+  protected buildChapterArt(): void {}
+
+  /** The chapter's missions. */
+  protected makeRunner(mode: AbrahamStartData['mode']): { start(): Promise<void>; stop(): void } {
+    return new AbrahamRunner(this, mode);
+  }
+
+  /** The chapter's own things in the land, after Abram's (a subclass's). */
+  protected buildChapterWorld(): void {}
 
   create(data: AbrahamStartData): void {
     this.cast = {};
@@ -153,11 +180,13 @@ export class AbrahamScene extends Phaser.Scene {
     this.tick = null;
     input.setAttack(false);
     setShadowLight(false, 1);
-    buildAbramArt(this);
+    buildAbramArt(this, this.spec.palette);
+    this.buildChapterArt();
     this.physics.world.setBounds(BOUNDS.left, BOUNDS.top, BOUNDS.right - BOUNDS.left, BOUNDS.bottom - BOUNDS.top);
     this.world = new AbrahamWorld(this);
+    this.buildChapterWorld();
     this.abram = this.person('abram', POINTS.start, 'down', false);
-    for (const id of CAST) {
+    for (const id of this.spec.cast) {
       const a = this.person(id, POINTS.start, 'down', false);
       a.setVisible(false);
       this.cast[id] = a;
@@ -169,7 +198,7 @@ export class AbrahamScene extends Phaser.Scene {
     }
     this.god = new Actor(this, { id: 'god', x: POINTS.godBethel[0], y: POINTS.godBethel[1], charId: 'god', outfit: 'robe', body: { w: 26, h: 10 } });
     this.god.setVisible(false);
-    this.physics.add.collider(this.abram.feet, this.world.colliders);
+    this.playerWalls = this.physics.add.collider(this.abram.feet, this.world.colliders);
     this.holy = new GodLight(this, settings.get().reduceMotion);
     this.markers = new ObjectiveMarkers(this);
     this.atmosphere = new Atmosphere(this, settings.get().reduceMotion, { w: WORLD_W, h: WORLD_H });
@@ -182,7 +211,7 @@ export class AbrahamScene extends Phaser.Scene {
     const cam = this.cameras.main;
     cam.setBounds(0, 0, WORLD_W, WORLD_H);
     cam.setRoundPixels(false);
-    cam.setBackgroundColor(ABRAM_BACKGROUND);
+    cam.setBackgroundColor(abramBackground());
     this.applyZoom();
     this.scale.on('resize', this.applyZoom, this);
     this.cameraFollow();
@@ -204,7 +233,7 @@ export class AbrahamScene extends Phaser.Scene {
     this.events.once('shutdown', () => this.teardown());
     this.events.once('destroy', () => this.teardown());
     audio.setAmbience('outside');
-    this.runner = new AbrahamRunner(this, data.mode);
+    this.runner = this.makeRunner(data.mode);
     void this.runner.start();
   }
 
@@ -259,8 +288,23 @@ export class AbrahamScene extends Phaser.Scene {
     return this.abram;
   }
 
-  setPlayer(): void {
-    ui().hud.setCharacter(t(CHARACTERS.abram.nameKey), null);
+  /**
+   * Plays as someone (Abram unless said): their actor becomes the player, the
+   * one played before goes back to the cast. `name`: whose name the HUD shows.
+   */
+  setPlayer(id = 'abram', name = id): void {
+    const cur = this.abram;
+    if (cur.charId !== id && this.cast[id]) {
+      const next = this.cast[id];
+      delete this.cast[id];
+      this.cast[cur.charId!] = cur;
+      cur.stop();
+      this.abram = next;
+      this.playerWalls?.destroy();
+      this.playerWalls = this.physics.add.collider(next.feet, this.world.colliders);
+      this.cameraFollow();
+    }
+    ui().hud.setCharacter(t(CHARACTERS[name]?.nameKey ?? CHARACTERS.abram.nameKey), null);
   }
 
   switchCharacter(): void {}
@@ -324,9 +368,9 @@ export class AbrahamScene extends Phaser.Scene {
   }
 
   private dialogue(id: string, params?: Record<string, string | number>): Line[] {
-    const raw = tRaw<{ s: string; t: string; ref?: string }[]>(`abraham.dialogue.${id}`);
+    const raw = tRaw<{ s: string; t: string; ref?: string }[]>(`${this.spec.ns}.dialogue.${id}`);
     if (!Array.isArray(raw)) console.warn(`[dialogue] missing: ${id}`);
-    return (Array.isArray(raw) ? raw : []).map((l, i) => this.line(l.s, interpolate(l.t, params), l.ref, `abraham.${id}.${i}`));
+    return (Array.isArray(raw) ? raw : []).map((l, i) => this.line(l.s, interpolate(l.t, params), l.ref, `${this.spec.ns}.${id}.${i}`));
   }
 
   private line(speaker: string, text: string, ref?: string, voice?: string): Line {
@@ -334,7 +378,7 @@ export class AbrahamScene extends Phaser.Scene {
   }
 
   private verse(id: string): Line {
-    return { speaker: 'narrator', text: t(`abraham.scripture.${id}.text`), ref: t(`abraham.scripture.${id}.ref`), scripture: true, voice: `abraham.scripture.${id}` };
+    return { speaker: 'narrator', text: t(`${this.spec.ns}.scripture.${id}.text`), ref: t(`${this.spec.ns}.scripture.${id}.ref`), scripture: true, voice: `${this.spec.ns}.scripture.${id}` };
   }
 
   scripture(id: string): Promise<void> {
@@ -367,7 +411,8 @@ export class AbrahamScene extends Phaser.Scene {
   }
 
   castOf(id: string): Actor | null {
-    if (id === 'abram') return this.abram;
+    id = this.spec.aliases?.[id] ?? id;
+    if (id === this.abram.charId) return this.abram;
     if (id === 'god') return this.god.visible ? this.god : null;
     if (this.chatting?.charId === id && this.chatting.visible) return this.chatting;
     const a = this.cast[id];
@@ -412,7 +457,7 @@ export class AbrahamScene extends Phaser.Scene {
       prompt: () => t('prompt.talk', { name: t(CHARACTERS[actor.charId!].nameKey) }),
       enabled: () => actor.visible && !actor.scripted && this.objectiveTarget !== actor,
       onUse: async () => {
-        const list = tRaw<string[]>(`abraham.npc.${pool}`);
+        const list = tRaw<string[]>(`${this.spec.ns}.npc.${pool}`);
         if (!Array.isArray(list) || !list.length) return;
         const key = `npc:${pool}`;
         const n = ((this.flags[key] as number | undefined) ?? -1) + 1;
@@ -421,7 +466,7 @@ export class AbrahamScene extends Phaser.Scene {
         actor.face(this.player());
         this.chatting = actor;
         try {
-          await this.lines([this.line(actor.charId!, list[n % list.length], undefined, `abraham.npc.${pool}.${n % list.length}`)]);
+          await this.lines([this.line(actor.charId!, list[n % list.length], undefined, `${this.spec.ns}.npc.${pool}.${n % list.length}`)]);
         } finally {
           this.chatting = null;
         }
@@ -903,7 +948,7 @@ export class AbrahamScene extends Phaser.Scene {
     ui().hud.setInventory(
       Object.entries(this.inventory)
         .filter(([, n]) => n > 0)
-        .map(([k, n]) => ({ icon: ITEM_ICONS[k] ?? 'rock-small', label: t(`abraham.items.${k}`), count: n > 1 ? n : undefined })),
+        .map(([k, n]) => ({ icon: ITEM_ICONS[k] ?? 'rock-small', label: t(`${this.spec.ns}.items.${k}`), count: n > 1 ? n : undefined })),
     );
   }
 

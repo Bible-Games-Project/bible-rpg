@@ -33,8 +33,37 @@ const BLUE = ramp('#0e2c34', '#164450', '#1e5e68', '#287a80', '#36968e', '#56b0a
 
 export const ABRAM_RAMPS = { GRASS, LEAVES, GREEN, SAND, WOOD, STRAW, STONE, RED, BLUE } as const;
 
+/**
+ * Abraham's colours (the second chapter, Genesis 16–23), from the maintainer's
+ * reference art/reference/abraham/palette-abraham.jpg: lush green grass,
+ * glowing yellow paths, green trees, teal bushes and cool grey stone.
+ */
+export const ABRAHAM_RAMPS: typeof ABRAM_RAMPS = {
+  GRASS: ramp('#1f4a12', '#2d6418', '#3c7e1e', '#4b9424', '#5aa82c', '#68b834', '#78c63e', '#8ad24e', '#9ede66', '#b4e888'),
+  LEAVES: ramp('#173a10', '#22521a', '#2e6c20', '#3c8628', '#4c9e30', '#5eb43a', '#72c646', '#8ad458', '#a4e070', '#c2ec94'),
+  GREEN: ramp('#0e3a34', '#155048', '#1c685c', '#258272', '#2f9a86', '#3cb09a', '#52c4ac', '#72d4be', '#98e2d0'),
+  SAND: ramp('#7a5a10', '#a07a18', '#c49a20', '#e0b82a', '#f0c834', '#f8d640', '#ffe25a', '#ffec84', '#fff6b8'),
+  WOOD: ramp('#22140c', '#3a2216', '#523020', '#6a3e28', '#7e4c30', '#925c3a', '#a6704a', '#bc8860', '#d2a47c'),
+  STRAW: ramp('#5a3c10', '#86581a', '#b07a24', '#d49a30', '#ecb840', '#f4cc5c', '#f6dc8c', '#f2e2bc', '#faf2de'),
+  STONE: ramp('#26282c', '#3a3d42', '#4e5258', '#62676e', '#767c84', '#8a9098', '#9fa5ac', '#b5bac0', '#cbcfd4', '#e2e5e8'),
+  RED: ramp('#3a1612', '#5e221c', '#823026', '#a44234', '#bc5440', '#d0684c', '#e08664', '#eeac8c'),
+  BLUE: ramp('#0c2c3a', '#123e52', '#1a566c', '#227088', '#2e8aa2', '#46a4b8', '#6cbed0', '#9cd6e4'),
+};
+
+export type AbramPalette = 'abram' | 'abraham';
+const PALETTES = { abram: { ramps: ABRAM_RAMPS, background: '#b4ba36' }, abraham: { ramps: ABRAHAM_RAMPS, background: '#68b834' } };
+let P: typeof ABRAM_RAMPS = ABRAM_RAMPS;
+let current: AbramPalette = 'abram';
+
+/** The palette the art is recoloured into from now on (each chapter's own). */
+export function useAbramPalette(name: AbramPalette): void {
+  current = name;
+  P = PALETTES[name].ramps;
+}
+export const abramPalette = (): AbramPalette => current;
+
 /** The camera's background: the grass's middle, so no seam shows between tiles. */
-export const ABRAM_BACKGROUND = '#b4ba36';
+export const abramBackground = (): string => PALETTES[current].background;
 
 function onRamp(stops: V3[], t: number, out: V3, w: number): void {
   const n = stops.length - 1;
@@ -109,13 +138,13 @@ export function abram(r: number, g: number, b: number, o: AbramOptions = {}): V3
   const k = (1 - grey) / sum;
   const t = Math.pow(lum, 0.95);
   out[0] = out[1] = out[2] = 0;
-  if (w.leaves) onRamp(o.ground ? GRASS : o.green ? GREEN : LEAVES, o.ground ? t * 1.05 : t, out, w.leaves * k);
-  if (w.earth) onRamp(o.ground ? SAND : WOOD, o.ground ? t * 1.15 : t * 0.88, out, w.earth * k);
-  if (w.straw) onRamp(o.roofs ? RED : o.ground ? SAND : STRAW, o.roofs ? t * 0.95 : t * 1.05, out, w.straw * k);
-  if (w.red) onRamp(RED, t, out, w.red * k);
-  if (w.blue) onRamp(BLUE, t, out, w.blue * k);
-  if (w.stone) onRamp(STONE, t * 1.1, out, w.stone * k);
-  if (grey) onRamp(STONE, t * 1.05, out, grey);
+  if (w.leaves) onRamp(o.ground ? P.GRASS : o.green ? P.GREEN : P.LEAVES, o.ground ? t * 1.05 : t, out, w.leaves * k);
+  if (w.earth) onRamp(o.ground ? P.SAND : P.WOOD, o.ground ? t * 1.15 : t * 0.88, out, w.earth * k);
+  if (w.straw) onRamp(o.roofs ? P.RED : o.ground ? P.SAND : P.STRAW, o.roofs ? t * 0.95 : t * 1.05, out, w.straw * k);
+  if (w.red) onRamp(P.RED, t, out, w.red * k);
+  if (w.blue) onRamp(P.BLUE, t, out, w.blue * k);
+  if (w.stone) onRamp(P.STONE, t * 1.1, out, w.stone * k);
+  if (grey) onRamp(P.STONE, t * 1.05, out, grey);
   return out;
 }
 

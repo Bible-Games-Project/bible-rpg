@@ -68,6 +68,9 @@ class SaveStore {
       // Abram opens by finishing Babel.
       if (!this.data.chapters.babel?.completed) this.data.unlocked = this.data.unlocked.filter((id) => id !== 'abraham');
       else if (!this.data.unlocked.includes('abraham')) this.data.unlocked.push('abraham');
+      // Abraham (Genesis 16–23, the 'lot' chapter) opens by finishing Abram.
+      if (!this.data.chapters.abraham?.completed) this.data.unlocked = this.data.unlocked.filter((id) => id !== 'lot');
+      else if (!this.data.unlocked.includes('lot')) this.data.unlocked.push('lot');
     } else {
       // Keep the unreadable save aside instead of silently erasing it.
       storage.write(`${KEY}.unreadable-${Date.now()}`, raw);
