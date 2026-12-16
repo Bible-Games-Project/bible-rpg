@@ -1,0 +1,557 @@
+{
+ "hagar": {
+  "file": "assets/lot/faces/hagar.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/hagar-mouth-0.png",
+    "x": 41,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/lot/faces/hagar-mouth-1.png",
+    "x": 41,
+    "y": 51,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/hagar-eyes-0.png",
+    "x": 34,
+    "y": 34,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/hagar-eyes-1.png",
+    "x": 34,
+    "y": 34,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "ishmael": {
+  "file": "assets/lot/faces/ishmael.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/ishmael-mouth-0.png",
+    "x": 39,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/ishmael-mouth-1.png",
+    "x": 39,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/ishmael-eyes-0.png",
+    "x": 32,
+    "y": 34,
+    "w": 31,
+    "h": 8
+   },
+   {
+    "file": "assets/lot/faces/ishmael-eyes-1.png",
+    "x": 32,
+    "y": 34,
+    "w": 31,
+    "h": 8
+   }
+  ]
+ },
+ "angel": {
+  "file": "assets/lot/faces/angel.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/angel-mouth-0.png",
+    "x": 40,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/angel-mouth-1.png",
+    "x": 40,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/angel-eyes-0.png",
+    "x": 33,
+    "y": 35,
+    "w": 30,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/angel-eyes-1.png",
+    "x": 33,
+    "y": 35,
+    "w": 30,
+    "h": 7
+   }
+  ]
+ },
+ "angel-b": {
+  "file": "assets/lot/faces/angel-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/angel-b-mouth-0.png",
+    "x": 39,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/angel-b-mouth-1.png",
+    "x": 39,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/angel-b-eyes-0.png",
+    "x": 32,
+    "y": 35,
+    "w": 30,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/angel-b-eyes-1.png",
+    "x": 32,
+    "y": 35,
+    "w": 30,
+    "h": 7
+   }
+  ]
+ },
+ "lot-wife": {
+  "file": "assets/lot/faces/lot-wife.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/lot-wife-mouth-0.png",
+    "x": 40,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/lot-wife-mouth-1.png",
+    "x": 40,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/lot-wife-eyes-0.png",
+    "x": 33,
+    "y": 33,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/lot-wife-eyes-1.png",
+    "x": 33,
+    "y": 33,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "daughter-a": {
+  "file": "assets/lot/faces/daughter-a.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/daughter-a-mouth-0.png",
+    "x": 39,
+    "y": 49,
+    "w": 16,
+    "h": 14
+   },
+   {
+    "file": "assets/lot/faces/daughter-a-mouth-1.png",
+    "x": 39,
+    "y": 49,
+    "w": 16,
+    "h": 14
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/daughter-a-eyes-0.png",
+    "x": 32,
+    "y": 33,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/daughter-a-eyes-1.png",
+    "x": 32,
+    "y": 33,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ },
+ "daughter-b": {
+  "file": "assets/lot/faces/daughter-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/daughter-b-mouth-0.png",
+    "x": 39,
+    "y": 49,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/daughter-b-mouth-1.png",
+    "x": 39,
+    "y": 49,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/daughter-b-eyes-0.png",
+    "x": 31,
+    "y": 31,
+    "w": 32,
+    "h": 8
+   },
+   {
+    "file": "assets/lot/faces/daughter-b-eyes-1.png",
+    "x": 31,
+    "y": 31,
+    "w": 32,
+    "h": 8
+   }
+  ]
+ },
+ "abimelech": {
+  "file": "assets/lot/faces/abimelech.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/abimelech-mouth-0.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/abimelech-mouth-1.png",
+    "x": 39,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/abimelech-eyes-0.png",
+    "x": 32,
+    "y": 31,
+    "w": 32,
+    "h": 8
+   },
+   {
+    "file": "assets/lot/faces/abimelech-eyes-1.png",
+    "x": 32,
+    "y": 31,
+    "w": 32,
+    "h": 8
+   }
+  ]
+ },
+ "isaac": {
+  "file": "assets/lot/faces/isaac.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/isaac-mouth-0.png",
+    "x": 40,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/isaac-mouth-1.png",
+    "x": 40,
+    "y": 52,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/isaac-eyes-0.png",
+    "x": 33,
+    "y": 36,
+    "w": 31,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/isaac-eyes-1.png",
+    "x": 33,
+    "y": 36,
+    "w": 31,
+    "h": 7
+   }
+  ]
+ },
+ "visitor": {
+  "file": "assets/lot/faces/visitor.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/visitor-mouth-0.png",
+    "x": 39,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/visitor-mouth-1.png",
+    "x": 39,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/visitor-eyes-0.png",
+    "x": 34,
+    "y": 39,
+    "w": 28,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/visitor-eyes-1.png",
+    "x": 34,
+    "y": 39,
+    "w": 28,
+    "h": 7
+   }
+  ]
+ },
+ "phicol": {
+  "file": "assets/lot/faces/phicol.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/phicol-mouth-0.png",
+    "x": 38,
+    "y": 60,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/phicol-mouth-1.png",
+    "x": 38,
+    "y": 60,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/phicol-eyes-0.png",
+    "x": 33,
+    "y": 42,
+    "w": 27,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/phicol-eyes-1.png",
+    "x": 33,
+    "y": 42,
+    "w": 27,
+    "h": 7
+   }
+  ]
+ },
+ "ephron": {
+  "file": "assets/lot/faces/ephron.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/ephron-mouth-0.png",
+    "x": 39,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/ephron-mouth-1.png",
+    "x": 39,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/ephron-eyes-0.png",
+    "x": 34,
+    "y": 39,
+    "w": 27,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/ephron-eyes-1.png",
+    "x": 34,
+    "y": 39,
+    "w": 27,
+    "h": 7
+   }
+  ]
+ },
+ "sodom-man": {
+  "file": "assets/lot/faces/sodom-man.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/sodom-man-mouth-0.png",
+    "x": 40,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/sodom-man-mouth-1.png",
+    "x": 40,
+    "y": 56,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/sodom-man-eyes-0.png",
+    "x": 32,
+    "y": 37,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/sodom-man-eyes-1.png",
+    "x": 32,
+    "y": 37,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ },
+ "sodom-man-b": {
+  "file": "assets/lot/faces/sodom-man-b.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/sodom-man-b-mouth-0.png",
+    "x": 39,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/sodom-man-b-mouth-1.png",
+    "x": 39,
+    "y": 51,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/sodom-man-b-eyes-0.png",
+    "x": 30,
+    "y": 28,
+    "w": 33,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/sodom-man-b-eyes-1.png",
+    "x": 30,
+    "y": 28,
+    "w": 33,
+    "h": 7
+   }
+  ]
+ },
+ "son-in-law": {
+  "file": "assets/lot/faces/son-in-law.png",
+  "width": 94,
+  "height": 87,
+  "mouth": [
+   {
+    "file": "assets/lot/faces/son-in-law-mouth-0.png",
+    "x": 38,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   },
+   {
+    "file": "assets/lot/faces/son-in-law-mouth-1.png",
+    "x": 38,
+    "y": 50,
+    "w": 16,
+    "h": 13
+   }
+  ],
+  "eyes": [
+   {
+    "file": "assets/lot/faces/son-in-law-eyes-0.png",
+    "x": 30,
+    "y": 32,
+    "w": 32,
+    "h": 7
+   },
+   {
+    "file": "assets/lot/faces/son-in-law-eyes-1.png",
+    "x": 30,
+    "y": 32,
+    "w": 32,
+    "h": 7
+   }
+  ]
+ }
+}

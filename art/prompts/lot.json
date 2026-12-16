@@ -1,0 +1,36 @@
+{
+ "chapter": "lot",
+ "style": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference images (the meadow scene and Adam): small soft pixel blocks, gentle painterly shading with light from the upper left, natural colours, smooth flat areas with little texture noise, and NO dark outlines: shapes are separated only by colour and light. Top-down three-quarter view like the reference scene. Each subject stands alone, with NO cast shadow, ground patch, grass or scenery under or around it. The references show the style and scale only: draw new subjects, do not copy or edit the references. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the subjects, with no glow or texture on it. Leave wide clear magenta space between separate subjects; subjects never touch or overlap. No text, letters, numbers, labels, borders or frames.",
+ "portraitStyle": "STYLE RULES: Soft, modern pixel art exactly in the style of the reference portrait of Adam: the same small soft pixel blocks, gentle painterly shading with light from the upper left, warm natural colours, smooth flat areas with little texture noise, and NO dark outlines. Every portrait matches the reference EXACTLY in framing and scale: head and shoulders, facing the viewer, centered in its place, the head the same size as Adam’s, the bust cut straight at the bottom, the same big friendly eyes with white and dark-brown iris and the same simple mouth. The reference shows the style only: each person is a different, new face (different face shape, nose, brows, age, hair and expression); do not copy Adam’s face. BACKGROUND: one flat solid magenta colour (#FF00FF) everywhere around the portraits, with no shadow, glow or texture on it. Leave wide clear magenta space between portraits; they never touch. No text, letters, numbers, labels, borders or frames.",
+ "jobs": [
+  {
+   "id": "lot-portraits-a",
+   "title": "Hagar, the angels, Lot's family, Abimelech, Isaac: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of eight separate dialogue portraits in two rows of four, for a family Bible game about Abraham (Genesis 16-23), about 2000 BC. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) HAGAR, an Egyptian maidservant, a young woman of about twenty with brown skin, a slim oval face, large dark kohl-lined eyes, a proud but tired look, black straight hair in a long braid under a plain sand-coloured head cloth, a simple white linen dress with a blue band at the neck. 2) ISHMAEL, her son, a lively boy of about fifteen with brown skin, a thin face, short black curly hair, no beard, a bold grin with closed lips, a short tan tunic, a small bow over his shoulder. 3) an ANGEL OF THE LORD in the form of a man, a calm strong young face without beard, short golden-brown hair, kind bright eyes, a plain shining white robe, a soft golden light around his head (no wings, no halo ring). 4) a SECOND ANGEL in the form of a man, a gentle serious face without beard, short dark hair, a plain shining white robe with a pale gold sash, a soft light around him (no wings, no halo ring). Bottom row, left to right: 5) LOT'S WIFE, a woman of Sodom in her forties, a fine face with a worried, wistful look, dark hair under a rich crimson veil, gold earrings, a purple dress. 6) LOT'S ELDER DAUGHTER, a young woman of about eighteen, a round face, dark wavy hair loose to the shoulders, a light rose dress. 7) LOT'S YOUNGER DAUGHTER, a girl of about sixteen, a small face, two dark braids, a pale yellow dress. 8) ABIMELECH, king of Gerar, a tall dignified man of about fifty, a square face, a neat short black beard with grey, a red and white striped head cloth with a thin gold band, a dark blue robe with a gold-embroidered collar."
+  },
+  {
+   "id": "lot-portraits-b",
+   "title": "Isaac, the visitor, Phicol, Ephron and the men of Sodom: talk portraits",
+   "size": "1536x1024",
+   "style": "portraitStyle",
+   "references": [
+    "art/generated/v3-adam-portrait-tunic/20261024-060740-medium.png"
+   ],
+   "prompt": "A sheet of seven separate dialogue portraits, four in the top row and three in the bottom row, for a family Bible game about Abraham (Genesis 16-23), about 2000 BC. EVERY MOUTH IS CLOSED: lips together, no teeth showing, no open laugh (the game opens the mouths when they talk). Warm sun-tanned Middle Eastern skin unless said otherwise. Top row, left to right: 1) ISAAC as a boy of about twelve, a sweet trusting round face, big dark eyes, short wavy dark-brown hair, no beard, a cream tunic with a light brown sash. 2) the LORD'S VISITOR, the first of three travellers, a man of noble and peaceful look, ageless, a short white beard, white hair, a white robe with a pale gold mantle, a soft golden light around him (no wings, no halo ring). 3) PHICOL, captain of Abimelech's army, a hard square face, a short black beard, a bronze helmet with a red crest, a leather breastplate over a red tunic. 4) EPHRON THE HITTITE, a rich landowner of Hebron, a plump man with a sly polite smile, rosy cheeks, a curly grey beard, a tall pointed blue cap, a striped blue and yellow robe. Bottom row, left to right: 5) a MAN OF SODOM, a rough young man with a mean sneer, messy black hair, a thin moustache, a gold earring, a dark red tunic. 6) another MAN OF SODOM, a big older man with a bald head, a thick brown beard, angry eyes, a dirty green tunic. 7) one of LOT'S SONS-IN-LAW, a smug young man, slick black hair, no beard, a mocking smirk with closed lips, a fine yellow robe."
+  },
+  {
+   "id": "lot-props",
+   "title": "Abraham chapter 2: the trough, the well, the scale, the cave",
+   "size": "1536x1024",
+   "references": [
+    "art/reference/v2/style-scene.webp"
+   ],
+   "prompt": "A sheet of sprites for a land of the Bible about 2000 BC (Canaan), in two rows with wide clear space between every item, all seen from the top-down three-quarter view of the reference scene. Top row, left to right: 1) a wooden KNEADING TROUGH with a big round lump of pale bread dough in it; 2) a STONE WELL, a round low wall of grey field stones with a dark water hole and a wooden bucket on the rim; 3) a big TAMARISK tree with feathery grey-green foliage and a twisted trunk; 4) the CAVE OF MACHPELAH: a dark cave mouth in a low hillside of grey limestone rock with grass and a few bushes on top; 5) a BALANCE SCALE on a wooden stand with two bronze pans, standing level. Bottom row, left to right: 6) a small heap of shining SILVER rings and silver pieces; 7) a BUNDLE OF FIREWOOD sticks tied with rope; 8) a leather WATER SKIN, round and full, with a strap; 9) a tangled THORN THICKET bush, dark green and brown, with branches spread out; 10) a PILLAR OF SALT, a tall rough white crystal column vaguely in the shape of a woman in a veil, looking back over her shoulder; 11) a burning ball of FIRE AND BRIMSTONE, orange and yellow flame with dark smoke."
+  }
+ ]
+}
