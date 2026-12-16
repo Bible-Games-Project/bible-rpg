@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { Zone } from '../../data/eden/map';
 import { BOUNDS, CLEAR, DAN_FIRES, EGYPT, EGYPT_HOUSES, OAKS, PALMS, PATHS, POINTS, RIVERS, SALEM, SODOM, TENTS, TILE, WORLD_H, WORLD_W, YARDS } from '../../data/abraham/map';
 import type { Pt } from '../../data/eden/map';
 import type { Surface } from '../../data/soundSlots';
@@ -48,7 +49,11 @@ export class AbrahamWorld {
   private waterFrame = 0;
   private waterTime = 0;
 
-  constructor(private scene: Phaser.Scene) {
+  constructor(
+    private scene: Phaser.Scene,
+    /** more ground kept clear of trees (a later chapter's places) */
+    private clear: Zone[] = [],
+  ) {
     this.colliders = scene.physics.add.staticGroup();
     this.ground();
     this.camps();
@@ -273,7 +278,7 @@ export class AbrahamWorld {
   // -------------------------------------------------------------- trees
 
   private free(x: number, y: number, d: number): boolean {
-    if (CLEAR.some((z) => Math.hypot(z.x - x, z.y - y) < z.r)) return false;
+    if (CLEAR.some((z) => Math.hypot(z.x - x, z.y - y) < z.r) || this.clear.some((z) => Math.hypot(z.x - x, z.y - y) < z.r)) return false;
     if (this.pathDistance(x, y) < 26 || this.yardDistance(x, y) < 20 || this.riverDistance(x, y) < 50) return false;
     return !this.taken.some(([tx, ty]) => Math.hypot(tx - x, ty - y) < d);
   }
@@ -355,7 +360,7 @@ export class AbrahamWorld {
 
   /** A sprite standing on the ground at its base point, sorted by it. */
   place(key: string, x: number, y: number, depth = y, flip = false): Phaser.GameObjects.Image {
-    const k = key.startsWith('abram-') ? key : abramSprite(this.scene, key);
+    const k = key.startsWith('abram-') || key.startsWith('lot-') ? key : abramSprite(this.scene, key);
     const a = MANIFEST.sprites[k];
     const img = sized(this.scene.add.image(x, y, k).setOrigin(a ? a.anchorX / a.frameWidth : 0.5, a ? (a.anchorY + 1) / a.frameHeight : 1).setDepth(depth).setFlipX(flip));
     if (flip && a) img.setOrigin(1 - a.anchorX / a.frameWidth, img.originY);

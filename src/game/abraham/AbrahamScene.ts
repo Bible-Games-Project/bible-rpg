@@ -7,7 +7,7 @@ import { voices } from '../../core/voices';
 import type { FlagValue } from '../../core/save';
 import { CHARACTERS } from '../../data/characters';
 import { BOUNDS, POINTS, WORLD_H, WORLD_W, ZONES } from '../../data/abraham/map';
-import type { Pt } from '../../data/eden/map';
+import type { Pt, Zone } from '../../data/eden/map';
 import type { Line } from '../../ui/DialogueBox';
 import { hiddenBottom } from '../../ui/HUD';
 import { ui } from '../bridge';
@@ -52,6 +52,8 @@ export interface AbramChapterSpec {
   palette: AbramPalette;
   /** speakers who are someone of the cast under another name (Abraham is Abram) */
   aliases?: Record<string, string>;
+  /** ground the chapter keeps clear of trees for its own places */
+  clear?: Zone[];
 }
 /** the eastern kings' soldiers at Dan (14:15) */
 export const SOLDIERS = 12;
@@ -183,7 +185,7 @@ export class AbrahamScene extends Phaser.Scene {
     buildAbramArt(this, this.spec.palette);
     this.buildChapterArt();
     this.physics.world.setBounds(BOUNDS.left, BOUNDS.top, BOUNDS.right - BOUNDS.left, BOUNDS.bottom - BOUNDS.top);
-    this.world = new AbrahamWorld(this);
+    this.world = new AbrahamWorld(this, this.spec.clear);
     this.buildChapterWorld();
     this.abram = this.person('abram', POINTS.start, 'down', false);
     for (const id of this.spec.cast) {

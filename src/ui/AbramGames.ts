@@ -14,13 +14,13 @@ import { minigameOpened } from './minigames';
  * the dialogue box and never wait for it.
  */
 
-const W = 480;
-const H = 270;
-const FONT = '"Pixelify Sans", monospace';
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const W = 480;
+export const H = 270;
+export const FONT = '"Pixelify Sans", monospace';
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 /** keys and listeners shared by the overlays: the pause menu over them stops them */
-function overlayInput(onKey: (key: string, e: KeyboardEvent) => boolean) {
+export function overlayInput(onKey: (key: string, e: KeyboardEvent) => boolean) {
   const paused = () => document.hidden || !!uiHost().querySelector('.overlay');
   const listener = (e: KeyboardEvent) => {
     if (paused()) return;
@@ -41,14 +41,14 @@ function overlayInput(onKey: (key: string, e: KeyboardEvent) => boolean) {
   };
 }
 
-function shell(cls: string, ...children: HTMLElement[]): HTMLElement {
+export function shell(cls: string, ...children: HTMLElement[]): HTMLElement {
   const el = h('div', { class: `abram-game ${cls}` }, ...children);
   uiHost().append(el);
   requestAnimationFrame(() => el.classList.add('in'));
   return el;
 }
 
-function canvas(): [HTMLCanvasElement, CanvasRenderingContext2D] {
+export function canvas(): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = h('canvas', { class: 'abram-canvas' }) as HTMLCanvasElement;
   c.width = W;
   c.height = H;
@@ -354,6 +354,12 @@ export function openChoice(question: string, options: string[], cancel?: (stop: 
 export interface DisguiseOptions {
   /** seconds to hold out */
   seconds?: number;
+  /** whose texts (`<ns>.disguise.*`): Abram's in Egypt, Abraham's in Gerar */
+  ns?: string;
+  /** the portraits: the wife, the husband, the one watching */
+  faces?: { wife: string; husband: string; watcher: string };
+  /** Pharaoh's painted court, or Abimelech's house in Gerar (20:2) */
+  court?: 'egypt' | 'gerar';
   cancel?(stop: () => void): void;
 }
 
@@ -375,6 +381,9 @@ type Tell = (typeof TELLS)[number];
  */
 export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
   const goal = opts.seconds ?? 30;
+  const ns = opts.ns ?? 'abraham';
+  const portraits = opts.faces ?? { wife: 'abraham-sarai', husband: 'abraham-abram', watcher: 'abraham-prince' };
+  const gerar = opts.court === 'gerar';
   return new Promise((resolve) => {
     const [cv, ctx] = canvas();
     const touch = touchPadOn();
@@ -382,13 +391,14 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     const el = shell(
       'abram-disguise',
       cv,
-      h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, t('abraham.disguise.title')), h('div', { class: 'contest-help' }, t(touch ? 'abraham.disguise.helpTouch' : 'abraham.disguise.help'))),
+      h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, t(`${ns}.disguise.title`)), h('div', { class: 'contest-help' }, t(touch ? `${ns}.disguise.helpTouch` : `${ns}.disguise.help`))),
       banner,
     );
     const faces: Record<string, PortraitAnimator> = {};
+    const faceKeys: Record<string, string> = { sarai: portraits.wife, abram: portraits.husband, prince: portraits.watcher };
     for (const id of ['sarai', 'abram', 'prince']) {
       const p = new PortraitAnimator();
-      p.setPortrait(`abraham-${id}`);
+      p.setPortrait(faceKeys[id]);
       p.start();
       faces[id] = p;
     }
@@ -479,7 +489,7 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         mode = 'caught';
         modeT = 0;
         audio.play('detected');
-        say(t('abraham.disguise.caught'), 1.8, true);
+        say(t(`${ns}.disguise.caught`), 1.8, true);
         return;
       }
       if (time >= goal) {
@@ -487,7 +497,7 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         modeT = 0;
         tells.forEach((x) => (x.gone ||= 0.001));
         audio.play('correct');
-        say(t('abraham.disguise.won'), 1.8, true);
+        say(t(`${ns}.disguise.won`), 1.8, true);
       }
     };
 
@@ -558,15 +568,21 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
       ctx.save();
       if (shake > 0) ctx.translate(Math.round((Math.random() - 0.5) * 5 * shake), 0);
       // the court of Pharaoh: a painted wall, columns, a floor
-      ctx.fillStyle = '#d8b27a';
+      ctx.fillStyle = gerar ? '#c98a5a' : '#d8b27a';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#c99a5a';
+      ctx.fillStyle = gerar ? '#8a5a3a' : '#c99a5a';
       ctx.fillRect(0, 196, W, H - 196);
-      ctx.fillStyle = '#2f6aa0';
+      ctx.fillStyle = gerar ? '#2a3a7a' : '#2f6aa0';
       ctx.fillRect(0, 36, W, 6);
-      ctx.fillStyle = '#c0392b';
+      ctx.fillStyle = gerar ? '#d84a3a' : '#c0392b';
       ctx.fillRect(0, 42, W, 3);
-      for (const x of [30, 100, 380, 450]) {
+      if (gerar)
+        for (let y = 60; y < 196; y += 22)
+          for (let x = (y / 22) % 2 ? 0 : 20; x < W; x += 40) {
+            ctx.fillStyle = 'rgba(90,50,30,0.25)';
+            ctx.fillRect(x, y, 38, 2);
+          }
+      for (const x of gerar ? [] : [30, 100, 380, 450]) {
         ctx.fillStyle = '#b0863e';
         ctx.fillRect(x - 10, 40, 20, 160);
         ctx.fillStyle = '#8a6428';
@@ -644,10 +660,10 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
       ctx.font = `bold 9px ${FONT}`;
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(255,245,215,0.85)';
-      const sw = ctx.measureText(t('abraham.disguise.suspicion')).width;
+      const sw = ctx.measureText(t(`${ns}.disguise.suspicion`)).width;
       ctx.fillRect(4, 44, sw + 6, 12);
       ctx.fillStyle = '#232323';
-      ctx.fillText(t('abraham.disguise.suspicion'), 7, 53);
+      ctx.fillText(t(`${ns}.disguise.suspicion`), 7, 53);
       const k = clamp(time / goal, 0, 1);
       ctx.fillStyle = '#232323';
       ctx.fillRect(W - 16, 60, 8, 130);

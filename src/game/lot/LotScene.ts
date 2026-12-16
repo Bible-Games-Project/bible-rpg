@@ -2,6 +2,7 @@ import { AbrahamScene, type AbrahamStartData } from '../abraham/AbrahamScene';
 import type { Actor } from '../world/Actor';
 import { LOT_PEOPLE, buildLotArt, loadLotArt } from './art';
 import { LotLand } from './LotLand';
+import { LOT_CLEAR } from '../../data/lot/map';
 import { LotRunner } from './missions';
 
 /**
@@ -19,6 +20,7 @@ export class LotScene extends AbrahamScene {
       cast: ['sarai', 'lot', 'eliezer', 'servant', 'servant-b', 'servant-c', ...Object.keys(LOT_PEOPLE)],
       palette: 'abraham',
       aliases: { abraham: 'abram', sarah: 'sarai' },
+      clear: LOT_CLEAR,
     });
   }
 
