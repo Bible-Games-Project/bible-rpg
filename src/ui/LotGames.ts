@@ -506,19 +506,21 @@ export function openRighteousSearch(opts: SearchOptions = {}): Promise<number> {
       ctx.stroke();
       for (const m of marks) text(ctx, m.ok ? '' : '✗', m.x, m.y - m.t * 10, 12, '#e0402a');
       // the number asked for, how many found
+      // top left, clear of the title
       const n = ASKS[index];
+      const X0 = 8 + 70;
       ctx.fillStyle = 'rgba(20,16,10,0.8)';
-      ctx.fillRect(W / 2 - 70, 4, 140, 34);
-      text(ctx, String(n), W / 2 - 30, 30, 24, index === ASKS.length - 1 && ended ? '#e0402a' : '#ffe070');
-      text(ctx, t('lot.games.search.asked'), W / 2 - 30, 37, 6, '#efe3c2');
-      text(ctx, `${found}`, W / 2 + 34, 30, 24, '#fff4dc');
-      text(ctx, t('lot.games.search.found'), W / 2 + 34, 37, 6, '#efe3c2');
+      ctx.fillRect(X0 - 70, 4, 140, 34);
+      text(ctx, String(n), X0 - 30, 30, 24, index === ASKS.length - 1 && ended ? '#e0402a' : '#ffe070');
+      text(ctx, t('lot.games.search.asked'), X0 - 30, 37, 6, '#efe3c2');
+      text(ctx, `${found}`, X0 + 34, 30, 24, '#fff4dc');
+      text(ctx, t('lot.games.search.found'), X0 + 34, 37, 6, '#efe3c2');
       // time left at this number
       const k = clamp(1 - (time - STEP * index) / STEP, 0, 1);
       ctx.fillStyle = '#232323';
-      ctx.fillRect(W / 2 - 70, 40, 140, 3);
+      ctx.fillRect(X0 - 70, 40, 140, 3);
       ctx.fillStyle = '#e8b830';
-      ctx.fillRect(W / 2 - 70, 40, Math.round(140 * k), 3);
+      ctx.fillRect(X0 - 70, 40, Math.round(140 * k), 3);
     };
 
     const KEYS: Record<string, string> = { arrowleft: 'l', a: 'l', arrowright: 'r', d: 'r', arrowup: 'u', w: 'u', arrowdown: 'd', s: 'd' };
@@ -624,7 +626,7 @@ export function openScale(opts: GameOptions = {}): Promise<void> {
       }
     };
 
-    const PIECE_AT = (i: number): [number, number] => [64 + i * 56, 176];
+    const PIECE_AT = (i: number): [number, number] => [40 + i * 52, 176];
     const ingot = (ctx: CanvasRenderingContext2D, x: number, y: number, v: number, s = 1) => {
       const w = (8 + Math.sqrt(v) * 2.2) * s;
       const hh = 7 * s;
@@ -647,12 +649,12 @@ export function openScale(opts: GameOptions = {}): Promise<void> {
       ctx.fillRect(W - 14 - p.width * s - 3, 46, p.width * s + 6, p.height * s + 6);
       ctx.drawImage(p, W - 14 - p.width * s, 49, p.width * s, p.height * s);
       // the balance
-      const cx = 220;
+      const cx = 262;
       const cy = 62;
       const arm = 110;
       ctx.fillStyle = '#6a4a2a';
-      ctx.fillRect(cx - 4, cy, 8, 104);
-      ctx.fillRect(cx - 30, 164, 60, 8);
+      ctx.fillRect(cx - 4, cy, 8, 92);
+      ctx.fillRect(cx - 30, 150, 60, 8);
       const dx = Math.cos(tilt) * arm;
       const dy = Math.sin(tilt) * arm;
       ctx.strokeStyle = '#5a3a1e';
@@ -700,7 +702,7 @@ export function openScale(opts: GameOptions = {}): Promise<void> {
         text(ctx, `${v}`, x, y + 7, 8);
         if (!touch) text(ctx, String(i + 1), x - 18, y - 16, 8, '#8a5a2a');
       });
-      label(ctx, t('lot.games.scale.ask', { n: GOAL }), cx, 22, 10);
+      label(ctx, t('lot.games.scale.ask', { n: GOAL }), cx, 38, 10);
       if (!touch && pan.length) text(ctx, t('lot.games.scale.undo'), sx, sy + 20, 7, '#5a3a1e');
     };
 
