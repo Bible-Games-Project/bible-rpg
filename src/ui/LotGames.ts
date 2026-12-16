@@ -785,7 +785,7 @@ export function openMoriah(opts: MoriahOptions = {}): Promise<void> {
     let cairn = 0;
     let trail: [number, number, number][] = [];
     let camX = 0;
-    let camY = 110;
+    let camY = 180;
     let half = false;
     let state: 'play' | 'fell' | 'top' = 'play';
     let stateT = 0;
@@ -893,7 +893,7 @@ export function openMoriah(opts: MoriahOptions = {}): Promise<void> {
       trail.unshift([p.x, p.y, p.face]);
       if (trail.length > 40) trail.length = 40;
       camX += (p.x - 150 - camX) * Math.min(1, dt * 6);
-      camY += (p.y - 110 - camY) * Math.min(1, dt * 4);
+      camY += (p.y - 40 - camY) * Math.min(1, dt * 4);
     };
 
     const man = (ctx: CanvasRenderingContext2D, x: number, y: number, face: number, walk: number, isaac: boolean) => {
@@ -926,40 +926,104 @@ export function openMoriah(opts: MoriahOptions = {}): Promise<void> {
       box(2, -26, 2, 2, '#232323');
     };
 
+    // a seeded number for the scenery (same every frame)
+    const hash = (n: number) => {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+    // a ridge of hills: jagged, seen from far (k = parallax), the mount itself among them
+    const ridge = (k: number, base: number, amp: number, step: number, seed: number, color: string, peakAt?: number) => {
+      ctx0().fillStyle = color;
+      const c = ctx0();
+      const off = camX * k;
+      const x0 = Math.floor(off / step) - 1;
+      c.beginPath();
+      c.moveTo(-10, H);
+      for (let i = x0; i < x0 + Math.ceil(W / step) + 3; i++) {
+        const x = i * step - off;
+        let y = base - (camY - 180) * k * 0.6 - hash(i + seed) * amp;
+        if (peakAt !== undefined) y -= Math.max(0, 1 - Math.abs(i * step - peakAt) / 260) * amp * 1.6;
+        c.lineTo(x, y);
+      }
+      c.lineTo(W + 10, H);
+      c.closePath();
+      c.fill();
+    };
+    const ctx0 = () => g.ctx;
+
     const draw = () => {
       const { ctx } = g;
+      // the third day, early: a morning sky (22:3–4)
       const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#8ac8e8');
-      sky.addColorStop(1, '#f0e0b0');
+      sky.addColorStop(0, '#7fb6d8');
+      sky.addColorStop(0.6, '#cfe0d0');
+      sky.addColorStop(1, '#f4dca4');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
-      // far hills, slower
-      ctx.fillStyle = '#9ab87a';
-      for (let i = -1; i < 8; i++) {
-        const x = i * 120 - ((camX * 0.2) % 120);
-        ctx.beginPath();
-        ctx.moveTo(x, 200 - camY * 0.2);
-        ctx.lineTo(x + 60, 150 - camY * 0.2 - (i % 3) * 14);
-        ctx.lineTo(x + 120, 200 - camY * 0.2);
-        ctx.lineTo(x + 120, H);
-        ctx.lineTo(x, H);
-        ctx.fill();
-      }
+      ctx.fillStyle = 'rgba(255,236,170,0.35)';
+      ctx.beginPath();
+      ctx.arc(W - 90 - camX * 0.02, 60 - camY * 0.05, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff1c4';
+      ctx.beginPath();
+      ctx.arc(W - 90 - camX * 0.02, 60 - camY * 0.05, 15, 0, Math.PI * 2);
+      ctx.fill();
+      // the mount far off, then nearer hills, slower than the way
+      ridge(0.08, 190, 30, 70, 3, '#b9c2a8', TOP * 0.08 + 300);
+      ridge(0.2, 220, 34, 46, 11, '#9fae84');
+      ridge(0.38, 250, 26, 34, 29, '#7f9466');
       ctx.save();
       ctx.translate(-Math.round(camX), -Math.round(camY - 110));
       for (const l of LEDGES) {
         if (l.gone) continue;
-        const shake = l.crumble && (l.t ?? 0) > 0 ? Math.round((Math.random() - 0.5) * 3) : 0;
-        ctx.fillStyle = '#8a8478';
-        ctx.fillRect(l.x + shake, l.y, l.w, 400);
-        ctx.fillStyle = '#6a645a';
-        for (let x = l.x + 6; x < l.x + l.w - 4; x += 18) ctx.fillRect(x + shake, l.y + 14 + ((x * 7) % 20), 8, 3);
-        ctx.fillStyle = l.crumble ? '#b8a070' : '#68b834';
-        ctx.fillRect(l.x + shake, l.y, l.w, 4);
-        if (l.crumble) {
+        const sh = l.crumble && (l.t ?? 0) > 0 ? Math.round((Math.random() - 0.5) * 3) : 0;
+        const x = l.x + sh;
+        // the rock: lit on the left, in shadow on the right, layered
+        ctx.fillStyle = l.crumble ? '#a89878' : '#958a76';
+        ctx.fillRect(x, l.y, l.w, 400);
+        ctx.fillStyle = l.crumble ? '#b8a888' : '#a89c86';
+        ctx.fillRect(x, l.y, 4, 400);
+        ctx.fillStyle = l.crumble ? '#8a7a5c' : '#786e5e';
+        ctx.fillRect(x + l.w - 5, l.y, 5, 400);
+        ctx.fillStyle = 'rgba(60,50,40,0.25)';
+        for (let yy = l.y + 16; yy < l.y + 120; yy += 13) ctx.fillRect(x + 3, yy + Math.round(hash(l.x + yy) * 4), l.w - 6, 1);
+        const deep = ctx.createLinearGradient(0, l.y + 50, 0, l.y + 220);
+        deep.addColorStop(0, 'rgba(52,46,36,0)');
+        deep.addColorStop(1, 'rgba(52,46,36,0.55)');
+        ctx.fillStyle = deep;
+        ctx.fillRect(x, l.y + 50, l.w, 350);
+        ctx.fillStyle = '#6a6052';
+        for (let xx = l.x + 7; xx < l.x + l.w - 8; xx += 15) {
+          const r = hash(xx);
+          ctx.fillRect(xx + sh, l.y + 10 + Math.round(r * 26), 5 + Math.round(r * 4), 3);
+        }
+        // soil and grass on top (sand and cracks where it will give way)
+        ctx.fillStyle = l.crumble ? '#c8b080' : '#6a4a2e';
+        ctx.fillRect(x, l.y + 3, l.w, 3);
+        ctx.fillStyle = l.crumble ? '#d8c08a' : '#6cae3a';
+        ctx.fillRect(x, l.y, l.w, 4);
+        if (!l.crumble) {
+          ctx.fillStyle = '#86c64a';
+          for (let xx = l.x + 3; xx < l.x + l.w - 3; xx += 7) ctx.fillRect(xx + sh, l.y - 2 + Math.round(hash(xx * 3)), 2, 2 + Math.round(hash(xx) * 2));
+          // a thorn bush or a stone on the wider ledges
+          if (l.w >= 140) {
+            const bx = l.x + l.w * (0.3 + hash(l.x) * 0.4);
+            ctx.fillStyle = '#4e6e34';
+            ctx.fillRect(bx - 9, l.y - 8, 18, 8);
+            ctx.fillRect(bx - 6, l.y - 12, 12, 4);
+            ctx.fillStyle = '#6a8e44';
+            ctx.fillRect(bx - 5, l.y - 11, 6, 3);
+          }
+        } else {
           ctx.fillStyle = '#5a4a3a';
-          ctx.fillRect(l.x + l.w / 3 + shake, l.y + 4, 2, 10);
-          ctx.fillRect(l.x + (2 * l.w) / 3 + shake, l.y + 4, 2, 8);
+          ctx.fillRect(x + Math.round(l.w / 3), l.y + 4, 2, 12);
+          ctx.fillRect(x + Math.round(l.w / 3) + 2, l.y + 14, 2, 6);
+          ctx.fillRect(x + Math.round((2 * l.w) / 3), l.y + 4, 2, 9);
+          if ((l.t ?? 0) > 0) {
+            ctx.fillStyle = '#a89878';
+            const k = Math.floor(performance.now() / 90);
+            for (let i = 0; i < 3; i++) ctx.fillRect(x + ((k * 13 + i * 29) % l.w), l.y + 20 + ((k * 7 + i * 17) % 40), 3, 3);
+          }
         }
       }
       // the cairns where a fall begins again

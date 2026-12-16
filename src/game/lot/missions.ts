@@ -558,7 +558,9 @@ const MISSIONS: LotMission[] = [
             else {
               stun.set(m, s - dt);
               const d = dist(m, door) || 1;
-              m.move(((m.x - door[0]) / d) * 170, ((m.y - door[1]) / d) * 170);
+              // thrust back, but not out of the street (the river is to the east)
+              if (d > 240) m.stop();
+              else m.move(((m.x - door[0]) / d) * 150, ((m.y - door[1]) / d) * 150);
             }
             continue;
           }
