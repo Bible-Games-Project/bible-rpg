@@ -2823,5 +2823,71 @@
    "total_tokens": 3303
   },
   "at": "20261210-133305"
+ },
+ {
+  "job": "lot-props",
+  "chapter": "lot",
+  "file": "art/generated/lot-props/20261216-093537-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0192,
+  "usage": {
+   "input_tokens": 1991,
+   "input_tokens_details": {
+    "image_tokens": 1508,
+    "text_tokens": 483
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2149
+  },
+  "at": "20261216-093537"
+ },
+ {
+  "job": "lot-portraits-b",
+  "chapter": "lot",
+  "file": "art/generated/lot-portraits-b/20261216-093537-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0201,
+  "usage": {
+   "input_tokens": 2144,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 608
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2302
+  },
+  "at": "20261216-093537"
+ },
+ {
+  "job": "lot-portraits-a",
+  "chapter": "lot",
+  "file": "art/generated/lot-portraits-a/20261216-093539-low.png",
+  "model": "gpt-image-2",
+  "quality": "low",
+  "cost": 0.0205,
+  "usage": {
+   "input_tokens": 2231,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 695
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "image_tokens": 158,
+    "text_tokens": 0
+   },
+   "total_tokens": 2389
+  },
+  "at": "20261216-093539"
  }
 ]

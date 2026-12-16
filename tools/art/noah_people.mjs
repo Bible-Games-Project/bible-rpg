@@ -107,6 +107,22 @@ export const PEOPLE = {
   'egyptian-woman': { body: 'woman', hair: { tex: 'straight', vol: 1.5, len: 5, fringe: 2 }, extra: 'band' },
   melchizedek: { body: 'man-robe', hair: { tex: 'straight', vol: 1.5, len: 14, fringe: -1, part: true }, beard: 'long', extra: 'band' },
   soldier: { body: 'man-tunic', hair: { tex: 'curly', vol: 1, len: 1, fringe: 0 }, beard: 'full', extra: 'band' },
+  // Abraham's second chapter (Genesis 16–23): src/game/lot/art.ts LOT_PEOPLE
+  hagar: { body: 'woman', hair: { tex: 'straight', vol: 1, len: 8, fringe: 0, part: true, braid: 'side' }, extra: 'scarf' },
+  ishmael: { body: 'man-tunic', hair: { tex: 'curly', vol: 2.5, len: 2, fringe: 1 } },
+  angel: { body: 'man-robe', hair: { tex: 'wavy', vol: 1.5, len: 5, fringe: 2 } },
+  'angel-b': { body: 'man-robe', hair: { tex: 'wavy', vol: 1, len: 4, fringe: 1 } },
+  visitor: { body: 'man-robe', hair: { tex: 'straight', vol: 1.5, len: 8, fringe: -1, part: true }, beard: 'short' },
+  'lot-wife': { body: 'woman', hair: { tex: 'straight', vol: 1, len: 8, fringe: 1, part: true }, extra: 'scarf' },
+  'daughter-a': { body: 'woman', hair: { tex: 'wavy', vol: 1.5, len: 9, fringe: 0, part: true } },
+  'daughter-b': { body: 'woman', hair: { tex: 'straight', vol: 1, len: 4, fringe: 1, part: true, braid: 'two' } },
+  abimelech: { body: 'man-robe', hair: { tex: 'straight', vol: 0.5, len: 3, fringe: -1 }, beard: 'short', extra: 'scarf' },
+  isaac: { body: 'man-tunic', hair: { tex: 'wavy', vol: 2, len: 3, fringe: 2 } },
+  phicol: { body: 'man-tunic', hair: { tex: 'curly', vol: 1, len: 1, fringe: 0 }, beard: 'short', extra: 'band' },
+  ephron: { body: 'man-robe', hair: { tex: 'wavy', vol: 1.5, len: 3, fringe: 0 }, beard: 'full', extra: 'band' },
+  'sodom-man': { body: 'man-tunic', hair: { tex: 'wavy', vol: 2, len: 4, fringe: 3 }, beard: 'moustache' },
+  'sodom-man-b': { body: 'man-tunic', hair: { tex: 'curly', vol: 1, len: 1, fringe: 0, bald: true }, beard: 'thick' },
+  'son-in-law': { body: 'man-robe', hair: { tex: 'straight', vol: 0.5, len: 5, fringe: -2, slick: true } },
 };
 
 const lumOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
