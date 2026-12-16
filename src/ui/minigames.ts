@@ -24,3 +24,9 @@ export function closeMinigames(): void {
 export function menuOpen(): boolean {
   return document.hidden || !!document.querySelector('.pause-menu');
 }
+
+/** With ?debug, the game on screen can be won from the console (window.__gameWin()), for testing the missions after it. */
+export function debugWin(win: (() => void) | null): void {
+  if (!new URLSearchParams(location.search).has('debug')) return;
+  (window as unknown as { __gameWin?: (() => void) | null }).__gameWin = win;
+}

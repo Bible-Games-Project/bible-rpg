@@ -4,7 +4,7 @@ import { FONT, H, W, canvas, clamp, overlayInput, shell } from './AbramGames';
 import { PortraitAnimator } from './PortraitAnimator';
 import { h } from './dom';
 import { touchPadOn } from './HUD';
-import { minigameOpened } from './minigames';
+import { debugWin, minigameOpened } from './minigames';
 
 /*
  * The overlays of Abraham's chapter (Genesis 16–23): kneading the three
@@ -19,7 +19,7 @@ interface GameOptions {
 }
 
 /** The parts every one of these games shares: the canvas, the banner, the loop, closing. */
-function frame(cls: string, title: string, help: string, update: (dt: number) => void, draw: () => void, onKey: (key: string, e: KeyboardEvent) => boolean, opts: GameOptions) {
+function frame(cls: string, title: string, help: string, update: (dt: number) => void, draw: () => void, onKey: (key: string, e: KeyboardEvent) => boolean, opts: GameOptions, win?: () => void) {
   const [cv, ctx] = canvas();
   const banner = h('div', { class: 'contest-banner', hidden: true });
   const el = shell(cls, cv, h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, title), h('div', { class: 'contest-help' }, help)), banner);
@@ -54,6 +54,10 @@ function frame(cls: string, title: string, help: string, update: (dt: number) =>
   };
   opts.cancel?.(close);
   const unregister = minigameOpened(close);
+  if (win) debugWin(() => {
+    close();
+    win();
+  });
   raf = requestAnimationFrame(loop);
   return {
     cv,
@@ -309,6 +313,7 @@ export function openKneading(opts: GameOptions = {}): Promise<void> {
         return true;
       },
       opts,
+      () => resolve(),
     );
     g.el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
@@ -536,6 +541,7 @@ export function openRighteousSearch(opts: SearchOptions = {}): Promise<number> {
         return false;
       },
       opts,
+      () => resolve(4),
     );
     const up = (e: KeyboardEvent) => {
       const k = KEYS[e.key.toLowerCase()];
@@ -712,6 +718,7 @@ export function openScale(opts: GameOptions = {}): Promise<void> {
         return true;
       },
       opts,
+      () => resolve(),
     );
     g.onClose(() => ephron.stop());
     g.el.addEventListener('pointerdown', (e) => {
@@ -1005,6 +1012,7 @@ export function openMoriah(opts: MoriahOptions = {}): Promise<void> {
         return true;
       },
       opts,
+      () => resolve(),
     );
     const up = (e: KeyboardEvent) => {
       const k = KEYS[e.key.toLowerCase()];

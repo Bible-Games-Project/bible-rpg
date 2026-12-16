@@ -5,7 +5,7 @@ import { PortraitAnimator } from './PortraitAnimator';
 import { h } from './dom';
 import { touchPadOn } from './HUD';
 import { uiHost } from './overlays';
-import { minigameOpened } from './minigames';
+import { debugWin, minigameOpened } from './minigames';
 
 /*
  * The overlays of the Abram chapter (Genesis 12–15): the journey drawn on a
@@ -299,6 +299,7 @@ export function openJourneyMap(opts: JourneyOptions): Promise<void> {
     };
     opts.cancel?.(close);
     const unregister = minigameOpened(close);
+    debugWin(finish);
     raf = requestAnimationFrame(frame);
   });
 }
@@ -727,6 +728,7 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     };
     opts.cancel?.(close);
     const unregister = minigameOpened(close);
+    debugWin(finish);
     raf = requestAnimationFrame(frame);
   });
 }

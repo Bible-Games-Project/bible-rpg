@@ -1,1 +1,1050 @@
-{"chapter":{"title":"Abraham","reference":"Genesis 16–23"}}
+{
+  "chapter": {
+    "title": "Abraham",
+    "reference": "Genesis 16–23"
+  },
+  "missions": {
+    "m01": {
+      "title": "The God Who Sees",
+      "desc": "Sarai has no child. Hagar, her Egyptian maid, flees into the wilderness.",
+      "steps": {
+        "water": "Draw water at the well",
+        "jars": "Pour it into the jars by the tent",
+        "wood": "Take the wood",
+        "fire": "Lay it on the fire",
+        "sack": "Take the sack of grain",
+        "sarai": "Bring it to Sarai",
+        "flee": "Flee toward Shur"
+      }
+    },
+    "m02": {
+      "title": "Father of Many",
+      "desc": "God gives Abram and Sarai new names, and a promise.",
+      "steps": {
+        "gather": "Call the men of your house ({n}/{total})",
+        "bring": "Gather them at the tents"
+      }
+    },
+    "m03": {
+      "title": "Three Visitors",
+      "desc": "Three men stand by the oaks of Mamre in the heat of the day.",
+      "steps": {
+        "run": "Run to meet them",
+        "water": "Fetch water at the well",
+        "feet": "Wash their feet",
+        "sarah": "Tell Sarah to make cakes",
+        "knead": "Knead and bake three cakes",
+        "calf": "Catch a tender calf",
+        "lad": "Give it to the young man",
+        "serve": "Set the meal before them"
+      }
+    },
+    "m04": {
+      "title": "Peradventure Ten",
+      "desc": "The cry of Sodom is great. Abraham pleads for the city.",
+      "steps": {
+        "follow": "Go with the men toward Sodom",
+        "search": "Find the righteous in Sodom"
+      }
+    },
+    "m05": {
+      "title": "At the Door",
+      "desc": "Two angels come to Sodom at evening. Lot takes them in.",
+      "steps": {
+        "greet": "Greet the strangers",
+        "home": "Lead them to your house",
+        "door": "Hold the door! ({n})"
+      }
+    },
+    "m06": {
+      "title": "Look Not Behind",
+      "desc": "The LORD will destroy the city. Lot must flee.",
+      "steps": {
+        "sons": "Warn your sons-in-law",
+        "back": "Go back to your house",
+        "zoar": "Flee to Zoar!"
+      }
+    },
+    "m07": {
+      "title": "The King of Gerar",
+      "desc": "Abraham says again: \"She is my sister.\"",
+      "steps": {
+        "gerar": "Go to Abimelech",
+        "king": "Answer Abimelech",
+        "pray": "Pray for Abimelech's house"
+      }
+    },
+    "m08": {
+      "title": "Laughter and Tears",
+      "desc": "Isaac is born. Hagar and Ishmael go out into the wilderness.",
+      "steps": {
+        "bread": "Take bread and a bottle of water",
+        "hagar": "Give them to Hagar",
+        "water": "Water: {n}%",
+        "shrub": "Lay the lad under a shrub",
+        "bowshot": "Go a bowshot away",
+        "fill": "Fill the bottle",
+        "drink": "Give the lad drink"
+      }
+    },
+    "m09": {
+      "title": "The Well of the Oath",
+      "desc": "Abimelech asks Abraham for a covenant at Beersheba.",
+      "steps": {
+        "king": "Speak with Abimelech",
+        "ewes": "Catch seven ewe lambs ({n}/{total})",
+        "bring": "Bring them to Abimelech",
+        "plant": "Plant a tamarisk"
+      }
+    },
+    "m10": {
+      "title": "The LORD Will Provide",
+      "desc": "God tests Abraham: \"Take now thy son, thine only son Isaac.\"",
+      "steps": {
+        "saddle": "Saddle the donkey",
+        "wood": "Cleave the wood ({n}/{total})",
+        "altar": "Build the altar",
+        "ram": "Take the ram",
+        "offer": "Offer it on the altar"
+      }
+    },
+    "m11": {
+      "title": "The Cave of Machpelah",
+      "desc": "Sarah dies in Hebron. Abraham buys a place to bury her.",
+      "steps": {
+        "mourn": "Mourn for Sarah",
+        "ephron": "Speak with Ephron",
+        "weigh": "Weigh out the silver",
+        "cave": "Go to the cave of Machpelah"
+      }
+    }
+  },
+  "scripture": {
+    "seest": {
+      "text": "And she called the name of the LORD that spake unto her, Thou God seest me",
+      "ref": "Genesis 16:13"
+    },
+    "ishmael": {
+      "text": "And Hagar bare Abram a son: and Abram called his son's name, which Hagar bare, Ishmael.",
+      "ref": "Genesis 16:15"
+    },
+    "almighty": {
+      "text": "I am the Almighty God; walk before me, and be thou perfect.",
+      "ref": "Genesis 17:1"
+    },
+    "selfsame": {
+      "text": "In the selfsame day was Abraham circumcised, and Ishmael his son.",
+      "ref": "Genesis 17:26"
+    },
+    "plains": {
+      "text": "And the LORD appeared unto him in the plains of Mamre: and he sat in the tent door in the heat of the day",
+      "ref": "Genesis 18:1"
+    },
+    "meal": {
+      "text": "Make ready quickly three measures of fine meal, knead it, and make cakes upon the hearth.",
+      "ref": "Genesis 18:6"
+    },
+    "hard": {
+      "text": "Is any thing too hard for the LORD?",
+      "ref": "Genesis 18:14"
+    },
+    "returned": {
+      "text": "And the LORD went his way, as soon as he had left communing with Abraham: and Abraham returned unto his place.",
+      "ref": "Genesis 18:33"
+    },
+    "gate": {
+      "text": "And there came two angels to Sodom at even; and Lot sat in the gate of Sodom",
+      "ref": "Genesis 19:1"
+    },
+    "compassed": {
+      "text": "the men of the city, even the men of Sodom, compassed the house round, both old and young",
+      "ref": "Genesis 19:4"
+    },
+    "blindness": {
+      "text": "And they smote the men that were at the door of the house with blindness, both small and great",
+      "ref": "Genesis 19:11"
+    },
+    "escape": {
+      "text": "Escape for thy life; look not behind thee, neither stay thou in all the plain",
+      "ref": "Genesis 19:17"
+    },
+    "salt": {
+      "text": "But his wife looked back from behind him, and she became a pillar of salt.",
+      "ref": "Genesis 19:26"
+    },
+    "sun": {
+      "text": "The sun was risen upon the earth when Lot entered into Zoar. Then the LORD rained upon Sodom and upon Gomorrah brimstone and fire from the LORD out of heaven",
+      "ref": "Genesis 19:23–24"
+    },
+    "furnace": {
+      "text": "and, lo, the smoke of the country went up as the smoke of a furnace.",
+      "ref": "Genesis 19:28"
+    },
+    "remembered": {
+      "text": "God remembered Abraham, and sent Lot out of the midst of the overthrow",
+      "ref": "Genesis 19:29"
+    },
+    "gerar": {
+      "text": "And Abraham journeyed from thence toward the south country, and dwelled between Kadesh and Shur, and sojourned in Gerar.",
+      "ref": "Genesis 20:1"
+    },
+    "sister": {
+      "text": "And Abraham said of Sarah his wife, She is my sister",
+      "ref": "Genesis 20:2"
+    },
+    "restored": {
+      "text": "And Abimelech took sheep, and oxen, and menservants, and womenservants, and gave them unto Abraham, and restored him Sarah his wife.",
+      "ref": "Genesis 20:14"
+    },
+    "healed": {
+      "text": "So Abraham prayed unto God: and God healed Abimelech, and his wife, and his maidservants",
+      "ref": "Genesis 20:17"
+    },
+    "visited": {
+      "text": "And the LORD visited Sarah as he had said, and the LORD did unto Sarah as he had spoken. For Sarah conceived, and bare Abraham a son in his old age",
+      "ref": "Genesis 21:1–2"
+    },
+    "weaned": {
+      "text": "And the child grew, and was weaned: and Abraham made a great feast the same day that Isaac was weaned.",
+      "ref": "Genesis 21:8"
+    },
+    "sent": {
+      "text": "And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar",
+      "ref": "Genesis 21:14"
+    },
+    "spent": {
+      "text": "And the water was spent in the bottle, and she cast the child under one of the shrubs.",
+      "ref": "Genesis 21:15"
+    },
+    "wept": {
+      "text": "Let me not see the death of the child. And she sat over against him, and lift up her voice, and wept.",
+      "ref": "Genesis 21:16"
+    },
+    "opened": {
+      "text": "And God opened her eyes, and she saw a well of water",
+      "ref": "Genesis 21:19"
+    },
+    "grew": {
+      "text": "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer.",
+      "ref": "Genesis 21:20"
+    },
+    "covenant": {
+      "text": "And Abraham took sheep and oxen, and gave them unto Abimelech; and both of them made a covenant.",
+      "ref": "Genesis 21:27"
+    },
+    "beersheba": {
+      "text": "Wherefore he called that place Beer-sheba; because there they sware both of them.",
+      "ref": "Genesis 21:31"
+    },
+    "grove": {
+      "text": "And Abraham planted a grove in Beer-sheba, and called there on the name of the LORD, the everlasting God.",
+      "ref": "Genesis 21:33"
+    },
+    "third": {
+      "text": "Then on the third day Abraham lifted up his eyes, and saw the place afar off.",
+      "ref": "Genesis 22:4"
+    },
+    "together": {
+      "text": "And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.",
+      "ref": "Genesis 22:6"
+    },
+    "bound": {
+      "text": "and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",
+      "ref": "Genesis 22:9"
+    },
+    "knife": {
+      "text": "And Abraham stretched forth his hand, and took the knife to slay his son.",
+      "ref": "Genesis 22:10"
+    },
+    "jireh": {
+      "text": "And Abraham called the name of that place Jehovah-jireh: as it is said to this day, In the mount of the LORD it shall be seen.",
+      "ref": "Genesis 22:14"
+    },
+    "died": {
+      "text": "And Sarah died in Kirjath-arba; the same is Hebron in the land of Canaan",
+      "ref": "Genesis 23:2"
+    },
+    "weep": {
+      "text": "and Abraham came to mourn for Sarah, and to weep for her.",
+      "ref": "Genesis 23:2"
+    },
+    "weighed": {
+      "text": "and Abraham weighed to Ephron the silver, which he had named in the audience of the sons of Heth, four hundred shekels of silver, current money with the merchant.",
+      "ref": "Genesis 23:16"
+    },
+    "buried": {
+      "text": "And after this, Abraham buried Sarah his wife in the cave of the field of Machpelah before Mamre",
+      "ref": "Genesis 23:19"
+    }
+  },
+  "dialogue": {
+    "intro": [
+      {
+        "s": "narrator",
+        "t": "Ten years Abram had dwelt in Canaan, and Sarai his wife bare him no children.",
+        "ref": "Genesis 16:1–3"
+      }
+    ],
+    "proposal": [
+      {
+        "s": "sarai",
+        "t": "The LORD has kept me from bearing children.",
+        "ref": "Genesis 16:2"
+      },
+      {
+        "s": "sarai",
+        "t": "Take Hagar, my maid, as a wife. Perhaps I will have children through her.",
+        "ref": "Genesis 16:2–3"
+      },
+      {
+        "s": "abram",
+        "t": "…As you say, Sarai.",
+        "ref": "Genesis 16:2"
+      }
+    ],
+    "conceived": [
+      {
+        "s": "narrator",
+        "t": "Hagar conceived. And when she saw it, she looked down on her mistress.",
+        "ref": "Genesis 16:4"
+      }
+    ],
+    "wrong": [
+      {
+        "s": "sarai",
+        "t": "My wrong be upon you! She despises me now.",
+        "ref": "Genesis 16:5"
+      },
+      {
+        "s": "abram",
+        "t": "Your maid is in your hand. Do with her as you see fit.",
+        "ref": "Genesis 16:6"
+      }
+    ],
+    "order-water": [
+      {
+        "s": "sarai",
+        "t": "Hagar! The jars are empty. Water, now!"
+      }
+    ],
+    "order-wood": [
+      {
+        "s": "sarai",
+        "t": "The fire is going out. Wood! Are you asleep?"
+      }
+    ],
+    "order-sack": [
+      {
+        "s": "sarai",
+        "t": "And bring me the grain. Quickly!"
+      }
+    ],
+    "hardly": [
+      {
+        "s": "sarai",
+        "t": "So slow! Do you think you are mistress here now?",
+        "ref": "Genesis 16:6"
+      },
+      {
+        "s": "hagar",
+        "t": "…I cannot stay here."
+      }
+    ],
+    "fled": [
+      {
+        "s": "narrator",
+        "t": "Sarai dealt hardly with her, and Hagar fled from her face.",
+        "ref": "Genesis 16:6"
+      }
+    ],
+    "spring": [
+      {
+        "s": "angel",
+        "t": "Hagar, Sarai's maid, where have you come from? And where are you going?",
+        "ref": "Genesis 16:8"
+      },
+      {
+        "s": "hagar",
+        "t": "I flee from the face of my mistress Sarai.",
+        "ref": "Genesis 16:8"
+      },
+      {
+        "s": "angel",
+        "t": "Return to your mistress. The LORD will multiply your seed beyond number.",
+        "ref": "Genesis 16:9–10"
+      },
+      {
+        "s": "angel",
+        "t": "You will bear a son, and call him Ishmael: for the LORD has heard your affliction.",
+        "ref": "Genesis 16:11"
+      }
+    ],
+    "name": [
+      {
+        "s": "god",
+        "t": "My covenant is with you: you shall be a father of many nations.",
+        "ref": "Genesis 17:4"
+      },
+      {
+        "s": "god",
+        "t": "Your name shall no more be Abram, but Abraham.",
+        "ref": "Genesis 17:5"
+      }
+    ],
+    "sarah": [
+      {
+        "s": "god",
+        "t": "Sarai your wife shall be called Sarah. I will bless her, and give you a son of her.",
+        "ref": "Genesis 17:15–16"
+      }
+    ],
+    "laughed": [
+      {
+        "s": "abraham",
+        "t": "(A child, to a man a hundred years old? And Sarah, ninety?)",
+        "ref": "Genesis 17:17"
+      },
+      {
+        "s": "abraham",
+        "t": "O that Ishmael might live before you!",
+        "ref": "Genesis 17:18"
+      },
+      {
+        "s": "god",
+        "t": "Sarah shall bear you a son indeed; you shall call his name Isaac.",
+        "ref": "Genesis 17:19"
+      },
+      {
+        "s": "god",
+        "t": "As for Ishmael, I have heard you: I will bless him and make him a great nation.",
+        "ref": "Genesis 17:20"
+      }
+    ],
+    "welcome": [
+      {
+        "s": "abraham",
+        "t": "My Lord, if I have found favour in your sight, pass not away from your servant.",
+        "ref": "Genesis 18:3"
+      },
+      {
+        "s": "abraham",
+        "t": "Let a little water be fetched, and wash your feet, and rest under the tree.",
+        "ref": "Genesis 18:4"
+      },
+      {
+        "s": "visitor",
+        "t": "So do, as you have said.",
+        "ref": "Genesis 18:5"
+      }
+    ],
+    "hasten": [
+      {
+        "s": "abraham",
+        "t": "Quick, Sarah! Three measures of fine meal: knead it, and make cakes.",
+        "ref": "Genesis 18:6"
+      },
+      {
+        "s": "sarah",
+        "t": "Guests? Now? I'm on it!"
+      }
+    ],
+    "dress": [
+      {
+        "s": "abraham",
+        "t": "This calf, tender and good. Make it ready, quickly!",
+        "ref": "Genesis 18:7"
+      },
+      {
+        "s": "servant",
+        "t": "At once, master!"
+      }
+    ],
+    "where": [
+      {
+        "s": "visitor",
+        "t": "Where is Sarah your wife?",
+        "ref": "Genesis 18:9"
+      },
+      {
+        "s": "abraham",
+        "t": "There, in the tent.",
+        "ref": "Genesis 18:9"
+      },
+      {
+        "s": "visitor",
+        "t": "I will certainly return to you, and Sarah your wife shall have a son.",
+        "ref": "Genesis 18:10"
+      }
+    ],
+    "laugh": [
+      {
+        "s": "sarah",
+        "t": "(Hee hee… I am old, and my lord is old too. Shall I have a child now?)",
+        "ref": "Genesis 18:12"
+      },
+      {
+        "s": "visitor",
+        "t": "Why did Sarah laugh?",
+        "ref": "Genesis 18:13"
+      }
+    ],
+    "deny": [
+      {
+        "s": "sarah",
+        "t": "I did not laugh!",
+        "ref": "Genesis 18:15"
+      },
+      {
+        "s": "visitor",
+        "t": "No, but you did laugh.",
+        "ref": "Genesis 18:15"
+      }
+    ],
+    "cry": [
+      {
+        "s": "visitor",
+        "t": "Shall I hide from Abraham what I do?",
+        "ref": "Genesis 18:17"
+      },
+      {
+        "s": "visitor",
+        "t": "The cry of Sodom and Gomorrah is great, and their sin is very grievous.",
+        "ref": "Genesis 18:20"
+      }
+    ],
+    "near": [
+      {
+        "s": "abraham",
+        "t": "Will you destroy the righteous with the wicked?",
+        "ref": "Genesis 18:23"
+      },
+      {
+        "s": "abraham",
+        "t": "Shall not the Judge of all the earth do right?",
+        "ref": "Genesis 18:25"
+      }
+    ],
+    "plead-50": [
+      {
+        "s": "abraham",
+        "t": "Peradventure there be fifty righteous within the city?",
+        "ref": "Genesis 18:24"
+      },
+      {
+        "s": "visitor",
+        "t": "If I find fifty, I will spare all the place.",
+        "ref": "Genesis 18:26"
+      }
+    ],
+    "plead-45": [
+      {
+        "s": "abraham",
+        "t": "I am but dust and ashes… what if there lack five?",
+        "ref": "Genesis 18:27–28"
+      },
+      {
+        "s": "visitor",
+        "t": "If I find forty and five, I will not destroy it.",
+        "ref": "Genesis 18:28"
+      }
+    ],
+    "plead-40": [
+      {
+        "s": "abraham",
+        "t": "Peradventure there be forty?",
+        "ref": "Genesis 18:29"
+      },
+      {
+        "s": "visitor",
+        "t": "I will not do it for forty's sake.",
+        "ref": "Genesis 18:29"
+      }
+    ],
+    "plead-30": [
+      {
+        "s": "abraham",
+        "t": "Let not the Lord be angry… thirty?",
+        "ref": "Genesis 18:30"
+      },
+      {
+        "s": "visitor",
+        "t": "I will not do it, if I find thirty there.",
+        "ref": "Genesis 18:30"
+      }
+    ],
+    "plead-20": [
+      {
+        "s": "abraham",
+        "t": "Peradventure there be twenty?",
+        "ref": "Genesis 18:31"
+      },
+      {
+        "s": "visitor",
+        "t": "I will not destroy it for twenty's sake.",
+        "ref": "Genesis 18:31"
+      }
+    ],
+    "plead-10": [
+      {
+        "s": "abraham",
+        "t": "I will speak but this once: peradventure ten?",
+        "ref": "Genesis 18:32"
+      }
+    ],
+    "ten": [
+      {
+        "s": "visitor",
+        "t": "I will not destroy it for ten's sake.",
+        "ref": "Genesis 18:32"
+      },
+      {
+        "s": "abraham",
+        "t": "…Not even ten."
+      }
+    ],
+    "turn-in": [
+      {
+        "s": "lot",
+        "t": "My lords, turn in to your servant's house. Stay the night, wash your feet.",
+        "ref": "Genesis 19:2"
+      },
+      {
+        "s": "angel",
+        "t": "No. We will stay in the street all night.",
+        "ref": "Genesis 19:2"
+      },
+      {
+        "s": "lot",
+        "t": "Please! Not in this city. Come.",
+        "ref": "Genesis 19:3"
+      }
+    ],
+    "bring-out": [
+      {
+        "s": "sodom-man",
+        "t": "Lot! Where are the men who came to you tonight? Bring them out!",
+        "ref": "Genesis 19:5"
+      },
+      {
+        "s": "lot",
+        "t": "I pray you, brethren, do not so wickedly.",
+        "ref": "Genesis 19:7"
+      },
+      {
+        "s": "sodom-man-b",
+        "t": "Stand back! This one came to sojourn, and now he will be a judge?",
+        "ref": "Genesis 19:9"
+      }
+    ],
+    "hast-thou": [
+      {
+        "s": "angel",
+        "t": "Have you any here besides? Sons-in-law, sons, daughters? Bring them out of this place.",
+        "ref": "Genesis 19:12"
+      },
+      {
+        "s": "angel-b",
+        "t": "The LORD has sent us to destroy it.",
+        "ref": "Genesis 19:13"
+      }
+    ],
+    "mock": [
+      {
+        "s": "lot",
+        "t": "Up, get out of this place! The LORD will destroy this city!",
+        "ref": "Genesis 19:14"
+      },
+      {
+        "s": "son-in-law",
+        "t": "Ha! Good one, Lot.",
+        "ref": "Genesis 19:14"
+      }
+    ],
+    "mock-b": [
+      {
+        "s": "lot",
+        "t": "Please, listen! Leave the city with us!",
+        "ref": "Genesis 19:14"
+      },
+      {
+        "s": "son-in-law-b",
+        "t": "Go back to bed, old man.",
+        "ref": "Genesis 19:14"
+      }
+    ],
+    "arise": [
+      {
+        "s": "angel",
+        "t": "Arise! Take your wife and your two daughters, lest you be consumed.",
+        "ref": "Genesis 19:15"
+      },
+      {
+        "s": "lot",
+        "t": "…",
+        "ref": "Genesis 19:16"
+      },
+      {
+        "s": "angel-b",
+        "t": "The LORD is merciful to you. Come, now!",
+        "ref": "Genesis 19:16"
+      }
+    ],
+    "cave": [
+      {
+        "s": "narrator",
+        "t": "Lot was afraid to dwell in Zoar, and went up into a cave in the mountain with his two daughters. From them came Moab and Ammon.",
+        "ref": "Genesis 19:30–38"
+      }
+    ],
+    "who": [
+      {
+        "s": "abimelech",
+        "t": "Who is this woman with you, stranger?"
+      },
+      {
+        "s": "abraham",
+        "t": "(If they take her for my wife, they will slay me.)",
+        "ref": "Genesis 20:11"
+      }
+    ],
+    "took": [
+      {
+        "s": "abimelech",
+        "t": "Your sister? Then she will come to my house.",
+        "ref": "Genesis 20:2"
+      }
+    ],
+    "dream": [
+      {
+        "s": "god",
+        "t": "You are but a dead man, for the woman you have taken: she is a man's wife.",
+        "ref": "Genesis 20:3"
+      },
+      {
+        "s": "abimelech",
+        "t": "Lord, did he not tell me, \"She is my sister\"? I did this with clean hands!",
+        "ref": "Genesis 20:4–5"
+      },
+      {
+        "s": "god",
+        "t": "I know it. I kept you from sinning against me. Now restore the man his wife: he is a prophet, and he shall pray for you.",
+        "ref": "Genesis 20:6–7"
+      }
+    ],
+    "rebuke": [
+      {
+        "s": "abimelech",
+        "t": "What have you done to us? Why did you say, \"She is my sister\"?",
+        "ref": "Genesis 20:9–10"
+      },
+      {
+        "s": "abraham",
+        "t": "I thought, surely the fear of God is not in this place.",
+        "ref": "Genesis 20:11"
+      },
+      {
+        "s": "abraham",
+        "t": "And she is my sister indeed: the daughter of my father, not of my mother.",
+        "ref": "Genesis 20:12"
+      }
+    ],
+    "name-hint": [
+      {
+        "s": "abraham",
+        "t": "(God said: \"You shall call his name Isaac.\")",
+        "ref": "Genesis 17:19"
+      }
+    ],
+    "made-laugh": [
+      {
+        "s": "abraham",
+        "t": "His name is Isaac.",
+        "ref": "Genesis 21:3"
+      },
+      {
+        "s": "sarah",
+        "t": "God has made me to laugh! All who hear will laugh with me.",
+        "ref": "Genesis 21:6"
+      }
+    ],
+    "cast-out": [
+      {
+        "s": "sarah",
+        "t": "Ishmael is mocking Isaac! Cast out this bondwoman and her son.",
+        "ref": "Genesis 21:9–10"
+      }
+    ],
+    "hearken": [
+      {
+        "s": "god",
+        "t": "Let it not be grievous in your sight. Hearken to Sarah: in Isaac shall your seed be called.",
+        "ref": "Genesis 21:12"
+      },
+      {
+        "s": "god",
+        "t": "And the son of the bondwoman I will make a nation too, because he is your seed.",
+        "ref": "Genesis 21:13"
+      }
+    ],
+    "aileth": [
+      {
+        "s": "angel",
+        "t": "What ails you, Hagar? Fear not: God has heard the voice of the lad.",
+        "ref": "Genesis 21:17"
+      },
+      {
+        "s": "angel",
+        "t": "Arise, lift up the lad. I will make him a great nation.",
+        "ref": "Genesis 21:18"
+      }
+    ],
+    "swear": [
+      {
+        "s": "abimelech",
+        "t": "God is with you in all that you do. Swear to me that you will deal kindly with me.",
+        "ref": "Genesis 21:22–23"
+      },
+      {
+        "s": "abraham",
+        "t": "I will swear. But your servants took my well by force.",
+        "ref": "Genesis 21:24–25"
+      },
+      {
+        "s": "abimelech",
+        "t": "I did not know it! Today is the first I have heard of it.",
+        "ref": "Genesis 21:26"
+      }
+    ],
+    "witness": [
+      {
+        "s": "abimelech",
+        "t": "Why these seven ewe lambs?",
+        "ref": "Genesis 21:29"
+      },
+      {
+        "s": "abraham",
+        "t": "Take them, as a witness that I dug this well.",
+        "ref": "Genesis 21:30"
+      }
+    ],
+    "take-son": [
+      {
+        "s": "god",
+        "t": "Abraham!",
+        "ref": "Genesis 22:1"
+      },
+      {
+        "s": "abraham",
+        "t": "Here I am.",
+        "ref": "Genesis 22:1"
+      },
+      {
+        "s": "god",
+        "t": "Take now your son, your only son Isaac, whom you love, and go to the land of Moriah.",
+        "ref": "Genesis 22:2"
+      },
+      {
+        "s": "god",
+        "t": "Offer him there for a burnt offering, upon a mountain I will tell you of.",
+        "ref": "Genesis 22:2"
+      }
+    ],
+    "abide": [
+      {
+        "s": "abraham",
+        "t": "Stay here with the donkey. The lad and I will go yonder and worship, and come again to you.",
+        "ref": "Genesis 22:5"
+      }
+    ],
+    "lamb": [
+      {
+        "s": "isaac",
+        "t": "My father… here is the fire and the wood. But where is the lamb?",
+        "ref": "Genesis 22:7"
+      },
+      {
+        "s": "abraham",
+        "t": "My son, God will provide himself a lamb.",
+        "ref": "Genesis 22:8"
+      }
+    ],
+    "lay-not": [
+      {
+        "s": "angel",
+        "t": "Abraham, Abraham!",
+        "ref": "Genesis 22:11"
+      },
+      {
+        "s": "abraham",
+        "t": "Here I am.",
+        "ref": "Genesis 22:11"
+      },
+      {
+        "s": "angel",
+        "t": "Lay not your hand upon the lad! Now I know that you fear God, seeing you have not withheld your only son from me.",
+        "ref": "Genesis 22:12"
+      }
+    ],
+    "by-myself": [
+      {
+        "s": "angel",
+        "t": "By myself have I sworn, says the LORD: I will bless you, and multiply your seed as the stars of the heaven.",
+        "ref": "Genesis 22:16–17"
+      },
+      {
+        "s": "angel",
+        "t": "In your seed shall all the nations of the earth be blessed, because you have obeyed my voice.",
+        "ref": "Genesis 22:18"
+      }
+    ],
+    "field": [
+      {
+        "s": "abraham",
+        "t": "I am a stranger among you. Give me a burying place, that I may bury my dead.",
+        "ref": "Genesis 23:4"
+      },
+      {
+        "s": "ephron",
+        "t": "Hear me, my lord. The field I give you, and the cave in it. Bury your dead.",
+        "ref": "Genesis 23:11"
+      },
+      {
+        "s": "abraham",
+        "t": "No: I will give you money for the field. Take it of me.",
+        "ref": "Genesis 23:13"
+      },
+      {
+        "s": "ephron",
+        "t": "The land is worth four hundred shekels of silver. What is that between me and you?",
+        "ref": "Genesis 23:15"
+      }
+    ],
+    "sure": [
+      {
+        "s": "ephron",
+        "t": "The field, the cave, and all the trees in it: they are yours.",
+        "ref": "Genesis 23:17–18"
+      }
+    ],
+    "end": [
+      {
+        "s": "narrator",
+        "t": "And Abraham, a stranger in the land, now owned a piece of it: a grave, and a promise."
+      }
+    ]
+  },
+  "npc": {
+    "abram": [
+      "Sarai is not herself these days.",
+      "The LORD promised me a son… I am still waiting."
+    ],
+    "sarah": [
+      "The LORD is faithful, Abraham.",
+      "Who would have said to Abraham that Sarah would nurse children?"
+    ],
+    "eliezer": [
+      "The flocks are well, master.",
+      "The herdsmen have found good pasture."
+    ],
+    "hagar": [
+      "The God who sees me… I will not forget.",
+      "Ishmael is fast as a gazelle."
+    ],
+    "ishmael": [
+      "Watch me shoot, father!",
+      "One day I will be the best archer in the land."
+    ],
+    "isaac": [
+      "Father, tell me again about the stars!",
+      "My mother laughs whenever she says my name."
+    ],
+    "son-in-law": [
+      "Lot is always so serious.",
+      "Sodom never changes. Why would it?"
+    ]
+  },
+  "items": {
+    "wood": "Wood",
+    "sack": "Grain",
+    "bread": "Bread"
+  },
+  "prompts": {
+    "draw": "Draw water",
+    "pour": "Pour the water",
+    "take": "Take: {name}",
+    "lay": "Lay the wood",
+    "give": "Give",
+    "gather": "Come with me",
+    "wash": "Wash their feet",
+    "serve": "Serve the meal",
+    "pray": "Pray",
+    "fill": "Fill the bottle",
+    "drink": "Give him drink",
+    "plant": "Plant the tamarisk",
+    "saddle": "Saddle the donkey",
+    "cleave": "Cleave the wood",
+    "altar": "Build the altar",
+    "ram": "Take the ram",
+    "offer": "Offer the ram",
+    "mourn": "Mourn"
+  },
+  "toasts": {
+    "abraham": "Abram is now Abraham",
+    "behind": "Look not behind thee! (19:17)"
+  },
+  "choice": {
+    "name": "What will Abraham call his son?",
+    "ishmael": "Ishmael",
+    "isaac": "Isaac",
+    "eliezer": "Eliezer"
+  },
+  "disguise": {
+    "title": "My Sister, Again",
+    "help": "Hide every sign of husband and wife before the king looks: ← ↑ → ↓",
+    "helpTouch": "Tap every sign of husband and wife before the king looks",
+    "suspicion": "Suspicion",
+    "caught": "He suspects! Again…",
+    "won": "Abimelech believes it!"
+  },
+  "games": {
+    "knead": {
+      "title": "Three Measures of Meal",
+      "help": "Knead: ← → in turn · Take it off the hearth when golden: Space",
+      "helpTouch": "Knead: tap left, right, left… · Tap when the cake is golden",
+      "early": "Not yet…",
+      "good": "Golden!",
+      "done": "Three cakes!",
+      "burnt": "Burnt! Another…",
+      "takeKey": "Space"
+    },
+    "search": {
+      "title": "Peradventure…",
+      "help": "Move the lamp: arrows · Count a righteous one: Space",
+      "helpTouch": "Tap to move the lamp · Tap someone in the light",
+      "end": "Not even ten.",
+      "asked": "ASKED",
+      "found": "FOUND"
+    },
+    "scale": {
+      "title": "Four Hundred Shekels",
+      "help": "Add silver: 1 2 3 4 · Take back: Backspace",
+      "helpTouch": "Tap the silver to add it · Tap the pan to take back",
+      "done": "The scale is even!",
+      "ask": "{n} shekels",
+      "undo": "Backspace: take back"
+    },
+    "moriah": {
+      "title": "Moriah",
+      "help": "← → walk · ↑ or Space jump",
+      "helpTouch": "Hold ← → to walk · ↑ to jump",
+      "fell": "A fall! Again…",
+      "cairn": "A cairn: you will start here",
+      "top": "The place God told him of"
+    }
+  },
+  "complete": {
+    "chapter": "Abraham",
+    "body": "Abraham believed God, even when he did not understand. On Mount Moriah he learned that the LORD will provide.",
+    "next": "Next on the path: coming soon."
+  }
+}

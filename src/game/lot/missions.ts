@@ -648,7 +648,7 @@ const MISSIONS: LotMission[] = [
       await w.nightTo(0.25, 1600);
       w.setTime('day', 0.25);
       for (const s of sons) w.hide(s);
-      await w.say('hasten');
+      await w.say('arise');
       await w.scripture('escape');
       w.follow(family);
       for (const a of angels) void w.vanish(a, 900);
