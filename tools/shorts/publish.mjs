@@ -12,6 +12,8 @@
 //   node tools/shorts/publish.mjs retime [--dry]    moves every post still waiting to channel.json's time, on its own day
 //   node tools/shorts/publish.mjs list               the posts waiting at Upload-Post
 //   node tools/shorts/publish.mjs rethumb [--dry] [--only <id>]  uploads again, with their cover, the posts waiting without one
+//   node tools/shorts/publish.mjs redo <id> [--at 2026-12-28T17:52] [--dry]  uploads a waiting post again (today's
+//     texts, cover and first comment), at --at or its own time, and cancels the old one
 //
 // The key is read from the environment variable named in channel.json and
 // never written anywhere. Nothing is sent unless the key belongs to the
@@ -46,30 +48,36 @@ function texts(short) {
     abraham: { tag: 'Abraham', words: ['Abraham', 'Abram and Sarai'] },
   };
   const story = STORIES[short.id.split('-')[0]] ?? { tag: 'AdamAndEve', words: ['Adam and Eve', 'Garden of Eden'] };
+  // the Christmas shorts (`christmas: true`, Dec 2026): Christmas words, tags and hashtags too
+  const xmas = Boolean(short.christmas);
+  const X = (a, b) => (xmas ? a : b);
   // the closing question, asked in the text too, to invite comments (the maintainer, Dec 2026)
   const ask = short.ask ? `${short.ask} Tell us in the comments 👇\n` : '';
   // the call to action: the short's `cta` (channel.json `ctas`: wishlist, discord, donate, pray, games, in turn)
   const cta = ch.ctas?.find((c) => c.id === short.cta);
   const wish = `🎮 ${game}: a Bible adventure game, coming soon. ${cta ? cta.text : 'Add it to your wishlist!'}`;
   const link = cta ? cta.link : ch.wishlist;
-  let ytTitle = `${q} ${emoji} | Bible Story #Shorts`;
+  let ytTitle = `${q} ${emoji} | ${X('Christmas ', '')}Bible Story #Shorts`;
+  if (len(ytTitle) > 70 && xmas) ytTitle = `${q} ${emoji} | Christmas #Shorts`;
   if (len(ytTitle) > 70) ytTitle = `${q} ${emoji} #Shorts`;
   if (len(ytTitle) > 70) throw new Error(`${short.id}: the YouTube title is over 70 characters`);
   const social = (tags, link) => `${short.title}\n${ask}📖 ${ref}\n${wish}${link ? ` ${link}` : ''}\n\n${tags}`;
-  const pinTitle = `Bible Story: ${q}`;
-  const pinDesc = `${short.narration}\n\n📖 ${ref} · Bible story, Bible facts, Sunday school, Christian game, ${[...(short.names ?? []), book].join(', ')}, ${game}.`;
+  const pinTitle = `${X('Christmas ', '')}Bible Story: ${q}`;
+  const pinDesc = `${short.narration}\n\n📖 ${ref} · ${X('Christmas Bible story, Nativity, ', '')}Bible story, Bible facts, Sunday school, Christian game, ${[...(short.names ?? []), book].join(', ')}, ${game}.`;
   if (len(pinTitle) > 100 || len(pinDesc) > 500) throw new Error(`${short.id}: the Pinterest title or description is too long`);
   return {
     youtube: {
       title: ytTitle,
-      description: `${q}${/[.?!…]$/.test(q) ? "" : "."} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}${cta?.link ? ` ${cta.link}` : ''}\n\n#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
-      tags: [...new Set([...ch.tags, ...story.words, ...(short.names ?? [])])],
+      description: `${q}${/[.?!…]$/.test(q) ? "" : "."} The Bible story from ${ref}, from ${game}, a Bible adventure game.\n\n${short.narration}\n\n${ask ? `${ask}\n` : ''}📖 ${ref}\n\n${wish}${cta?.link ? ` ${cta.link}` : ''}\n\n${X('#Christmas #ChristmasStory #Jesus ', '')}#Bible #BibleStories #${story.tag} #DidYouKnow #BibleGame #${book}`,
+      tags: [...new Set([...X(['Christmas', 'Christmas Bible story', 'Nativity', 'Birth of Jesus', 'Merry Christmas'], []), ...ch.tags, ...story.words, ...(short.names ?? [])])],
       category: ch.categoryId,
     },
-    instagram: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link && 'Link in bio.'),
-    facebook: social(`#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link),
-    tiktok: social(`#BibleTok #ChristianTikTok #BibleStories #${story.tag} #DidYouKnow #EdenToHeaven`, link && 'Link in bio.'),
+    instagram: social(`${X('#Christmas #MerryChristmas #ChristmasStory ', '')}#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link && 'Link in bio.'),
+    facebook: social(`${X('#Christmas #MerryChristmas #ChristmasStory ', '')}#BibleStories #BibleFacts #${story.tag} #ChristianGames #${book} #EdenToHeaven`, link),
+    tiktok: social(`${X('#Christmas #ChristmasTok ', '')}#BibleTok #ChristianTikTok #BibleStories #${story.tag} #DidYouKnow #EdenToHeaven`, link && 'Link in bio.'),
     pinterest: { title: pinTitle, description: pinDesc, link: link ?? ch.wishlist },
+    // our own first comment under the reel: the video's closing question (the maintainer, Dec 2026)
+    first: short.ask ?? null,
   };
 }
 
@@ -175,6 +183,9 @@ function uploadForm(id, t, platforms, at) {
   form.set('pinterest_description', t.pinterest.description);
   if (t.pinterest.link) form.set('pinterest_link', t.pinterest.link);
   if (ch.pinterestBoard) form.set('pinterest_board_id', ch.pinterestBoard);
+  // Upload-Post posts it as the first comment once the video is out; where it doesn't,
+  // `comments.mjs first` posts it afterwards (it skips a reel that already has it)
+  if (t.first) form.set('first_comment', t.first);
   form.set('scheduled_date', at.toISOString());
   form.set('timezone', ch.timezone);
   return form;
@@ -236,6 +247,34 @@ if (cmd === 'check') {
     fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
     await new Promise((res) => setTimeout(res, 3000));
   }
+} else if (cmd === 'redo') {
+  // a waiting post uploaded again with today's texts, cover and first comment,
+  // at --at (local time) or its own time; then the old one is cancelled
+  // (Upload-Post cannot change those of a waiting post)
+  const l = log();
+  const e = l.filter((x) => x.id === id && x.account === ch.account && x.job).at(-1);
+  if (!e) throw new Error(`${id} is not in published.json`);
+  const { scheduled_posts: waiting = [] } = await call('/uploadposts/schedule');
+  if (!waiting.some((p) => p.job_id === e.job)) throw new Error(`${id} (${e.job}) is no longer waiting at Upload-Post`);
+  let at = new Date(e.at);
+  if (opt('--at')) {
+    const [d, tm] = opt('--at').split('T');
+    const [y, mo, dd] = d.split('-').map(Number);
+    const [h, mi] = tm.split(':').map(Number);
+    at = zoned(y, mo, dd, h, mi);
+  }
+  if (+at < Date.now() + 20 * 60e3) throw new Error(`${id}: ${at.toISOString()} is too close`);
+  console.log(`${id}: ${e.at} → ${at.toISOString()} on ${e.platforms.join(', ')}`);
+  if (!process.argv.includes('--dry')) {
+    await check(e.platforms);
+    const t = texts(findShort(id));
+    const r = await call('/upload', { method: 'POST', body: uploadForm(id, t, e.platforms, at) });
+    const job = r.job_id ?? r.request_id;
+    if (!job) throw new Error(`${id}: no job in the answer, the old post is kept: ${JSON.stringify(r).slice(0, 300)}`);
+    await call(`/uploadposts/schedule/${e.job}`, { method: 'DELETE' });
+    Object.assign(e, { replaced: e.job, job, at: at.toISOString(), title: t.youtube.title, thumbnail: true, firstComment: Boolean(t.first), redoneAt: new Date().toISOString() });
+    fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
+  }
 } else if (cmd === 'schedule') {
   const short = findShort(id);
   const platforms = opt('--platforms')?.split(',') ?? ch.platforms;
@@ -257,7 +296,7 @@ if (cmd === 'check') {
   const r = await call('/upload', { method: 'POST', body: form });
   console.log(JSON.stringify(r).slice(0, 1500));
   const l = log();
-  l.push({ id, account: ch.account, profile: ch.profile, at: at.toISOString(), title: t.youtube.title, platforms, job: r.job_id ?? r.request_id ?? null, scheduledAt: new Date().toISOString(), ...(dup.length ? { retry: 'the first upload failed on ' + dup.join(', ') } : {}) });
+  l.push({ id, account: ch.account, profile: ch.profile, at: at.toISOString(), title: t.youtube.title, platforms, firstComment: Boolean(t.first), job: r.job_id ?? r.request_id ?? null, scheduledAt: new Date().toISOString(), ...(dup.length ? { retry: 'the first upload failed on ' + dup.join(', ') } : {}) });
   fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
 } else {
   console.log('usage: preview <id> | check | schedule <id> [--at YYYY-MM-DDTHH:MM] [--platforms a,b] | list');

@@ -6,6 +6,11 @@
 //   node tools/shorts/comments.mjs reply FILE      post the replies in FILE, a JSON list of
 //        { platform, comment_id, post_id, message }  (an answer), or
 //        { platform, comment_id, skip: true }        (decided not to answer)
+//   node tools/shorts/comments.mjs first [--dry]  our own first comment under each reel
+//        published since `--days` (14) ago: its short's closing question (`ask` in
+//        shorts.json; the maintainer, Dec 2026). Uploads send it as `first_comment`
+//        too: a reel that already has it is only recorded. Once per reel
+//        (`first` in the state file).
 //
 // "New": not in tools/shorts/comments-state.json (every comment answered or
 // skipped, by platform and id: commit it, so no one gets two answers), not
@@ -184,10 +189,47 @@ async function reply(file) {
   console.log(`replied: ${sent}, skipped: ${skipped}`);
 }
 
+// the short of a post: its Upload-Post job in published.json (or the job it replaced)
+async function firsts(dry) {
+  const shorts = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/shorts/shorts.json'), 'utf8'));
+  const log = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/shorts/published.json'), 'utf8'));
+  const days = Number(process.argv.includes('--days') ? process.argv[process.argv.indexOf('--days') + 1] : 14);
+  const state = loadState();
+  state.first ??= [];
+  const done = new Set(state.first.map((f) => tagOf(f.platform, f.post_id)));
+  let sent = 0;
+  for (const post of await posts()) {
+    const e = log.find((x) => x.job === post.job_id || x.replaced === post.job_id);
+    const ask = shorts.find((x) => x.id === e?.id)?.ask;
+    const tag = tagOf(post.platform, post.platform_post_id);
+    if (!ask || done.has(tag) || Date.now() - Date.parse(post.upload_timestamp) > days * 864e5) continue;
+    const there = (await commentsOf(post).catch(() => [])).some((c) => String(textOf(c)).trim() === ask);
+    console.log(`${e.id} ${post.platform} ${post.platform_post_id}: ${there ? 'already has it' : dry ? 'would post it' : 'posting it'}`);
+    if (dry) continue;
+    if (!there) {
+      const body = { platform: post.platform, user: ch.profile, post_id: String(post.platform_post_id), message: ask };
+      if (post.post_url) body.post_url = post.post_url;
+      try {
+        await up('uploadposts/comments/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        sent++;
+        await sleep(3000);
+      } catch (err) {
+        console.log(`! ${tag}: ${err.message}`);
+        continue;
+      }
+    }
+    state.first.push({ platform: post.platform, post_id: String(post.platform_post_id), id: e.id, ...(there ? { found: true } : {}), at: new Date().toISOString() });
+    done.add(tag);
+    saveState(state);
+  }
+  console.log(`first comments posted: ${sent}`);
+}
+
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'list') await list(process.argv.includes('--raw'));
 else if (cmd === 'reply' && arg) await reply(arg);
+else if (cmd === 'first') await firsts(process.argv.includes('--dry'));
 else {
-  console.error('usage: comments.mjs list [--raw] | reply FILE');
+  console.error('usage: comments.mjs list [--raw] | reply FILE | first [--dry] [--days N]');
   process.exit(1);
 }
