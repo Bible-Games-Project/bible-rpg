@@ -919,6 +919,14 @@ $1 play at `WALK_FPS` 15 at the player's
   for new chapters before a batch).
   Comments: `tools/shorts/comments.mjs list` gives the new ones as JSON (YouTube is asked by id, the rest by URL); the agent writes the replies itself (no AI service) and posts them with
   `reply FILE`, which records each answered or skipped comment in `comments-state.json` (commit it).
+  Our own first comment (the maintainer, 17 Dec 2026): every reel's first comment is its short's `ask`
+  (the second question). Uploads send it as Upload-Post's `first_comment` (stored on the waiting job:
+  `fields.first_comment`); `comments.mjs first [--dry]` posts it on published reels that lack it
+  (comments/create without comment_id is a top-level comment) and records them in the state's `first`.
+  Shorts before babel-comedown have no `ask`, so no first comment. `publish.mjs redo <id> [--at …]`
+  re-uploads a waiting post (texts, cover, first comment, new day) and cancels the old one.
+  Christmas shorts: `"christmas": true` in shorts.json adds Christmas titles, tags and hashtags.
+  Only one recorder at a time: two Chromiums at once broke both (WebGL "Vertex Shader failed").
 - Loading never hangs: `App.startChapter` watches the progress; 8 s without any restarts the boot loader (`BootScene.restartLoad`, aborting stuck requests), twice, then reloads the page into the same chapter (`bgp-resume-chapter` in sessionStorage). `scene.start` does nothing to a scene still LOADING.
 - ElevenLabs: key 2 (`ELEVENLABS_API_KEY_2`, Starter, 40k credits a month, renews the 22nd) had ~620 left on 4 Dec 2026; eleven_v4 bills about one credit per character. Key 1 still voices lines (22 Babel lines on 4 Dec) but cannot read its own balance: run with `env -u ELEVENLABS_API_KEY_2` to spend it first.
 - Voices: `Adam - Dark and Tough` (IRHApOXLvnW57QJPQH2P) is kept for Jesus (the maintainer, 4 Dec 2026): give it to no one else. Voices that echo were turned down (Joe Davis, Michael Moody); prefer Voice Library voices of the `conversational` use case, recorded dry.

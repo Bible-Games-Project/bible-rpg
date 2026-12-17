@@ -91,11 +91,11 @@ const GAME = 'http://localhost:4173/?debug';
 const mission = scene0.mission;
 const chapter = mission.split('.')[0]; // the Phaser scene's key
 const saveId = { cain: 'cain-abel' }[chapter] ?? chapter; // the chapter's id in the save and the menus
-const active = scene0.active ?? ({ cain: 'cain', noah: 'noah', babel: 'builder', abraham: 'abram' }[chapter] ?? 'adam');
+const active = scene0.active ?? ({ cain: 'cain', noah: 'noah', babel: 'builder', abraham: 'abram', lot: 'abram' }[chapter] ?? 'adam');
 await page.goto(GAME, { waitUntil: 'networkidle0' });
 await page.evaluate((m, id, who) => {
   const now = Date.now();
-  localStorage.setItem('bible-rpg.save.v1', JSON.stringify({ version: 1, chapters: { [id]: { currentMission: m, completedMissions: [], flags: {}, inventory: {}, activeCharacter: who, completed: false, startedAt: now, updatedAt: now } }, unlocked: ['eden', 'cain-abel', 'noah', 'babel', 'abraham'], updatedAt: now }));
+  localStorage.setItem('bible-rpg.save.v1', JSON.stringify({ version: 1, chapters: { [id]: { currentMission: m, completedMissions: [], flags: {}, inventory: {}, activeCharacter: who, completed: false, startedAt: now, updatedAt: now } }, unlocked: ['eden', 'cain-abel', 'noah', 'babel', 'abraham', 'lot'], updatedAt: now }));
 }, mission, saveId, active);
 await page.goto(GAME, { waitUntil: 'networkidle0' });
 await sleep(800);
