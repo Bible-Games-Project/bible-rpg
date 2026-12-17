@@ -625,8 +625,12 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "f85825550e9e43968caf25dc46928171",
-  "scheduledAt": "2026-12-15T22:01:07.675Z"
+  "job": "12d3d00f885e4a7b8574044b980de3ff",
+  "scheduledAt": "2026-12-15T22:01:07.675Z",
+  "replaced": "f85825550e9e43968caf25dc46928171",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:10.635Z"
  },
  {
   "id": "abraham-firepot",
@@ -641,14 +645,18 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "75bb269d2e2f4044998a4204fa9cefaf",
-  "scheduledAt": "2026-12-15T22:01:10.801Z"
+  "job": "1bb50a648d7e49afade5132637283536",
+  "scheduledAt": "2026-12-15T22:01:10.801Z",
+  "replaced": "75bb269d2e2f4044998a4204fa9cefaf",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:21.609Z"
  },
  {
   "id": "eden-lifetree",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-23T16:52:00.000Z",
+  "at": "2026-12-27T16:52:00.000Z",
   "title": "The tree of life comes BACK 🌳 | Bible Story #Shorts",
   "platforms": [
    "youtube",
@@ -657,14 +665,18 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "553a528a01534b80a2620ea1cee00feb",
-  "scheduledAt": "2026-12-15T22:01:14.767Z"
+  "job": "4d7942e8910845eeb0e2479b1286e2dd",
+  "scheduledAt": "2026-12-15T22:01:14.767Z",
+  "replaced": "553a528a01534b80a2620ea1cee00feb",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:30.484Z"
  },
  {
   "id": "noah-ayear",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-24T16:52:00.000Z",
+  "at": "2026-12-28T16:52:00.000Z",
   "title": "The flood didn't last 40 days 🌧️ | Bible Story #Shorts",
   "platforms": [
    "youtube",
@@ -673,14 +685,18 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "427a055caf104d4b8cd0e09837b88a1c",
-  "scheduledAt": "2026-12-15T22:01:18.255Z"
+  "job": "14dc4fb9d447422aa0be992090db62a5",
+  "scheduledAt": "2026-12-15T22:01:18.255Z",
+  "replaced": "427a055caf104d4b8cd0e09837b88a1c",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:38.242Z"
  },
  {
   "id": "abraham-melchizedek",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-25T16:52:00.000Z",
+  "at": "2026-12-29T16:52:00.000Z",
   "title": "A priest appears out of NOWHERE 🍞 | Bible Story #Shorts",
   "platforms": [
    "youtube",
@@ -689,14 +705,18 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "b288dede6093400c93cfa973ebd65b4f",
-  "scheduledAt": "2026-12-15T22:01:30.878Z"
+  "job": "5a8802ce568a43f18f26f64c6387da36",
+  "scheduledAt": "2026-12-15T22:01:30.878Z",
+  "replaced": "b288dede6093400c93cfa973ebd65b4f",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:44.786Z"
  },
  {
   "id": "cain-lamech",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-26T16:52:00.000Z",
+  "at": "2026-12-30T16:52:00.000Z",
   "title": "Jesus turned a REVENGE song upside down ⚔️ | Bible Story #Shorts",
   "platforms": [
    "youtube",
@@ -705,14 +725,18 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "c178605e41d9482fa0e63afd99c6aefc",
-  "scheduledAt": "2026-12-15T22:01:34.158Z"
+  "job": "d12e614699084cb7a3ce79443dc09808",
+  "scheduledAt": "2026-12-15T22:01:34.158Z",
+  "replaced": "c178605e41d9482fa0e63afd99c6aefc",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:51.179Z"
  },
  {
   "id": "noah-sevenpairs",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-27T16:52:00.000Z",
+  "at": "2026-12-31T16:52:00.000Z",
   "title": "Not every animal went in by TWOS 🐑 | Bible Story #Shorts",
   "platforms": [
    "youtube",
@@ -721,7 +745,11 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "2429cc33c36747ff8902eb512fa43d6d",
-  "scheduledAt": "2026-12-15T22:07:10.970Z"
+  "job": "46dbca2a9f2c4ccfbd13f56ab7802cab",
+  "scheduledAt": "2026-12-15T22:07:10.970Z",
+  "replaced": "2429cc33c36747ff8902eb512fa43d6d",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-17T07:29:58.771Z"
  }
 ]
