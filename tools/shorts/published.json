@@ -328,10 +328,12 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "627a670e63674370af521bd526afbb7c",
+  "job": "abb1d1bb66224890aa28e8363baee539",
   "scheduledAt": "2026-11-21T13:26:46.145Z",
-  "replaced": "8881963c089d443cbd5a410f9992beee",
-  "thumbnail": true
+  "replaced": "627a670e63674370af521bd526afbb7c",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-18T07:37:22.190Z"
  },
  {
   "id": "eden-promise",
@@ -346,10 +348,12 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "2f0f1bbe368d49e5b2f3ac80c00846ee",
+  "job": "037a5f2e400c461ea2837d3120559fa5",
   "scheduledAt": "2026-11-21T13:27:01.906Z",
-  "replaced": "bfda1370ce724e2b9ab121e5608258c1",
-  "thumbnail": true
+  "replaced": "2f0f1bbe368d49e5b2f3ac80c00846ee",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-18T07:37:55.707Z"
  },
  {
   "id": "eden-dust",
@@ -594,10 +598,12 @@
    "tiktok",
    "pinterest"
   ],
-  "job": "17a49012b4994175815383a7c9b8e63b",
+  "job": "7177dfa8f9094eb7ae7bd56a319ccf98",
   "scheduledAt": "2026-11-23T07:49:59.215Z",
-  "replaced": "cef029a1f7b649dab32c3faf2ecdb90f",
-  "thumbnail": true
+  "replaced": "17a49012b4994175815383a7c9b8e63b",
+  "thumbnail": true,
+  "firstComment": true,
+  "redoneAt": "2026-12-18T07:37:48.105Z"
  },
  {
   "id": "eden-dust",
