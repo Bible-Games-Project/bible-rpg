@@ -8,7 +8,7 @@
 //        { platform, comment_id, skip: true }        (decided not to answer)
 //   node tools/shorts/comments.mjs first [--dry]  our own first comment under each reel
 //        published since `--days` (14) ago: its short's closing question (`ask` in
-//        shorts.json; the maintainer, Dec 2026). Uploads send it as `first_comment`
+//        shorts.json), or `comment` for the older shorts without one (the maintainer, Dec 2026). Uploads send it as `first_comment`
 //        too: a reel that already has it is only recorded. Once per reel
 //        (`first` in the state file).
 //
@@ -200,7 +200,8 @@ async function firsts(dry) {
   let sent = 0;
   for (const post of await posts()) {
     const e = log.find((x) => x.job === post.job_id || x.replaced === post.job_id);
-    const ask = shorts.find((x) => x.id === e?.id)?.ask;
+    const s = shorts.find((x) => x.id === e?.id);
+    const ask = s?.ask ?? s?.comment;
     const tag = tagOf(post.platform, post.platform_post_id);
     if (!ask || done.has(tag) || Date.now() - Date.parse(post.upload_timestamp) > days * 864e5) continue;
     const there = (await commentsOf(post).catch(() => [])).some((c) => String(textOf(c)).trim() === ask);

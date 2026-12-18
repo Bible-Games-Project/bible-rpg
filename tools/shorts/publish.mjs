@@ -77,7 +77,7 @@ function texts(short) {
     tiktok: social(`${X('#Christmas #ChristmasTok ', '')}#BibleTok #ChristianTikTok #BibleStories #${story.tag} #DidYouKnow #EdenToHeaven`, link && 'Link in bio.'),
     pinterest: { title: pinTitle, description: pinDesc, link: link ?? ch.wishlist },
     // our own first comment under the reel: the video's closing question (the maintainer, Dec 2026)
-    first: short.ask ?? null,
+    first: short.ask ?? short.comment ?? null,
   };
 }
 

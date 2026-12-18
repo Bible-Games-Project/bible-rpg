@@ -1,6 +1,7 @@
 [
   {
     "id": "eden-naming",
+    "comment": "If you could name one animal, what would you call it? 🐾",
     "title": "Did you know Adam named the animals? 🦁",
     "question": "Did you know Adam named the animals?",
     "reference": "Genesis 2:19–20",
@@ -10,6 +11,7 @@
   },
   {
     "id": "eden-rib",
+    "comment": "Why do you think God made Eve from Adam's side?",
     "title": "Did you know Eve was made from Adam's rib? 🦴",
     "question": "Did you know Eve was made from Adam's rib?",
     "reference": "Genesis 2:21–23",
@@ -19,6 +21,7 @@
   },
   {
     "id": "cain-shepherd",
+    "comment": "Why do you think the Bible so often calls God's people sheep?",
     "title": "Did you know Abel was the first shepherd? 🐑",
     "question": "Did you know Abel was the first shepherd?",
     "reference": "Genesis 4:2–4",
@@ -28,6 +31,7 @@
   },
   {
     "id": "eden-figleaves",
+    "comment": "Why do you think God made them coats of skins instead?",
     "title": "Did you know the first clothes were fig leaves? 🍃",
     "question": "Did you know the first clothes were fig leaves?",
     "reference": "Genesis 3:7, 21",
@@ -37,6 +41,7 @@
   },
   {
     "id": "cain-offering",
+    "comment": "What do you think made Abel's offering different?",
     "title": "Did you know why God accepted Abel's offering? 🔥",
     "question": "Did you know why God accepted Abel's offering?",
     "reference": "Genesis 4:3–5 · Hebrews 11:4",
@@ -46,6 +51,7 @@
   },
   {
     "id": "eden-cherubim",
+    "comment": "Why do you think God guarded the way to the tree of life?",
     "title": "Did you know angels guarded Eden's gate? ⚔️",
     "question": "Did you know angels guarded Eden's gate?",
     "reference": "Genesis 3:22–24",
@@ -55,6 +61,7 @@
   },
   {
     "id": "cain-keeper",
+    "comment": "Are we our brother's keeper? What do you think?",
     "title": "Did you know Cain asked: Am I my brother's keeper? 🌾",
     "question": "Did you know Cain asked: Am I my brother's keeper?",
     "reference": "Genesis 4:9–16",
@@ -64,6 +71,7 @@
   },
   {
     "id": "eden-gardener",
+    "comment": "Why do you think God gave Adam work to do in paradise?",
     "title": "Did you know Adam's first job was gardening? 🌱",
     "question": "Did you know Adam's first job was gardening?",
     "reference": "Genesis 2:15",
@@ -73,6 +81,7 @@
   },
   {
     "id": "cain-warning",
+    "comment": "Why do you think God warned Cain before he sinned?",
     "title": "Did you know God warned Cain before he sinned? 🚪",
     "question": "Did you know God warned Cain before he sinned?",
     "reference": "Genesis 4:5–7",
@@ -82,6 +91,7 @@
   },
   {
     "id": "eden-twotrees",
+    "comment": "What do you imagine the tree of life was like?",
     "title": "Did you know Eden had two special trees? 🌳",
     "question": "Did you know Eden had two special trees?",
     "reference": "Genesis 2:9",
@@ -91,6 +101,7 @@
   },
   {
     "id": "cain-mark",
+    "comment": "Why do you think God protected Cain?",
     "title": "Did you know God put a mark on Cain? ✋",
     "question": "Did you know God put a mark on Cain?",
     "reference": "Genesis 4:13–15",
@@ -100,6 +111,7 @@
   },
   {
     "id": "eden-serpent",
+    "comment": "How can we notice when God's words are being twisted?",
     "title": "Did you know the serpent twisted God's words? 🐍",
     "question": "Did you know the serpent twisted God's words?",
     "reference": "Genesis 3:1–6",
@@ -109,6 +121,7 @@
   },
   {
     "id": "cain-brothers",
+    "comment": "Do you have a brother or sister? What's your best memory together?",
     "title": "Did you know Cain was the first baby ever born? 👶",
     "question": "Did you know Cain was the first baby ever born?",
     "reference": "Genesis 4:1–2",
@@ -118,6 +131,7 @@
   },
   {
     "id": "eden-hiding",
+    "comment": "Why do you think Adam and Eve hid from God?",
     "title": "Did you know Adam and Eve hid from God? 🙈",
     "question": "Did you know Adam and Eve hid from God?",
     "reference": "Genesis 3:8–9",
@@ -127,6 +141,7 @@
   },
   {
     "id": "eden-promise",
+    "comment": "Who do you think the \"seed\" of the woman points to?",
     "title": "Did you know the first promise of Jesus is in Genesis? ✝️",
     "question": "Did you know the first promise of Jesus is in Genesis?",
     "reference": "Genesis 3:15",
@@ -136,6 +151,7 @@
   },
   {
     "id": "eden-dust",
+    "comment": "What does it mean to you that God breathed life into us?",
     "title": "Did you know Adam was made from dust? ✨",
     "question": "Did you know Adam was made from dust?",
     "reference": "Genesis 2:7",
@@ -145,6 +161,7 @@
   },
   {
     "id": "cain-farmer",
+    "comment": "Cain farmed, Abel kept sheep. Which would YOU have chosen?",
     "title": "Did you know Cain was the first farmer? 🧺",
     "question": "Did you know Cain was the first farmer?",
     "reference": "Genesis 4:2–3",
@@ -154,6 +171,7 @@
   },
   {
     "id": "eden-river",
+    "comment": "Which of the four rivers of Eden had you heard of before?",
     "title": "Did you know a river flowed out of Eden? 🌊",
     "question": "Did you know a river flowed out of Eden?",
     "reference": "Genesis 2:10–14",
@@ -163,6 +181,7 @@
   },
   {
     "id": "cain-seth",
+    "comment": "Had you ever heard of Seth before this video?",
     "title": "Did you know Adam and Eve had a third son? 🌅",
     "question": "Did you know Adam and Eve had a third son?",
     "reference": "Genesis 4:25",
@@ -172,6 +191,7 @@
   },
   {
     "id": "eden-alone",
+    "comment": "Why do you think God said it is not good to be alone?",
     "title": "Did you know the first thing God called not good? 💞",
     "question": "Did you know the first thing God called not good?",
     "reference": "Genesis 2:18",
@@ -181,6 +201,7 @@
   },
   {
     "id": "cain-music",
+    "comment": "What's your favourite song to praise God with? 🎶",
     "title": "Did you know the first musician is in Genesis? 🎵",
     "question": "Did you know the first musician is in Genesis?",
     "reference": "Genesis 4:21",
@@ -190,6 +211,7 @@
   },
   {
     "id": "eden-mist",
+    "comment": "What surprised you most about a world without rain?",
     "title": "Did you know there was no rain at first? ☁️",
     "question": "Did you know there was no rain at first?",
     "reference": "Genesis 2:5–6",
@@ -199,6 +221,7 @@
   },
   {
     "id": "cain-righteous",
+    "comment": "Why do you think Jesus called Abel righteous?",
     "title": "Did you know Jesus called Abel righteous? ⭐",
     "question": "Did you know Jesus called Abel righteous?",
     "reference": "Matthew 23:35",
@@ -208,6 +231,7 @@
   },
   {
     "id": "eden-freely",
+    "comment": "Why do you think God kept back just ONE tree?",
     "title": "Did you know Adam could eat from almost every tree? 🍎",
     "question": "Did you know Adam could eat from almost every tree?",
     "reference": "Genesis 2:16–17",
@@ -217,6 +241,7 @@
   },
   {
     "id": "eden-blame",
+    "comment": "Why is it so hard to say \"it was my fault\"?",
     "title": "Did you know Adam blamed Eve? 👉",
     "question": "Did you know Adam blamed Eve?",
     "reference": "Genesis 3:11–13",
@@ -226,6 +251,7 @@
   },
   {
     "id": "cain-nod",
+    "comment": "Why do you think Cain named his city after his son?",
     "title": "Did you know Cain built the first city? 🧱",
     "question": "Did you know Cain built the first city?",
     "reference": "Genesis 4:16–17",
@@ -235,6 +261,7 @@
   },
   {
     "id": "cain-callupon",
+    "comment": "When did YOU first call on the name of the LORD?",
     "title": "Did you know when people began to call on God's name? 🙏",
     "question": "Did you know when people began to call on God's name?",
     "reference": "Genesis 4:26",
@@ -244,6 +271,7 @@
   },
   {
     "id": "eden-thorns",
+    "comment": "Why do you think work became hard after the fall?",
     "title": "Did you know thorns first appear after the fall? 🌵",
     "question": "Did you know thorns first appear after the fall?",
     "reference": "Genesis 3:17–19",
@@ -253,6 +281,7 @@
   },
   {
     "id": "eden-evename",
+    "comment": "Why do you think Adam gave Eve such a hopeful name?",
     "title": "Did you know what Eve's name means? 💛",
     "question": "Did you know what Eve's name means?",
     "reference": "Genesis 3:20",
