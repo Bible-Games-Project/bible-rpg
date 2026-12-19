@@ -71,10 +71,11 @@ const timeOf = (c) => {
   return Date.parse(v);
 };
 const repliesOf = (c) => [c.replies?.data, c.replies?.comments, Array.isArray(c.replies) ? c.replies : null, c.children?.data, c.reply_comments].find(Array.isArray) ?? [];
-const OUR_NAMES = ['biblegamesproject', 'bible games project', 'bible_games_project', 'biblegamesproject.com'];
+const OUR_NAMES = ['biblegamesproject', 'biblegamesproject6032', 'bible games project', 'bible_games_project', 'biblegamesproject.com'];
 const ours = (c) =>
   Boolean(c.owner === true || c.is_owner || c.from_owner || c.author_is_owner || c.is_author || c.isAuthor || c.is_from_owner) ||
   authorIdOf(c) === ch.facebookPage ||
+  (ch.youtubeChannel && c.author_channel_id === ch.youtubeChannel) ||
   OUR_NAMES.includes(String(authorOf(c)).toLowerCase().replace(/^@/, ''));
 
 async function posts() {
