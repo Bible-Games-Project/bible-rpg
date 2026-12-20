@@ -448,5 +448,57 @@
     "cta": "discord",
     "names": ["Abraham", "Isaac", "Jesus"],
     "christmas": true
+  },
+  {
+    "id": "noah-shutdoor",
+    "title": "Noah didn't SHUT the ark's door 🚪",
+    "question": "Noah didn't SHUT the ark's door",
+    "hook": "Noah didn't SHUT the ark's door",
+    "kicker": "",
+    "reference": "Genesis 7:16",
+    "narration": "Did you know Noah didn't shut the ark's door? The animals went in, two and two, and Noah's family with them. Then the Bible says: and the LORD shut him in. God Himself closed the door. Why do you think God shut it?",
+    "ask": "Why do you think GOD shut the door Himself?",
+    "narrator": "quiet",
+    "cta": "donate",
+    "names": ["Noah"]
+  },
+  {
+    "id": "babel-name",
+    "title": "Babel wanted what God GAVE Abram 🧱",
+    "question": "Babel wanted what God GAVE Abram",
+    "hook": "Babel wanted what God GAVE Abram",
+    "kicker": "",
+    "reference": "Genesis 11:4 · 12:2",
+    "narration": "Did you know Babel wanted what God gave Abram? At Babel they said: let us make us a name. Their tower ended in confusion. Then God told Abram: I will make thy name great. What they tried to build, God gave. What are you building your life on?",
+    "ask": "What are YOU building your life on?",
+    "narrator": "assenyala",
+    "cta": "pray",
+    "names": ["Abram"]
+  },
+  {
+    "id": "abraham-lotchoice",
+    "title": "Lot chose the land that looked like EDEN 🌿",
+    "question": "Lot chose the land that looked like EDEN",
+    "hook": "Lot chose the land that looked like EDEN",
+    "kicker": "",
+    "reference": "Genesis 13:10–12",
+    "narration": "Did you know Lot chose land that looked like Eden? Abram let him choose first. Lot lifted up his eyes and saw the plain of Jordan, well watered, even as the garden of the LORD. But he pitched his tent toward Sodom. Have you ever chosen what only looked best?",
+    "ask": "Have YOU ever chosen what only LOOKED best?",
+    "narrator": "openhands",
+    "cta": "games",
+    "names": ["Abram", "Lot"]
+  },
+  {
+    "id": "noah-rainbow",
+    "title": "The rainbow is a reminder for GOD 🌈",
+    "question": "The rainbow is a reminder for GOD",
+    "hook": "The rainbow is a reminder for GOD",
+    "kicker": "",
+    "reference": "Genesis 9:13–16",
+    "narration": "Did you know the rainbow is a reminder for God Himself? After the flood God said: I do set my bow in the cloud. And when it appears, I will look upon it, that I may remember. Every rainbow is God keeping His promise. What promise of God do you hold on to?",
+    "ask": "What promise of God do YOU hold on to?",
+    "narrator": "quiet",
+    "cta": "wishlist",
+    "names": ["Noah"]
   }
 ]
