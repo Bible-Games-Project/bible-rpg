@@ -20,7 +20,8 @@
     S.clearInteractions?.();
     S.tick = null;
     S.setTime('day', 0);
-    S.famine?.(false, 0);
+    S.famine?.(false, 1);
+    S.tint?.setAlpha(0).setVisible(false);
     for (const w of ['abram', 'lot', 'mamre', 'dan', 'sodom']) S.world.setTents(w, false);
     X.lot = S.cast.lot;
     X.ab = [2590, 1700];
@@ -53,30 +54,34 @@
     if (t > 6.6 && t < 13.9) S.abram.face('down');
   },
   camera: [
-    [0, 2630, 1790, 1.9],
-    [3.9, 2630, 1780, 1.95],
+    [0, 2588, 1726, 1.9],
+    [3.9, 2590, 1722, 1.95],
     [3.9, 2625, 1690, 2.4, 'cut'],
     [6.6, 2630, 1700, 2.4],
-    [9.0, 2680, 1930, 1.5],
-    [13.4, 2680, 1950, 1.4],
+    [9.0, 2840, 1930, 1.45],
+    [13.4, 2850, 1960, 1.4],
     [13.4, 2640, 1900, 1.7, 'cut'],
-    [16.6, 2630, 2060, 1.6],
-    [16.6, 2620, 2100, 1.45, 'cut'],
-    [22.8, 2620, 2110, 1.5],
+    [16.6, 2630, 2000, 1.6],
+    [16.6, 2640, 2020, 1.15, 'cut'],
+    [22.8, 2640, 2025, 1.2],
   ],
   cues: [
     [4.3, (S, X) => { SHORT.label(S.abram, 'Abram', 4.3); SHORT.label(X.lot, 'Lot', 4.4); }],
-    [5.3, (S) => { SHORT.labels[0].d.textContent = 'You choose first'; S.abram.emote('heart', 1200); }],
+    [5.3, (S) => {
+      SHORT.labels.forEach((l) => l.d.remove());
+      SHORT.label(S.abram, 'You choose first', 5.3);
+      S.abram.emote('heart', 1200);
+    }],
     [6.6, (S, X) => {
       SHORT.labels.forEach((l) => l.d.remove());
       X.lot.face('down');
     }],
-    [9.2, (S, X) => SHORT.label(X.at(2700, 1880), 'The plain of Jordan', 9.2)],
-    [10.5, (S) => { S.fx('sparkle', [2760, 1960]); S.fx('sparkle', [2620, 2010]); }],
-    [12.3, (S) => { SHORT.labels.at(-1).d.textContent = 'Like the garden of the LORD'; S.fx('sparkle', [2700, 1930]); }],
+    [9.2, (S, X) => SHORT.label(X.at(2830, 1860), 'The plain of Jordan', 9.2)],
+    [10.5, (S) => { S.fx('sparkle', [2985, 1900]); S.fx('sparkle', [3000, 2040]); }],
+    [12.3, (S) => { SHORT.labels.at(-1).d.textContent = 'Like the garden of the LORD'; S.fx('sparkle', [2800, 1980]); }],
     [13.4, () => SHORT.labels.forEach((l) => l.d.remove())],
     [14.4, (S) => S.world.setTents('sodom', true)],
-    [15.6, (S) => SHORT.label(S.add ? { x: 2720, y: 2230, topY: () => 2200 } : null, 'Toward Sodom', 15.6)],
+    [15.6, (S, X) => SHORT.label(X.at(2575, 1895), 'Toward Sodom', 15.6)],
     [16.6, (S) => {
       SHORT.labels.forEach((l) => l.d.remove());
       S.setTime('dusk', 0.25);
