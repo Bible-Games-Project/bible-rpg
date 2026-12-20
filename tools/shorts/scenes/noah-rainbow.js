@@ -21,7 +21,13 @@
     S.setBow(true, 1);
     X.bow = S.bow;
     X.altar = [1880, 1420];
-    X.godAt = [1700, 1330];
+    X.godAt = [1765, 1405];
+    // Noah before the altar, his family behind him
+    S.show(S.noah, [1880, 1492], 'up');
+    const F = S.family;
+    const row = [['shem', 1790, 1560], ['shem-wife', 1825, 1575], ['ham', 1865, 1568], ['ham-wife', 1900, 1582], ['japheth', 1940, 1566], ['japheth-wife', 1975, 1580], ['noah-wife', 1925, 1520]];
+    for (const [id, x, y] of row) if (F[id]) S.show(F[id], [x, y], 'up');
+    for (const a of [S.noah, ...Object.values(F)]) if (a.body) a.body.enable = false;
     // the bow's apex, for its label (setBow: centre altar + (40, 260), radius 760)
     X.apex = { x: 1920, topY: () => 950 };
     X.at = (x, y) => ({ x, y, topY: () => y });
@@ -32,17 +38,17 @@
     X.bow?.setAlpha(0.75 * k * k * (3 - 2 * k));
   },
   camera: [
-    [0, 1880, 1300, 0.9],
-    [3.9, 1880, 1290, 0.92],
-    [3.9, 1800, 1400, 1.8, 'cut'],
-    [6.8, 1800, 1390, 1.75],
-    [9.6, 1880, 1250, 0.95],
-    [12.8, 1890, 1200, 0.85],
-    [12.8, 1880, 1060, 1.3, 'cut'],
-    [16.8, 1880, 1110, 1.2],
-    [18.3, 1880, 1300, 1.0],
-    [18.3, 1860, 1360, 1.5, 'cut'],
-    [24.0, 1860, 1340, 1.35],
+    [0, 1920, 1230, 0.5],
+    [3.9, 1920, 1225, 0.52],
+    [3.9, 1830, 1440, 1.7, 'cut'],
+    [6.8, 1840, 1430, 1.65],
+    [9.6, 1920, 1200, 0.55],
+    [12.8, 1920, 1190, 0.5],
+    [12.8, 1900, 1150, 0.9, 'cut'],
+    [16.8, 1900, 1180, 0.85],
+    [18.3, 1900, 1300, 0.7],
+    [18.3, 1900, 1060, 0.75, 'cut'],
+    [24.0, 1900, 1050, 0.72],
   ],
   cues: [
     // "after the flood God said"
