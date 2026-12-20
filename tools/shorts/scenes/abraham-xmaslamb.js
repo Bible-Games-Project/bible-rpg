@@ -66,7 +66,7 @@
     [4.6, (S, X) => SHORT.label(X.isaac, 'Isaac', 4.6)],
     [5.8, (S, X) => { X.isaac.emote('question', 1600); SHORT.labels[0].d.textContent = 'Where is the lamb?'; }],
     [7.5, (S) => { SHORT.labels.forEach((l) => l.d.remove()); SHORT.label(S.abram, 'Abraham', 7.5); }],
-    [9.0, (S) => { SHORT.labels[0].d.textContent = 'God will provide'; S.fx('sparkle', [S.abram.x, S.abram.y - 50]); }],
+    [9.0, (S) => { SHORT.labels.at(-1).d.textContent = 'God will provide'; S.fx('sparkle', [S.abram.x, S.abram.y - 50]); }],
     [10.4, (S, X) => X.isaac.emote('heart', 1200)],
     // the summit: the altar, and the ram caught in the thicket (22:9, 13)
     [11.6, (S, X) => {
@@ -84,7 +84,7 @@
     [15.4, (S, X) => {
       S.fx('holy', [X.ram.actor.x, X.ram.actor.y]);
       S.sfx('holy');
-      SHORT.labels[0].d.textContent = 'Behold the Lamb of God';
+      SHORT.labels.at(-1).d.textContent = 'Behold the Lamb of God';
     }],
     [16.6, (S, X) => X.isaac.emote('heart', 1500)],
     [17.9, () => SHORT.labels.forEach((l) => l.d.remove())],

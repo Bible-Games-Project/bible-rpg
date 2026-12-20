@@ -57,7 +57,7 @@
     }],
     [8.2, (S, X) => SHORT.label(X.three[0], 'The LORD', 8.2)],
     [9.4, (S, X) => { S.fx('holy', [X.three[0].x, X.three[0].y]); S.sfx('holy'); }],
-    [10.4, (S, X) => { SHORT.labels[0].d.textContent = 'Too hard for the LORD?'; }],
+    [10.4, (S, X) => { SHORT.labels.at(-1).d.textContent = 'Too hard for the LORD?'; }],
     [12.1, (S, X) => {
       SHORT.labels.forEach((l) => l.d.remove());
       S.setTime('dusk', 0.35);
@@ -67,7 +67,7 @@
       S.sfx('holy');
     }],
     [12.6, (S) => SHORT.label(S.cast.angel, 'Gabriel', 12.6)],
-    [14.3, (S, X) => { SHORT.labels[0].d.textContent = 'Nothing is impossible'; S.fx('sparkle', [X.gab[0], X.gab[1] - 40]); }],
+    [14.3, (S, X) => { SHORT.labels.at(-1).d.textContent = 'Nothing is impossible'; S.fx('sparkle', [X.gab[0], X.gab[1] - 40]); }],
     [15.8, (S, X) => S.fx('sparkle', [X.gab[0] - 30, X.gab[1] - 20])],
     [17.5, (S, X) => {
       SHORT.labels.forEach((l) => l.d.remove());

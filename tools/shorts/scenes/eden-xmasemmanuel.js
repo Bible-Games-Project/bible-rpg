@@ -72,7 +72,7 @@
     [11.5, (S) => void S.appear(S.god, [2440, 2500], 'up', { ms: 800 })],
     [12.6, (S) => { S.face(S.adam, 'down'); S.face(S.eve, 'down'); }],
     [14.2, (S) => SHORT.label(S.god, 'Emmanuel', 14.3)],
-    [15.5, (S) => { SHORT.labels[0].d.textContent = 'God with us'; S.adam.emote('heart', 1600); S.eve.emote('heart', 1600); }],
+    [15.5, (S) => { SHORT.labels.at(-1).d.textContent = 'God with us'; S.adam.emote('heart', 1600); S.eve.emote('heart', 1600); }],
     [17.2, () => SHORT.labels.forEach((l) => l.d.remove())],
     [17.8, (S) => S.fx('sparkle', [2440, 2460])],
     [19.4, (S) => S.fx('holy', [2440, 2480])],
