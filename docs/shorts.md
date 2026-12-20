@@ -155,6 +155,8 @@ Lessons from the recordings:
 - The camera stops at the map's edges: near an edge a point can't be centred, so labels there may need to sit higher.
 - A name label stays until the end card: in a later wide shot keep it inside the frame. Only name who the words speak of (no "Adam" while the voice names Jubal or Enos).
 - A point to label is `{ x, y, topY: () => y }`; `X.at` exists only in the scenes that define it.
+- `SHORT.labels` keeps labels whose element was removed: to change the text of the label just made, use `SHORT.labels.at(-1)`, not `labels[0]` (that one may be gone, and the change never shows).
+- One world px is about 1.87 × zoom screen px (1080×1920): use it to put characters below the hook box (it ends at ~31 % of the height).
 
 ## 10. Making one, step by step
 
