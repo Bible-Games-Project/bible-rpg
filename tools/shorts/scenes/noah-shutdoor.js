@@ -86,17 +86,17 @@
     for (const w of X.walkers) X.place(w, t);
   },
   camera: [
-    [0, 2010, 1090, 1.7],
-    [3.9, 2005, 1085, 1.65],
-    [3.9, 1930, 1120, 1.5, 'cut'],
-    [8.6, 2010, 1085, 1.55],
+    [0, 2120, 1080, 1.6],
+    [3.9, 2115, 1080, 1.58],
+    [3.9, 1990, 1110, 1.5, 'cut'],
+    [8.6, 2040, 1080, 1.55],
     [10.9, 2110, 1030, 1.85],
     [15.4, 2150, 1010, 2.1],
     [15.4, 2190, 1070, 1.3, 'cut'],
     [21.0, 2200, 1070, 1.25],
   ],
   cues: [
-    [5.5, (S, X) => SHORT.label({ get x() { return X.walkers[4].a.x; }, topY: () => X.walkers[4].a.topY() }, 'Two and two', 5.5)],
+    [5.5, (S, X) => SHORT.label({ get x() { return X.walkers[6].a.x; }, topY: () => X.walkers[6].a.topY() }, 'Two and two', 5.5)],
     [7.4, (S, X) => {
       SHORT.labels.forEach((l) => l.d.remove());
       SHORT.label({ get x() { return X.fam.a.x; }, topY: () => X.fam.a.topY() }, "Noah's family", 7.4);
