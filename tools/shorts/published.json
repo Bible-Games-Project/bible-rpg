@@ -789,8 +789,11 @@
    "pinterest"
   ],
   "firstComment": true,
-  "job": "6455e2226ed441d5af266114fe1ab8f5",
-  "scheduledAt": "2026-12-17T08:17:23.083Z"
+  "job": "a388dac54a0a4488996fc4b5ea7de845",
+  "scheduledAt": "2026-12-17T08:17:23.083Z",
+  "replaced": "6455e2226ed441d5af266114fe1ab8f5",
+  "thumbnail": true,
+  "redoneAt": "2026-12-21T14:06:51.757Z"
  },
  {
   "id": "eden-xmasemmanuel",
@@ -806,8 +809,11 @@
    "pinterest"
   ],
   "firstComment": true,
-  "job": "de15f26255cd4883a019c0de61454cc5",
-  "scheduledAt": "2026-12-17T08:17:26.837Z"
+  "job": "181f5101cff24395afadc70b9290ec59",
+  "scheduledAt": "2026-12-17T08:17:26.837Z",
+  "replaced": "de15f26255cd4883a019c0de61454cc5",
+  "thumbnail": true,
+  "redoneAt": "2026-12-21T14:07:02.342Z"
  },
  {
   "id": "abraham-xmaslamb",
@@ -823,7 +829,10 @@
    "pinterest"
   ],
   "firstComment": true,
-  "job": "72897adf796c4c208662c81f82a8a791",
-  "scheduledAt": "2026-12-17T08:17:32.552Z"
+  "job": "102ae9183a6348a1bfe9c9c4f995750e",
+  "scheduledAt": "2026-12-17T08:17:32.552Z",
+  "replaced": "72897adf796c4c208662c81f82a8a791",
+  "thumbnail": true,
+  "redoneAt": "2026-12-21T14:07:15.319Z"
  }
 ]
