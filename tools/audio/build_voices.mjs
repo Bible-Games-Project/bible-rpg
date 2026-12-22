@@ -84,7 +84,38 @@ const VOICES = {
   'child-a': ['Ryan Quin', 'tJHJUEHzOkMoPmJJ5jo2', SETTINGS],
   'child-c': ['Austin', 'Xb3zeLrTi6F4ziIcXdwk', SETTINGS],
   'child-b': ['Tilly', 'MkTSSXNgnBULS6ek4pon', SETTINGS],
+  // Abraham's chapters (Genesis 12–23; 22 Dec 2026, the maintainer: voice
+  // the games that have none). The same voice for Abram and Abraham, Sarai
+  // and Sarah; the visitor at Mamre is the LORD, in God's voice.
+  abram: ['Sully', 'wAGzRVkxKEs8La0lmdrE', SETTINGS],
+  sarai: ['Lauren', 'DODLEQrClDo8wCz460ld', SETTINGS],
+  lot: ['Dallin', 'alFofuDn3cOwyoz1i44T', SETTINGS],
+  prince: ['Hale - Smooth', 'dXtC3XhB9GtPusIpNtQx', SETTINGS],
+  pharaoh: ['Richard', 'MltcMkX8tlDeUdYq1uCd', SETTINGS],
+  guard: ['Donovan', 'DMyrgzQFny3JI1Y1paM5', SETTINGS],
+  'herdsman-a': ['Rusty Malone', '507tTFX0IPtqFzGd1CAL', SETTINGS],
+  'herdsman-b': ['Russel', 'Av4Fi2idMFuA8kTbVZgv', SETTINGS],
+  fugitive: ['Mark - Natural', 'UgBBYS2sOqTuMpoF3BR0', SETTINGS],
+  melchizedek: ['Michael Moody', 'PerZoH0r6nxBZXCoIPpv', SETTINGS],
+  'sodom-king': ['Knox Dark', 'dPah2VEoifKnZT37774q', SETTINGS],
+  hagar: ['Samantha', 'uIZsnBL0YK1S5j69bAih', SETTINGS],
+  angel: ['Ash', 'VU16byTywsWv5JpI8rbc', SETTINGS],
+  'angel-b': ['Kenneth', '8z82LG47qQ2qjeeQB8lk', SETTINGS],
+  servant: ['Jerry', 'XA2bIQ92TabjGbpO2xRr', SETTINGS],
+  'sodom-man': ['Titan', 'dtSEyYGNJqjrtBArPCVZ', SETTINGS],
+  'sodom-man-b': ['Mike', 'cBTYF7NiJbR8Bvmdeuse', SETTINGS],
+  'son-in-law': ['Drew', 'q0IMILNRPxOgtBTS4taI', SETTINGS],
+  'son-in-law-b': ['Adam - Bright', 's3TPKV1kjDlVtZbl4Ksh', SETTINGS],
+  abimelech: ['David - Documentary', 'ppLqTilh7rH7fbUVlXsf', SETTINGS],
+  isaac: ['Finn', 'vBKc2FfBKJfcZNyEt1n6', SETTINGS],
+  ishmael: ['Peter - Youthful', 'douDhHvfoViWmZth0cUX', SETTINGS],
+  ephron: ['Joe Davis', 'ch0vU2DwfJVmFG2iZy89', SETTINGS],
+  'egyptian-woman': ['Alexandra', 'kdmDKE6EkgrWrrykO9Qt', SETTINGS],
+  eliezer: ['Bill Oxley', 'T5cu6IU92Krx4mh43osx', SETTINGS],
 };
+VOICES.abraham = VOICES.abram;
+VOICES.sarah = VOICES.sarai;
+VOICES.visitor = VOICES.god;
 // reads the gold scripture cards, the creation verse and the short narrations
 const NARRATOR = ['Spuds Oxley', 'NOpBlnGInO9m6vDvFkFC', SETTINGS];
 // words a voice would spell out or stress wrongly, written as spoken
@@ -125,6 +156,13 @@ function lines() {
   for (const [who, phases] of Object.entries(babel.npc)) for (const [phase, list] of Object.entries(phases)) list.forEach((t, i) => said(`babel.npc.${who}.${phase}.${i}`, who, t));
   // Genesis 11:4 read a part at a time in the tower game (src/ui/BrickStack.ts)
   babel.stack.verse.forEach((v, i) => (out[`babel.stack.verse.${i}`] = ['narrator', v]));
+  // Abram (Genesis 12–15) and Abraham (16–23), keys as AbrahamScene gives them
+  for (const ns of ['abraham', 'lot']) {
+    const ch = read(`${ns}.json`);
+    for (const [id, v] of Object.entries(ch.scripture)) out[`${ns}.scripture.${id}`] = ['narrator', v.text];
+    for (const [id, list] of Object.entries(ch.dialogue)) list.forEach((l, i) => said(`${ns}.${id}.${i}`, l.s, l.t));
+    for (const [who, list] of Object.entries(ch.npc)) list.forEach((t, i) => said(`${ns}.npc.${who}.${i}`, who, t));
+  }
   return out;
 }
 
