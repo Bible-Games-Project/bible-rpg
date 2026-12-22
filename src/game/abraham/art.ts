@@ -172,20 +172,136 @@ function squashed(src: Pixels, k: number, about: number): Pixels {
   return p;
 }
 
+/** the walk's frames per stride, and how fast they play at the beast's own pace */
+const WALK_FRAMES = 8;
+const WALK_FPS = 8;
+/** world px/s at which each generated beast's walk keeps its hooves on the ground (BEASTS' stride) */
+export const ANIMAL_PACE: Record<string, number> = {};
+
 /**
- * An animal generated for this chapter as a sheet that walks: its body
- * bobbing over its legs (four frames), standing still breathing (`:idle`).
+ * An animal generated for this chapter as a sheet that walks. It is one
+ * side view: its four legs are found below the belly and swung from the hip
+ * in a walk's order (a hind leg, the fore leg on that side, the other hind,
+ * the other fore), the hoof lifted as it comes forward and the body rising a
+ * little over them; standing it breathes (`:idle`). The legs only bobbed
+ * with the body before and the beasts slid over the ground ("the movement is
+ * wrong"), and their shadow, cast like a house's from a ground line, stood up
+ * in shaded pillars between the legs: now it is cast like a person's, each
+ * pixel from its height above the hooves. The frames have a clear margin: the
+ * donkey's tail touched its frame's edge and showed as a line beside the next frame.
  */
-function animal(scene: Phaser.Scene, name: AbramGen, legs = 0.62): void {
+function animal(scene: Phaser.Scene, name: AbramGen): void {
   const g = ABRAM_GEN[name];
   const p = pixelsOf(scene, `abraham-gen:${name}`);
-  const from = Math.round(p.h * legs);
-  const frames = [p, lifted(p, from, 1), p, lifted(p, from, 2)];
+  const { w, h, data } = p;
+  const on = (x: number, y: number) => data[(y * w + x) * 4 + 3] > 0;
+  const count = (y: number) => {
+    let n = 0;
+    for (let x = 0; x < w; x++) if (on(x, y)) n++;
+    return n;
+  };
+  let foot = h - 1;
+  while (foot > 0 && !count(foot)) foot--;
+  let widest = 0;
+  for (let y = 0; y < h; y++) widest = Math.max(widest, count(y));
+  // the belly: going up from the hooves, the first row half as wide as the body
+  let belly = foot;
+  while (belly > 0 && count(belly) < widest * 0.45) belly--;
+  const leg = Math.max(1, foot - belly);
+  // the legs: the runs across them halfway down (a tail hanging there is too thin)
+  const mid = belly + Math.round(leg * 0.5);
+  const legs: { x0: number; x1: number; c: number; hoof: number; phase: number }[] = [];
+  for (let x = 0, s = -1; x <= w; x++) {
+    const a = x < w && on(x, mid);
+    if (a && s < 0) s = x;
+    if (!a && s >= 0) {
+      if (x - s >= 3) legs.push({ x0: s, x1: x - 1, c: (s + x - 1) / 2, hoof: 0, phase: 0 });
+      s = -1;
+    }
+  }
+  // which way it faces: its head is the highest thing at one end
+  let top = 0;
+  for (let y = 0; y < h && !top; y++) for (let x = 0; x < w; x++) if (on(x, y)) { top = x; break; }
+  let bx0 = w, bx1 = 0;
+  for (let x = 0; x < w; x++) if (on(x, belly)) { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); }
+  const centre = (bx0 + bx1) / 2;
+  const ahead = top >= centre ? 1 : -1;
+  // hind legs in step, fore legs a quarter of a stride after them; the two of a pair opposite
+  const hind = legs.filter((l) => (l.c - centre) * ahead < 0);
+  const fore = legs.filter((l) => (l.c - centre) * ahead >= 0);
+  hind.forEach((l, i) => (l.phase = i % 2 ? Math.PI : 0));
+  fore.forEach((l, i) => (l.phase = Math.PI / 2 + (i % 2 ? Math.PI : 0)));
+    // each pixel below the belly belongs to the leg it is joined to nearest
+  // (by x alone, a wide hoof's edge was left behind on the ground)
+  const owner = new Int8Array(w * h).fill(-1);
+  const queue: number[] = [];
+  legs.forEach((l, i) => {
+    for (let x = l.x0; x <= l.x1; x++) {
+      owner[mid * w + x] = i;
+      queue.push(mid * w + x);
+    }
+  });
+  for (let q = 0; q < queue.length; q++) {
+    const at = queue[q];
+    const x = at % w;
+    const y = (at - x) / w;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || nx >= w || ny <= belly || ny > foot || !on(nx, ny) || owner[ny * w + nx] >= 0) continue;
+      owner[ny * w + nx] = owner[at];
+      queue.push(ny * w + nx);
+    }
+  }
+  const whose = (x: number, y: number) => (y > belly ? owner[y * w + x] : -1);
+  for (let y = belly + 1; y <= foot; y++) for (let x = 0; x < w; x++) if (owner[y * w + x] >= 0) legs[owner[y * w + x]].hoof = y;
+  // the far legs (their hooves higher up) drawn first
+  const order = [...legs].sort((a, b) => a.hoof - b.hoof);
+  const swing = Phaser.Math.Clamp(Math.round(leg * 0.2), 3, 10);
+  const raise = Math.max(1, Math.round(swing * 0.35));
+  const PAD = swing + 3;
+  const UP = 3;
+  const W = w + PAD * 2;
+  const H = h + UP;
+  const frame = (t: number | null, lift: number): Pixels => {
+    const f = new Pixels(W, H);
+    const put = (x: number, y: number, tx: number, ty: number) => {
+      if (tx < 0 || ty < 0 || tx >= W || ty >= H) return;
+      const i = (y * w + x) * 4;
+      f.data.set(data.subarray(i, i + 4), (ty * W + tx) * 4);
+    };
+    // the body (and what of the legs is no leg: a tail)
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        if (!on(x, y)) continue;
+        if (whose(x, y) < 0) put(x, y, x + PAD, y + UP - lift);
+      }
+    for (const l of order) {
+      const k = legs.indexOf(l);
+      const a = t === null ? 0 : t + l.phase;
+      for (let y = belly + 1; y <= foot; y++) {
+        const s = (y - belly) / leg;
+        const dx = Math.round(swing * s * Math.sin(a)) * ahead;
+        // coming forward, the hoof is off the ground
+        const dy = t === null ? 0 : Math.round(raise * s * s * Math.max(0, Math.cos(a)));
+        for (let x = 0; x < w; x++) {
+          if (!on(x, y) || whose(x, y) !== k) continue;
+          // drawn up to the raised body too, so the body never comes off its legs
+          for (let u = 0; u <= lift; u++) put(x, y, x + PAD + dx, y + UP - dy - u);
+        }
+      }
+    }
+    return f;
+  };
+  const frames = [frame(null, 0), frame(null, 1)];
+  for (let i = 0; i < WALK_FRAMES; i++) frames.push(frame((i / WALK_FRAMES) * Math.PI * 2, i % 4 === 1 || i % 4 === 2 ? 1 : 0));
   const key = `abram-${name}`;
-  const line = groundLine(p, false, true);
-  addSheet(scene, key, frames, g.ax, g.ay - 1, { shadow: true, ground: line.ground, contact: line.under });
+  addSheet(scene, key, frames, g.ax + PAD, g.ay + UP - 1, { shadow: true });
+  // a stride: each hoof is on the ground half of it, sweeping back 2 × swing
+  ANIMAL_PACE[key] = ((4 * swing * WALK_FPS) / WALK_FRAMES) * ART;
   const a = scene.anims;
-  if (!a.exists(`${key}:walk`)) a.create({ key: `${key}:walk`, frames: a.generateFrameNumbers(key, { frames: [0, 1, 2, 3] }), frameRate: 7, repeat: -1 });
+  const walk = Array.from({ length: WALK_FRAMES }, (_, i) => i + 2);
+  if (!a.exists(`${key}:walk`)) a.create({ key: `${key}:walk`, frames: a.generateFrameNumbers(key, { frames: walk }), frameRate: WALK_FPS, repeat: -1 });
   if (!a.exists(`${key}:idle`)) a.create({ key: `${key}:idle`, frames: a.generateFrameNumbers(key, { frames: [0, 0, 0, 1] }), frameRate: 1.6, repeat: -1 });
 }
 

@@ -20,7 +20,7 @@ import { ObjectiveMarkers } from '../world/ObjectiveMarkers';
 import { Conversation, type Talker } from '../world/talk';
 import type { InteractSpec, ObjectiveOptions, ObjectiveTarget, TimeOfDay } from '../WorldApi';
 import { setShadowLight } from '../world/shadows';
-import { ABRAM_PEOPLE, abramSprite, buildAbramArt, loadAbramArt } from './art';
+import { ABRAM_PEOPLE, ANIMAL_PACE, abramSprite, buildAbramArt, loadAbramArt } from './art';
 import { abramBackground, type AbramPalette } from './colors';
 import { AbrahamRunner } from './missions';
 import { AbrahamWorld } from './AbrahamWorld';
@@ -787,7 +787,7 @@ export class AbrahamScene extends Phaser.Scene {
   addBeast(kind: string, at: Pt, mode: Beast['mode'] = 'graze', range = 60): Beast {
     const def = BEASTS[kind];
     const sheet = def.sheet.startsWith('animal-') ? abramSprite(this, def.sheet) : def.sheet;
-    const actor = new Actor(this, { id: `${kind}-${this.beasts.length}-${Math.random().toString(36).slice(2, 5)}`, x: at[0], y: at[1], sheet, body: { w: def.body[0], h: def.body[1] }, facing: Math.random() < 0.5 ? 'left' : 'right', stridePace: def.stride });
+    const actor = new Actor(this, { id: `${kind}-${this.beasts.length}-${Math.random().toString(36).slice(2, 5)}`, x: at[0], y: at[1], sheet, body: { w: def.body[0], h: def.body[1] }, facing: Math.random() < 0.5 ? 'left' : 'right', stridePace: ANIMAL_PACE[sheet] ?? def.stride });
     const b: Beast = { actor, kind, home: at, range, speed: def.speed, mode, target: null, wait: Math.random() * 3 };
     this.beasts.push(b);
     return b;
