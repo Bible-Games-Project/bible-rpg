@@ -339,15 +339,15 @@
   "mouth": [
    {
     "file": "assets/lot/faces/visitor-mouth-0.png",
-    "x": 39,
-    "y": 56,
+    "x": 40,
+    "y": 55,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/lot/faces/visitor-mouth-1.png",
-    "x": 39,
-    "y": 56,
+    "x": 40,
+    "y": 55,
     "w": 16,
     "h": 13
    }
@@ -376,17 +376,17 @@
   "mouth": [
    {
     "file": "assets/lot/faces/phicol-mouth-0.png",
-    "x": 38,
-    "y": 60,
+    "x": 39,
+    "y": 56,
     "w": 16,
-    "h": 13
+    "h": 14
    },
    {
     "file": "assets/lot/faces/phicol-mouth-1.png",
-    "x": 38,
-    "y": 60,
+    "x": 39,
+    "y": 56,
     "w": 16,
-    "h": 13
+    "h": 14
    }
   ],
   "eyes": [
@@ -414,16 +414,16 @@
    {
     "file": "assets/lot/faces/ephron-mouth-0.png",
     "x": 39,
-    "y": 56,
+    "y": 55,
     "w": 16,
-    "h": 13
+    "h": 14
    },
    {
     "file": "assets/lot/faces/ephron-mouth-1.png",
     "x": 39,
-    "y": 56,
+    "y": 55,
     "w": 16,
-    "h": 13
+    "h": 14
    }
   ],
   "eyes": [
@@ -451,16 +451,16 @@
    {
     "file": "assets/lot/faces/sodom-man-mouth-0.png",
     "x": 40,
-    "y": 56,
+    "y": 54,
     "w": 16,
-    "h": 13
+    "h": 14
    },
    {
     "file": "assets/lot/faces/sodom-man-mouth-1.png",
     "x": 40,
-    "y": 56,
+    "y": 54,
     "w": 16,
-    "h": 13
+    "h": 14
    }
   ],
   "eyes": [
@@ -488,14 +488,14 @@
    {
     "file": "assets/lot/faces/sodom-man-b-mouth-0.png",
     "x": 39,
-    "y": 51,
+    "y": 50,
     "w": 16,
     "h": 13
    },
    {
     "file": "assets/lot/faces/sodom-man-b-mouth-1.png",
     "x": 39,
-    "y": 51,
+    "y": 50,
     "w": 16,
     "h": 13
    }

@@ -19,7 +19,8 @@ function unpink(p) {
   for (let i = 0; i < d.length; i += 4) if (d[i + 3] && Math.min(d[i], d[i + 2]) - d[i + 1] > 10) d[i + 3] = 0;
 }
 
-/** Eyes (centres) and mouth (middle of its closing line, width[, reach]), measured on the cut portraits. */
+/** Eyes (centres) and mouth (middle of its closing line, width[, reach]), measured on the cut portraits
+ * (re-measured on 8x crops, 22 Dec 2026: the maintainer saw mouths and blinks off the face). */
 const FACES = {
   hagar: { eyes: [[40, 37.5], [58.5, 37.5]], mouth: [49, 54.5, 12] },
   ishmael: { eyes: [[38, 38], [56.5, 38]], mouth: [47, 55.5, 12] },
@@ -30,11 +31,11 @@ const FACES = {
   'daughter-b': { eyes: [[37, 35], [56, 35]], mouth: [46.5, 51.5, 12] },
   abimelech: { eyes: [[38, 35], [57, 35]], mouth: [47, 52.5, 12, 0] },
   isaac: { eyes: [[38.5, 39.5], [58, 39.5]], mouth: [48, 56, 12] },
-  visitor: { eyes: [[38.5, 42.5], [56.5, 42.5]], mouth: [47, 58.5, 12, 0], recolor: unpink },
-  phicol: { eyes: [[37.5, 45.5], [55, 45.5]], mouth: [46, 62.5, 12, 0] },
-  ephron: { eyes: [[38, 42.5], [56, 42.5]], mouth: [47, 59, 12, 0] },
-  'sodom-man': { eyes: [[38, 41], [57, 41]], mouth: [47.5, 59, 12, 0] },
-  'sodom-man-b': { eyes: [[36, 31.5], [57, 31.5]], mouth: [47, 53.5, 12, 0] },
+  visitor: { eyes: [[38.5, 42.5], [56.5, 42.5]], mouth: [47.5, 59, 12], recolor: unpink },
+  phicol: { eyes: [[37.5, 45.5], [55, 45.5]], mouth: [46.5, 60, 12] },
+  ephron: { eyes: [[38, 42.5], [56, 42.5]], mouth: [47, 58.5, 12] },
+  'sodom-man': { eyes: [[38, 41], [57, 41]], mouth: [47.5, 58, 12] },
+  'sodom-man-b': { eyes: [[36, 31.5], [57, 31.5]], mouth: [47, 53, 12, 0] },
   'son-in-law': { eyes: [[36, 35.5], [55, 35.5]], mouth: [45.5, 53, 12] },
 };
 
