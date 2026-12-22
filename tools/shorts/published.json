@@ -762,18 +762,37 @@
   "id": "abraham-xmasstars",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-23T16:52:00.000Z",
   "title": "The Christmas story begins with ABRAHAM ⭐ | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:19.255Z",
+  "redoneAt": "2026-12-22T21:22:24.781Z",
+  "replaced": "7bd79249cac848bdb87e1a70ee6cd466",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-23T08:52:00.000Z",
+  "publishAt": "2026-12-23T16:52:00.000Z",
+  "job": "29ffc823c47d4a15aae6039a79d5568f"
+ },
+ {
+  "id": "abraham-xmasstars",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "The Christmas story begins with ABRAHAM ⭐ | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:19.255Z",
+  "redoneAt": "2026-12-22T21:22:24.781Z",
+  "replaced": "7bd79249cac848bdb87e1a70ee6cd466",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "7bd79249cac848bdb87e1a70ee6cd466",
-  "scheduledAt": "2026-12-17T08:17:19.255Z"
+  "at": "2026-12-23T16:52:00.000Z",
+  "job": "96112727050b4b85ad7b0137687e98d5"
  },
  {
   "id": "abraham-xmassarah",

@@ -12,8 +12,17 @@
 //   node tools/shorts/publish.mjs retime [--dry]    moves every post still waiting to channel.json's time, on its own day
 //   node tools/shorts/publish.mjs list               the posts waiting at Upload-Post
 //   node tools/shorts/publish.mjs rethumb [--dry] [--only <id>]  uploads again, with their cover, the posts waiting without one
+//   node tools/shorts/publish.mjs split [--dry]     splits each waiting post: YouTube's copy uploaded ahead (see below)
 //   node tools/shorts/publish.mjs redo <id> [--at 2026-12-28T17:52] [--dry]  uploads a waiting post again (today's
 //     texts, cover and first comment), at --at or its own time, and cancels the old one
+//
+// YouTube ahead (channel.json `youtubeUpload`, Dec 2026, as the profiles of the
+// other two brands do): YouTube's copy goes as a post of its own, uploaded that
+// morning at `youtubeUpload` and published by YouTube itself at `time`
+// (`youtube_publish_at`). Uploading at the posting time hit Upload-Post's
+// shared daily YouTube limit (abraham-firepot, 22 Dec 2026). The other networks
+// keep posting at `time`. published.json: that post's `at` is the upload,
+// `publishAt` the publishing time.
 //
 // The key is read from the environment variable named in channel.json and
 // never written anywhere. Nothing is sent unless the key belongs to the
@@ -148,8 +157,34 @@ function nextSlot() {
   throw new Error('no slot found');
 }
 
+/** When YouTube's copy of a post due at `at` is uploaded: that day at `youtubeUpload`
+ * (soon, if that has passed), or null to send it with the others (no time, or too close). */
+function youtubeAhead(at) {
+  if (!ch.youtubeUpload) return null;
+  const [h, mi] = ch.youtubeUpload.split(':').map(Number);
+  const d = ymd(at);
+  const up = new Date(Math.max(+zoned(d.year, d.month, d.day, h, mi), Date.now() + 10 * 60e3));
+  return +up <= +at - 60 * 60e3 ? up : null;
+}
+
+/** Sends a short: YouTube ahead on its own when it can, the other networks at `at`; returns the posts made. */
+async function send(id, t, platforms, at) {
+  const up = platforms.includes('youtube') ? youtubeAhead(at) : null;
+  const groups = up ? [[['youtube'], up, at], [platforms.filter((p) => p !== 'youtube'), at]].filter(([p]) => p.length) : [[platforms, at]];
+  const out = [];
+  for (const [pl, when, publishAt] of groups) {
+    const r = await call('/upload', { method: 'POST', body: uploadForm(id, t, pl, when, publishAt) });
+    const job = r.job_id ?? r.request_id;
+    if (!job) throw new Error(`${id} (${pl.join(', ')}): no job in the answer: ${JSON.stringify(r).slice(0, 300)}`);
+    console.log(`${id}: ${pl.join(', ')} at ${when.toISOString()}${publishAt ? `, public at ${publishAt.toISOString()}` : ''} (job ${job})`);
+    out.push({ platforms: pl, at: when.toISOString(), ...(publishAt ? { publishAt: publishAt.toISOString() } : {}), job });
+    await new Promise((res) => setTimeout(res, 2000));
+  }
+  return out;
+}
+
 /** The upload of a short to Upload-Post: the video, its cover and each network's texts. */
-function uploadForm(id, t, platforms, at) {
+function uploadForm(id, t, platforms, at, publishAt) {
   const form = new FormData();
   form.set('user', ch.profile);
   for (const pl of platforms) form.append('platform[]', pl);
@@ -185,7 +220,10 @@ function uploadForm(id, t, platforms, at) {
   if (ch.pinterestBoard) form.set('pinterest_board_id', ch.pinterestBoard);
   // Upload-Post posts it as the first comment once the video is out; where it doesn't,
   // `comments.mjs first` posts it afterwards (it skips a reel that already has it)
-  if (t.first) form.set('first_comment', t.first);
+  // (not on a YouTube copy uploaded ahead: the video is still private then, as
+  // the other brands do; `comments.mjs first` posts it once it is out)
+  if (t.first && !publishAt) form.set('first_comment', t.first);
+  if (publishAt) form.set('youtube_publish_at', publishAt.toISOString().replace(/\.\d+Z$/, 'Z'));
   form.set('scheduled_date', at.toISOString());
   form.set('timezone', ch.timezone);
   return form;
@@ -212,6 +250,10 @@ if (cmd === 'check') {
   const l = log();
   for (const e of l) {
     if (e.account !== ch.account || !ids.has(e.job) || +new Date(e.at) < Date.now() + 10 * 60e3) continue;
+    if (e.publishAt) {
+      console.log(`${e.id}: YouTube uploaded ahead, public at ${e.publishAt}: left as it is (redo it with --at)`);
+      continue;
+    }
     const d = ymd(new Date(e.at));
     const at = zoned(d.year, d.month, d.day, h, mi);
     if (+at === +new Date(e.at)) continue;
@@ -230,7 +272,7 @@ if (cmd === 'check') {
   await check();
   for (const p of waiting) {
     const e = l.find((x) => x.job === p.job_id && x.account === ch.account);
-    if (!e || p.profile_username !== ch.profile || p.has_thumbnail || (opt('--only') && e.id !== opt('--only'))) continue;
+    if (!e || e.publishAt || p.profile_username !== ch.profile || p.has_thumbnail || (opt('--only') && e.id !== opt('--only'))) continue;
     if (+new Date(e.at) < Date.now() + 20 * 60e3) {
       console.log(`${e.id}: too close to its time (${e.at}), left as it is`);
       continue;
@@ -247,32 +289,39 @@ if (cmd === 'check') {
     fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
     await new Promise((res) => setTimeout(res, 3000));
   }
-} else if (cmd === 'redo') {
-  // a waiting post uploaded again with today's texts, cover and first comment,
-  // at --at (local time) or its own time; then the old one is cancelled
-  // (Upload-Post cannot change those of a waiting post)
-  const l = log();
-  const e = l.filter((x) => x.id === id && x.account === ch.account && x.job).at(-1);
-  if (!e) throw new Error(`${id} is not in published.json`);
+} else if (cmd === 'redo' || cmd === 'split') {
+  // redo: a waiting post uploaded again with today's texts, cover and first
+  // comment, at --at (local time) or its own time; then the old one is
+  // cancelled (Upload-Post cannot change those of a waiting post).
+  // split: every waiting post with YouTube among other networks, again as two
+  // (YouTube ahead, see the top), at its own time.
   const { scheduled_posts: waiting = [] } = await call('/uploadposts/schedule');
-  if (!waiting.some((p) => p.job_id === e.job)) throw new Error(`${id} (${e.job}) is no longer waiting at Upload-Post`);
-  let at = new Date(e.at);
-  if (opt('--at')) {
-    const [d, tm] = opt('--at').split('T');
-    const [y, mo, dd] = d.split('-').map(Number);
-    const [h, mi] = tm.split(':').map(Number);
-    at = zoned(y, mo, dd, h, mi);
-  }
-  if (+at < Date.now() + 20 * 60e3) throw new Error(`${id}: ${at.toISOString()} is too close`);
-  console.log(`${id}: ${e.at} → ${at.toISOString()} on ${e.platforms.join(', ')}`);
-  if (!process.argv.includes('--dry')) {
-    await check(e.platforms);
-    const t = texts(findShort(id));
-    const r = await call('/upload', { method: 'POST', body: uploadForm(id, t, e.platforms, at) });
-    const job = r.job_id ?? r.request_id;
-    if (!job) throw new Error(`${id}: no job in the answer, the old post is kept: ${JSON.stringify(r).slice(0, 300)}`);
-    await call(`/uploadposts/schedule/${e.job}`, { method: 'DELETE' });
-    Object.assign(e, { replaced: e.job, job, at: at.toISOString(), title: t.youtube.title, thumbnail: true, firstComment: Boolean(t.first), redoneAt: new Date().toISOString() });
+  const live = new Set(waiting.map((p) => p.job_id));
+  let l = log();
+  const posts = l.filter((x) => x.account === ch.account && x.profile === ch.profile && x.job && live.has(x.job));
+  const work = cmd === 'redo' ? [posts.filter((x) => x.id === id)] : posts.filter((x) => !x.publishAt && x.platforms.length > 1 && x.platforms.includes('youtube') && youtubeAhead(new Date(x.at))).map((x) => [x]);
+  if (cmd === 'redo' && !work[0].length) throw new Error(`${id} has no post waiting at Upload-Post (published.json)`);
+  for (const old of work) {
+    const sid = old[0].id;
+    const platforms = [...new Set(old.flatMap((x) => x.platforms))];
+    let at = new Date(old[0].publishAt ?? old[0].at);
+    if (opt('--at')) {
+      const [d, tm] = opt('--at').split('T');
+      const [y, mo, dd] = d.split('-').map(Number);
+      const [h, mi] = tm.split(':').map(Number);
+      at = zoned(y, mo, dd, h, mi);
+    }
+    if (+at < Date.now() + 20 * 60e3) throw new Error(`${sid}: ${at.toISOString()} is too close`);
+    console.log(`${sid}: ${old.map((x) => `${x.platforms.join(',')} at ${x.at}`).join(' + ')} → ${at.toISOString()}`);
+    if (process.argv.includes('--dry')) continue;
+    await check(platforms);
+    const t = texts(findShort(sid));
+    const made = await send(sid, t, platforms, at);
+    for (const x of old) await call(`/uploadposts/schedule/${x.job}`, { method: 'DELETE' });
+    const base = { id: sid, account: ch.account, profile: ch.profile, title: t.youtube.title, thumbnail: true, firstComment: Boolean(t.first), scheduledAt: old[0].scheduledAt, redoneAt: new Date().toISOString(), replaced: old.map((x) => x.job).join(',') };
+    const i = l.indexOf(old[0]);
+    l = l.filter((x) => !old.includes(x));
+    l.splice(i, 0, ...made.map((m) => ({ ...base, ...m })));
     fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
   }
 } else if (cmd === 'schedule') {
@@ -291,13 +340,11 @@ if (cmd === 'check') {
     const [h, mi] = tm.split(':').map(Number);
     at = zoned(y, mo, dd, h, mi);
   }
-  const form = uploadForm(id, t, platforms, at);
   console.log(`${id}: scheduling for ${at.toISOString()} (${ch.timezone} ${at.toLocaleString('es-ES', { timeZone: ch.timezone })}) on ${platforms.join(', ')}…`);
-  const r = await call('/upload', { method: 'POST', body: form });
-  console.log(JSON.stringify(r).slice(0, 1500));
+  const made = await send(id, t, platforms, at);
   const l = log();
-  l.push({ id, account: ch.account, profile: ch.profile, at: at.toISOString(), title: t.youtube.title, platforms, firstComment: Boolean(t.first), job: r.job_id ?? r.request_id ?? null, scheduledAt: new Date().toISOString(), ...(dup.length ? { retry: 'the first upload failed on ' + dup.join(', ') } : {}) });
+  for (const m of made) l.push({ id, account: ch.account, profile: ch.profile, title: t.youtube.title, firstComment: Boolean(t.first), scheduledAt: new Date().toISOString(), ...(dup.length ? { retry: 'the first upload failed on ' + dup.join(', ') } : {}), ...m });
   fs.writeFileSync(LOG, JSON.stringify(l, null, 1) + '\n');
 } else {
-  console.log('usage: preview <id> | check | schedule <id> [--at YYYY-MM-DDTHH:MM] [--platforms a,b] | list');
+  console.log('usage: preview <id> | check | schedule <id> [--at YYYY-MM-DDTHH:MM] [--platforms a,b] [--retry] | retime | list | rethumb | redo <id> [--at] | split [--dry]');
 }
