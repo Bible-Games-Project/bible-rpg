@@ -9,6 +9,8 @@ import { openChoice, openDisguise, openJourneyMap, openStarCount, type Leg } fro
 import type { InteractSpec } from '../WorldApi';
 import { ui } from '../bridge';
 import { MANIFEST } from '../manifest';
+import { addKnife } from '../cain/art';
+import { Carcass, laidBird } from './sacrifice';
 import { DEPTH_OVERLAY, type Actor } from '../world/Actor';
 import { SOLDIERS, type AbrahamScene, type Beast } from './AbrahamScene';
 
@@ -729,26 +731,49 @@ const MISSIONS: AbrahamMission[] = [
       w.tick = null;
       w.objective(step('m08', 'bring'), POINTS.covenant);
       await w.until(() => w.near(POINTS.covenant, 110));
-      // laid in two rows, the birds whole (15:10): done out of sight
+      // he divides them in the midst before our eyes, the birds whole (15:10)
+      // (the maintainer: the halves set out standing looked super ugly; show the cut and the blood)
       w.cutscene(true);
-      await w.fade(1, 700);
+      await w.fade(1, 500);
       for (const b of beasts) w.removeBeast(b);
       w.follow([]);
-      const laid: Phaser.GameObjects.Image[] = [];
-      for (const p of PIECES) {
-        const key = `abram-${p.kind === 'goat' ? 'c-animal-goat' : p.kind}`;
-        const a = MANIFEST.sprites[key];
-        const img = w.world.place(key, p.at[0], p.at[1], p.at[1], !!p.flip);
-        if (a && (p.kind === 'heifer' || p.kind === 'goat' || p.kind === 'ram')) {
-          img.setCrop(p.flip ? a.frameWidth / 2 : 0, 0, a.frameWidth / 2, a.frameHeight);
-          (img.getData('shadow') as Phaser.GameObjects.Image | undefined)?.setVisible(false);
-        }
-        laid.push(img);
-      }
-      w.show(w.abram, [POINTS.covenant[0] - 120, POINTS.covenant[1] + 20], 'right');
-      w.cameraSnap();
-      await w.fade(0, 900);
+      const laid: { setVisible(v: boolean): unknown }[] = [];
+      const sheetOf = (kind: string) => `abram-${kind === 'goat' ? 'c-animal-goat' : kind}`;
+      const mid = Math.round((PIECES[0].at[0] + PIECES[1].at[0]) / 2);
+      const rows = PIECES.filter((p) => !p.flip && (p.kind === 'heifer' || p.kind === 'goat' || p.kind === 'ram'));
+      const whole = rows.map((p) => new Carcass(w, sheetOf(p.kind), mid, p.at[1]));
+      for (const p of PIECES.filter((p) => p.kind === 'turtledove' || p.kind === 'pigeon')) laid.push(...laidBird(w, sheetOf(p.kind), p.at[0], p.at[1], !!p.flip));
+      addKnife(w);
+      w.show(w.abram, [mid - 80, rows[0].at[1] - 14], 'right');
+      const cam = w.cameras.main;
+      const zoom = cam.zoom;
+      w.cameraAt([mid, rows[1].at[1] + 10]);
+      cam.setZoom(zoom * 1.6);
+      await w.fade(0, 700);
       void w.tellScripture('divided');
+      w.abram.holdOther('cain-knife', [0.21, 0.5]);
+      for (const [i, c] of whole.entries()) {
+        const kind = rows[i].kind;
+        await w.walk(w.abram, [mid + 3, rows[i].at[1] - 12], 90);
+        w.abram.face('down');
+        await w.wait(350);
+        audio.play('swing', { volume: 0.6 });
+        await w.abram.attack('stab');
+        c.cut();
+        await w.wait(800);
+        const [left, right] = PIECES.filter((p) => p.kind === kind).map((p) => p.at[0]);
+        await c.part(left, right);
+        laid.push(...c.objects);
+        await w.wait(500);
+      }
+      w.abram.holdOther(null);
+      await w.walk(w.abram, [mid, rows[rows.length - 1].at[1] + 80], 90);
+      w.abram.face('up');
+      await w.wait(900);
+      cam.zoomTo(zoom, 900, 'Sine.easeInOut');
+      w.show(w.abram, [POINTS.covenant[0] - 120, POINTS.covenant[1] + 20], 'right');
+      await w.wait(950);
+      w.cameraFollow();
       w.cutscene(false);
       // the fowls come down; Abram drives them away (15:11)
       w.music('tension');

@@ -639,3 +639,8 @@ export function buildCainPortraits(): Promise<void> {
     .catch((e) => console.warn('[cain] portraits', e));
   return portraits;
 }
+
+/** Abel's flint knife for another chapter's scene (Abram's in Genesis 15:10), made if it is not there yet. */
+export function addKnife(scene: Phaser.Scene): void {
+  if (!scene.textures.exists('cain-knife')) addDrawing(scene, 'cain-knife', drawKnife(), false, true);
+}
