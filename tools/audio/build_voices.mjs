@@ -131,7 +131,8 @@ const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'i18n', la
 function lines() {
   const out = {};
   const said = (key, speaker, text) => {
-    if (!text.includes('{') && !text.startsWith('Gameplay')) out[key] = [speaker, text];
+    // (a bare "…" is a silence, not a line)
+    if (!text.includes('{') && !text.startsWith('Gameplay') && /[a-z]/i.test(text)) out[key] = [speaker, text];
   };
   // the garden (Adam and Eve)
   const eden = read('eden.json');
