@@ -2,7 +2,8 @@
  * Subtle life on the home cover (the maintainer asked for it): the tree's
  * leaves sway, the sky breathes and faint wisps drift across it, the sun
  * pulses and turns its rays, motes of light float, the river glints, the
- * serpent flicks its tongue and its eye moves and shines, leaves fall from
+ * serpent flicks its tongue and its eye moves and shines (following the
+ * mouse while it moves over the page: the maintainer's idea), leaves fall from
  * the tree and fade, the apple over Adam's hand swings a little, Jesus' hair
  * moves a little in the wind and Adam blinks.
  * The first time the menu shows the picture settles in (it zooms out to its
@@ -411,9 +412,19 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
   let nextLeaf = 0.6;
   let nextFlick = 1.5;
   let flickT = -1;
-  let look = 0;
-  let lookTo = 0;
+  // where the eye looks: x -1..1 and y -1..1, eased
+  const look = { x: 0, y: 0 };
+  const lookTo = { x: 0, y: 0 };
   let nextLook = 2;
+  // the mouse, in page pixels, and how long ago it last moved
+  let mouse: { x: number; y: number } | null = null;
+  let mouseIdle = 99;
+  const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX, y: e.clientY };
+    mouseIdle = 0;
+  };
+  window.addEventListener('pointermove', onMove, { passive: true });
 
   const intro = ready() && introWanted;
   img.after(glCanvas, fx);
@@ -423,7 +434,10 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
   let last = performance.now();
   const t0 = last;
   const frame = (now: number) => {
-    if (!img.isConnected) return;
+    if (!img.isConnected) {
+      window.removeEventListener('pointermove', onMove);
+      return;
+    }
     requestAnimationFrame(frame);
     if (document.hidden) return;
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -520,13 +534,29 @@ async function start(img: HTMLImageElement, introWanted: boolean, ready: () => b
     c.setTransform(bs * dpr, 0, 0, bs * dpr, bx * dpr, by * dpr);
     c.globalCompositeOperation = 'source-over';
 
-    // the serpent: its eye looks about, and it flicks its tongue
+    // the serpent: its eye follows the mouse (for a while after it stops),
+    // else looks about; and it flicks its tongue
+    mouseIdle += dt;
     nextLook -= dt;
-    if (nextLook <= 0) {
-      lookTo = [-1, 0, 1, 0.4][Math.floor(Math.random() * 4)];
+    if (mouse && mouseIdle < 6) {
+      const r = glCanvas.getBoundingClientRect();
+      // the mouse in cover pixels, from the eye
+      const dx = (mouse.x - r.left - bx) / bs - EYE.x;
+      const dy = (mouse.y - r.top - by) / bs - EYE.y;
+      const d = Math.hypot(dx, dy) || 1;
+      // full turn once the mouse is a little way off; nearer, less
+      const reach = Math.min(1, d / 120);
+      lookTo.x = (dx / d) * reach;
+      lookTo.y = (dy / d) * reach;
+      nextLook = 1.5;
+    } else if (nextLook <= 0) {
+      lookTo.x = [-1, 0, 1, 0.4][Math.floor(Math.random() * 4)];
+      lookTo.y = 0;
       nextLook = 1.5 + Math.random() * 3;
     }
-    look += (lookTo - look) * (1 - Math.exp(-dt * 8));
+    const ease = 1 - Math.exp(-dt * 10);
+    look.x += (lookTo.x - look.x) * ease;
+    look.y += (lookTo.y - look.y) * ease;
     drawEye(c, t, look);
     // Adam blinks now and then, sometimes twice
     nextBlink -= dt;
@@ -655,9 +685,10 @@ function drawLid(c: CanvasRenderingContext2D, top: string, bottom: string, shut:
 
 /**
  * The serpent's eye, drawn over the painted one: a gold iris whose slit
- * pupil glances about (`look` -1..1) and narrows, with a glint now and then.
+ * pupil glances about (`look` -1..1 each way) and narrows, with a glint now
+ * and then.
  */
-function drawEye(c: CanvasRenderingContext2D, t: number, look: number) {
+function drawEye(c: CanvasRenderingContext2D, t: number, look: { x: number; y: number }) {
   const { x, y } = EYE;
   c.save();
   c.beginPath();
@@ -673,7 +704,9 @@ function drawEye(c: CanvasRenderingContext2D, t: number, look: number) {
   const w = 1.1 + 0.5 * (0.5 + 0.5 * Math.sin(t * 0.7));
   c.fillStyle = '#1b1405';
   c.beginPath();
-  c.ellipse(x + 1.2 + look * 1.6, y + 0.3, w, 6.2, 0, 0, Math.PI * 2);
+  // across, it slides to the iris's edge; up and down, the long slit has
+  // less room
+  c.ellipse(x + 0.6 + look.x * 2.6, y + 0.3 + look.y * 2.4, w, 6.2 - Math.abs(look.y) * 1.6, 0, 0, Math.PI * 2);
   c.fill();
   c.restore();
   // its dark rim
