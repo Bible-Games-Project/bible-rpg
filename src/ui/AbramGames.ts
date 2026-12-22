@@ -86,8 +86,15 @@ export interface JourneyOptions {
 /** The way Abram goes, drawn on a map, a little caravan walking it. */
 export function openJourneyMap(opts: JourneyOptions): Promise<void> {
   return new Promise((resolve) => {
-    const [cv, ctx] = canvas();
+    const [cv, shown] = canvas();
     const el = shell('abram-map', cv);
+    // drawn in memory and copied over each frame: the map's many strokes are
+    // cheap on the processor, while a GPU canvas chokes on them (seconds a
+    // frame in a software-rendered browser)
+    const paperCv = document.createElement('canvas');
+    paperCv.width = W;
+    paperCv.height = H;
+    const ctx = paperCv.getContext('2d', { willReadFrequently: true })!;
     const route = ROUTES[opts.leg].map((k) => PLACES[k]);
     const lens = route.slice(1).map((p, i) => Math.hypot(p[0] - route[i][0], p[1] - route[i][1]));
     const total = lens.reduce((a, b) => a + b, 0);
@@ -106,164 +113,380 @@ export function openJourneyMap(opts: JourneyOptions): Promise<void> {
       return [route[0][0], route[0][1]];
     };
 
-    const land = () => {
-      // parchment land, the Great Sea top left, the Nile and its delta, the Jordan
-      ctx.fillStyle = famine ? '#d9b46a' : '#cdbb78';
-      ctx.fillRect(0, 0, W, H);
-      for (let i = 0; i < 260; i++) {
-        const x = (i * 97) % W;
-        const y = (i * 61) % H;
-        ctx.fillStyle = i % 2 ? 'rgba(120,90,40,0.08)' : 'rgba(255,240,200,0.12)';
-        ctx.fillRect(x, y, 3, 2);
-      }
-      ctx.fillStyle = '#4f86a8';
+    // an old map laid on a table (the maintainer liked it minimal, "it feels
+    // like a map: but make it better"): parchment with worn edges, inked
+    // coasts with water lines, mountains drawn as little hills, towns as
+    // rings, the whole way faint and the part walked inked in
+    const INK = '#4a3420';
+    const ROUTE = '#8a2a16';
+    const paper = famine ? '#e2c48a' : '#e8d6a6';
+    /** the sheet on the table (canvas px), clear of the narration box below */
+    const SHEET = { x: 50, y: 3, w: 380, h: 211 };
+    const seaPath = () => {
       ctx.beginPath();
-      ctx.moveTo(0, 0);
+      ctx.moveTo(-40, -40);
+      ctx.lineTo(304, -40);
       ctx.lineTo(300, 0);
       ctx.bezierCurveTo(296, 40, 300, 70, 286, 110);
       ctx.bezierCurveTo(270, 150, 230, 172, 150, 168);
-      ctx.bezierCurveTo(90, 165, 40, 160, 0, 158);
+      ctx.bezierCurveTo(90, 165, 40, 160, -40, 158);
+      ctx.closePath();
+    };
+    const coastPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(300, -10);
+      ctx.lineTo(300, 0);
+      ctx.bezierCurveTo(296, 40, 300, 70, 286, 110);
+      ctx.bezierCurveTo(270, 150, 230, 172, 150, 168);
+      ctx.bezierCurveTo(90, 165, 40, 160, -40, 158);
+    };
+    /** a hill as a map draws it: an inked cap, its shaded side hatched */
+    const hill = (x: number, y: number, s = 1) => {
+      ctx.fillStyle = 'rgba(110,80,40,0.22)';
+      ctx.beginPath();
+      ctx.moveTo(x, y - 7 * s);
+      ctx.lineTo(x + 9 * s, y + 3 * s);
+      ctx.lineTo(x + 1 * s, y + 3 * s);
       ctx.closePath();
       ctx.fill();
-      ctx.strokeStyle = '#2d5670';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x - 9 * s, y + 3 * s);
+      ctx.quadraticCurveTo(x - 3 * s, y - 7 * s, x, y - 7 * s);
+      ctx.quadraticCurveTo(x + 3 * s, y - 7 * s, x + 9 * s, y + 3 * s);
       ctx.stroke();
-      // waves
-      ctx.strokeStyle = 'rgba(220,240,250,0.5)';
-      ctx.lineWidth = 1;
-      const now = performance.now() / 1000;
-      for (let i = 0; i < 9; i++) {
-        const x = 30 + ((i * 53 + now * 6) % 230);
-        const y = 30 + ((i * 37) % 110);
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.quadraticCurveTo(x + 4, y - 3, x + 8, y);
-        ctx.stroke();
+    };
+    const palm = (x: number, y: number) => {
+      ctx.strokeStyle = '#5a6a2a';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, y + 4);
+      ctx.lineTo(x, y - 2);
+      for (const d of [-1, 1]) {
+        ctx.moveTo(x, y - 2);
+        ctx.quadraticCurveTo(x + d * 3, y - 5, x + d * 5, y - 1);
       }
-      // the Nile and its delta
-      ctx.strokeStyle = '#3d7fa8';
+      ctx.stroke();
+    };
+    const town = (x: number, y: number, big = false) => {
+      ctx.fillStyle = paper;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(x, y, big ? 4.5 : 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    /** inked text with a halo of paper round it */
+    const write = (text: string, x: number, y: number, o: { size?: number; color?: string; halo?: string; spaced?: boolean; align?: CanvasTextAlign } = {}) => {
+      const size = o.size ?? 10;
+      ctx.font = `bold ${size}px ${FONT}`;
+      ctx.textAlign = o.align ?? 'center';
+      ctx.textBaseline = 'middle';
+      const s = o.spaced ? text.toUpperCase().split('').join(' ') : text;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = o.halo ?? paper;
       ctx.lineWidth = 3;
+      ctx.strokeText(s, x, y);
+      ctx.fillStyle = o.color ?? INK;
+      ctx.fillText(s, x, y);
+    };
+    const compass = (x: number, y: number) => {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(130, 270);
-      ctx.bezierCurveTo(124, 240, 136, 210, 128, 178);
+      ctx.arc(x, y, 11, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.lineWidth = 2;
-      for (const dx of [-24, 0, 24]) {
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2 - Math.PI / 2;
+        const tip = i === 0 ? 17 : 14;
+        ctx.fillStyle = i === 0 ? ROUTE : INK;
         ctx.beginPath();
-        ctx.moveTo(128, 180);
-        ctx.lineTo(128 + dx, 167);
-        ctx.stroke();
-      }
-      // the green of the Nile's banks
-      ctx.fillStyle = 'rgba(90,140,60,0.35)';
-      ctx.fillRect(116, 182, 24, 88);
-      // the Jordan, the sea of Galilee and the Salt Sea
-      ctx.strokeStyle = '#3d7fa8';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(372, 78);
-      ctx.bezierCurveTo(366, 110, 376, 130, 368, 150);
-      ctx.stroke();
-      ctx.fillStyle = '#4f86a8';
-      ctx.beginPath();
-      ctx.ellipse(372, 76, 5, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(366, 162, 6, 14, 0, 0, Math.PI * 2);
-      ctx.fill();
-      // hills of Canaan
-      ctx.fillStyle = 'rgba(110,120,50,0.45)';
-      for (const [x, y] of [
-        [320, 90],
-        [340, 140],
-        [312, 160],
-        [350, 110],
-        [400, 60],
-        [430, 100],
-      ]) {
-        ctx.beginPath();
-        ctx.moveTo(x - 10, y + 4);
-        ctx.lineTo(x, y - 6);
-        ctx.lineTo(x + 10, y + 4);
+        ctx.moveTo(x + Math.cos(a) * tip, y + Math.sin(a) * tip);
+        ctx.lineTo(x + Math.cos(a + Math.PI / 2) * 3, y + Math.sin(a + Math.PI / 2) * 3);
+        ctx.lineTo(x + Math.cos(a - Math.PI / 2) * 3, y + Math.sin(a - Math.PI / 2) * 3);
         ctx.closePath();
         ctx.fill();
       }
-      // a pyramid for Egypt
-      ctx.fillStyle = '#c99a4a';
+      write('N', x, y - 23, { size: 9 });
+    };
+
+    const table = () => {
+      ctx.fillStyle = '#2e2117';
+      ctx.fillRect(0, 0, W, H);
+      for (let y = 0; y < H; y += 3) {
+        ctx.fillStyle = `rgba(${y % 9 ? '70,48,30' : '20,12,8'},${0.18 + ((y * 37) % 11) / 60})`;
+        ctx.fillRect(0, y, W, 1);
+      }
+      // the sheet's shadow, then the sheet with worn edges
+      const { x, y, w, h } = SHEET;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(x + 4, y + 5, w, h);
       ctx.beginPath();
-      ctx.moveTo(84, 232);
-      ctx.lineTo(98, 214);
-      ctx.lineTo(112, 232);
+      const n = 40;
+      const wob = (i: number) => ((i * 53) % 7) / 7 - 0.5;
+      ctx.moveTo(x, y);
+      for (let i = 1; i <= n; i++) ctx.lineTo(x + (w * i) / n, y + wob(i) * 2.4);
+      for (let i = 1; i <= n / 2; i++) ctx.lineTo(x + w + wob(i + 7) * 2.4, y + (h * i) / (n / 2));
+      for (let i = 1; i <= n; i++) ctx.lineTo(x + w - (w * i) / n, y + h + wob(i + 3) * 2.4);
+      for (let i = 1; i <= n / 2; i++) ctx.lineTo(x + wob(i + 11) * 2.4, y + h - (h * i) / (n / 2));
+      ctx.closePath();
+      ctx.fillStyle = paper;
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+    };
+
+    /** the sheet's age over everything drawn on it, in canvas px */
+    const age = () => {
+      const { x, y, w, h } = SHEET;
+      // age: browned edges, fibres
+      const g = ctx.createRadialGradient(x + w / 2, y + h / 2, h * 0.35, x + w / 2, y + h / 2, w * 0.62);
+      g.addColorStop(0, 'rgba(120,80,30,0)');
+      g.addColorStop(1, 'rgba(120,70,25,0.42)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
+      for (let i = 0; i < 220; i++) {
+        ctx.fillStyle = i % 3 ? 'rgba(120,90,40,0.10)' : 'rgba(255,245,215,0.18)';
+        ctx.fillRect(x + ((i * 97) % w), y + ((i * 61) % h), 2 + (i % 3), 1);
+      }
+      // a ruled frame
+      ctx.strokeStyle = 'rgba(74,52,32,0.55)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 5.5, y + 5.5, w - 11, h - 11);
+      ctx.strokeRect(x + 8.5, y + 8.5, w - 17, h - 17);
+    };
+
+    const land = () => {
+      // the Great Sea: water lines along the coast, then the inked coast
+      seaPath();
+      ctx.fillStyle = famine ? '#9fb4a8' : '#a9c4bd';
+      ctx.fill();
+      ctx.save();
+      seaPath();
+      ctx.clip();
+      for (const [lw, a] of [[22, 0.1], [14, 0.14], [7, 0.2]] as const) {
+        ctx.strokeStyle = `rgba(40,70,80,${a})`;
+        ctx.lineWidth = lw;
+        coastPath();
+        ctx.stroke();
+      }
+      ctx.restore();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.8;
+      coastPath();
+      ctx.stroke();
+      // waves, drifting
+      const now = performance.now() / 1000;
+      ctx.strokeStyle = 'rgba(40,70,80,0.55)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 10; i++) {
+        const x = 20 + ((i * 53 + now * 5) % 230);
+        const y = 22 + ((i * 37) % 110);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + 3, y - 3, x + 6, y);
+        ctx.quadraticCurveTo(x + 9, y + 3, x + 12, y);
+        ctx.stroke();
+      }
+      // a little ship
+      const sx = 200 + Math.sin(now / 3) * 6;
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.moveTo(sx - 9, 120);
+      ctx.lineTo(sx + 9, 120);
+      ctx.lineTo(sx + 6, 124);
+      ctx.lineTo(sx - 6, 124);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#a0742e';
+      ctx.fillRect(sx - 0.5, 108, 1, 12);
+      ctx.fillStyle = '#f1e4c0';
+      ctx.beginPath();
+      ctx.moveTo(sx + 1, 109);
+      ctx.lineTo(sx + 8, 118);
+      ctx.lineTo(sx + 1, 118);
+      ctx.closePath();
+      ctx.fill();
+      // the desert south: a stipple
+      ctx.fillStyle = 'rgba(140,100,40,0.35)';
+      for (let i = 0; i < 90; i++) {
+        const x = 160 + ((i * 71) % 200);
+        const y = 190 + ((i * 29) % 70);
+        if ((x - 128) ** 2 < 260) continue;
+        ctx.fillRect(x, y, 1.4, 1.4);
+      }
+      // the Nile: green banks, its delta fanning into the sea, palms
+      ctx.strokeStyle = 'rgba(100,130,50,0.32)';
+      ctx.lineWidth = 16;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(130, 290);
+      ctx.bezierCurveTo(124, 240, 136, 210, 128, 180);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(100,130,50,0.3)';
+      ctx.beginPath();
+      ctx.moveTo(128, 178);
+      ctx.lineTo(96, 164);
+      ctx.lineTo(160, 164);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineCap = 'butt';
+      ctx.strokeStyle = '#4d7f95';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(130, 290);
+      ctx.bezierCurveTo(124, 240, 136, 210, 128, 180);
+      ctx.stroke();
+      ctx.lineWidth = 1.5;
+      for (const dx of [-28, -10, 10, 28]) {
+        ctx.beginPath();
+        ctx.moveTo(128, 181);
+        ctx.quadraticCurveTo(128 + dx * 0.4, 172, 128 + dx, 165);
+        ctx.stroke();
+      }
+      for (const [x, y] of [[114, 200], [143, 214], [112, 236], [145, 246], [118, 258]]) palm(x, y);
+      // the Jordan from the sea of Galilee down to the Salt Sea
+      ctx.strokeStyle = '#4d7f95';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(372, 80);
+      ctx.bezierCurveTo(364, 100, 378, 112, 370, 124);
+      ctx.bezierCurveTo(364, 134, 374, 142, 368, 150);
+      ctx.stroke();
+      ctx.fillStyle = famine ? '#9fb4a8' : '#a9c4bd';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.2;
+      for (const [x, y, rx, ry] of [[372, 75, 5, 7], [366, 162, 6, 14]]) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      // the Euphrates by Haran, far up in the corner
+      ctx.strokeStyle = '#4d7f95';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(420, -10);
+      ctx.bezierCurveTo(430, 20, 470, 30, 490, 60);
+      ctx.stroke();
+      // hills: Lebanon in the north, the hill country of Canaan
+      for (const [x, y, s] of [
+        [392, 52, 1.1], [376, 34, 0.8], [414, 70, 0.8],
+        [330, 86, 0.9], [346, 96, 1], [322, 112, 0.8], [350, 122, 0.9], [336, 146, 0.85], [318, 162, 0.75], [352, 168, 0.8],
+        [400, 120, 0.7], [410, 150, 0.75],
+      ] as [number, number, number][])
+        hill(x, y, s);
+      // a pyramid for Egypt
+      ctx.fillStyle = '#d8b878';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(84, 234);
+      ctx.lineTo(98, 214);
+      ctx.lineTo(112, 234);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(110,80,40,0.35)';
       ctx.beginPath();
       ctx.moveTo(98, 214);
-      ctx.lineTo(112, 232);
-      ctx.lineTo(102, 232);
+      ctx.lineTo(112, 234);
+      ctx.lineTo(102, 234);
       ctx.closePath();
       ctx.fill();
     };
 
-    const label = (text: string, x: number, y: number, size = 11, color = '#3a2a14') => {
-      ctx.font = `bold ${size}px ${FONT}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(255,245,215,0.75)';
-      const w = ctx.measureText(text).width;
-      ctx.fillRect(Math.round(x - w / 2 - 3), Math.round(y - size / 2 - 2), Math.round(w + 6), size + 4);
-      ctx.fillStyle = color;
-      ctx.fillText(text, x, y + 1);
+    /** the caravan: Abram on his camel, two walking behind, bobbing as they go */
+    const caravan = (x: number, y: number, dir: number, moving: boolean, now: number) => {
+      const b = moving ? Math.sin(now / 110) : 0;
+      const step = moving ? Math.sin(now / 110) * 2 : 0;
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      ctx.scale(dir, 1);
+      ctx.fillStyle = 'rgba(40,25,10,0.3)';
+      ctx.beginPath();
+      ctx.ellipse(-4, 5, 18, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // the camel
+      ctx.fillStyle = '#7a5226';
+      ctx.fillRect(-6, -7 + b, 13, 6);
+      ctx.fillRect(-3, -10 + b, 6, 3);
+      ctx.fillRect(6, -12 + b, 3, 8);
+      ctx.fillRect(7, -14 + b, 5, 3);
+      ctx.fillRect(-5 + step / 2, -1 + b, 2, 6 - b);
+      ctx.fillRect(-1 - step / 2, -1 + b, 2, 6 - b);
+      ctx.fillRect(3 + step / 2, -1 + b, 2, 6 - b);
+      ctx.fillRect(6 - step / 2, -1 + b, 2, 6 - b);
+      // Abram riding
+      ctx.fillStyle = '#efe3c2';
+      ctx.fillRect(-2, -16 + b, 4, 6);
+      ctx.fillStyle = '#c79a62';
+      ctx.fillRect(-2, -12 + b, 4, 3);
+      // Sarai and Lot walking behind
+      for (const [dx, cloth, ph] of [[-12, '#2f8a84', 0], [-19, '#e07a1e', Math.PI]] as [number, string, number][]) {
+        const hop = moving ? Math.abs(Math.sin(now / 110 + ph)) : 0;
+        ctx.fillStyle = cloth;
+        ctx.fillRect(dx, -8 - hop, 3, 8);
+        ctx.fillStyle = '#c9925f';
+        ctx.fillRect(dx, -10 - hop, 3, 2);
+      }
+      ctx.restore();
     };
 
     const draw = (now: number) => {
       const k = clamp((now - t0 - 600) / ms, 0, 1);
-      // the whole map sits in the top three quarters, clear of the narration box and the menu
-      ctx.fillStyle = famine ? '#d9b46a' : '#cdbb78';
-      ctx.fillRect(0, 0, W, H);
-      ctx.save();
+      table();
       ctx.translate(60, 6);
       ctx.scale(0.75, 0.75);
       land();
-      label(t('abraham.map.sea'), 120, 70, 11, '#e8f2f6');
-      label(t('abraham.map.egypt'), 60, 200);
-      label(t('abraham.map.canaan'), 404, 150);
-      label(t('abraham.map.haran'), 446, 46, 10);
-      // the way: dashes behind the caravan
-      ctx.strokeStyle = '#7a2a18';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 4]);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      age();
+      ctx.translate(60, 6);
+      ctx.scale(0.75, 0.75);
+      write(t('abraham.map.sea'), 120, 70, { size: 12, color: '#2c4a52', halo: famine ? '#9fb4a8' : '#a9c4bd', spaced: true });
+      write(t('abraham.map.egypt'), 58, 196, { size: 13, spaced: true, color: '#6a4a26' });
+      write(t('abraham.map.canaan'), 408, 176, { size: 13, spaced: true, color: '#6a4a26' });
+      // the whole way, faint; the part walked, inked
+      ctx.strokeStyle = 'rgba(138,42,22,0.5)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([2, 4]);
       ctx.beginPath();
       ctx.moveTo(route[0][0], route[0][1]);
-      for (let s = 0.01; s <= k; s += 0.01) {
+      for (const p of route.slice(1)) ctx.lineTo(p[0], p[1]);
+      ctx.stroke();
+      ctx.strokeStyle = ROUTE;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(route[0][0], route[0][1]);
+      for (let s = 0.005; s <= k; s += 0.005) {
         const [x, y] = at(s);
         ctx.lineTo(x, y);
       }
       ctx.stroke();
       ctx.setLineDash([]);
-      for (const p of route) {
-        ctx.fillStyle = '#7a2a18';
-        ctx.fillRect(p[0] - 2, p[1] - 2, 5, 5);
+      // the towns on the way (and Haran, where it began)
+      const names: Partial<Record<keyof typeof PLACES, string>> = { haran: t('abraham.map.haran'), shechem: t('abraham.map.shechem'), bethel: t('abraham.map.bethel'), negev: t('abraham.map.negev') };
+      for (const key of Object.keys(PLACES) as (keyof typeof PLACES)[]) {
+        if (key === 'egypt') continue;
+        const [x, y] = PLACES[key];
+        town(x, y, key === 'haran');
+        const name = names[key];
+        if (name) write(name, key === 'haran' ? x - 8 : x - 9, key === 'haran' ? y + 12 : y, { size: 10, align: key === 'haran' ? 'center' : 'right' });
       }
-      // the caravan: a camel and two walkers, bobbing
+      compass(452, 222);
+      // the caravan, facing the way it goes
       const [x, y] = at(k);
-      const bob = k < 1 ? Math.round(Math.sin(now / 90) * 1) : 0;
-      ctx.fillStyle = 'rgba(0,0,0,0.25)';
-      ctx.fillRect(Math.round(x) - 9, Math.round(y) + 4, 20, 3);
-      ctx.fillStyle = '#6a4520';
-      ctx.fillRect(Math.round(x) - 6, Math.round(y) - 6 + bob, 12, 5);
-      ctx.fillRect(Math.round(x) - 3, Math.round(y) - 9 + bob, 5, 3);
-      ctx.fillRect(Math.round(x) + 5, Math.round(y) - 10 + bob, 3, 6);
-      ctx.fillRect(Math.round(x) + 6, Math.round(y) - 12 + bob, 4, 3);
-      ctx.fillRect(Math.round(x) - 5, Math.round(y) - 1 + bob, 2, 5);
-      ctx.fillRect(Math.round(x) + 3, Math.round(y) - 1 + bob, 2, 5);
-      ctx.fillStyle = '#efe3c2';
-      ctx.fillRect(Math.round(x) - 13, Math.round(y) - 7 - bob, 3, 10);
-      ctx.fillStyle = '#2f8a84';
-      ctx.fillRect(Math.round(x) - 17, Math.round(y) - 6 + bob, 3, 9);
-      ctx.fillStyle = '#e07a1e';
-      ctx.fillRect(Math.round(x) + 13, Math.round(y) - 6 - bob, 3, 9);
+      const [nx] = at(Math.min(1, k + 0.01));
+      const [px] = at(Math.max(0, k - 0.01));
+      caravan(x, y, nx - px < 0 ? -1 : 1, k < 1, now);
       ctx.restore();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       return k;
     };
 
@@ -280,6 +503,7 @@ export function openJourneyMap(opts: JourneyOptions): Promise<void> {
     const frame = (now: number) => {
       if (closed) return;
       const k = keys.paused() ? 0 : draw(now);
+      shown.drawImage(paperCv, 0, 0);
       if (k >= 1 && !doneAt) doneAt = now;
       if (doneAt && now - doneAt > 1400) return finish();
       raf = requestAnimationFrame(frame);
