@@ -87,6 +87,58 @@ function flocks(w: AbrahamScene, at: Pt, n: number, kinds = ['sheep', 'sheep', '
   return out;
 }
 
+/**
+ * "She is my wife" (12:12): what Abram feared happens. A guard strikes him
+ * down and Sarai is led away to Pharaoh; then the choice comes again. (The
+ * maintainer: "if I press 'She is my wife', show them keeping Sarai and
+ * killing Abram".)
+ */
+async function wifeEnding(w: AbrahamScene): Promise<void> {
+  const { abram } = w;
+  const { sarai, prince, guard } = w.cast;
+  const lot = w.cast.lot;
+  const was = [abram, sarai, prince, guard, lot].map((a) => ({ a, x: a.x, y: a.y, v: a.visible }));
+  await w.say('wife');
+  prince.emote('exclaim');
+  await w.say('wife-guards');
+  // the guard runs up and strikes
+  const side = abram.x < prince.x ? 1 : -1;
+  w.show(guard, [prince.x + side * 30, prince.y + 20], side > 0 ? 'left' : 'right');
+  await w.walk(guard, [abram.x + side * 30, abram.y + 6], 190);
+  guard.face(abram);
+  w.sfx('swing');
+  await w.wait(220);
+  w.sfx('hit');
+  w.cameras.main.flash(260, 170, 20, 20);
+  w.shake(350, 0.01);
+  sarai.emote('exclaim');
+  // (his standing shadow would stay up beside him lying)
+  abram.shadow?.setVisible(false);
+  await new Promise<void>((done) => w.tweens.add({ targets: abram.sprite, angle: side > 0 ? -90 : 90, duration: 450, ease: 'Quad.easeIn', onComplete: () => done() }));
+  w.sfx('land');
+  await w.wait(500);
+  await w.say('wife-taken');
+  // Sarai led away to Pharaoh's house
+  void w.walk(prince, [POINTS.palace[0] + 30, POINTS.palace[1] + 40], 90);
+  void w.walk(guard, [POINTS.palace[0] - 20, POINTS.palace[1] + 50], 90);
+  void w.walk(sarai, [POINTS.palace[0], POINTS.palace[1] + 40], 90);
+  await w.wait(1800);
+  await w.fade(1, 900);
+  await w.say('wife-end');
+  // back to the moment of the question
+  abram.sprite.setAngle(0);
+  for (const p of was) {
+    p.a.stop();
+    p.a.setPosition(p.x, p.y);
+    p.a.setVisible(p.v);
+  }
+  prince.face(sarai);
+  sarai.face(abram);
+  abram.face(prince);
+  await w.fade(0, 700);
+  await w.say('who-is-she');
+}
+
 /** The world as it is when a mission starts, so a saved game can resume at any of them. */
 function stage(w: AbrahamScene, n: number, place: boolean): void {
   w.clearStage();
@@ -274,10 +326,13 @@ const MISSIONS: AbrahamMission[] = [
       for (;;) {
         const pick = await openChoice(A('choice.who'), [A('choice.sister'), A('choice.wife')], (stop) => w.events.once('shutdown', stop));
         if (pick === 0) break;
-        w.abram.emote('drop');
-        await w.say('afraid');
+        await wifeEnding(w);
       }
       await w.say('sister');
+      // the prince looks them over: they must not give themselves away (12:14)
+      prince.emote('question');
+      await w.say('look-close');
+      await openDisguise({ cancel: (stop) => w.events.once('shutdown', stop) });
       prince.emote('heart');
       await w.say('commend');
     },
@@ -296,14 +351,9 @@ const MISSIONS: AbrahamMission[] = [
       w.cutscene(true);
       w.cast.pharaoh.face('down');
       await w.say('pharaoh-asks');
-      // the court watches; Genesis 12:14–15 told over the game
-      const game = openDisguise({ cancel: (stop) => w.events.once('shutdown', stop) });
-      await w.wait(1500);
-      void (async () => {
-        await w.tellScripture('beheld');
-        await w.tellScripture('commended');
-      })();
-      await game;
+      // Genesis 12:14–15 (the sister game is played when the prince asks, in mission 2)
+      await w.tellScripture('beheld');
+      await w.tellScripture('commended');
       w.music('sorrow');
       // Sarai is taken into Pharaoh's house
       const sarai = w.cast.sarai;

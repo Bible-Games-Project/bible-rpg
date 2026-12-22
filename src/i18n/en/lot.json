@@ -1000,10 +1000,17 @@
   },
   "disguise": {
     "title": "My Sister, Again",
-    "help": "Hide every sign of husband and wife before the king looks: ← ↑ → ↓",
-    "helpTouch": "Tap every sign of husband and wife before the king looks",
+    "intro": "Abimelech, king of Gerar, is watching Abraham and Sarah. If he sees that she is Abraham's wife, Abraham fears they will kill him for her sake.",
+    "how": "Signs that they are husband and wife pop up around Sarah: a heart, holding hands, a ring, a kiss. Hide each one with its arrow key before the king's eye opens.",
+    "howTouch": "Signs that they are husband and wife pop up around Sarah: a heart, holding hands, a ring, a kiss. Tap each one to hide it before the king's eye opens.",
+    "goal": "Keep the secret until the bar on the right is full.",
+    "start": "Press an arrow key to begin",
+    "startTouch": "Tap to begin",
+    "help": "Hide the signs with ← ↑ → ↓ · When the eye opens, nothing may show",
+    "helpTouch": "Tap the signs to hide them · When the eye opens, nothing may show",
     "suspicion": "Suspicion",
-    "caught": "He suspects! Again…",
+    "time": "Secret kept",
+    "caught": "He suspects! Try again…",
     "won": "Abimelech believes it!"
   },
   "games": {

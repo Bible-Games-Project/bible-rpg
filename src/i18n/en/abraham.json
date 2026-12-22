@@ -219,17 +219,49 @@
         "t": "Stranger! Who is this woman with you?"
       }
     ],
-    "afraid": [
+    "wife": [
       {
         "s": "abram",
-        "t": "(If I say \"wife\", they will kill me and keep her.)",
+        "t": "She is my wife."
+      }
+    ],
+    "wife-guards": [
+      {
+        "s": "prince",
+        "t": "His wife? A woman like this is for Pharaoh, not for a shepherd. Guard!"
+      }
+    ],
+    "wife-taken": [
+      {
+        "s": "sarai",
+        "t": "Abram! No!"
+      },
+      {
+        "s": "prince",
+        "t": "Now she has no husband. Bring her to Pharaoh."
+      }
+    ],
+    "wife-end": [
+      {
+        "s": "narrator",
+        "t": "This is what Abram feared: \"They will kill me, but they will save thee alive.\"",
         "ref": "Genesis 12:12"
+      },
+      {
+        "s": "narrator",
+        "t": "But that is not how it happened. Go back and choose again."
       }
     ],
     "sister": [
       {
         "s": "abram",
         "t": "She is my sister."
+      }
+    ],
+    "look-close": [
+      {
+        "s": "prince",
+        "t": "Your sister? Stand there, both of you. Let me look at you."
       }
     ],
     "commend": [
@@ -492,11 +524,18 @@
     "haran": "Haran"
   },
   "disguise": {
-    "title": "My Sister",
-    "help": "Hide every sign of husband and wife before the prince looks: ← ↑ → ↓",
-    "helpTouch": "Tap every sign of husband and wife before the prince looks",
+    "title": "Sister, Not Wife",
+    "intro": "The prince is watching Abram and Sarai. If he sees that she is Abram's wife, they will kill Abram and take her.",
+    "how": "Signs that they are husband and wife pop up around Sarai: a heart, holding hands, a ring, a kiss. Hide each one with its arrow key before the prince's eye opens.",
+    "howTouch": "Signs that they are husband and wife pop up around Sarai: a heart, holding hands, a ring, a kiss. Tap each one to hide it before the prince's eye opens.",
+    "goal": "Keep the secret until the bar on the right is full.",
+    "start": "Press an arrow key to begin",
+    "startTouch": "Tap to begin",
+    "help": "Hide the signs with ← ↑ → ↓ · When the eye opens, nothing may show",
+    "helpTouch": "Tap the signs to hide them · When the eye opens, nothing may show",
     "suspicion": "Suspicion",
-    "caught": "He suspects! Again…",
+    "time": "Secret kept",
+    "caught": "He suspects! Try again…",
     "won": "They believe it!"
   },
   "complete": {

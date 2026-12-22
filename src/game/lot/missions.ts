@@ -787,10 +787,8 @@ const MISSIONS: LotMission[] = [
       abim.emote('exclaim');
       await w.say('who');
       // the sister game again, before Gerar's king
-      const game = openDisguise({ ns: 'lot', faces: { wife: 'abraham-sarai', husband: 'abraham-abram', watcher: 'lot-abimelech' }, court: 'gerar', cancel: cancel(w) });
-      await w.wait(1200);
-      void w.tellScripture('sister');
-      await game;
+      await w.tellScripture('sister');
+      await openDisguise({ ns: 'lot', faces: { wife: 'abraham-sarai', husband: 'abraham-abram', watcher: 'lot-abimelech' }, names: { wife: t('characters.sarah'), husband: t('characters.abraham'), watcher: t('characters.abimelech') }, court: 'gerar', cancel: cancel(w) });
       w.music('sorrow');
       await w.say('took');
       await w.walk(sarah, near(P.abimelech, -30, -40), 100);

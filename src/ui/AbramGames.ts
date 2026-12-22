@@ -361,6 +361,8 @@ export interface DisguiseOptions {
   faces?: { wife: string; husband: string; watcher: string };
   /** Pharaoh's painted court, or Abimelech's house in Gerar (20:2) */
   court?: 'egypt' | 'gerar';
+  /** their names as shown under the faces */
+  names?: { wife: string; husband: string; watcher: string };
   cancel?(stop: () => void): void;
 }
 
@@ -381,7 +383,7 @@ type Tell = (typeof TELLS)[number];
  * the time is up; if the bar fills they begin again.
  */
 export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
-  const goal = opts.seconds ?? 30;
+  const goal = opts.seconds ?? 20;
   const ns = opts.ns ?? 'abraham';
   const portraits = opts.faces ?? { wife: 'abraham-sarai', husband: 'abraham-abram', watcher: 'abraham-prince' };
   const gerar = opts.court === 'gerar';
@@ -412,7 +414,10 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     /** the prince: 'away', 'turn' (a warning), 'look' */
     let prince: 'away' | 'turn' | 'look' = 'away';
     let princeT = 3;
-    let mode: 'play' | 'caught' | 'won' = 'play';
+    // it opens on how to play: what it is about, then a key or a tap starts it
+    // (the maintainer: "it isn't clear how it's played or what it's about,
+    // and it's super hard to win")
+    let mode: 'intro' | 'play' | 'caught' | 'won' = 'intro';
     let modeT = 0;
     let bannerT = 0;
     let shake = 0;
@@ -427,13 +432,19 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
       time = 0;
       suspicion = 0;
       tells = [];
-      spawn = 1;
+      spawn = 1.2;
       prince = 'away';
-      princeT = 3;
+      princeT = 3.5;
       mode = 'play';
+    };
+    const begin = () => {
+      if (mode !== 'intro') return;
+      audio.play('uiSelect');
+      reset();
     };
 
     const clear = (slot: Slot) => {
+      if (mode === 'intro') return begin();
       if (mode !== 'play') return;
       const tell = tells.find((x) => x.slot === slot && !x.gone);
       if (!tell) return;
@@ -452,6 +463,7 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         if (x.gone) x.gone += dt;
       }
       tells = tells.filter((x) => !x.gone || x.gone < 0.25);
+      if (mode === 'intro') return;
       if (mode !== 'play') {
         modeT += dt;
         if (mode === 'caught' && modeT > 1.8) reset();
@@ -459,31 +471,34 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         return;
       }
       time += dt;
-      // signs pop up faster as time goes on
+      // signs pop up a little faster as time goes on, only while he looks
+      // away, never more than two at first
+      const showing = tells.filter((x) => !x.gone).length;
       spawn -= dt;
       const free = (Object.keys(SLOTS) as Slot[]).filter((s) => !tells.some((x) => x.slot === s));
-      if (spawn <= 0 && free.length) {
+      if (spawn <= 0 && free.length && prince === 'away' && showing < (time < goal / 2 ? 2 : 3)) {
         const slot = free[Math.floor(Math.random() * free.length)];
         tells.push({ slot, kind: TELLS[Math.floor(Math.random() * TELLS.length)], t: 0, gone: 0 });
-        spawn = Math.max(0.55, 1.5 - time * 0.03) * (0.7 + Math.random() * 0.6);
+        spawn = Math.max(1.0, 2.0 - time * 0.04) * (0.8 + Math.random() * 0.4);
         audio.play('uiMove', { volume: 0.5 });
       }
-      // the prince turns now and then; a warning first
+      // the prince turns now and then; a long warning first
       princeT -= dt;
       if (princeT <= 0) {
         if (prince === 'away') {
           prince = 'turn';
-          princeT = Math.max(0.55, 0.95 - time * 0.01);
+          princeT = 1.3;
+          audio.play('uiBack', { volume: 0.6 });
         } else if (prince === 'turn') {
           prince = 'look';
-          princeT = 1.3;
+          princeT = 1.1;
         } else {
           prince = 'away';
-          princeT = 1.8 + Math.random() * 2.2;
+          princeT = 2.6 + Math.random() * 2;
         }
       }
-      const showing = tells.filter((x) => !x.gone).length;
-      suspicion += dt * (prince === 'look' ? showing * 0.42 : showing * 0.02);
+      // a sign left showing while he looks fills his suspicion; it fades while he looks away
+      suspicion = Math.max(0, suspicion + dt * (prince === 'look' ? showing * 0.3 : -0.08));
       if (prince === 'look' && showing) shake = Math.max(shake, 0.3);
       if (suspicion >= 1) {
         suspicion = 1;
@@ -565,6 +580,56 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     };
     const ICON: Record<Tell, typeof heart> = { heart, ring, hand, kiss };
 
+    /** what it is about and how it is played, over the court */
+    const drawIntro = () => {
+      ctx.fillStyle = 'rgba(20,16,12,0.72)';
+      ctx.fillRect(0, 0, W, H);
+      const bw = 360;
+      const bx = (W - bw) / 2;
+      const by = 44;
+      const bh = 214;
+      ctx.fillStyle = '#f3e6c4';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#8a6428';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx + 1.5, by + 1.5, bw - 3, bh - 3);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#5a3a1a';
+      ctx.font = `bold 15px ${FONT}`;
+      ctx.fillText(t(`${ns}.disguise.title`), W / 2, by + 24);
+      ctx.font = `10px ${FONT}`;
+      ctx.fillStyle = '#2a2018';
+      let y = wrap(t(`${ns}.disguise.intro`), W / 2, by + 44, bw - 32, 13);
+      // the four signs
+      TELLS.forEach((k, i) => ICON[k](W / 2 - 75 + i * 50, y + 14, 0.9));
+      ctx.fillStyle = '#2a2018';
+      y = wrap(t(touch ? `${ns}.disguise.howTouch` : `${ns}.disguise.how`), W / 2, y + 44, bw - 32, 13);
+      ctx.font = `bold 10px ${FONT}`;
+      ctx.fillStyle = '#5a3a1a';
+      y = wrap(t(`${ns}.disguise.goal`), W / 2, y + 4, bw - 32, 13);
+      {
+        ctx.globalAlpha = 0.6 + 0.4 * Math.sin(performance.now() / 260);
+        ctx.fillStyle = '#c0392b';
+        ctx.font = `bold 11px ${FONT}`;
+        ctx.fillText(t(touch ? `${ns}.disguise.startTouch` : `${ns}.disguise.start`), W / 2, by + bh - 14);
+        ctx.globalAlpha = 1;
+      }
+    };
+    /** centred text wrapped to a width; the y under it */
+    const wrap = (text: string, x: number, y: number, max: number, lh: number): number => {
+      let line = '';
+      for (const word of text.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (ctx.measureText(next).width > max && line) {
+          ctx.fillText(line, x, y);
+          line = word;
+          y += lh;
+        } else line = next;
+      }
+      if (line) ctx.fillText(line, x, y);
+      return y + lh;
+    };
+
     const draw = () => {
       ctx.save();
       if (shake > 0) ctx.translate(Math.round((Math.random() - 0.5) * 5 * shake), 0);
@@ -621,6 +686,34 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         ctx.fillStyle = '#c0392b';
         ctx.fillText('!', ex + 26, ey + 7);
       }
+      // who is who
+      const names = opts.names ?? { wife: t('characters.sarai'), husband: t('characters.abram'), watcher: t('characters.prince') };
+      ctx.font = `bold 9px ${FONT}`;
+      ctx.textAlign = 'center';
+      for (const [n, x, y] of [[names.husband, 70, 170], [names.wife, 232, 92], [names.watcher, 404, 170]] as [string, number, number][]) {
+        if (n === names.wife) continue;
+        const nw = ctx.measureText(n).width;
+        ctx.fillStyle = 'rgba(35,35,35,0.8)';
+        ctx.fillRect(Math.round(x - nw / 2 - 3), y - 9, Math.round(nw + 6), 12);
+        ctx.fillStyle = '#fff4dc';
+        ctx.fillText(n, x, y);
+      }
+      // where the signs come: a faint ring with its key
+      for (const [slot, [sx, sy]] of Object.entries(SLOTS) as [Slot, [number, number]][]) {
+        if (tells.some((x) => x.slot === slot && !x.gone)) continue;
+        ctx.strokeStyle = 'rgba(60,40,20,0.35)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(sx, sy, 17, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (!touch) {
+          ctx.font = `bold 12px ${FONT}`;
+          ctx.fillStyle = 'rgba(60,40,20,0.45)';
+          ctx.fillText(ARROWS[slot], sx, sy + 4);
+        }
+      }
       // the signs
       for (const x of tells) {
         const [sx, sy] = SLOTS[x.slot];
@@ -636,10 +729,15 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
         ctx.stroke();
         ICON[x.kind](sx, sy, s);
         if (!touch) {
-          ctx.font = `bold 11px ${FONT}`;
-          ctx.textAlign = 'center';
+          // its key, big enough to read at a glance
           ctx.fillStyle = '#232323';
-          ctx.fillText(ARROWS[x.slot], sx + 18 * s, sy + 20 * s);
+          ctx.beginPath();
+          ctx.arc(sx + 17 * s, sy + 15 * s, 8 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = `bold ${Math.round(11 * s)}px ${FONT}`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fff4dc';
+          ctx.fillText(ARROWS[x.slot], sx + 17 * s, sy + 19 * s);
         }
         ctx.globalAlpha = 1;
       }
@@ -670,12 +768,24 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
       ctx.fillRect(W - 16, 60, 8, 130);
       ctx.fillStyle = '#e8b830';
       ctx.fillRect(W - 15, 61 + Math.round(128 * (1 - k)), 6, Math.round(128 * k));
+      ctx.font = `bold 9px ${FONT}`;
+      ctx.textAlign = 'right';
+      const tw = ctx.measureText(t(`${ns}.disguise.time`)).width;
+      ctx.fillStyle = 'rgba(255,245,215,0.85)';
+      ctx.fillRect(W - tw - 10, 44, tw + 6, 12);
+      ctx.fillStyle = '#232323';
+      ctx.fillText(t(`${ns}.disguise.time`), W - 7, 53);
       ctx.restore();
+      if (mode === 'intro') drawIntro();
     };
 
     // ------------------------------------------------------------ input
 
     const keys = overlayInput((key, e) => {
+      if (mode === 'intro' && !e.repeat && (SLOT_KEYS[key] || key === ' ' || key === 'enter' || key === 'e')) {
+        begin();
+        return true;
+      }
       const slot = SLOT_KEYS[key];
       if (!slot) return false;
       if (!e.repeat) clear(slot);
@@ -684,6 +794,7 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (keys.paused()) return;
+      if (mode === 'intro') return begin();
       const r = cv.getBoundingClientRect();
       // the canvas is shown contained: find its drawn box
       const s = Math.min(r.width / W, r.height / H);
