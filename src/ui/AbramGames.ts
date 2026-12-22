@@ -1067,3 +1067,419 @@ export function openDisguise(opts: DisguiseOptions = {}): Promise<void> {
     raf = requestAnimationFrame(frame);
   });
 }
+
+// ------------------------------------------------------------ the stars
+
+export interface StarCountOptions {
+  /** how many to count */
+  goal?: number;
+  cancel?(stop: () => void): void;
+}
+
+/**
+ * "Look now toward heaven, and tell the stars" (Genesis 15:5): Abram stands
+ * on a hill at night by his tents and the sky is full of stars. Bright ones
+ * shine out a moment; hold his gaze (a soft ring of light) on one until it is
+ * counted, and a shooting star counts for three. There is no losing: when the
+ * goal is reached the sky fills past all counting.
+ */
+export function openStarCount(opts: StarCountOptions = {}): Promise<void> {
+  const goal = opts.goal ?? 20;
+  return new Promise((resolve) => {
+    const [cv, shown] = canvas();
+    const touch = touchPadOn();
+    const banner = h('div', { class: 'contest-banner', hidden: true });
+    const el = shell(
+      'abram-stars',
+      cv,
+      h('div', { class: 'contest-top panel' }, h('div', { class: 'contest-title' }, t('abraham.stars.title')), h('div', { class: 'contest-help' }, t(touch ? 'abraham.stars.helpTouch' : 'abraham.stars.help'))),
+      banner,
+    );
+    // drawn in memory and copied over each frame (see the map)
+    const mem = document.createElement('canvas');
+    mem.width = W;
+    mem.height = H;
+    const ctx = mem.getContext('2d', { willReadFrequently: true })!;
+    ctx.imageSmoothingEnabled = false;
+    const sprite = (r: number, paint: (c: CanvasRenderingContext2D) => void) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = r * 2;
+      paint(c.getContext('2d')!);
+      return c;
+    };
+    // the gaze: a soft ring of light
+    const GAZE = 30;
+    const gazeImg = sprite(GAZE + 4, (c) => {
+      const g = c.createRadialGradient(GAZE + 4, GAZE + 4, 0, GAZE + 4, GAZE + 4, GAZE + 4);
+      g.addColorStop(0, 'rgba(255,240,190,0.16)');
+      g.addColorStop(0.75, 'rgba(255,240,190,0.10)');
+      g.addColorStop(0.9, 'rgba(255,240,190,0.35)');
+      g.addColorStop(1, 'rgba(255,240,190,0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, (GAZE + 4) * 2, (GAZE + 4) * 2);
+    });
+    const glowImg = sprite(16, (c) => {
+      const g = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, 'rgba(255,250,220,0.9)');
+      g.addColorStop(0.3, 'rgba(255,230,150,0.35)');
+      g.addColorStop(1, 'rgba(255,230,150,0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 32, 32);
+    });
+
+    // the night and the land, painted once
+    const TOP = 46;
+    const SKY_BOTTOM = 196;
+    const land = document.createElement('canvas');
+    land.width = W;
+    land.height = H;
+    {
+      const c = land.getContext('2d')!;
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#060a1c');
+      g.addColorStop(0.6, '#13204a');
+      g.addColorStop(1, '#2a3a6a');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      // the hills, the far ones paler
+      const hill = (y: number, amp: number, k: number, color: string) => {
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(0, H);
+        for (let x = 0; x <= W; x += 4) c.lineTo(x, y + Math.sin(x * k) * amp + Math.sin(x * k * 2.7 + 1) * amp * 0.4);
+        c.lineTo(W, H);
+        c.closePath();
+        c.fill();
+      };
+      hill(196, 6, 0.013, '#1a2440');
+      hill(206, 5, 0.021, '#0f1628');
+      // the tents of his camp
+      for (const [x, s] of [[300, 1], [336, 0.8], [372, 1.1], [410, 0.75]] as [number, number][]) {
+        const b = 214;
+        c.fillStyle = '#2a2018';
+        c.beginPath();
+        c.moveTo(x - 18 * s, b);
+        c.lineTo(x, b - 16 * s);
+        c.lineTo(x + 18 * s, b);
+        c.closePath();
+        c.fill();
+        c.fillStyle = 'rgba(255,170,80,0.55)';
+        c.fillRect(Math.round(x - 2 * s), Math.round(b - 6 * s), Math.max(2, Math.round(4 * s)), Math.round(6 * s));
+      }
+      // Abram on the hill, his face and a hand raised to the sky
+      c.fillStyle = '#05070e';
+      c.beginPath();
+      c.ellipse(130, 220, 70, 16, 0, Math.PI, 0);
+      c.fill();
+      const ax = 128;
+      const ay = 206;
+      c.fillRect(ax - 6, ay - 26, 12, 26); // robe
+      c.fillRect(ax - 8, ay - 6, 16, 6);
+      c.beginPath();
+      c.arc(ax + 1, ay - 31, 5, 0, Math.PI * 2); // head, tipped up
+      c.fill();
+      c.fillRect(ax + 4, ay - 24, 3, 3); // arm raised
+      c.fillRect(ax + 6, ay - 30, 3, 7);
+      c.fillRect(ax + 8, ay - 36, 3, 7);
+      c.fillRect(ax - 11, ay - 22, 3, 22); // his staff
+    }
+    // the faint stars behind, more of them as he counts
+    type Dim = { x: number; y: number; b: number; p: number };
+    const dim: Dim[] = [];
+    const addDim = (n: number, gold = false) => {
+      for (let i = 0; i < n; i++) dim.push({ x: Math.random() * W, y: Math.random() * (SKY_BOTTOM - 4), b: gold ? 0.9 : 0.25 + Math.random() * 0.5, p: Math.random() * 6 });
+    };
+    addDim(70);
+
+    type Star = { x: number; y: number; t: number; life: number; held: number; done: number; vx: number; vy: number; worth: number };
+    let stars: Star[] = [];
+    let pops: { x: number; y: number; t: number; text: string }[] = [];
+    let counted = 0;
+    let gx = W / 2;
+    let gy = 120;
+    let target: [number, number] | null = null;
+    const held = new Set<string>();
+    let spawn = 0.3;
+    let shoot = 5;
+    let mode: 'intro' | 'play' | 'won' = 'intro';
+    let modeT = 0;
+    let bannerT = 0;
+    let clock = 0;
+
+    const say = (text: string, s = 1.2, big = false) => {
+      banner.textContent = text;
+      banner.hidden = false;
+      banner.classList.toggle('big', big);
+      bannerT = s;
+    };
+    const begin = () => {
+      if (mode !== 'intro') return;
+      audio.play('uiSelect');
+      mode = 'play';
+    };
+
+    const MOVE: Record<string, [number, number]> = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+
+    const update = (dt: number) => {
+      clock += dt;
+      if (bannerT > 0 && (bannerT -= dt) <= 0) banner.hidden = true;
+      pops = pops.filter((p) => (p.t += dt) < 0.9);
+      // the gaze moves with the keys, or eases after the pointer
+      let mx = 0;
+      let my = 0;
+      for (const k of held) {
+        mx += MOVE[k]?.[0] ?? 0;
+        my += MOVE[k]?.[1] ?? 0;
+      }
+      if (mx || my) {
+        target = null;
+        const l = Math.hypot(mx, my);
+        gx += (mx / l) * 170 * dt;
+        gy += (my / l) * 170 * dt;
+      } else if (target) {
+        const k = Math.min(1, dt * 14);
+        gx += (target[0] - gx) * k;
+        gy += (target[1] - gy) * k;
+      }
+      gx = clamp(gx, 10, W - 10);
+      gy = clamp(gy, TOP + 4, SKY_BOTTOM);
+      if (mode === 'intro') return;
+      if (mode === 'won') {
+        modeT += dt;
+        // the sky fills past all counting
+        if (modeT < 2.6) addDim(6, Math.random() < 0.2);
+        if (modeT > 3.4) finish();
+      }
+      // bright stars shine out a while; a shooting star now and then
+      if (mode === 'play') {
+        spawn -= dt;
+        const bright = stars.filter((s) => !s.done && !s.vx).length;
+        if (spawn <= 0 && bright < 4) {
+          spawn = 0.55 + Math.random() * 0.4;
+          let x = 0;
+          let y = 0;
+          for (let i = 0; i < 8; i++) {
+            x = 24 + Math.random() * (W - 48);
+            y = TOP + 14 + Math.random() * (SKY_BOTTOM - TOP - 30);
+            if (Math.hypot(x - gx, y - gy) > 60 && !stars.some((s) => Math.hypot(s.x - x, s.y - y) < 40)) break;
+          }
+          stars.push({ x, y, t: 0, life: 3.6, held: 0, done: 0, vx: 0, vy: 0, worth: 1 });
+        }
+        shoot -= dt;
+        if (shoot <= 0) {
+          shoot = 5 + Math.random() * 4;
+          const left = Math.random() < 0.5;
+          stars.push({ x: left ? -10 : W + 10, y: TOP + 6 + Math.random() * 50, t: 0, life: 4, held: 0, done: 0, vx: (left ? 1 : -1) * (130 + Math.random() * 40), vy: 34 + Math.random() * 20, worth: 3 });
+          audio.play('uiMove', { volume: 0.4 });
+        }
+      }
+      for (const s of stars) {
+        s.t += dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        if (s.done) {
+          s.done += dt;
+          continue;
+        }
+        const inside = mode === 'play' && Math.hypot(s.x - gx, s.y - gy) < GAZE;
+        s.held = inside ? s.held + dt : Math.max(0, s.held - dt * 0.6);
+        // a star being looked at does not fade away
+        if (inside && !s.vx) s.t = Math.min(s.t, s.life - 0.9);
+        if (s.held >= (s.vx ? 0.2 : 0.4)) {
+          s.done = 0.001;
+          counted = Math.min(goal, counted + s.worth);
+          pops.push({ x: s.x, y: s.y - 8, t: 0, text: `+${s.worth}` });
+          audio.play(s.worth > 1 ? 'correct' : 'letterCatch');
+          dim.push({ x: s.x, y: s.y, b: 1, p: 0 });
+          addDim(8);
+          if (counted >= goal) {
+            mode = 'won';
+            modeT = 0;
+            stars.forEach((x) => (x.done ||= 0.001));
+            say(t('abraham.stars.won'), 3, true);
+            audio.play('holy');
+          }
+        }
+      }
+      stars = stars.filter((s) => (s.done ? s.done < 0.5 : s.t < s.life && s.x > -30 && s.x < W + 30 && s.y < SKY_BOTTOM + 10));
+    };
+
+    // ------------------------------------------------------------ draw
+
+    const starShape = (x: number, y: number, r: number, color: string) => {
+      ctx.fillStyle = color;
+      const px = Math.round(x);
+      const py = Math.round(y);
+      const q = Math.max(1, Math.round(r));
+      ctx.fillRect(px - q, py, q * 2 + 1, 1);
+      ctx.fillRect(px, py - q, 1, q * 2 + 1);
+      ctx.fillRect(px - 1, py - 1, 3, 3);
+    };
+
+    const wrap = (text: string, x: number, y: number, max: number, lh: number): number => {
+      let line = '';
+      for (const word of text.split(' ')) {
+        const next = line ? `${line} ${word}` : word;
+        if (ctx.measureText(next).width > max && line) {
+          ctx.fillText(line, x, y);
+          line = word;
+          y += lh;
+        } else line = next;
+      }
+      if (line) ctx.fillText(line, x, y);
+      return y + lh;
+    };
+
+    const drawIntro = () => {
+      ctx.fillStyle = 'rgba(6,8,20,0.6)';
+      ctx.fillRect(0, 0, W, H);
+      const bw = 360;
+      const bx = (W - bw) / 2;
+      const by = 44;
+      const bh = 172;
+      ctx.fillStyle = '#f3e6c4';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#8a6428';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx + 1.5, by + 1.5, bw - 3, bh - 3);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#5a3a1a';
+      ctx.font = `bold 15px ${FONT}`;
+      ctx.fillText(t('abraham.stars.title'), W / 2, by + 24);
+      ctx.font = `italic 10px ${FONT}`;
+      ctx.fillStyle = '#2a2018';
+      let y = wrap(t('abraham.stars.intro'), W / 2, by + 44, bw - 32, 13);
+      ctx.font = `10px ${FONT}`;
+      y = wrap(t(touch ? 'abraham.stars.howTouch' : 'abraham.stars.how'), W / 2, y + 6, bw - 32, 13);
+      ctx.font = `bold 10px ${FONT}`;
+      ctx.fillStyle = '#5a3a1a';
+      wrap(t('abraham.stars.goal', { n: goal }), W / 2, y + 4, bw - 32, 13);
+      ctx.globalAlpha = 0.6 + 0.4 * Math.sin(performance.now() / 260);
+      ctx.fillStyle = '#c0392b';
+      ctx.font = `bold 11px ${FONT}`;
+      ctx.fillText(t(touch ? 'abraham.stars.startTouch' : 'abraham.stars.start'), W / 2, by + bh - 12);
+      ctx.globalAlpha = 1;
+    };
+
+    const draw = () => {
+      ctx.drawImage(land, 0, 0);
+      for (const d of dim) {
+        const tw = d.b * (0.75 + 0.25 * Math.sin(clock * 2 + d.p));
+        ctx.fillStyle = d.b >= 0.9 ? `rgba(255,236,170,${tw})` : `rgba(220,230,255,${tw})`;
+        ctx.fillRect(Math.round(d.x), Math.round(d.y), d.b >= 0.9 ? 2 : 1, d.b >= 0.9 ? 2 : 1);
+      }
+      // the bright stars
+      for (const s of stars) {
+        if (s.vx) {
+          // the shooting star and its tail
+          const a = s.done ? 1 - s.done / 0.5 : 1;
+          const l = Math.hypot(s.vx, s.vy);
+          for (let i = 0; i < 14; i++) {
+            ctx.fillStyle = `rgba(255,244,210,${(a * (1 - i / 14) * 0.8).toFixed(3)})`;
+            ctx.fillRect(Math.round(s.x - (s.vx / l) * i * 3), Math.round(s.y - (s.vy / l) * i * 3), 2, 2);
+          }
+          ctx.drawImage(glowImg, Math.round(s.x - 16), Math.round(s.y - 16));
+          starShape(s.x, s.y, 3, '#fffbe8');
+          continue;
+        }
+        const fade = s.done ? 1 - s.done / 0.5 : Math.min(1, s.t / 0.4, (s.life - s.t) / 0.8);
+        const grow = s.done ? 1 + s.done * 3 : 1 + s.held * 1.2 + Math.sin(s.t * 5) * 0.12;
+        ctx.globalAlpha = clamp(fade, 0, 1);
+        const gs = Math.round(32 * grow * 0.8);
+        ctx.drawImage(glowImg, Math.round(s.x - gs / 2), Math.round(s.y - gs / 2), gs, gs);
+        starShape(s.x, s.y, 3 * grow, s.held > 0 ? '#fff6c0' : '#ffffff');
+        if (s.held > 0 && !s.done) {
+          // how near it is to counted
+          ctx.strokeStyle = '#ffd860';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 10, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * s.held) / 0.4);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (const p of pops) {
+        ctx.globalAlpha = clamp(1 - p.t / 0.9, 0, 1);
+        ctx.font = `bold 12px ${FONT}`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#232323';
+        ctx.fillText(p.text, p.x + 1, p.y - p.t * 24 + 1);
+        ctx.fillStyle = '#ffd860';
+        ctx.fillText(p.text, p.x, p.y - p.t * 24);
+        ctx.globalAlpha = 1;
+      }
+      if (mode === 'play') ctx.drawImage(gazeImg, Math.round(gx - GAZE - 4), Math.round(gy - GAZE - 4));
+      // the count
+      const label = `★ ${counted} / ${goal}`;
+      ctx.font = `bold 12px ${FONT}`;
+      ctx.textAlign = 'left';
+      const lw = ctx.measureText(label).width;
+      ctx.fillStyle = 'rgba(10,14,30,0.75)';
+      ctx.fillRect(8, TOP + 4, lw + 12, 18);
+      ctx.fillStyle = '#ffd860';
+      ctx.fillText(label, 14, TOP + 17);
+      if (mode === 'intro') drawIntro();
+      shown.drawImage(mem, 0, 0);
+    };
+
+    // ------------------------------------------------------------ input
+
+    const keys = overlayInput((key, e) => {
+      if (mode === 'intro' && !e.repeat && (MOVE[key] || key === ' ' || key === 'enter' || key === 'e')) {
+        begin();
+        return true;
+      }
+      if (!MOVE[key]) return false;
+      held.add(key);
+      return true;
+    });
+    const up = (e: KeyboardEvent) => held.delete(e.key.toLowerCase());
+    window.addEventListener('keyup', up, true);
+    const point = (e: PointerEvent): [number, number] => {
+      const r = cv.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H);
+      return [(e.clientX - r.left - (r.width - W * s) / 2) / s, (e.clientY - r.top - (r.height - H * s) / 2) / s];
+    };
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (keys.paused()) return;
+      if (mode === 'intro') return begin();
+      target = point(e);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (keys.paused() || mode === 'intro') return;
+      // a mouse leads the gaze; a finger only while it touches
+      if (e.pointerType === 'mouse' || e.buttons) target = point(e);
+    });
+
+    let raf = 0;
+    let last = performance.now();
+    let closed = false;
+    const frame = (now: number) => {
+      let dt = Math.min(0.25, (now - last) / 1000);
+      last = now;
+      if (!keys.paused()) for (; dt > 0 && !closed; dt -= 1 / 60) update(Math.min(dt, 1 / 60));
+      if (closed) return;
+      draw();
+      raf = requestAnimationFrame(frame);
+    };
+    const close = () => {
+      if (closed) return;
+      closed = true;
+      unregister();
+      cancelAnimationFrame(raf);
+      keys.off();
+      window.removeEventListener('keyup', up, true);
+      el.classList.remove('in');
+      window.setTimeout(() => el.remove(), 450);
+    };
+    const finish = () => {
+      close();
+      resolve();
+    };
+    opts.cancel?.(close);
+    const unregister = minigameOpened(close);
+    debugWin(finish);
+    raf = requestAnimationFrame(frame);
+  });
+}

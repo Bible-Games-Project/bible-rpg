@@ -526,6 +526,18 @@
     "bethel": "Bethel",
     "negev": "The South"
   },
+  "stars": {
+    "title": "Number the Stars",
+    "intro": "The LORD brought Abram outside at night and said: \"Look now toward heaven, and tell the stars, if thou be able to number them.\"",
+    "how": "Move Abram's gaze with the arrow keys or the mouse. Hold it on a bright star until it is counted. A shooting star counts for three.",
+    "howTouch": "Drag your finger to move Abram's gaze. Hold it on a bright star until it is counted. A shooting star counts for three.",
+    "goal": "Count {n} stars… if you can.",
+    "start": "Press an arrow key to begin",
+    "startTouch": "Tap to begin",
+    "help": "Look with the arrows or the mouse · Hold your gaze on a bright star",
+    "helpTouch": "Drag to look · Hold your gaze on a bright star",
+    "won": "Too many to count!"
+  },
   "disguise": {
     "title": "Sister, Not Wife",
     "intro": "The prince is watching Abram and Sarai. If he sees that she is Abram's wife, they will kill Abram and take her.",

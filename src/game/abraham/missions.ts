@@ -5,7 +5,7 @@ import { save } from '../../core/save';
 import { ABRAHAM_MISSION_IDS } from '../../data/abraham/missionOrder';
 import { COVENANT_BEASTS, DAN_SOLDIERS, PIECES, POINTS } from '../../data/abraham/map';
 import type { Pt } from '../../data/eden/map';
-import { openChoice, openDisguise, openJourneyMap, type Leg } from '../../ui/AbramGames';
+import { openChoice, openDisguise, openJourneyMap, openStarCount, type Leg } from '../../ui/AbramGames';
 import type { InteractSpec } from '../WorldApi';
 import { ui } from '../bridge';
 import { MANIFEST } from '../manifest';
@@ -32,7 +32,6 @@ const STONES: Pt[] = [
   [2080, 500],
 ];
 /** stars to catch while God speaks (15:5) */
-const STARS = 16;
 /** vultures to drive off the pieces (15:11) */
 const VULTURES = 8;
 
@@ -680,35 +679,12 @@ const MISSIONS: AbrahamMission[] = [
       await w.appear(w.god, god, 'down', { beam: true });
       w.sfx('holy');
       await w.say('shield');
-      // the stars come down: catch them while God speaks (15:5)
-      w.cutscene(false);
-      let caught = 0;
-      const show = () => w.objective(step('m07', 'stars', { n: caught, total: STARS }), null);
-      show();
-      let next = 0.6;
+      // he looks up and counts the stars while God speaks (15:5)
       const told = w.tell('count');
-      w.tick = (dt) => {
-        next -= dt;
-        if (next <= 0) {
-          next = 0.55 + Math.random() * 0.45;
-          const a = Math.random() * Math.PI * 2;
-          const r = 80 + Math.random() * 200;
-          w.dropStar([Phaser.Math.Clamp(w.abram.x + Math.cos(a) * r, 2000, 2950), Phaser.Math.Clamp(w.abram.y + Math.sin(a) * r * 0.6, 1150, 1800)]);
-        }
-        const n = w.catchStars();
-        if (n) {
-          caught = Math.min(STARS, caught + n);
-          audio.play('letterCatch');
-          show();
-        }
-      };
-      await w.until(() => caught >= STARS);
-      w.tick = null;
-      w.toast(A('toasts.stars'), true);
+      await openStarCount({ cancel: (stop) => w.events.once('shutdown', stop) });
       await told;
-      await w.wait(1200);
-      w.clearStars();
-      w.cutscene(true);
+      w.toast(A('toasts.stars'), true);
+      await w.wait(600);
       w.abram.face(w.god);
       await w.scripture('believed');
       await w.vanish(w.god);
