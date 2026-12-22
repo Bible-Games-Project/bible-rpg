@@ -182,6 +182,7 @@ The script is `tools/shorts/publish.mjs`, which uses the Upload-Post API. Upload
 **The calendar**
 - One short **every day at 17:52 Madrid time** (every two days until 22 November 2026), on all 5 networks at once (`everyDays` and `time` in `channel.json`). It was 18:00 until 23 November 2026. The maintainer moved it off the hour because many scheduled posts reach YouTube at round hours, and eden-dust hit YouTube's upload limit at 18:00. `publish.mjs retime` moved every waiting post to the new time on its own day.
 - Each new short goes 2 days after the last one scheduled.
+- **YouTube goes ahead** (since 22 December 2026, as the profiles Brand_2_BibleFun and Brand_3_PolygonBible do). Each short is two Upload-Post posts. YouTube's copy is uploaded that morning at 09:52 Madrid (`youtubeUpload` in `channel.json`) and YouTube itself makes it public at 17:52 (`youtube_publish_at`). The other four networks post at 17:52. Before, YouTube's upload happened at 17:52 and sometimes hit Upload-Post's shared daily YouTube limit: abraham-firepot was missing on 22 December. `publish.mjs schedule` does this by itself. `split` changed the posts already waiting. The YouTube copy carries no `first_comment` (the video is still private when it is uploaded): `comments.mjs first` posts it.
 
 **The texts** (in English; `node tools/shorts/publish.mjs preview <id>` prints them without sending anything)
 - **YouTube**

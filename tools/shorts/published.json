@@ -662,101 +662,181 @@
   "id": "eden-lifetree",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-27T16:52:00.000Z",
   "title": "The tree of life comes BACK 🌳 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:14.767Z",
+  "redoneAt": "2026-12-22T21:23:00.110Z",
+  "replaced": "4d7942e8910845eeb0e2479b1286e2dd",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-27T08:52:00.000Z",
+  "publishAt": "2026-12-27T16:52:00.000Z",
+  "job": "6c8068f0c25f4474abe6d2cdf4f0015a"
+ },
+ {
+  "id": "eden-lifetree",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "The tree of life comes BACK 🌳 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:14.767Z",
+  "redoneAt": "2026-12-22T21:23:00.110Z",
+  "replaced": "4d7942e8910845eeb0e2479b1286e2dd",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "job": "4d7942e8910845eeb0e2479b1286e2dd",
-  "scheduledAt": "2026-12-15T22:01:14.767Z",
-  "replaced": "553a528a01534b80a2620ea1cee00feb",
-  "thumbnail": true,
-  "firstComment": true,
-  "redoneAt": "2026-12-17T07:29:30.484Z"
+  "at": "2026-12-27T16:52:00.000Z",
+  "job": "b302b003e1054279983a3848f835019c"
  },
  {
   "id": "noah-ayear",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-28T16:52:00.000Z",
   "title": "The flood didn't last 40 days 🌧️ | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:18.255Z",
+  "redoneAt": "2026-12-22T21:23:13.898Z",
+  "replaced": "14dc4fb9d447422aa0be992090db62a5",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-28T08:52:00.000Z",
+  "publishAt": "2026-12-28T16:52:00.000Z",
+  "job": "41fa36f12aca45c1bd5410240bd4131f"
+ },
+ {
+  "id": "noah-ayear",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "The flood didn't last 40 days 🌧️ | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:18.255Z",
+  "redoneAt": "2026-12-22T21:23:13.898Z",
+  "replaced": "14dc4fb9d447422aa0be992090db62a5",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "job": "14dc4fb9d447422aa0be992090db62a5",
-  "scheduledAt": "2026-12-15T22:01:18.255Z",
-  "replaced": "427a055caf104d4b8cd0e09837b88a1c",
-  "thumbnail": true,
-  "firstComment": true,
-  "redoneAt": "2026-12-17T07:29:38.242Z"
+  "at": "2026-12-28T16:52:00.000Z",
+  "job": "5a7bb88ae0fd4110bd07da91ea53bc11"
  },
  {
   "id": "abraham-melchizedek",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-29T16:52:00.000Z",
   "title": "A priest appears out of NOWHERE 🍞 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:30.878Z",
+  "redoneAt": "2026-12-22T21:23:40.785Z",
+  "replaced": "5a8802ce568a43f18f26f64c6387da36",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-29T08:52:00.000Z",
+  "publishAt": "2026-12-29T16:52:00.000Z",
+  "job": "a064a09d0e6f4894bdad1c70c88e44ed"
+ },
+ {
+  "id": "abraham-melchizedek",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "A priest appears out of NOWHERE 🍞 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:30.878Z",
+  "redoneAt": "2026-12-22T21:23:40.785Z",
+  "replaced": "5a8802ce568a43f18f26f64c6387da36",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "job": "5a8802ce568a43f18f26f64c6387da36",
-  "scheduledAt": "2026-12-15T22:01:30.878Z",
-  "replaced": "b288dede6093400c93cfa973ebd65b4f",
-  "thumbnail": true,
-  "firstComment": true,
-  "redoneAt": "2026-12-17T07:29:44.786Z"
+  "at": "2026-12-29T16:52:00.000Z",
+  "job": "81f37a36baf7499a83bdc3d0783baa01"
  },
  {
   "id": "cain-lamech",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-30T16:52:00.000Z",
   "title": "Jesus turned a REVENGE song upside down ⚔️ | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:34.158Z",
+  "redoneAt": "2026-12-22T21:24:09.372Z",
+  "replaced": "d12e614699084cb7a3ce79443dc09808",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-30T08:52:00.000Z",
+  "publishAt": "2026-12-30T16:52:00.000Z",
+  "job": "d4015cdbab5241f0895e0423240cb4e4"
+ },
+ {
+  "id": "cain-lamech",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Jesus turned a REVENGE song upside down ⚔️ | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:01:34.158Z",
+  "redoneAt": "2026-12-22T21:24:09.372Z",
+  "replaced": "d12e614699084cb7a3ce79443dc09808",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "job": "d12e614699084cb7a3ce79443dc09808",
-  "scheduledAt": "2026-12-15T22:01:34.158Z",
-  "replaced": "c178605e41d9482fa0e63afd99c6aefc",
-  "thumbnail": true,
-  "firstComment": true,
-  "redoneAt": "2026-12-17T07:29:51.179Z"
+  "at": "2026-12-30T16:52:00.000Z",
+  "job": "e9d6737983ff42f7880e0f56ad67fc6f"
  },
  {
   "id": "noah-sevenpairs",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-31T16:52:00.000Z",
   "title": "Not every animal went in by TWOS 🐑 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:07:10.970Z",
+  "redoneAt": "2026-12-22T21:24:37.720Z",
+  "replaced": "46dbca2a9f2c4ccfbd13f56ab7802cab",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-31T08:52:00.000Z",
+  "publishAt": "2026-12-31T16:52:00.000Z",
+  "job": "a3ab4d21e69347e69bfad68514b205b7"
+ },
+ {
+  "id": "noah-sevenpairs",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Not every animal went in by TWOS 🐑 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-15T22:07:10.970Z",
+  "redoneAt": "2026-12-22T21:24:37.720Z",
+  "replaced": "46dbca2a9f2c4ccfbd13f56ab7802cab",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "job": "46dbca2a9f2c4ccfbd13f56ab7802cab",
-  "scheduledAt": "2026-12-15T22:07:10.970Z",
-  "replaced": "2429cc33c36747ff8902eb512fa43d6d",
-  "thumbnail": true,
-  "firstComment": true,
-  "redoneAt": "2026-12-17T07:29:58.771Z"
+  "at": "2026-12-31T16:52:00.000Z",
+  "job": "32f5f82dfcb0414593d4abe796375d5c"
  },
  {
   "id": "abraham-xmasstars",
@@ -798,128 +878,266 @@
   "id": "abraham-xmassarah",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-24T16:52:00.000Z",
   "title": "Mary heard words first spoken about SARAH 👶 | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:23.083Z",
+  "redoneAt": "2026-12-22T21:25:15.576Z",
+  "replaced": "a388dac54a0a4488996fc4b5ea7de845",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-24T08:52:00.000Z",
+  "publishAt": "2026-12-24T16:52:00.000Z",
+  "job": "1a40a9d11aaf4294bdec8af75c808bc4"
+ },
+ {
+  "id": "abraham-xmassarah",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Mary heard words first spoken about SARAH 👶 | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:23.083Z",
+  "redoneAt": "2026-12-22T21:25:15.576Z",
+  "replaced": "a388dac54a0a4488996fc4b5ea7de845",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "a388dac54a0a4488996fc4b5ea7de845",
-  "scheduledAt": "2026-12-17T08:17:23.083Z",
-  "replaced": "6455e2226ed441d5af266114fe1ab8f5",
-  "thumbnail": true,
-  "redoneAt": "2026-12-21T14:06:51.757Z"
+  "at": "2026-12-24T16:52:00.000Z",
+  "job": "226ad27df8694f38a241ae911568dc60"
  },
  {
   "id": "eden-xmasemmanuel",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-25T16:52:00.000Z",
   "title": "Christmas gave back what Eden LOST ✨ | Christmas Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:26.837Z",
+  "redoneAt": "2026-12-22T21:25:56.063Z",
+  "replaced": "181f5101cff24395afadc70b9290ec59",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-25T08:52:00.000Z",
+  "publishAt": "2026-12-25T16:52:00.000Z",
+  "job": "d72de0cee42147a5a83dc4876b1da47f"
+ },
+ {
+  "id": "eden-xmasemmanuel",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Christmas gave back what Eden LOST ✨ | Christmas Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:26.837Z",
+  "redoneAt": "2026-12-22T21:25:56.063Z",
+  "replaced": "181f5101cff24395afadc70b9290ec59",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "181f5101cff24395afadc70b9290ec59",
-  "scheduledAt": "2026-12-17T08:17:26.837Z",
-  "replaced": "de15f26255cd4883a019c0de61454cc5",
-  "thumbnail": true,
-  "redoneAt": "2026-12-21T14:07:02.342Z"
+  "at": "2026-12-25T16:52:00.000Z",
+  "job": "1925cfdf0f954afeb6bc950a1c0e5f4c"
  },
  {
   "id": "abraham-xmaslamb",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2026-12-26T16:52:00.000Z",
   "title": "Isaac's question was answered in BETHLEHEM 🐑 | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:32.552Z",
+  "redoneAt": "2026-12-22T21:26:22.784Z",
+  "replaced": "102ae9183a6348a1bfe9c9c4f995750e",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2026-12-26T08:52:00.000Z",
+  "publishAt": "2026-12-26T16:52:00.000Z",
+  "job": "15211eba755948f8b0127997257fdd4d"
+ },
+ {
+  "id": "abraham-xmaslamb",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Isaac's question was answered in BETHLEHEM 🐑 | Christmas #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-17T08:17:32.552Z",
+  "redoneAt": "2026-12-22T21:26:22.784Z",
+  "replaced": "102ae9183a6348a1bfe9c9c4f995750e",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "102ae9183a6348a1bfe9c9c4f995750e",
-  "scheduledAt": "2026-12-17T08:17:32.552Z",
-  "replaced": "72897adf796c4c208662c81f82a8a791",
-  "thumbnail": true,
-  "redoneAt": "2026-12-21T14:07:15.319Z"
+  "at": "2026-12-26T16:52:00.000Z",
+  "job": "745154de0db242078d7eaa7f5b38b6b9"
  },
  {
   "id": "noah-shutdoor",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2027-01-01T16:52:00.000Z",
   "title": "Noah didn't SHUT the ark's door 🚪 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:37.794Z",
+  "redoneAt": "2026-12-22T21:26:51.604Z",
+  "replaced": "4d014092f9a8468fb23b0aaa0ef30498",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2027-01-01T08:52:00.000Z",
+  "publishAt": "2027-01-01T16:52:00.000Z",
+  "job": "e4efacd490cd43d7aa96fa05539dae00"
+ },
+ {
+  "id": "noah-shutdoor",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Noah didn't SHUT the ark's door 🚪 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:37.794Z",
+  "redoneAt": "2026-12-22T21:26:51.604Z",
+  "replaced": "4d014092f9a8468fb23b0aaa0ef30498",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "4d014092f9a8468fb23b0aaa0ef30498",
-  "scheduledAt": "2026-12-21T14:09:37.794Z"
+  "at": "2027-01-01T16:52:00.000Z",
+  "job": "507a128da19442adb7f0cc5c6bcf6ad2"
  },
  {
   "id": "babel-name",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2027-01-02T16:52:00.000Z",
   "title": "Babel wanted what God GAVE Abram 🧱 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:41.289Z",
+  "redoneAt": "2026-12-22T21:27:29.188Z",
+  "replaced": "3a3dddc72eac4f789039150a64ec0833",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2027-01-02T08:52:00.000Z",
+  "publishAt": "2027-01-02T16:52:00.000Z",
+  "job": "7d34cc5de84a4b4ca347e445d65bfc66"
+ },
+ {
+  "id": "babel-name",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Babel wanted what God GAVE Abram 🧱 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:41.289Z",
+  "redoneAt": "2026-12-22T21:27:29.188Z",
+  "replaced": "3a3dddc72eac4f789039150a64ec0833",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "3a3dddc72eac4f789039150a64ec0833",
-  "scheduledAt": "2026-12-21T14:09:41.289Z"
+  "at": "2027-01-02T16:52:00.000Z",
+  "job": "b9eae80b21a6467d88700e1052dc62cb"
  },
  {
   "id": "abraham-lotchoice",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2027-01-03T16:52:00.000Z",
   "title": "Lot chose the land that looked like EDEN 🌿 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:45.772Z",
+  "redoneAt": "2026-12-22T21:28:03.039Z",
+  "replaced": "50174f96d82e49ddb0cb72af6ee1ff55",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2027-01-03T08:52:00.000Z",
+  "publishAt": "2027-01-03T16:52:00.000Z",
+  "job": "afda53a0f542470fa80b3d4b97f9e40b"
+ },
+ {
+  "id": "abraham-lotchoice",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "Lot chose the land that looked like EDEN 🌿 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:45.772Z",
+  "redoneAt": "2026-12-22T21:28:03.039Z",
+  "replaced": "50174f96d82e49ddb0cb72af6ee1ff55",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
-  "firstComment": true,
-  "job": "50174f96d82e49ddb0cb72af6ee1ff55",
-  "scheduledAt": "2026-12-21T14:09:45.772Z"
+  "at": "2027-01-03T16:52:00.000Z",
+  "job": "0413e296aeec44bfa7969e1c8afe2ed7"
  },
  {
   "id": "noah-rainbow",
   "account": "biblegamesproject@gmail.com",
   "profile": "Brand_1_RPG",
-  "at": "2027-01-04T16:52:00.000Z",
   "title": "The rainbow is a reminder for GOD 🌈 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:55.908Z",
+  "redoneAt": "2026-12-22T21:29:11.569Z",
+  "replaced": "569c9d639f8b41ee88fc9fe98d1a7535",
   "platforms": [
-   "youtube",
+   "youtube"
+  ],
+  "at": "2027-01-04T08:52:00.000Z",
+  "publishAt": "2027-01-04T16:52:00.000Z",
+  "job": "a7611c8a16af49fd91c3e836c1c77515"
+ },
+ {
+  "id": "noah-rainbow",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "The rainbow is a reminder for GOD 🌈 | Bible Story #Shorts",
+  "thumbnail": true,
+  "firstComment": true,
+  "scheduledAt": "2026-12-21T14:09:55.908Z",
+  "redoneAt": "2026-12-22T21:29:11.569Z",
+  "replaced": "569c9d639f8b41ee88fc9fe98d1a7535",
+  "platforms": [
    "instagram",
    "facebook",
    "tiktok",
    "pinterest"
   ],
+  "at": "2027-01-04T16:52:00.000Z",
+  "job": "98789aae7fb848cd8a6394782b7805d8"
+ },
+ {
+  "id": "abraham-firepot",
+  "account": "biblegamesproject@gmail.com",
+  "profile": "Brand_1_RPG",
+  "title": "God sealed His promise while Abram SLEPT 🔥 | Bible Story #Shorts",
   "firstComment": true,
-  "job": "569c9d639f8b41ee88fc9fe98d1a7535",
-  "scheduledAt": "2026-12-21T14:09:55.908Z"
+  "scheduledAt": "2026-12-22T21:29:26.816Z",
+  "retry": "the first upload failed on youtube",
+  "platforms": [
+   "youtube"
+  ],
+  "at": "2026-12-23T08:05:00.000Z",
+  "job": "56acf22fa4fc438e8826fa012977b5ef"
  }
 ]
