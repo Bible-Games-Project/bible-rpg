@@ -1,4 +1,854 @@
 {
+  "abraham.blessing.0": {
+    "text": "Blessed be Abram of the most high God, possessor of heaven and earth.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.blessing.1": {
+    "text": "And blessed be the most high God, which hath delivered thine enemies into thy hand.",
+    "voice": "Michael Moody",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.border.0": {
+    "text": "Here Egypt ends. Go, and do not come back.",
+    "voice": "Donovan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.border.1": {
+    "text": "Uncle, look at all these flocks!",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.commend.0": {
+    "text": "Your sister? Pharaoh must see her!",
+    "voice": "Hale - Smooth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.count.0": {
+    "text": "Look now toward heaven, and tell the stars, if thou be able to number them.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.count.1": {
+    "text": "So shall thy seed be.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.escaped.0": {
+    "text": "Abram! The kings came against Sodom!",
+    "voice": "Mark - Natural",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.escaped.1": {
+    "text": "They took all the goods, and Lot too. They go north, to Dan!",
+    "voice": "Mark - Natural",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.escaped.2": {
+    "text": "Arm the men of my house. We go after them.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.fair.0": {
+    "text": "Sarai, you are a fair woman to look upon.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.fair.1": {
+    "text": "When the Egyptians see you, they will kill me and keep you alive.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.fair.2": {
+    "text": "Say you are my sister, so it goes well with me.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.fair.3": {
+    "text": "…As you say.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.freed.0": {
+    "text": "Uncle Abram! You came all this way for me?",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.freed.1": {
+    "text": "You are my brother. Come home.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.go-down.0": {
+    "text": "There is no bread left in the land.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.go-down.1": {
+    "text": "Then we go down to Egypt, until the famine passes.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.herdsman-a.0": {
+    "text": "This well is Lot's! Your sheep drink it dry!",
+    "voice": "Rusty Malone",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.herdsman-b.0": {
+    "text": "There is no grass left for Abram's flocks, master!",
+    "voice": "Russel",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.intro.0": {
+    "text": "Abram, of the line of Shem son of Noah, lived in Haran with Sarai his wife and Lot, his brother's son.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.lift-eyes.0": {
+    "text": "Lift up now thine eyes: all the land which thou seest, to thee will I give it, and to thy seed for ever.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.lift-eyes.1": {
+    "text": "And I will make thy seed as the dust of the earth.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.lift-eyes.2": {
+    "text": "Arise, walk through the land; for I will give it unto thee.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.look-close.0": {
+    "text": "Your sister? Stand there, both of you. Let me look at you.",
+    "voice": "Hale - Smooth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.lot-chooses.0": {
+    "text": "I choose the plain of Jordan. Toward Sodom.",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.egyptian-woman.0": {
+    "text": "You are not from here, are you? Everyone is talking about your sister.",
+    "voice": "Alexandra",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.egyptian-woman.1": {
+    "text": "In Egypt the river feeds us, even when the sky does not.",
+    "voice": "Alexandra",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.eliezer.0": {
+    "text": "The flocks are well, master.",
+    "voice": "Bill Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.eliezer.1": {
+    "text": "I am Eliezer of Damascus, steward of your house.",
+    "voice": "Bill Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.sarai.0": {
+    "text": "The LORD has been good to us, Abram.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.npc.sarai.1": {
+    "text": "So many stars… and still no child in our tent.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.pharaoh-asks.0": {
+    "text": "So this is the woman my princes praise.",
+    "voice": "Richard",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.pharaoh-asks.1": {
+    "text": "And you, shepherd. She is your sister?",
+    "voice": "Richard",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.pharaoh-asks.2": {
+    "text": "M-my sister, O Pharaoh.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.promise.0": {
+    "text": "Unto thy seed will I give this land.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.prophecy.0": {
+    "text": "Thy seed shall be a stranger in a land that is not theirs, and shall serve them; and afterward shall they come out with great substance.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.prophecy.1": {
+    "text": "And thou shalt go to thy fathers in peace; in the fourth generation they shall come hither again.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.rebuke.0": {
+    "text": "What is this that you have done to me? Why did you not tell me she was your wife?",
+    "voice": "Richard",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.rebuke.1": {
+    "text": "Why did you say, She is my sister? Now behold your wife: take her, and go your way.",
+    "voice": "Richard",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.altar": {
+    "text": "And there he builded an altar unto the LORD, and called upon the name of the LORD.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.armed": {
+    "text": "And when Abram heard that his brother was taken captive, he armed his trained servants, born in his own house, three hundred and eighteen.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.beheld": {
+    "text": "The Egyptians beheld the woman that she was very fair.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.believed": {
+    "text": "And he believed in the LORD; and he counted it to him for righteousness.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.call": {
+    "text": "Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.commended": {
+    "text": "The princes also of Pharaoh saw her, and commended her before Pharaoh: and the woman was taken into Pharaoh's house.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.covenant": {
+    "text": "In the same day the LORD made a covenant with Abram, saying, Unto thy seed have I given this land, from the river of Egypt unto the great river, the river Euphrates.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.divided": {
+    "text": "And he took unto him all these, and divided them in the midst, and laid each piece one against another: but the birds divided he not.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.famine": {
+    "text": "And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.furnace": {
+    "text": "Behold a smoking furnace, and a burning lamp that passed between those pieces.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.gifts": {
+    "text": "And he entreated Abram well for her sake: and he had sheep, and oxen, and he asses, and menservants, and maidservants, and she asses, and camels.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.jordan": {
+    "text": "And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, even as the garden of the LORD.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.mamre": {
+    "text": "Then Abram removed his tent, and came and dwelt in the plain of Mamre, which is in Hebron, and built there an altar unto the LORD.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.melchizedek": {
+    "text": "And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.night": {
+    "text": "And he divided himself against them, he and his servants, by night, and smote them.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.parted": {
+    "text": "And they separated themselves the one from the other.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.plagues": {
+    "text": "And the LORD plagued Pharaoh and his house with great plagues because of Sarai Abram's wife.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.rich": {
+    "text": "And Abram was very rich in cattle, in silver, and in gold.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.sent": {
+    "text": "And Pharaoh commanded his men concerning him: and they sent him away, and his wife, and all that he had.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.sleep": {
+    "text": "And when the sun was going down, a deep sleep fell upon Abram; and, lo, an horror of great darkness fell upon him.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.sojourn": {
+    "text": "And Abram went down into Egypt to sojourn there.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.strife": {
+    "text": "And the land was not able to bear them, that they might dwell together: for their substance was great.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.scripture.tithes": {
+    "text": "And he gave him tithes of all.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.separate.0": {
+    "text": "Let there be no strife between me and you, for we are brethren.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.separate.1": {
+    "text": "Is not the whole land before you? Take the left, and I go right. Or take the right, and I go left.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.shield.0": {
+    "text": "Fear not, Abram: I am thy shield, and thy exceeding great reward.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.shield.1": {
+    "text": "Lord GOD, what will you give me? I go childless.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.shield.2": {
+    "text": "He that shall come forth out of thine own bowels shall be thine heir.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.sister.0": {
+    "text": "She is my sister.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.sodom.0": {
+    "text": "Give me the persons, and take the goods for yourself.",
+    "voice": "Knox Dark",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.sodom.1": {
+    "text": "I will not take from a thread even to a shoelatchet, lest you should say, I have made Abram rich.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.take-me.0": {
+    "text": "I am the LORD that brought thee out of Ur of the Chaldees, to give thee this land.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.take-me.1": {
+    "text": "Lord GOD, whereby shall I know that I shall inherit it?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.take-me.2": {
+    "text": "Take me an heifer, a she goat, a ram, a turtledove, and a young pigeon.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.taken.0": {
+    "text": "Then she comes into my house.",
+    "voice": "Richard",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.taken.1": {
+    "text": "Abram…",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.together.0": {
+    "text": "You came for me.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.together.1": {
+    "text": "The LORD did. Come, let us go.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.who-is-she.0": {
+    "text": "Stranger! Who is this woman with you?",
+    "voice": "Hale - Smooth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife-end.0": {
+    "text": "This is what Abram feared: \"They will kill me, but they will save thee alive.\"",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife-end.1": {
+    "text": "But that is not how it happened. Go back and choose again.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife-guards.0": {
+    "text": "His wife? A woman like this is for Pharaoh, not for a shepherd. Guard!",
+    "voice": "Hale - Smooth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife-taken.0": {
+    "text": "Abram! No!",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife-taken.1": {
+    "text": "Now she has no husband. Bring her to Pharaoh.",
+    "voice": "Hale - Smooth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "abraham.wife.0": {
+    "text": "She is my wife.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
   "babel.keeper.0": {
     "text": "Burnt thoroughly, every one, as we agreed. Feel how they ring.",
     "voice": "Joseph Ortman - Deep & Raspy",
@@ -1401,6 +2251,376 @@
   },
   "creation": {
     "text": "In the beginning God created the heaven and the earth.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.almighty": {
+    "text": "I am the Almighty God; walk before me, and be thou perfect.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.beersheba": {
+    "text": "Wherefore he called that place Beer-sheba; because there they sware both of them.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.blindness": {
+    "text": "And they smote the men that were at the door of the house with blindness, both small and great",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.bound": {
+    "text": "and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.compassed": {
+    "text": "the men of the city, even the men of Sodom, compassed the house round, both old and young",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.covenant": {
+    "text": "And Abraham took sheep and oxen, and gave them unto Abimelech; and both of them made a covenant.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.died": {
+    "text": "And Sarah died in Kirjath-arba; the same is Hebron in the land of Canaan",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.escape": {
+    "text": "Escape for thy life; look not behind thee, neither stay thou in all the plain",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.furnace": {
+    "text": "and, lo, the smoke of the country went up as the smoke of a furnace.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.gate": {
+    "text": "And there came two angels to Sodom at even; and Lot sat in the gate of Sodom",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.gerar": {
+    "text": "And Abraham journeyed from thence toward the south country, and dwelled between Kadesh and Shur, and sojourned in Gerar.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.grew": {
+    "text": "And God was with the lad; and he grew, and dwelt in the wilderness, and became an archer.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.grove": {
+    "text": "And Abraham planted a grove in Beer-sheba, and called there on the name of the LORD, the everlasting God.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.hard": {
+    "text": "Is any thing too hard for the LORD?",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.healed": {
+    "text": "So Abraham prayed unto God: and God healed Abimelech, and his wife, and his maidservants",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.ishmael": {
+    "text": "And Hagar bare Abram a son: and Abram called his son's name, which Hagar bare, Ishmael.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.jireh": {
+    "text": "And Abraham called the name of that place Jehovah-jireh: as it is said to this day, In the mount of the LORD it shall be seen.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.knife": {
+    "text": "And Abraham stretched forth his hand, and took the knife to slay his son.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.meal": {
+    "text": "Make ready quickly three measures of fine meal, knead it, and make cakes upon the hearth.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.opened": {
+    "text": "And God opened her eyes, and she saw a well of water",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.plains": {
+    "text": "And the LORD appeared unto him in the plains of Mamre: and he sat in the tent door in the heat of the day",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.remembered": {
+    "text": "God remembered Abraham, and sent Lot out of the midst of the overthrow",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.restored": {
+    "text": "And Abimelech took sheep, and oxen, and menservants, and womenservants, and gave them unto Abraham, and restored him Sarah his wife.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.returned": {
+    "text": "And the LORD went his way, as soon as he had left communing with Abraham: and Abraham returned unto his place.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.salt": {
+    "text": "But his wife looked back from behind him, and she became a pillar of salt.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.seest": {
+    "text": "And she called the name of the LORD that spake unto her, Thou God seest me",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.selfsame": {
+    "text": "In the selfsame day was Abraham circumcised, and Ishmael his son.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.sent": {
+    "text": "And Abraham rose up early in the morning, and took bread, and a bottle of water, and gave it unto Hagar",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.sister": {
+    "text": "And Abraham said of Sarah his wife, She is my sister",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.spent": {
+    "text": "And the water was spent in the bottle, and she cast the child under one of the shrubs.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.sun": {
+    "text": "The sun was risen upon the earth when Lot entered into Zoar. Then the LORD rained upon Sodom and upon Gomorrah brimstone and fire from the LORD out of heaven",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.third": {
+    "text": "Then on the third day Abraham lifted up his eyes, and saw the place afar off.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.together": {
+    "text": "And Abraham took the wood of the burnt offering, and laid it upon Isaac his son; and he took the fire in his hand, and a knife; and they went both of them together.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.visited": {
+    "text": "And the LORD visited Sarah as he had said, and the LORD did unto Sarah as he had spoken. For Sarah conceived, and bare Abraham a son in his old age",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.weaned": {
+    "text": "And the child grew, and was weaned: and Abraham made a great feast the same day that Isaac was weaned.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.weep": {
+    "text": "and Abraham came to mourn for Sarah, and to weep for her.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.wept": {
+    "text": "Let me not see the death of the child. And she sat over against him, and lift up her voice, and wept.",
     "voice": "Spuds Oxley",
     "model": "eleven_v4",
     "settings": {
