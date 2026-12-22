@@ -2259,6 +2259,956 @@
       "speed": 1
     }
   },
+  "lot.abide.0": {
+    "text": "Stay here with the donkey. The lad and I will go yonder and worship, and come again to you.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.aileth.0": {
+    "text": "What ails you, Hagar? Fear not: God has heard the voice of the lad.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.aileth.1": {
+    "text": "Arise, lift up the lad. I will make him a great nation.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.arise.0": {
+    "text": "Arise! Take your wife and your two daughters, lest you be consumed.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.arise.1": {
+    "text": "…",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.arise.2": {
+    "text": "The LORD is merciful to you. Come, now!",
+    "voice": "Kenneth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.bring-out.0": {
+    "text": "Lot! Where are the men who came to you tonight? Bring them out!",
+    "voice": "Titan",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.bring-out.1": {
+    "text": "I pray you, brethren, do not so wickedly.",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.bring-out.2": {
+    "text": "Stand back! This one came to sojourn, and now he will be a judge?",
+    "voice": "Mike",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.by-myself.0": {
+    "text": "By myself have I sworn, says the LORD: I will bless you, and multiply your seed as the stars of the heaven.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.by-myself.1": {
+    "text": "In your seed shall all the nations of the earth be blessed, because you have obeyed my voice.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.cast-out.0": {
+    "text": "Ishmael is mocking Isaac! Cast out this bondwoman and her son.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.cave.0": {
+    "text": "Lot was afraid to dwell in Zoar, and went up into a cave in the mountain with his two daughters. From them came Moab and Ammon.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.conceived.0": {
+    "text": "Hagar conceived. And when she saw it, she looked down on her mistress.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.cry.0": {
+    "text": "Shall I hide from Abraham what I do?",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.cry.1": {
+    "text": "The cry of Sodom and Gomorrah is great, and their sin is very grievous.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.deny.0": {
+    "text": "I did not laugh!",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.deny.1": {
+    "text": "No, but you did laugh.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.dream.0": {
+    "text": "You are but a dead man, for the woman you have taken: she is a man's wife.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.dream.1": {
+    "text": "Lord, did he not tell me, \"She is my sister\"? I did this with clean hands!",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.dream.2": {
+    "text": "I know it. I kept you from sinning against me. Now restore the man his wife: he is a prophet, and he shall pray for you.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.dress.0": {
+    "text": "This calf, tender and good. Make it ready, quickly!",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.dress.1": {
+    "text": "At once, master!",
+    "voice": "Jerry",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.end.0": {
+    "text": "And Abraham, a stranger in the land, now owned a piece of it: a grave, and a promise.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.field.0": {
+    "text": "I am a stranger among you. Give me a burying place, that I may bury my dead.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.field.1": {
+    "text": "Hear me, my lord. The field I give you, and the cave in it. Bury your dead.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.field.2": {
+    "text": "No: I will give you money for the field. Take it of me.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.field.3": {
+    "text": "The land is worth four hundred shekels of silver. What is that between me and you?",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.fled.0": {
+    "text": "Sarai dealt hardly with her, and Hagar fled from her face.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hardly.0": {
+    "text": "So slow! Do you think you are mistress here now?",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hardly.1": {
+    "text": "…I cannot stay here.",
+    "voice": "Samantha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hast-thou.0": {
+    "text": "Have you any here besides? Sons-in-law, sons, daughters? Bring them out of this place.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hast-thou.1": {
+    "text": "The LORD has sent us to destroy it.",
+    "voice": "Kenneth",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hasten.0": {
+    "text": "Quick, Sarah! Three measures of fine meal: knead it, and make cakes.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hasten.1": {
+    "text": "Guests? Now? I'm on it!",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hearken.0": {
+    "text": "Let it not be grievous in your sight. Hearken to Sarah: in Isaac shall your seed be called.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.hearken.1": {
+    "text": "And the son of the bondwoman I will make a nation too, because he is your seed.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.intro.0": {
+    "text": "Ten years Abram had dwelt in Canaan, and Sarai his wife bare him no children.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.lamb.0": {
+    "text": "My father… here is the fire and the wood. But where is the lamb?",
+    "voice": "Finn",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.lamb.1": {
+    "text": "My son, God will provide himself a lamb.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laugh.0": {
+    "text": "(Hee hee… I am old, and my lord is old too. Shall I have a child now?)",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laugh.1": {
+    "text": "Why did Sarah laugh?",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laughed.0": {
+    "text": "(A child, to a man a hundred years old? And Sarah, ninety?)",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laughed.1": {
+    "text": "O that Ishmael might live before you!",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laughed.2": {
+    "text": "Sarah shall bear you a son indeed; you shall call his name Isaac.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.laughed.3": {
+    "text": "As for Ishmael, I have heard you: I will bless him and make him a great nation.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.lay-not.0": {
+    "text": "Abraham, Abraham!",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.lay-not.1": {
+    "text": "Here I am.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.lay-not.2": {
+    "text": "Lay not your hand upon the lad! Now I know that you fear God, seeing you have not withheld your only son from me.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.made-laugh.0": {
+    "text": "His name is Isaac.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.made-laugh.1": {
+    "text": "God has made me to laugh! All who hear will laugh with me.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.mock-b.0": {
+    "text": "Please, listen! Leave the city with us!",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.mock-b.1": {
+    "text": "Go back to bed, old man.",
+    "voice": "Adam - Bright",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.mock.0": {
+    "text": "Up, get out of this place! The LORD will destroy this city!",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.mock.1": {
+    "text": "Ha! Good one, Lot.",
+    "voice": "Drew",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.name-hint.0": {
+    "text": "(God said: \"You shall call his name Isaac.\")",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.name.0": {
+    "text": "My covenant is with you: you shall be a father of many nations.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.name.1": {
+    "text": "Your name shall no more be Abram, but Abraham.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.near.0": {
+    "text": "Will you destroy the righteous with the wicked?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.near.1": {
+    "text": "Shall not the Judge of all the earth do right?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.abram.0": {
+    "text": "Sarai is not herself these days.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.abram.1": {
+    "text": "The LORD promised me a son… I am still waiting.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.eliezer.0": {
+    "text": "The flocks are well, master.",
+    "voice": "Bill Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.eliezer.1": {
+    "text": "The herdsmen have found good pasture.",
+    "voice": "Bill Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.hagar.0": {
+    "text": "The God who sees me… I will not forget.",
+    "voice": "Samantha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.hagar.1": {
+    "text": "Ishmael is fast as a gazelle.",
+    "voice": "Samantha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.isaac.0": {
+    "text": "Father, tell me again about the stars!",
+    "voice": "Finn",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.isaac.1": {
+    "text": "My mother laughs whenever she says my name.",
+    "voice": "Finn",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.ishmael.0": {
+    "text": "Watch me shoot, father!",
+    "voice": "Peter - Youthful",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.ishmael.1": {
+    "text": "One day I will be the best archer in the land.",
+    "voice": "Peter - Youthful",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.sarah.0": {
+    "text": "The LORD is faithful, Abraham.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.sarah.1": {
+    "text": "Who would have said to Abraham that Sarah would nurse children?",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.son-in-law.0": {
+    "text": "Lot is always so serious.",
+    "voice": "Drew",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.npc.son-in-law.1": {
+    "text": "Sodom never changes. Why would it?",
+    "voice": "Drew",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.order-sack.0": {
+    "text": "And bring me the grain. Quickly!",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.order-water.0": {
+    "text": "Hagar! The jars are empty. Water, now!",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.order-wood.0": {
+    "text": "The fire is going out. Wood! Are you asleep?",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-10.0": {
+    "text": "I will speak but this once: peradventure ten?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-20.0": {
+    "text": "Peradventure there be twenty?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-20.1": {
+    "text": "I will not destroy it for twenty's sake.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-30.0": {
+    "text": "Let not the Lord be angry… thirty?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-30.1": {
+    "text": "I will not do it, if I find thirty there.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-40.0": {
+    "text": "Peradventure there be forty?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-40.1": {
+    "text": "I will not do it for forty's sake.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-45.0": {
+    "text": "I am but dust and ashes… what if there lack five?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-45.1": {
+    "text": "If I find forty and five, I will not destroy it.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-50.0": {
+    "text": "Peradventure there be fifty righteous within the city?",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.plead-50.1": {
+    "text": "If I find fifty, I will spare all the place.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.proposal.0": {
+    "text": "The LORD has kept me from bearing children.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.proposal.1": {
+    "text": "Take Hagar, my maid, as a wife. Perhaps I will have children through her.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.proposal.2": {
+    "text": "…As you say, Sarai.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.rebuke.0": {
+    "text": "What have you done to us? Why did you say, \"She is my sister\"?",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.rebuke.1": {
+    "text": "I thought, surely the fear of God is not in this place.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.rebuke.2": {
+    "text": "And she is my sister indeed: the daughter of my father, not of my mother.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.sarah.0": {
+    "text": "Sarai your wife shall be called Sarah. I will bless her, and give you a son of her.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
   "lot.scripture.almighty": {
     "text": "I am the Almighty God; walk before me, and be thou perfect.",
     "voice": "Spuds Oxley",
@@ -2291,6 +3241,16 @@
   },
   "lot.scripture.bound": {
     "text": "and Abraham built an altar there, and laid the wood in order, and bound Isaac his son, and laid him on the altar upon the wood.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.scripture.buried": {
+    "text": "And after this, Abraham buried Sarah his wife in the cave of the field of Machpelah before Mamre",
     "voice": "Spuds Oxley",
     "model": "eleven_v4",
     "settings": {
@@ -2619,9 +3579,319 @@
       "speed": 1
     }
   },
+  "lot.scripture.weighed": {
+    "text": "and Abraham weighed to Ephron the silver, which he had named in the audience of the sons of Heth, four hundred shekels of silver, current money with the merchant.",
+    "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
   "lot.scripture.wept": {
     "text": "Let me not see the death of the child. And she sat over against him, and lift up her voice, and wept.",
     "voice": "Spuds Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.spring.0": {
+    "text": "Hagar, Sarai's maid, where have you come from? And where are you going?",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.spring.1": {
+    "text": "I flee from the face of my mistress Sarai.",
+    "voice": "Samantha",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.spring.2": {
+    "text": "Return to your mistress. The LORD will multiply your seed beyond number.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.spring.3": {
+    "text": "You will bear a son, and call him Ishmael: for the LORD has heard your affliction.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.sure.0": {
+    "text": "The field, the cave, and all the trees in it: they are yours.",
+    "voice": "Joe Davis",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.swear.0": {
+    "text": "God is with you in all that you do. Swear to me that you will deal kindly with me.",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.swear.1": {
+    "text": "I will swear. But your servants took my well by force.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.swear.2": {
+    "text": "I did not know it! Today is the first I have heard of it.",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.take-son.0": {
+    "text": "Abraham!",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.take-son.1": {
+    "text": "Here I am.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.take-son.2": {
+    "text": "Take now your son, your only son Isaac, whom you love, and go to the land of Moriah.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.take-son.3": {
+    "text": "Offer him there for a burnt offering, upon a mountain I will tell you of.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.ten.0": {
+    "text": "I will not destroy it for ten's sake.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.ten.1": {
+    "text": "…Not even ten.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.took.0": {
+    "text": "Your sister? Then she will come to my house.",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.turn-in.0": {
+    "text": "My lords, turn in to your servant's house. Stay the night, wash your feet.",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.turn-in.1": {
+    "text": "No. We will stay in the street all night.",
+    "voice": "Ash",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.turn-in.2": {
+    "text": "Please! Not in this city. Come.",
+    "voice": "Dallin",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.welcome.0": {
+    "text": "My Lord, if I have found favour in your sight, pass not away from your servant.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.welcome.1": {
+    "text": "Let a little water be fetched, and wash your feet, and rest under the tree.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.welcome.2": {
+    "text": "So do, as you have said.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.where.0": {
+    "text": "Where is Sarah your wife?",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.where.1": {
+    "text": "There, in the tent.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.where.2": {
+    "text": "I will certainly return to you, and Sarah your wife shall have a son.",
+    "voice": "W. Storytime Oxley",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.who.0": {
+    "text": "Who is this woman with you, stranger?",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.who.1": {
+    "text": "(If they take her for my wife, they will slay me.)",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.witness.0": {
+    "text": "Why these seven ewe lambs?",
+    "voice": "David - Documentary",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.witness.1": {
+    "text": "Take them, as a witness that I dug this well.",
+    "voice": "Sully",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.wrong.0": {
+    "text": "My wrong be upon you! She despises me now.",
+    "voice": "Lauren",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.75,
+      "speed": 1
+    }
+  },
+  "lot.wrong.1": {
+    "text": "Your maid is in your hand. Do with her as you see fit.",
+    "voice": "Sully",
     "model": "eleven_v4",
     "settings": {
       "stability": 0.3,
