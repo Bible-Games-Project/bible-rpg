@@ -215,6 +215,8 @@ Upload-Post keeps a title and a caption for each network. The script sends both 
 
 **Replying to comments (automatic).** Every day at 18:00 UTC (19:00 Madrid in winter, about an hour after the posts), the GitHub Actions workflow `.github/workflows/reply-comments.yml` runs `tools/shorts/reply-comments.mjs`. It reads the comments of the profile's posts (YouTube, Instagram, Facebook, TikTok) through Upload-Post, has Claude (`claude-opus-5-5`) write a short, kind reply in the commenter's language, as the creator, and posts it. Spam, scams and hate get no reply. Upload-Post can't read Pinterest comments nor give likes. The answered ids are kept in the Actions cache (`tools/shorts/.replied.json`, not committed). It needs two repository secrets: `UPLOAD_POST_BGP_API_KEY` and `ANTHROPIC_API_KEY`. `--dry` shows the replies without sending them (also an option of "Run workflow"). The format of the comments Upload-Post returns hadn't been seen yet when the script was written (no comments existed): check the first runs' logs.
 
+**Other videos on the channel.** On 24 December 2026, the maintainer's promo video "Two brothers making games for Christ | Bible Games Project" went up as an ordinary YouTube video (16:9, 76 s), with their own thumbnail. It went to Brand_1_RPG's YouTube channel only, for the website: Upload-Post job 0ee64b724b73485ebf3dfb9a556cdf20, 09:03 Madrid, after YouTube's limit reset. It is not in published.json, which lists only the shorts. The file was attached in the chat and is not in the repo.
+
 ## 12. The videos made so far (23 November 2026)
 
 | id | Question | Reference | New calendar (17:52 Madrid from 24 Nov) |
