@@ -217,6 +217,8 @@ Upload-Post keeps a title and a caption for each network. The script sends both 
 
 **Other videos on the channel.** On 24 December 2026, the maintainer's promo video "Two brothers making games for Christ | Bible Games Project" was scheduled for YouTube only (an ordinary 16:9 video for the website, with their own thumbnail). The maintainer stopped it before it went out ("me he equivocado en algo"), so it was cancelled. They sent the corrected video the same morning, and it was scheduled for 09:03 Madrid (Upload-Post job 49c1a9dbc2784f85bc9d906045929654), with the same thumbnail and texts. It is up: https://www.youtube.com/watch?v=BPIzmcPDI6A It is not in published.json, which lists only the shorts.
 
+**Horizontal clips for the maintainer's own videos** (24 December 2026). `tools/shorts/clip.mjs <name>` (after `bun run build`) plays a short's scene at 1920×1080, silent, with nothing over the game, and keeps a window of it. The clip file `tools/shorts/clips/<name>.js` names the scene, `from`/`to` (scene seconds) and, optionally, its own camera and an extra `setup`. The output is `public/clips/<name>.mp4`, so the preview serves it at /clips/<name>.mp4. So far: eden-temptation (the serpent in the tree, Eve and Adam) and noah-ark (sheep going into the ark).
+
 ## 12. The videos made so far (23 November 2026)
 
 | id | Question | Reference | New calendar (17:52 Madrid from 24 Nov) |
